@@ -82,10 +82,11 @@ Dash Platform supports proofs for all core data types:
 - Document existence within a contract
 - Document queries with multiple results
 - Proof of document absence (data doesn't exist)
-- Document history (for document types that retain history)
+- Document history (for document types that retain history), including whether the document has been deleted or is being erased
 - Aggregate values over a document set (count, sum, average) — see [Aggregate Proofs](#aggregate-proofs) below
 - Ranked and value-filtered aggregate results (the top groups by an aggregate, or the groups whose aggregate falls within a range)
 - Composed results of dependent queries answered together — see [Composed Proofs](#composed-proofs) below
+- Pages of a [private document type's](../explanations/platform-protocol-document.md#private-documents) encrypted entries
 
 **Tokens**
 
@@ -124,6 +125,7 @@ Dash Platform supports proofs for all core data types:
 - Current epoch information
 - Protocol version and upgrade status
 - Contested resource voting state
+- [Decision proposal](../explanations/decision-proposals.md) yes/no voting state and a masternode's vote on it
 
 ## Aggregate Proofs
 
