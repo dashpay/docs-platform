@@ -371,7 +371,7 @@ The ChainLock asset lock proof is used for transactions that have not received a
 | coreChainLockedHeight | integer        | Height of the ChainLocked Core block containing the transaction |
 | outPoint              | string         | The [outpoint](https://docs.dash.org/en/stable/docs/core/resources/glossary.html#outpoint) being used as the asset lock. JSON encodes it as `"<txid>:<vout>"`. The `platform_value` representation is an object containing `txid` as 32 bytes and `vout` as an unsigned 32-bit integer. |
 
-Starting in protocol version 15, the asset lock transaction input cap does not apply to ChainLock proofs, which carry only the outpoint. A ChainLock proof can therefore redeem an asset lock transaction with more than 100 inputs. Before protocol version 15, the cap also applied to the transaction of a ChainLock proof.
+Starting in protocol version 15, the asset lock transaction input cap does not apply to ChainLock proofs, which reference the transaction by its outpoint and carry a Core height instead of the transaction itself. A ChainLock proof can therefore redeem an asset lock transaction with more than 100 inputs. Before protocol version 15, the cap also applied to the transaction of a ChainLock proof.
 
 ### Identity State Transition Signing
 

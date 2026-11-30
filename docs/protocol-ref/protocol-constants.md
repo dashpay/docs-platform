@@ -12,7 +12,7 @@ Maximum sizes and limits for various platform components.
 
 | Limit | Value | Description | Source |
 |-------|-------|-------------|--------|
-| Max contract size | 16,384 bytes (16 KiB) | Maximum serialized data contract | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L136) |
+| Max contract size | 65,000 bytes | Maximum serialized data contract, in the format state transitions carry | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/dpp_versions/dpp_contract_versions/v6.rs#L39) |
 | Max compiled contract size | 1,048,576 bytes (1 MiB) | **Added in 5.1.0.** Maximum size of a data contract as stored compiled (protocol version 15 and later). Registration, update, and token configuration update refuse a contract that would exceed it | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v5.rs#L48) |
 | Max field value size | 5,120 bytes (5 KiB) | Maximum single field value | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L137) |
 | Max document value depth | 256 nested containers | Maximum nesting depth within a document property value (protocol version 13 and later; unbounded earlier) | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L140) |
@@ -193,7 +193,7 @@ Documents of a type that declares a `ttl` are stored without a storage refund. I
 |-----|------------------|-------------|--------|
 | `chooseFirst` candidate | 100,000 | Charged per competing document a `refersTo` `chooseFirst` scan reads. Check tx requires the signer to hold the full budget (100,000 credits × max `chooseFirst` candidates) beyond the estimated fee, but only the scan actually performed is charged | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/document_reference/v1.rs#L40) |
 | `where` list element | 100 | Charged per list element a `refersTo` `where` entry reads | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/document_reference/v1.rs#L41) |
-| `documentTypeRequirements` comparison | 100 | **Added in 5.1.0.** Charged per comparison made when checking the document type a `refersTo` names through the referring document (`"$self.<property>"`) against its `documentTypeRequirements`. Billed even when the type does not meet them | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/document_reference/v1.rs#L42) |
+| `documentTypeRequirements` comparison | 100 | **Added in 5.1.0.** Charged per comparison in an upper bound computed from the requirements and the size of the named document type, before checking the document type a `refersTo` names through the referring document (`"$self.<property>"`) against its `documentTypeRequirements`. Billed even when the type does not meet them | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/document_reference/v1.rs#L42) |
 
 #### Shielded Fees
 

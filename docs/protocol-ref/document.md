@@ -259,7 +259,7 @@ The document erase transition removes the retained revisions of a document that 
 
 - A document that is still current cannot be erased. It must be deleted first.
 - Each erase removes at most [100](./protocol-constants.md#document-and-index-limits) retained revisions, newest first. A document with more revisions is erased over several transitions, and the last one also removes the document's lifecycle record.
-- Only the document's owner can start an erasure. Once it has started, any identity may submit the remaining erase transitions and pay for them, so an erasure cannot be left half finished.
+- Only the document's owner can start an erasure. Once it has started, any identity that may submit batches to the contract can submit and pay for the remaining erase transitions without the owner's authorization.
 - Erase has no token cost of its own. The storage refunds for the removed revisions go to the identities that paid for them, and the erase pays a fee for those balance updates.
 
 See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/document/batch_transition/batched_transition/document_erase_transition/v0/mod.rs#L29-L32) and the [state validation in rs-drive-abci](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-drive-abci/src/execution/validation/state_transition/state_transitions/batch/action_validation/document/document_erase_transition_action/state_v0/mod.rs#L50-L142).
