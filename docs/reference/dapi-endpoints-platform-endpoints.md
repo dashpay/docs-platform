@@ -27,15 +27,11 @@ A request over the size limit is rejected with `OUT_OF_RANGE`.
 Request errors are now returned as `INVALID_ARGUMENT` consistently. Previously, many query validation failures surfaced as `INTERNAL` or `UNKNOWN`, which clients treat as a node fault, and a request payload that could not be decoded returned `INTERNAL`.
 :::
 
-:::{versionchanged} 5.1.0
-A request version older than the versions the current protocol version serves now returns `INVALID_ARGUMENT` instead of `UNKNOWN`. Every node at that protocol version refuses it the same way, so the request must be changed rather than retried on another node. A request version newer than the node serves still returns `UNKNOWN`.
-:::
-
 Clients use the gRPC status code to decide whose fault a failure is: `INVALID_ARGUMENT` is the caller's mistake and should not be retried on another node, while `UNKNOWN` and `INTERNAL` indicate a node problem. Platform endpoints map errors as follows:
 
 | Status | Returned for |
 | ------ | ------------ |
-| `INVALID_ARGUMENT` | A request payload that is not valid protobuf, an invalid argument, too many elements, or a query syntax error (including errors such as `InvalidLimit`, `InvalidInClause`, and `Unsupported` described on the [Query Syntax](../reference/query-syntax.md) page). Also returned for a request version older than the current protocol version serves, and for a feature the current protocol version does not have yet |
+| `INVALID_ARGUMENT` | A request payload that is not valid protobuf, an invalid argument, too many elements, or a query syntax error (including errors such as `InvalidLimit`, `InvalidInClause`, and `Unsupported` described on the [Query Syntax](../reference/query-syntax.md) page). Also returned for a request version older than the current protocol version serves (`UNKNOWN` before Dash Platform v5.1.0), and for a feature the current protocol version does not have yet |
 | `NOT_FOUND` | A requested item that does not exist, where the endpoint reports absence as an error. The [block endpoints](#block-endpoints) also return it for a block height the node does not hold |
 | `FAILED_PRECONDITION` | A proved [`getOwnerTransactionsInBlock`](#getownertransactionsinblock) answer that would be too large to return. Read the block with [`getBlocks`](#getblocks) instead |
 | `RESOURCE_EXHAUSTED` | A node-side resource limit, such as a bounded concurrency pool or the [shielded proof-failure limit](#broadcaststatetransition): back off and retry, or use another node. [`getPathElements`](#getpathelements) also returns it for a request over its path and key budget, which must be reduced rather than retried |
