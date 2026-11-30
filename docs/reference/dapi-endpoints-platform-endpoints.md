@@ -560,9 +560,9 @@ Retrieves vote polls that will end within a specified date range.
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
     "v0": {
-      "start_time_info": {"start_time_ms": "1701980000000", "start_time_included": true},
-      "end_time_info": {"end_time_ms": "1702000000000", "end_time_included": true},
-      "limit": 10
+      "start_time_info": {"start_time_ms": "1796000000000", "start_time_included": true},
+      "limit": 10,
+      "ascending": true
     }
   }' \
   seed-1.testnet.networks.dash.org:1443 \
@@ -577,15 +577,41 @@ grpcurl -proto protos/platform/v0/platform.proto \
 {
   "v0": {
     "votePollsByTimestamps": {
+      "votePollsByTimestamps": [
+        {
+          "timestamp": "1796252233799",
+          "serializedVotePolls": [
+            "AQDOWM0fmSdF1OUKH16f5WW2Rs17vmZcCfgL4W8242hz/zxkAQpkAQ=="
+          ]
+        },
+        {
+          "timestamp": "1796252830130",
+          "serializedVotePolls": [
+            "AQDUAl1j65wACClQghwv2Gy+muEp7lonabnrRsOpcIKlbjxkAQpkAQ=="
+          ]
+        },
+        {
+          "timestamp": "1798059546715",
+          "serializedVotePolls": [
+            "AQBsZ8coacmQf7sJTOqahKPQRGEaEF8RyYJLuplmYsCb2DxkAQpkAQ=="
+          ]
+        },
+        {
+          "timestamp": "1798060084514",
+          "serializedVotePolls": [
+            "AQCisDGfzspTgNxd/oztKEH1uBl9yEBG+FxqdyO2ozKfPjxkAQpkAQ=="
+          ]
+        }
+      ],
       "finishedResults": true
     },
     "metadata": {
-      "height": "2876",
-      "coreChainLockedHeight": 1086885,
-      "epoch": 761,
-      "timeMs": "1724094056585",
-      "protocolVersion": 1,
-      "chainId": "dash-testnet-50"
+      "height": "762408",
+      "coreChainLockedHeight": 1601439,
+      "epoch": 20751,
+      "timeMs": "1796057940315",
+      "protocolVersion": 15,
+      "chainId": "dash-testnet-51"
     }
   }
 }
@@ -653,13 +679,11 @@ When no poll was ever opened with the requested ID, `state` has neither `started
 :::{tab-item} gRPCurl
 :sync: grpcurl
 ```shell
-# TODO: Replace with a real example once a decision proposal is published on
-# testnet. The IDs and values below are illustrative only.
 # `vote_poll_id` must be represented in base64
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
     "v0": {
-      "vote_poll_id": "<base64-of-vote-poll-id>",
+      "vote_poll_id": "kxsFU4287jCAYkLKdGH4CBgVneYKI3XY526IVLTsTd0=",
       "prove": false
     }
   }' \
@@ -672,39 +696,37 @@ grpcurl -proto protos/platform/v0/platform.proto \
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
-```{code-block} json
-:force:
-
-// TODO: Replace with a real example once a decision proposal is published on
-// testnet. The IDs and values below are illustrative only.
+```json
 {
   "v0": {
     "state": {
       "started": {
-        "height": "<height-of-opening-block>",
-        "coreHeight": <core-height-of-opening-block>,
-        "timeMs": "<time-ms-of-opening-block>",
-        "epoch": <epoch-of-opening-block>
+        "height": "741012",
+        "coreHeight": 1598486,
+        "timeMs": "1795643842310",
+        "epoch": 20636
       },
-      "yesVotingPower": <yes-voting-power>,
-      "noVotingPower": <no-voting-power>,
-      "abstainVotingPower": <abstain-voting-power>,
+      "yesVotingPower": 4,
       "votePoll": {
         "decisionProposal": {
-          "documentId": "<base64-of-proposal-document-id>"
+          "documentId": "zljNH5knRdTlCh9en+VltkbNe75mXAn4C+FvNuNoc/8="
         },
-        "supermajorityNumerator": <numerator>,
-        "supermajorityDenominator": <denominator>,
-        "absolute": <minimum-voting-power>
+        "supermajorityNumerator": 60,
+        "supermajorityDenominator": 100,
+        "fractionOfTotal": {
+          "numerator": 10,
+          "denominator": 100,
+          "rounding": "UP"
+        }
       }
     },
     "metadata": {
-      "height": "<platform-height>",
-      "coreChainLockedHeight": <core-chain-locked-height>,
-      "epoch": <epoch>,
-      "timeMs": "<time-ms>",
+      "height": "762408",
+      "coreChainLockedHeight": 1601439,
+      "epoch": 20751,
+      "timeMs": "1796057940315",
       "protocolVersion": 15,
-      "chainId": "<chain-id>"
+      "chainId": "dash-testnet-51"
     }
   }
 }
@@ -743,14 +765,15 @@ Returns how a masternode voted on a yes/no vote poll and how many times it has v
 :::{tab-item} gRPCurl
 :sync: grpcurl
 ```shell
-# TODO: Replace with a real example once a decision proposal is published on
-# testnet. The IDs and values below are illustrative only.
+# TODO: Replace with a request for a masternode that voted on the poll, which
+# would make a better example.
+# This masternode has not voted on the poll, so the response's `entry` is empty.
 # `pro_tx_hash` and `vote_poll_id` must be represented in base64
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
     "v0": {
-      "pro_tx_hash": "<base64-of-pro-tx-hash>",
-      "vote_poll_id": "<base64-of-vote-poll-id>",
+      "pro_tx_hash": "IBB+xQ6BiA3KGBeLt+U+LQRJwHNBBqYHJTua8v/qAGw=",
+      "vote_poll_id": "kxsFU4287jCAYkLKdGH4CBgVneYKI3XY526IVLTsTd0=",
       "prove": false
     }
   }' \
@@ -763,26 +786,17 @@ grpcurl -proto protos/platform/v0/platform.proto \
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
-```{code-block} json
-:force:
-
-// TODO: Replace with a real example once a decision proposal is published on
-// testnet. The IDs and values below are illustrative only.
+```json
 {
   "v0": {
-    "entry": {
-      "vote": {
-        "choice": "NO",
-        "timesVoted": 1
-      }
-    },
+    "entry": {},
     "metadata": {
-      "height": "<platform-height>",
-      "coreChainLockedHeight": <core-chain-locked-height>,
-      "epoch": <epoch>,
-      "timeMs": "<time-ms>",
+      "height": "762408",
+      "coreChainLockedHeight": 1601439,
+      "epoch": 20751,
+      "timeMs": "1796057940315",
       "protocolVersion": 15,
-      "chainId": "<chain-id>"
+      "chainId": "dash-testnet-51"
     }
   }
 }
@@ -2120,15 +2134,13 @@ Lifecycle fields at their proto3 default (an `ACTIVE` state or a zero timestamp)
 :::{tab-item} v1 (gRPCurl)
 :sync: v1-grpcurl
 ```shell
-# TODO: Replace with a real example once testnet runs protocol version 15.
-# The IDs and values below are illustrative only.
 # `data_contract_id` and `document_id` must be represented in base64
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
     "v1": {
-      "data_contract_id": "<base64-of-contract-id>",
-      "document_type_name": "<history-keeping-document-type>",
-      "document_id": "<base64-of-document-id>",
+      "data_contract_id": "nfpmJoj9R+rFTYLo/ddAuhHA4Si2YlK6BAAvEGmUIdo=",
+      "document_type_name": "review",
+      "document_id": "wZiWoQCwYKPVjAZ8NDXpbSMb7IEh++hGXzB38niWrIg=",
       "limit": 2,
       "start_at_ms": "0",
       "prove": false
@@ -2164,37 +2176,33 @@ grpcurl -proto protos/platform/v0/platform.proto \
 ::::{tab-set}
 :::{tab-item} v1 (gRPCurl)
 :sync: v1-grpcurl
-```{code-block} json
-:force:
-
-// TODO: Replace with a real example once testnet runs protocol version 15.
-// The IDs and values below are illustrative only.
+```json
 {
   "v1": {
     "history": {
       "entries": [
         {
-          "timeMs": "<block-time-ms-of-revision-1>",
+          "timeMs": "1782423220252",
           "revision": "1",
-          "document": "<base64-of-document-at-revision-1>"
+          "document": "AsGYlqEAsGCj1YwGfDQ16W0jG+yBIfvoRl8wd/J4lqyIM1bHElsMayy0ZD9WkprWAf6lYDIwqyC8dsdzc++MmRsBAAMAAAGfALPwHAAAAZ8As/AcCGRhc2hub3RlBQEuV2Fsa3Rocm91Z2ggcmV2aWV3IGNyZWF0ZSAyMDI2LTA2LTI1VDIxOjMzOjM1Wg=="
         },
         {
-          "timeMs": "<block-time-ms-of-revision-2>",
+          "timeMs": "1782423230374",
           "revision": "2",
-          "document": "<base64-of-document-at-revision-2>"
+          "document": "AsGYlqEAsGCj1YwGfDQ16W0jG+yBIfvoRl8wd/J4lqyIM1bHElsMayy0ZD9WkprWAf6lYDIwqyC8dsdzc++MmRsCAAMAAAGfALPwHAAAAZ8AtBemCGRhc2hub3RlBQEsV2Fsa3Rocm91Z2ggcmV2aWV3IGVkaXQgMjAyNi0wNi0yNVQyMTozMzo0NVo="
         }
       ],
       "lifecycle": {
-        "remainingRevisions": "2"
+        "remainingRevisions": "3"
       }
     },
     "metadata": {
-      "height": "<platform-height>",
-      "coreChainLockedHeight": <core-chain-locked-height>,
-      "epoch": <epoch>,
-      "timeMs": "<time-ms>",
+      "height": "762408",
+      "coreChainLockedHeight": 1601439,
+      "epoch": 20751,
+      "timeMs": "1796057940315",
       "protocolVersion": 15,
-      "chainId": "<chain-id>"
+      "chainId": "dash-testnet-51"
     }
   }
 }
@@ -2272,16 +2280,13 @@ Platform does not read an entry's `data`. The block height and time are written 
 :::{tab-item} gRPCurl
 :sync: grpcurl
 ```shell
-# TODO: Replace with a real example once a contract with a private document
-# type that holds entries is published on testnet. The IDs and values below
-# are illustrative only.
 # `data_contract_id` must be represented in base64
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
     "v0": {
-      "data_contract_id": "<base64-of-contract-id>",
-      "document_type_name": "<private-document-type>",
-      "start_position": "4",
+      "data_contract_id": "oqG0rG/vIuoqGmjoEjZEs1eHX2tBLBgQkoHBRueycbw=",
+      "document_type_name": "privateContactRequest",
+      "start_position": "8",
       "prove": false
     }
   }' \
@@ -2294,38 +2299,27 @@ grpcurl -proto protos/platform/v0/platform.proto \
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
-```{code-block} json
-:force:
-
-// TODO: Replace with a real example once a contract with a private document
-// type that holds entries is published on testnet. The IDs and values below
-// are illustrative only.
+```json
 {
   "v0": {
     "entries": {
       "entries": [
         {
-          "position": "4",
-          "blockHeight": "<height-of-appending-block>",
-          "blockTimeMs": "<time-ms-of-appending-block>",
-          "data": "<base64-of-encrypted-entry>"
-        },
-        {
-          "position": "5",
-          "blockHeight": "<height-of-appending-block>",
-          "blockTimeMs": "<time-ms-of-appending-block>",
-          "data": "<base64-of-encrypted-entry>"
+          "position": "8",
+          "blockHeight": "741415",
+          "blockTimeMs": "1795651652455",
+          "data": "aykfGlHXUya/uZabSj5/LUYROViJBjYJUJTxwdkoR2ECPJjBpov4fAftkgoOVHBI54fsXMEeryObd5IoCQjYQdTs73nf9XztEkCmmmcztsX6xXGd75Irpk7Pc1LLQB0iQmnFH9mtnvD/zgJqmWj5l+BvpL2NCmBSSgwdrYACuWMiDjX2yR4G5MTVeK9himo0PPDE0/5HtQgo/qtG61k/fQVu0anfCWfbpHc+4bu8uxFkRXwk/wSI+R23ZDPjYZBqhjZFfnBf2UgPxYv/Pff9L+ZH7SrWcAhIpM8Qm0ROXkyAIMicBrjEF/OUYSngNrQYknqE8yIk9NSB+zC8Q9bikOshMm+WW1rTCMz+cCfDsP3v4wi1kdH44gY/Ra7SjNS1bkYKB6IPnjk5D47hXHi7/kUXQEC/mH2g2nj7HtxdnyRAGRHMVCx+p/bLzMoV4i3QkbcmDe7vMpKNdbZaxJa1Lleu6QKwi+FnoSQSn3qH/OfVwGCrGaIkPE5aBGcmCy54lEWqEmeeHs+Ceu8szDKcwiyqisQ43PmpyTGeO1DrQzeI5T1p38vF+zWLKHPm2Tbqnu3iHZEUwY87V0hV5Wp7mUNoXXmeg3KZLB7nSSJy6784+I1tVCDumMCvcpyL2WATwotLXyua3eXFdyqjKMqQjptH2t2xkyZBboZ1lXLSXNF7j+GX+5h1NoYNS5yJKeOkuddStHmTZc/uTTcdUSatZ6uSkZ7EantUM3XQylHZHAgE6mUV51pBWFc1DJ2y3EeUE4O6TDQgsedOBIgOPw=="
         }
       ],
-      "totalCount": "6"
+      "totalCount": "9"
     },
     "metadata": {
-      "height": "<platform-height>",
-      "coreChainLockedHeight": <core-chain-locked-height>,
-      "epoch": <epoch>,
-      "timeMs": "<time-ms>",
+      "height": "762409",
+      "coreChainLockedHeight": 1601439,
+      "epoch": 20751,
+      "timeMs": "1796057948527",
       "protocolVersion": 15,
-      "chainId": "<chain-id>"
+      "chainId": "dash-testnet-51"
     }
   }
 }
@@ -4635,13 +4629,11 @@ Shielded and private document clients should ask only the node they broadcast to
 :::{tab-item} gRPCurl
 :sync: grpcurl
 ```shell
-# TODO: Replace with a real example once Dash Platform v5.1 is deployed on
-# testnet. The hash and values below are illustrative only.
 # `state_transition_hash` must be represented in base64
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
     "v0": {
-      "state_transition_hash": "<base64-of-state-transition-hash>"
+      "state_transition_hash": "+YkR8KwBi4H+lmOqEZ6W44BixSVsY8ChekIHPXzr6jc="
     }
   }' \
   seed-1.testnet.networks.dash.org:1443 \
@@ -4653,23 +4645,19 @@ grpcurl -proto protos/platform/v0/platform.proto \
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
-```{code-block} json
-:force:
-
-// TODO: Replace with a real example once Dash Platform v5.1 is deployed on
-// testnet. The hash and values below are illustrative only.
+```json
 {
   "v0": {
     "committed": {
-      "height": "<height-of-committing-block>"
+      "height": "762380"
     },
     "metadata": {
-      "height": "<platform-height>",
-      "coreChainLockedHeight": <core-chain-locked-height>,
-      "epoch": <epoch>,
-      "timeMs": "<time-ms>",
+      "height": "762408",
+      "coreChainLockedHeight": 1601439,
+      "epoch": 20751,
+      "timeMs": "1796057940315",
       "protocolVersion": 15,
-      "chainId": "<chain-id>"
+      "chainId": "dash-testnet-51"
     }
   }
 }
@@ -4731,14 +4719,11 @@ The first available block is always returned, whatever its size. Each further bl
 :::{tab-item} gRPCurl
 :sync: grpcurl
 ```shell
-# TODO: Replace with a real example once Dash Platform v5.1 is deployed on
-# testnet. The values below are illustrative only.
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
     "v0": {
-      "start_height": "<height>",
-      "count": 1,
-      "prove": false
+      "start_height": "762380",
+      "count": 1
     }
   }' \
   seed-1.testnet.networks.dash.org:1443 \
@@ -4750,27 +4735,22 @@ grpcurl -proto protos/platform/v0/platform.proto \
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
-```{code-block} json
-:force:
-
-// TODO: Replace with a real example once Dash Platform v5.1 is deployed on
-// testnet. The values below are illustrative only.
+```json
 {
   "v0": {
     "blocks": [
       {
-        "height": "<height>",
-        "hash": "<base64-of-block-hash>",
-        "timeMs": "<block-time-ms>",
-        "coreChainLockedHeight": <core-chain-locked-height>,
-        "appHash": "<base64-of-app-hash>",
-        "proposerProTxHash": "<base64-of-proposer-pro-tx-hash>",
+        "height": "762380",
+        "hash": "kDdEYfE2vXQSRNnbkkMZiqyKmXBqBTyM5bacOqwLhLA=",
+        "timeMs": "1796057820319",
+        "coreChainLockedHeight": 1601438,
+        "appHash": "QZ1SDaTmo4SCHQBWpeBzY7pAU/1A9WxpNhBXHjJQKyg=",
+        "proposerProTxHash": "OXQa2D3XkeHnOPGe2ugtbAMily5qRVmBQk2jdps9vUo=",
         "transactions": [
           {
-            "stateTransition": "<base64-of-serialized-state-transition>",
-            "hash": "<base64-of-state-transition-hash>",
-            "resultData": "<base64-of-result-data>",
-            "gasUsed": "<gas-used>"
+            "stateTransition": "AgHiTKwsadCaQfu0YWv7ohvFhA0i5GULzEP0ftpx5T8ZTQEAAgACYD3tu9/32SPoFAyK79ggUviN9ZSYlqCJL6j2V21+Hba3BGxpa2UbZCWzESS9NLOnmnESvYotCZ49UUTFi8E0rHCvxGArSQAAAAJBIPW6DO7a7lMY5wFRs2QMf73sCpn2RjHsln5tDgKMDOOfG89y0N/q86+BBOzsbfxU5ZXLGzdH6NQzkTUEqcsBdY8=",
+            "hash": "+YkR8KwBi4H+lmOqEZ6W44BixSVsY8ChekIHPXzr6jc=",
+            "gasUsed": "4517360"
           }
         ]
       }
@@ -4814,15 +4794,12 @@ A proof shows that each returned state transition is in the block. It does not s
 :::{tab-item} gRPCurl
 :sync: grpcurl
 ```shell
-# TODO: Replace with a real example once Dash Platform v5.1 is deployed on
-# testnet. The IDs and values below are illustrative only.
 # `owner_id` must be represented in base64
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
     "v0": {
-      "height": "<height>",
-      "owner_id": "<base64-of-owner-identity-id>",
-      "prove": false
+      "height": "762380",
+      "owner_id": "4kysLGnQmkH7tGFr+6IbxYQNIuRlC8xD9H7aceU/GU0="
     }
   }' \
   seed-1.testnet.networks.dash.org:1443 \
@@ -4834,19 +4811,14 @@ grpcurl -proto protos/platform/v0/platform.proto \
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
-```{code-block} json
-:force:
-
-// TODO: Replace with a real example once Dash Platform v5.1 is deployed on
-// testnet. The IDs and values below are illustrative only.
+```json
 {
   "v0": {
     "transactions": [
       {
-        "stateTransition": "<base64-of-serialized-state-transition>",
-        "hash": "<base64-of-state-transition-hash>",
-        "resultData": "<base64-of-result-data>",
-        "gasUsed": "<gas-used>"
+        "stateTransition": "AgHiTKwsadCaQfu0YWv7ohvFhA0i5GULzEP0ftpx5T8ZTQEAAgACYD3tu9/32SPoFAyK79ggUviN9ZSYlqCJL6j2V21+Hba3BGxpa2UbZCWzESS9NLOnmnESvYotCZ49UUTFi8E0rHCvxGArSQAAAAJBIPW6DO7a7lMY5wFRs2QMf73sCpn2RjHsln5tDgKMDOOfG89y0N/q86+BBOzsbfxU5ZXLGzdH6NQzkTUEqcsBdY8=",
+        "hash": "+YkR8KwBi4H+lmOqEZ6W44BixSVsY8ChekIHPXzr6jc=",
+        "gasUsed": "4517360"
       }
     ]
   }
