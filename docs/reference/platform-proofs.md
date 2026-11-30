@@ -128,8 +128,8 @@ instead of a `Proof` message:
 | `signature` | The quorum's BLS threshold signature over the block |
 
 To verify a block proof, recompute the block hash and state ID from `header`, compare them with
-`block_id.hash` and `block_id.state_id`, and verify `signature` over the precommit vote for
-`block_id`. The header's `data_hash` and `results_hash` then vouch for the block's transactions and
+`block_id.hash` and `block_id.state_id`, look up the public key of the quorum that `quorum_type`
+and `quorum_hash` name, and verify `signature` with it over the precommit vote for `block_id`. The header's `data_hash` and `results_hash` then vouch for the block's transactions and
 their results:
 
 - A `getBlocks` block includes all its transactions, so the verifier recomputes both roots from
@@ -137,12 +137,19 @@ their results:
   time, and app hash, must also be compared with `proof.header`.
 - Each `getOwnerTransactionsInBlock` transaction carries a [`TenderdashTransactionProof`](https://github.com/dashpay/platform/blob/v5.1.1/packages/dapi-grpc/protos/platform/v0/platform.proto#L4631-L4641):
   its position in the block and Merkle paths from the transaction to `data_hash` and from its
-  execution result to `results_hash`. This proves that each returned transaction is in the block,
-  but not that the owner has no other transactions there. Only reading the whole block with
-  `getBlocks` shows that.
+  execution result to `results_hash`. The verifier must also check that `proof.header` is at the
+  requested height and that each returned transaction names the requested owner, not only that
+  its Merkle paths lead to the header. This proves that each returned transaction is in the block,
+  but not that the owner has no other transactions there. To be sure of that, verify the whole
+  block with `getBlocks` and filter its transactions locally.
 
-`rs-drive-proof-verifier` verifies both proof kinds, and DAPI checks each proof it builds the same
-way before returning it.
+[`rs-drive-proof-verifier`](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-drive-proof-verifier/src/block_proof/block.rs#L74-L133)
+verifies both proof kinds, including the quorum's BLS signature. DAPI does not verify the
+signature: it [takes the signature from
+Tenderdash](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dapi/src/services/platform_service/block_proof.rs#L164-L199)
+and checks only that the header matches the block ID (and, for `getBlocks`, that the block it
+returns matches the header). A block proof authenticates the block only once a client has verified
+the signature.
 
 ## Related topics
 
