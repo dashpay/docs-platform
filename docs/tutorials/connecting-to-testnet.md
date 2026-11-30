@@ -67,6 +67,10 @@ try {
 </div>
 ```
 
+:::{note}
+`EvoSDK.testnetTrusted()` gets the quorum public keys it uses to verify proofs from the network's quorum service. To prove those keys instead of trusting the service, use `EvoSDK.testnetVerified()`, which checks them with Dash Core quorum proofs starting from a checkpoint built into the SDK. See [Verified quorum keys](https://github.com/dashpay/platform/blob/v5.1.1/packages/js-evo-sdk/README.md#verified-quorum-keys) in the SDK README for details.
+:::
+
 Once this returns successfully, you're ready to begin developing! See the [Quickstart](../tutorials/introduction.md#quickstart) for recommended next steps. For details on SDK methods, please refer to the [SDK documentation](https://evo-sdk.dash.org/docs.html).
 
 ## Connect to a Local Devnet

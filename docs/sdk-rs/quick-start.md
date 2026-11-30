@@ -75,7 +75,11 @@ Restart Dash Core to apply the changes.
 `SdkBuilder::with_core()` is intended for development. Instead of a Dash Core node, the SDK can
 get quorum public keys from Dash's quorum service by passing a `TrustedHttpContextProvider` (from
 the `rs-sdk-trusted-context-provider` crate) to `SdkBuilder::with_context_provider()`. Proofs are
-still verified, but the quorum keys come from that service rather than from your own node. See the
+still verified, but the quorum keys come from that service rather than from your own node. To prove
+the quorum keys instead of trusting the service, use the crate's `VerifiedHttpContextProvider`,
+which checks each key with Dash Core quorum proofs starting from a checkpoint built into the crate
+(see its
+[README](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-sdk-trusted-context-provider/README.md#verified-quorum-keys-opt-in)). See the
 [SDK examples](https://github.com/dashpay/platform/tree/v5.1.1/packages/rs-sdk/examples) for usage.
 The [JavaScript SDK](../tutorials/introduction.md) uses the same approach and also verifies proofs.
 
