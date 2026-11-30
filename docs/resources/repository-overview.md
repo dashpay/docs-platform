@@ -21,6 +21,8 @@ layout can change over time, so treat the monorepo as the source of truth.
 | [js-evo-sdk](https://github.com/dashpay/platform/tree/master/packages/js-evo-sdk) | JavaScript tooling for connecting to Platform, creating identities, and submitting state transitions |
 | [rs-sdk](https://github.com/dashpay/platform/tree/master/packages/rs-sdk) | Rust-first SDK for building applications and verifying Platform data |
 | [dash-platform-queries](https://github.com/dashpay/platform/tree/master/packages/dash-platform-queries) | Transport-free query building and proof verification shared by rs-sdk and other SDK embedders |
+| [rs-core-proof](https://github.com/dashpay/platform/tree/master/packages/rs-core-proof) | Verification of Dash Core quorum proof chains from a trusted checkpoint, used by the SDKs to check quorum keys without trusting the server |
+| [rs-sdk-cxx](https://github.com/dashpay/platform/tree/master/packages/rs-sdk-cxx) | C++ binding of the Rust SDK for applications that supply their own quorum keys and signing wallet |
 | [rs-sdk-ffi](https://github.com/dashpay/platform/tree/master/packages/rs-sdk-ffi) / [swift-sdk](https://github.com/dashpay/platform/tree/master/packages/swift-sdk) / [kotlin-sdk](https://github.com/dashpay/platform/tree/master/packages/kotlin-sdk) | Shared components used for Swift, Kotlin (Android), and other native integrations |
 | [wasm-sdk](https://github.com/dashpay/platform/tree/master/packages/wasm-sdk) | WebAssembly-oriented bindings for browser and hybrid environments |
 
@@ -51,6 +53,7 @@ Built-in data contracts used by the network.
 | [dashpay-contract](https://github.com/dashpay/platform/tree/master/packages/dashpay-contract) | DashPay contract documents JSON Schema |
 | [dpns-contract](https://github.com/dashpay/platform/tree/master/packages/dpns-contract) | DPNS contract documents JSON Schema |
 | [app-connect-contract](https://github.com/dashpay/platform/tree/master/packages/app-connect-contract) | Wallet's encrypted response to an app login request |
+| [decision-proposals-contract](https://github.com/dashpay/platform/tree/master/packages/decision-proposals-contract) | [Decision proposals](../explanations/decision-proposals.md): yes/no and multiple-choice questions that masternodes vote on |
 | [document-history-contract](https://github.com/dashpay/platform/tree/master/packages/document-history-contract) | Transfer, purchase, and price-change history for documents that opt in |
 | [keyword-search-contract](https://github.com/dashpay/platform/tree/master/packages/keyword-search-contract) | Keyword search for data contracts and tokens |
 | [masternode-reward-shares-contract](https://github.com/dashpay/platform/tree/master/packages/masternode-reward-shares-contract) | Masternode reward sharing |

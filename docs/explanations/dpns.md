@@ -29,11 +29,11 @@ To prevent [front-running](https://en.wikipedia.org/wiki/Domain_name_front_runni
 
 #### Domain pre-order
 
-In the pre-order phase, a random 32-byte salt is placed in front of the normalized domain name and the pair is hashed with a double SHA-256 (e.g. the hash of the salt followed by `a11ce.dash`). Only that hash is submitted to Platform, preventing observers from identifying the requested name and front-running its registration. Once the pre-order document has been accepted by Platform, the registration can proceed.
+In the pre-order phase, the identity submits a pre-order document containing hashes of the normalized domain name (e.g. `a11ce.dash`), one of them combined with the identity's ID. The pre-order records the identity's claim on the name, and the block it is recorded in sets the claim's priority. The hashes are not salted, so they do not hide which name is being requested. A pre-order expires after one hour, so the registration must follow within that time.
 
 #### Domain registration
 
-In the registration phase, the domain name (e.g. `alice.dash`) is once again submitted along with the salt used in the pre-order. The salt serves as proof that the registration is from the user that submitted the pre-order. This registration also references the identity being associated with the domain name to complete the identity-domain link.
+In the registration phase, the domain name (e.g. `alice.dash`) is submitted in full, and Platform checks it against the identity's own pre-order from an earlier block. This registration also references the identity being associated with the domain name to complete the identity-domain link. If another identity pre-ordered the same name in an earlier block, that claim takes priority, so someone who copies a name from a pending registration cannot get ahead of the original requester. Names that go to a masternode vote are the exception (see [Conflict resolution](#conflict-resolution)).
 
 ### Conflict resolution
 
@@ -74,20 +74,27 @@ Locked names cannot currently be re-requested or awarded. This policy may be rev
 
 Registering a name is not necessarily the end of its lifecycle. A registered name can be transferred to another identity or offered for sale and bought by another identity. Once ownership changes, the name resolves to its new owner, and that identity's private keys are what prove ownership from then on.
 
-The name record itself remains immutable and permanent: it cannot be edited or deleted, only transferred or sold. A name's transfer, purchase, and listing history is recorded, so the chain of ownership and the prices it was offered at can be retrieved and verified.
+The name record itself cannot be edited. A name's transfer, purchase, and listing history is recorded, so the chain of ownership and the prices it was offered at can be retrieved and verified.
+
+### Giving up a name
+
+A name's owner can give the name up in one of two ways:
+
+* **Delete** the name. The name becomes available again, and anyone can register it. Names that meet the [conflict resolution](#conflict-resolution) criteria were awarded through a masternode vote and cannot be deleted. They can only be tombstoned.
+* **Tombstone** the name by creating a tombstone document for it. Creating the tombstone removes the owner's name record, and nobody can register the name while the tombstone exists. Any name can be tombstoned, including one awarded through a masternode vote. A tombstone cannot be changed, deleted, or transferred, even by the identity that created it.
 
 ### Implementation
 
-DPNS names have several constraints as defined in the [DPNS data contract](https://github.com/dashpay/platform/blob/master/packages/dpns-contract/schema/v2/dpns-contract-documents.json). The constraints provide compatibility with DNS and protection from homograph attacks:
+DPNS names have several constraints as defined in the [DPNS data contract](https://github.com/dashpay/platform/blob/v5.1.1/packages/dpns-contract/schema/v3/dpns-contract-documents.json). The constraints provide compatibility with DNS and protection from homograph attacks:
 
 1. Minimum length - 3 characters
 1. Maximum length - 63 characters
 1. Usable characters - `0-9`, `-` (hyphen), `a-z`, and `A-Z` (case sensitive)
-    * Note: Use of `-` as a prefix/suffix to a name is _not_ allowed (e.g. `-name` or `name-`). This constraint is defined by this JSON-Schema [pattern](https://github.com/dashpay/platform/blob/master/packages/dpns-contract/schema/v2/dpns-contract-documents.json#L47) in the DPNS data contract: `"^[a-zA-Z0-9][a-zA-Z0-9-]{0,61}[a-zA-Z0-9]$"`
+    * Note: Use of `-` as a prefix/suffix to a name is _not_ allowed (e.g. `-name` or `name-`). This constraint is defined by this JSON-Schema [pattern](https://github.com/dashpay/platform/blob/v5.1.1/packages/dpns-contract/schema/v3/dpns-contract-documents.json#L90) in the DPNS data contract: `"^[a-zA-Z0-9][a-zA-Z0-9-]{0,61}[a-zA-Z0-9]$"`
 1. Domain labels are converted to lowercase for case-insensitive uniqueness validation.
 1. To mitigate [homograph attacks](https://en.wikipedia.org/wiki/IDN_homograph_attack), `o` is replaced with `0` and `i`/`l` are replaced with `1`. For example, "Alice" is normalized to "a11ce".
 
-Additional validation rules related to the `domain` document are enforced by the DPNS [data triggers](../explanations/platform-protocol-data-trigger.md) defined in [rs-drive-abci](https://github.com/dashpay/platform/tree/master/packages/rs-drive-abci/src/execution/validation/state_transition/state_transitions/batch/data_triggers/triggers/dpns). Note: as a system data
+Most registration rules, including name normalization, the pre-order checks, and the tombstone check, are declared in the data contract itself. The remaining rules for the `domain` document are enforced by the DPNS [data triggers](../explanations/platform-protocol-data-trigger.md) defined in [rs-drive-abci](https://github.com/dashpay/platform/tree/master/packages/rs-drive-abci/src/execution/validation/state_transition/state_transitions/batch/data_triggers/triggers/dpns): they restrict top-level domain registration, check the parent domain and its subdomain rules, and refuse the deletion of contested names. Note: as a system data
 contract, the version active on a network is determined by that network's active protocol version.
 
 ```{eval-rst}

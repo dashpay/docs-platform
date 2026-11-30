@@ -56,7 +56,7 @@ An in-depth look at the Fee Multiplier can be found at **link**
 
 ## Storage Refund
 
-In an attempt to minimize Dash Platform's storage requirements, users are incentivized to remove data that they no longer want to be stored in the Dash Platform state for a refund. Data storage fees are distributed to masternodes over the data's lifetime which is 50 years for permanent storage. Therefore, at any time before the data's fees are entirely distributed, there will be fees remaining which can be refunded to the user if they decide to delete the data.
+In an attempt to minimize Dash Platform's storage requirements, users are incentivized to remove data that they no longer want to be stored in the Dash Platform state for a refund. Data storage fees are distributed to masternodes over the data's lifetime which is 50 years for permanent storage. Therefore, at any time before the data's fees are entirely distributed, there will be fees remaining which can be refunded to the user if they decide to delete the data. The refund prices the removed bytes at the storage rate that applied in the epoch that stored them, not the current rate.
 
 Distribution is front-loaded rather than spread evenly across those 50 years, so the refundable remainder falls fastest in the early years. Removals below a small minimum byte threshold are not refunded at all. See the [protocol constants reference](../protocol-ref/protocol-constants.md) for the storage era counts and the refund threshold.
 
@@ -66,9 +66,11 @@ Documents of a type that declares a [time to live](./platform-protocol-document.
 
 In addition to the usage-based costs above, most identity- and address-funded transitions require a protocol-defined minimum balance before processing. This is a balance floor rather than a flat charge; the fee actually deducted is still the storage and processing total.
 
-[Shielded pool](../explanations/shielded-pool.md) transitions that pay from the pool (shielded transfers, unshields, and shielded withdrawals) are the exception. Their costs cannot be charged to an address balance, so they pay a fixed schedule from the pool: a proof verification fee, a per-action fee, and a per-action storage allowance. Transitions that shield funds are charged for storage normally and add only the proof verification and per-action components. These constants are versioned protocol parameters. See the [protocol constants reference](../protocol-ref/protocol-constants.md) for the current values.
+[Shielded pool](../explanations/shielded-pool.md) transitions that pay from the pool (shielded transfers, unshields, and shielded withdrawals) are the exception. Their costs cannot be charged to an address balance, so they pay a fixed schedule from the pool: a proof verification fee, a per-action fee, and a per-action storage allowance. Transitions that shield funds are charged for storage normally and add only the proof verification and per-action components. Transitions that add [private document](../explanations/platform-protocol-document.md#private-documents) entries pay the same schedule from the pool, plus storage for each entry's bytes and a flat per-entry fee. These constants are versioned protocol parameters. See the [protocol constants reference](../protocol-ref/protocol-constants.md) for the current values.
 
 [Token shielded pools](../explanations/shielded-pool.md#token-shielded-pools) cannot pay fees in tokens. Token pool actions submitted in a batch are paid in credits by the identity that signs the batch, which is also charged the proof verification fee. The token pool transitions that involve no identity instead pay the same kind of fixed schedule from the credit shielded pool. That fee covers both the token bundle and the credit bundle that pays it.
+
+Some document actions carry a fixed charge on top of their storage and processing fees. Creating a document on a contested index, or creating a [decision proposal](../explanations/decision-proposals.md), sets aside a prefunded balance that pays for the masternode vote; whatever the votes do not use is released as processing fees when the vote ends. Creating a multiple-choice decision proposal pays a flat processing fee instead, since it opens no vote of its own.
 
 ## User Fee Increase
 

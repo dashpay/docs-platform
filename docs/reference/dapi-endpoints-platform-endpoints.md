@@ -23,19 +23,21 @@ A request over the size limit is rejected with `OUT_OF_RANGE`.
 
 ### Error status codes
 
-:::{versionchanged} 5.0.0
-Request errors are now returned as `INVALID_ARGUMENT` consistently. Previously, many query validation failures surfaced as `INTERNAL` or `UNKNOWN`, which clients treat as a node fault, and a request payload that could not be decoded returned `INTERNAL`.
+:::{versionchanged} 5.1.0
+A request version older than the versions the current protocol version serves now returns `INVALID_ARGUMENT` instead of `UNKNOWN`, so the request must be changed rather than retried on another node.
 :::
 
 Clients use the gRPC status code to decide whose fault a failure is: `INVALID_ARGUMENT` is the caller's mistake and should not be retried on another node, while `UNKNOWN` and `INTERNAL` indicate a node problem. Platform endpoints map errors as follows:
 
 | Status | Returned for |
 | ------ | ------------ |
-| `INVALID_ARGUMENT` | A request payload that is not valid protobuf, an invalid argument, too many elements, or a query syntax error (including errors such as `InvalidLimit`, `InvalidInClause`, and `Unsupported` described on the [Query Syntax](../reference/query-syntax.md) page) |
-| `NOT_FOUND` | A requested item that does not exist, where the endpoint reports absence as an error |
+| `INVALID_ARGUMENT` | A request payload that is not valid protobuf, an invalid argument, too many elements, or a query syntax error (including errors such as `InvalidLimit`, `InvalidInClause`, and `Unsupported` described on the [Query Syntax](../reference/query-syntax.md) page). Also returned for a request version older than the current protocol version serves, and for a feature the current protocol version does not have yet |
+| `NOT_FOUND` | A requested item that does not exist, where the endpoint reports absence as an error. The [block endpoints](#block-endpoints) also return it for a block height the node does not hold |
+| `FAILED_PRECONDITION` | A proved [`getOwnerTransactionsInBlock`](#getownertransactionsinblock) answer that would be too large to return. Read the block with [`getBlocks`](#getblocks) instead |
 | `RESOURCE_EXHAUSTED` | A node-side resource limit, such as a bounded concurrency pool or the [shielded proof-failure limit](#broadcaststatetransition): back off and retry, or use another node. [`getPathElements`](#getpathelements) also returns it for a request over its path and key budget, which must be reduced rather than retried |
 | `OUT_OF_RANGE` | A request larger than the [request size limit](#request-size-limit) |
-| `UNKNOWN` | A request the node could not decode as a query, an unsupported request version, or another unexpected query error. A newer request version may succeed on a node running a newer protocol version |
+| `UNAVAILABLE` | A newest block whose execution results the node has not stored yet, on the [block endpoints](#block-endpoints). The response carries a `retry-after` metadata entry giving the seconds to wait before retrying |
+| `UNKNOWN` | A request the node could not decode as a query, a request version newer than the node serves, or another unexpected query error. A newer request version may succeed on a node running a newer protocol version |
 | `INTERNAL` | Any other node-side failure |
 
 Status messages longer than 1,024 bytes are truncated and end with `... (N bytes truncated)`.
@@ -48,7 +50,7 @@ GroveDB cannot prove an empty query or one with a limit of zero, so several endp
 | [`getIdentityKeys`](#getidentitykeys) with `limit` 0, [`getEpochsInfo`](#getepochsinfo) with `count` 0 | Empty answer | `INVALID_ARGUMENT` |
 | `limit` or `count` 0 on [`getDataContractHistory`](#getdatacontracthistory), [`getProtocolVersionUpgradeVoteStatus`](#getprotocolversionupgradevotestatus), [`getEvonodesProposedEpochBlocksByRange`](#getevonodesproposedepochblocksbyrange), [`getContestedResourceIdentityVotes`](#getcontestedresourceidentityvotes), [`getTokenPreProgrammedDistributions`](#gettokenpreprogrammeddistributions), [`getGroupInfos`](#getgroupinfos), [`getGroupActions`](#getgroupactions) | `INVALID_ARGUMENT` | `INVALID_ARGUMENT` |
 
-A non-zero `offset` on a proved request is rejected with `INVALID_ARGUMENT` for [`getIdentityKeys`](#getidentitykeys) (except `specific_keys` requests, which ignore offsets), [`getDataContractHistory`](#getdatacontracthistory), [`getDocumentHistory`](#getdocumenthistory), and [`getContestedResourceIdentityVotes`](#getcontestedresourceidentityvotes).
+A non-zero `offset` on a proved request is rejected with `INVALID_ARGUMENT` for [`getIdentityKeys`](#getidentitykeys) (except `specific_keys` requests, which ignore offsets), [`getDataContractHistory`](#getdatacontracthistory), [`getDocumentHistory`](#getdocumenthistory) (`v0` requests), and [`getContestedResourceIdentityVotes`](#getcontestedresourceidentityvotes).
 
 ### Result limits and pagination
 
@@ -66,6 +68,7 @@ A few endpoints accept a different range:
 | Endpoint | Accepted range |
 | -------- | -------------- |
 | [`getShieldedEncryptedNotes`](#getshieldedencryptednotes) | `count` is capped at 8,192 notes; `0` requests the maximum rather than being rejected |
+| [`getBlocks`](#getblocks) | `count` must be between 1 and 10 |
 
 Some endpoints also cap the response independently of what the request asks for. These caps are
 applied by the server and cannot be raised by the caller:
@@ -74,12 +77,13 @@ applied by the server and cannot be raised by the caller:
 | -------- | ------------ |
 | [`getRecentAddressBalanceChanges`](#getrecentaddressbalancechanges) | 100 blocks |
 | [`getRecentCompactedAddressBalanceChanges`](#getrecentcompactedaddressbalancechanges) | 25 entries |
+| [`getBlocks`](#getblocks) | About 4 MB, applied to every block after the first. The first available block is always returned, so a response can hold fewer blocks than requested |
 
 ### Data Proofs and Metadata
 
-Platform gRPC endpoints can provide [proofs](https://github.com/dashpay/platform/blob/v5.0.1/packages/dapi-grpc/protos/platform/v0/platform.proto#L165-L172) so the data returned for a request can be verified as being valid. When requesting proofs, the data requested will be encoded as part of the proof in the response. Proofs are supported in the [js-evo-sdk](https://github.com/dashpay/platform/tree/master/packages/js-evo-sdk) and via the low-level [dapi-grpc library](https://github.com/dashpay/platform/tree/master/packages/dapi-grpc).
+Platform gRPC endpoints can provide [proofs](https://github.com/dashpay/platform/blob/v5.1.1/packages/dapi-grpc/protos/platform/v0/platform.proto#L188-L195) so the data returned for a request can be verified as being valid. When requesting proofs, the data requested will be encoded as part of the proof in the response. Proofs are supported in the [js-evo-sdk](https://github.com/dashpay/platform/tree/master/packages/js-evo-sdk) and via the low-level [dapi-grpc library](https://github.com/dashpay/platform/tree/master/packages/dapi-grpc).
 
-Some [additional metadata](https://github.com/dashpay/platform/blob/v5.0.1/packages/dapi-grpc/protos/platform/v0/platform.proto#L176-L183) is also provided with responses:
+Some [additional metadata](https://github.com/dashpay/platform/blob/v5.1.1/packages/dapi-grpc/protos/platform/v0/platform.proto#L199-L206) is also provided with responses:
 
 | Metadata field          | Description                                           |
 | :---------------------- | :---------------------------------------------------- |
@@ -89,6 +93,8 @@ Some [additional metadata](https://github.com/dashpay/platform/blob/v5.0.1/packa
 | `timeMs`                | Unix timestamp in milliseconds for the response       |
 | `protocolVersion`       | Platform protocol version                             |
 | `chainId`               | Name of the network                                   |
+
+The [block endpoints](#block-endpoints) are an exception: with `prove`, they return a Tenderdash block proof instead of a `Proof` message, and their responses carry no metadata. See [Platform proofs](../reference/platform-proofs.md#tenderdash-block-proofs).
 
 ```{eval-rst}
 .. _mn-identity-id:
@@ -107,7 +113,7 @@ encoder](https://base64.guru/converter/encode/hex).
 
 The *voter* and *operator* identities use derived IDs instead: `SHA-256(protx_hash || voting_address)`
 for the voter identity and `SHA-256(protx_hash || operator_public_key)` for the operator identity
-([source](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/identifier/mod.rs#L5-L31)).
+([source](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/identifier/mod.rs#L5-L31)).
 Encoding the protx hash alone will not produce a voter or operator identity ID.
 
 ```{eval-rst}
@@ -516,6 +522,10 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 ### getVotePollsByEndDate
 
+:::{versionchanged} 5.1.0
+From protocol version 15, opening a [yes/no vote poll](#yesno-vote-poll-endpoints) adds it to the same end-date index as a contested resource vote poll, and this endpoint returns both kinds, proved or not, without filtering by kind. Each entry in `serializedVotePolls` is a serialized [`VotePoll`](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/voting/vote_polls/mod.rs#L48-L54) of either kind. Decode each one and check which kind it is rather than assuming a contested resource vote poll.
+:::
+
 Retrieves vote polls that will end within a specified date range.
 
 **Returns**: A list of vote polls or a cryptographic proof.
@@ -535,7 +545,7 @@ Retrieves vote polls that will end within a specified date range.
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| `votePollsByTimestamps` | Array | Vote polls grouped by end timestamp. Each entry has a `timestamp` and a `serializedVotePolls` array holding the serialized vote polls ending at that time |
+| `votePollsByTimestamps` | Array | Vote polls grouped by end timestamp. Each entry has a `timestamp` and a `serializedVotePolls` array holding the serialized vote polls ending at that time, contested resource and yes/no alike |
 | `finishedResults` | Boolean | `true` when the returned page is the last one for the requested range |
 
 **Example Request and Response**
@@ -546,9 +556,9 @@ Retrieves vote polls that will end within a specified date range.
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
     "v0": {
-      "start_time_info": {"start_time_ms": "1701980000000", "start_time_included": true},
-      "end_time_info": {"end_time_ms": "1702000000000", "end_time_included": true},
-      "limit": 10
+      "start_time_info": {"start_time_ms": "1796000000000", "start_time_included": true},
+      "limit": 10,
+      "ascending": true
     }
   }' \
   seed-1.testnet.networks.dash.org:1443 \
@@ -563,15 +573,228 @@ grpcurl -proto protos/platform/v0/platform.proto \
 {
   "v0": {
     "votePollsByTimestamps": {
+      "votePollsByTimestamps": [
+        {
+          "timestamp": "1796252233799",
+          "serializedVotePolls": [
+            "AQDOWM0fmSdF1OUKH16f5WW2Rs17vmZcCfgL4W8242hz/zxkAQpkAQ=="
+          ]
+        },
+        {
+          "timestamp": "1796252830130",
+          "serializedVotePolls": [
+            "AQDUAl1j65wACClQghwv2Gy+muEp7lonabnrRsOpcIKlbjxkAQpkAQ=="
+          ]
+        },
+        {
+          "timestamp": "1798059546715",
+          "serializedVotePolls": [
+            "AQBsZ8coacmQf7sJTOqahKPQRGEaEF8RyYJLuplmYsCb2DxkAQpkAQ=="
+          ]
+        },
+        {
+          "timestamp": "1798060084514",
+          "serializedVotePolls": [
+            "AQCisDGfzspTgNxd/oztKEH1uBl9yEBG+FxqdyO2ozKfPjxkAQpkAQ=="
+          ]
+        }
+      ],
       "finishedResults": true
     },
     "metadata": {
-      "height": "2876",
-      "coreChainLockedHeight": 1086885,
-      "epoch": 761,
-      "timeMs": "1724094056585",
-      "protocolVersion": 1,
-      "chainId": "dash-testnet-50"
+      "height": "762408",
+      "coreChainLockedHeight": 1601439,
+      "epoch": 20751,
+      "timeMs": "1796057940315",
+      "protocolVersion": 15,
+      "chainId": "dash-testnet-51"
+    }
+  }
+}
+```
+:::
+::::
+
+## Yes/No Vote Poll Endpoints
+
+:::{versionadded} 5.1.0
+Requires protocol version 15. Earlier protocol versions reject these requests with `INVALID_ARGUMENT`.
+:::
+
+Yes/no vote polls put a question to the masternodes, which answer yes, no, or abstain. Each poll carries the rule that decides it: it passes when its yes voting power is strictly more than a set fraction of the yes plus no voting power, and the yes plus no voting power reaches a set minimum. Abstaining voting power counts toward neither. Polls are opened by [decision proposals](../explanations/decision-proposals.md).
+
+A poll is identified by a 32-byte ID derived from what the poll decides, leaving out its rule. For a decision proposal, the ID is the double SHA-256 of the string `dash platform yes/no vote poll id`, a `0x00` byte, and the proposal document's ID ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/voting/vote_polls/yes_no_vote_poll/mod.rs#L210-L216)). An ID that is not 32 bytes is rejected with `INVALID_ARGUMENT`.
+
+### getYesNoVotePollState
+
+Returns the state of a yes/no vote poll: whether it is open or finished, its result and tallies, and the rule that decides it.
+
+**Returns**: The poll's state, or a cryptographic proof.
+
+**Parameters**:
+
+| Name           | Type    | Required | Description |
+| -------------- | ------- | -------- | ----------- |
+| `vote_poll_id` | Bytes   | Yes      | The poll's 32-byte ID |
+| `prove`        | Boolean | No       | Set to `true` to receive a proof that contains the poll's state |
+
+**Response Object**
+
+When no poll was ever opened with the requested ID, `state` has neither `started` nor `finished` set.
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `state.started` | Object | Set while the poll is open: the block it opened in. See the block fields below |
+| `state.finished` | Object | Set once the poll is finished: `passed`, the final `yes_voting_power`, `no_voting_power`, and `abstain_voting_power`, the `required_voting_power` (the least yes plus no voting power the poll needed), and the `start_block` and `finalization_block` |
+| `state.yes_voting_power`, `state.no_voting_power`, `state.abstain_voting_power` | Integer | The voting power cast so far. Zero once the poll is finished and its votes are removed; read the final tallies from `state.finished` |
+| `state.vote_poll` | Object | The poll as it was opened. Set whenever `started` or `finished` is. See the poll fields below |
+| `proof` | Object | Returned instead of `state` when `prove` is `true` |
+| `metadata` | Object | Metadata about the blockchain state. See [metadata details](#data-proofs-and-metadata) for complete information |
+
+**Block fields** (`started`, `start_block`, and `finalization_block`)
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `height` | Integer | The Platform block height |
+| `core_height` | Integer | The Core chain height of the block |
+| `time_ms` | Integer | The block time, in milliseconds |
+| `epoch` | Integer | The epoch of the block |
+
+**Poll fields** (`vote_poll`)
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `decision_proposal.document_id` | Bytes | What the poll decides: the 32-byte ID of the proposal document that asked it |
+| `supermajority_numerator`, `supermajority_denominator` | Integer | The poll passes only if its yes voting power is strictly more than this fraction of the yes plus no voting power |
+| `absolute` | Integer | Set when the minimum is a fixed voting power: the least yes plus no voting power the poll needs to pass |
+| `fraction_of_total` | Object | Set when the minimum is a share of the total voting power of the masternode list in the block that closes the poll, PoSe-banned masternodes left out: a `numerator`, a `denominator`, and a `rounding` mode (`DOWN`, `UP`, `DOWN_PLUS_ONE`, or `UP_MINUS_ONE`) that turns the share into a whole voting power |
+
+**Example Request and Response**
+
+::::{tab-set}
+:::{tab-item} gRPCurl
+:sync: grpcurl
+```shell
+# `vote_poll_id` must be represented in base64
+grpcurl -proto protos/platform/v0/platform.proto \
+  -d '{
+    "v0": {
+      "vote_poll_id": "kxsFU4287jCAYkLKdGH4CBgVneYKI3XY526IVLTsTd0=",
+      "prove": false
+    }
+  }' \
+  seed-1.testnet.networks.dash.org:1443 \
+  org.dash.platform.dapi.v0.Platform/getYesNoVotePollState
+```
+:::
+::::
+
+::::{tab-set}
+:::{tab-item} Response (gRPCurl)
+:sync: grpcurl
+```json
+{
+  "v0": {
+    "state": {
+      "started": {
+        "height": "741012",
+        "coreHeight": 1598486,
+        "timeMs": "1795643842310",
+        "epoch": 20636
+      },
+      "yesVotingPower": 4,
+      "votePoll": {
+        "decisionProposal": {
+          "documentId": "zljNH5knRdTlCh9en+VltkbNe75mXAn4C+FvNuNoc/8="
+        },
+        "supermajorityNumerator": 60,
+        "supermajorityDenominator": 100,
+        "fractionOfTotal": {
+          "numerator": 10,
+          "denominator": 100,
+          "rounding": "UP"
+        }
+      }
+    },
+    "metadata": {
+      "height": "762408",
+      "coreChainLockedHeight": 1601439,
+      "epoch": 20751,
+      "timeMs": "1796057940315",
+      "protocolVersion": 15,
+      "chainId": "dash-testnet-51"
+    }
+  }
+}
+```
+:::
+::::
+
+### getMasternodeYesNoVote
+
+Returns how a masternode voted on a yes/no vote poll and how many times it has voted on it.
+
+**Returns**: The masternode's vote, or a cryptographic proof.
+
+**Parameters**:
+
+| Name           | Type    | Required | Description |
+| -------------- | ------- | -------- | ----------- |
+| `pro_tx_hash`  | Bytes   | Yes      | The masternode's 32-byte ProTx hash. A value that is not 32 bytes is rejected with `INVALID_ARGUMENT` |
+| `vote_poll_id` | Bytes   | Yes      | The poll's 32-byte ID |
+| `prove`        | Boolean | No       | Set to `true` to receive a proof that contains the masternode's vote |
+
+**Response Object**
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `entry.vote.choice` | Enum | The masternode's current answer: `YES`, `NO`, or `ABSTAIN` |
+| `entry.vote.times_voted` | Integer | How many times the masternode has voted on the poll, its first vote included |
+| `proof` | Object | Returned instead of `entry` when `prove` is `true` |
+| `metadata` | Object | Metadata about the blockchain state. See [metadata details](#data-proofs-and-metadata) for complete information |
+
+`entry.vote` is not set when the masternode has not voted on the poll, or when its votes were removed because the poll finished.
+
+**Example Request and Response**
+
+::::{tab-set}
+:::{tab-item} gRPCurl
+:sync: grpcurl
+```shell
+# `pro_tx_hash` and `vote_poll_id` must be represented in base64
+# The response omits `choice` because `YES` is the enum's default (zero) value
+grpcurl -proto protos/platform/v0/platform.proto \
+  -d '{
+    "v0": {
+      "pro_tx_hash": "jspLy7OhJKsoOv1C2tO9sgd7OAlll4ig8dr/zlufAB8=",
+      "vote_poll_id": "kxsFU4287jCAYkLKdGH4CBgVneYKI3XY526IVLTsTd0=",
+      "prove": false
+    }
+  }' \
+  seed-1.testnet.networks.dash.org:1443 \
+  org.dash.platform.dapi.v0.Platform/getMasternodeYesNoVote
+```
+:::
+::::
+
+::::{tab-set}
+:::{tab-item} Response (gRPCurl)
+:sync: grpcurl
+```json
+{
+  "v0": {
+    "entry": {
+      "vote": {
+        "timesVoted": 1
+      }
+    },
+    "metadata": {
+      "height": "762680",
+      "coreChainLockedHeight": 1601445,
+      "epoch": 20751,
+      "timeMs": "1796058953779",
+      "protocolVersion": 15,
+      "chainId": "dash-testnet-51"
     }
   }
 }
@@ -1346,6 +1569,12 @@ Adds a typed v1 request surface (`WhereClause` / `OrderClause` / `Select`) and f
 Protocol version 14 adds [ranked](#ranked-documents), [having-range](#having-range-documents), [chained](#chained-documents), and [composite](#composite-documents) query modes, plus the `IN_TIME_RANGE` and `IN_INTEGER_RANGE` window operators and the `CONTAINS` and `CONTAINS_ANY` typed-array operators. `offset` is now consumed in ranked mode, and `having` is served in having-range mode. Chained and composite joins accept `deletableDocument` and `moderatedDocument` references and report referenced documents that are missing or were removed by moderators. The `HavingClause` ranking operand (`ranking`, field 4), which was never served, has been removed from the wire.
 :::
 
+:::{versionchanged} 5.1.0
+A query naming a [private document type](../protocol-ref/data-contract-document.md#private-document-types) is rejected with `INVALID_ARGUMENT` in every mode and request version. A private type's entries are read with [`getPrivateDocumentEntries`](#getprivatedocumententries) instead.
+
+From protocol version 15, Drive can keep a document type's sums at 128 bits. An unproved `SUM` or `AVG` request whose sum is outside the signed 64-bit range the response carries is rejected with `INVALID_ARGUMENT` rather than truncated. A proved sum or average is verified at its full width.
+:::
+
 **Returns**: [Document](../explanations/platform-protocol-document.md) information for the requested document(s), or an aggregate count/sum/average over the matched document set.
 
 The request envelope is `oneof version { v0; v1; }`. Pick a version per call:
@@ -1842,8 +2071,35 @@ The response is carried in `result.data.composite` as `page_documents` plus one 
 A non-zero `offset` is now rejected with `INVALID_ARGUMENT` on proved requests.
 :::
 
-**Returns**: The revision history for a single document on a contract that keeps document history  
-**Parameters**:
+:::{versionchanged} 5.1.0
+Adds a `v1` request and response. From protocol version 15, nodes serve only `v1`, and a `v0` request is rejected with `INVALID_ARGUMENT`. Earlier protocol versions serve only `v0` and reject `v1` as an unsupported query version. `v1` has no `offset`; it pages by time, revision, or a cursor. Its `start_at_ms` is inclusive, where the `v0` bound is exclusive. The response also reports the document's lifecycle state.
+:::
+
+**Returns**: The revision history for a single document on a contract that keeps document history, or a cryptographic proof. A `v1` response also reports the document's lifecycle state.
+
+A request naming a private document type is rejected with `INVALID_ARGUMENT`. A `v1` request naming a document type that does not keep history is also rejected with `INVALID_ARGUMENT`; a `v0` request does not check this.
+
+**Parameters (`v1`)**:
+
+| Name | Type | Required | Description |
+| ---- | ---- | -------- | ----------- |
+| `data_contract_id` | Bytes | Yes | A data contract `id` |
+| `document_type_name` | String | Yes | A document type defined by the data contract |
+| `document_id` | Bytes | Yes | The `id` of the document whose history is requested |
+| `limit` | Integer | No | Maximum number of history entries to return, between 1 and 10. Omitting the field uses the maximum (10); an explicit `0` or a value above 10 is rejected with `INVALID_ARGUMENT`. |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested document history. The data requested will be encoded as part of the proof in the response. |
+| ---------- | | | |
+| **Exactly one of the following is required:** | | | |
+| `start_at_ms` | Integer | No | Return entries from this time in milliseconds; the bound is inclusive. Must be below 2^63. |
+| `start_after` | Object | No | Cursor to resume after the last entry received: its `time_ms` and `revision`. The bound is exclusive. Several revisions can share a block time, so both fields are needed. `time_ms` must be below 2^63, and `revision` must be greater than 0. |
+| `start_at_revision` | Integer | No | Return entries from this revision; the bound is inclusive. Must be between 1 and 65,536. |
+| `revision` | Integer | No | Return only this revision. Must be between 1 and 65,536, and `limit` must be omitted or 1. The response holds at most one entry, even when `limit` is omitted. |
+
+Revision filters require the retained history to hold every revision from 1 to the latest. If it has a gap, the request is rejected with `INVALID_ARGUMENT`; use `start_at_ms` and `start_after` instead.
+
+**Parameters (`v0`)**:
+
+`v0` is served only before protocol version 15.
 
 | Name | Type | Required | Description |
 | ---- | ---- | -------- | ----------- |
@@ -1855,13 +2111,49 @@ A non-zero `offset` is now rejected with `INVALID_ARGUMENT` on proved requests.
 | `start_at_ms` | Integer | No | Only return results *after* this time in milliseconds; the bound is exclusive. |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested document history. The data requested will be encoded as part of the proof in the response.|
 
+**Response Object (`v1`)**
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `history.entries` | Array | The page of retained revisions, oldest first. Each entry has `time_ms` (the block time of the revision), `revision`, and `document` (the serialized document at that revision). Pass the last entry's `time_ms` and `revision` as `start_after` to fetch the next page |
+| `history.lifecycle.state` | Enum | `ACTIVE` (the document exists), `DELETED` (the document was deleted and its revisions are still retained), `ERASING` (an authorized erasure has started and not finished), or `ABSENT` (no document and no retained history) |
+| `history.lifecycle.remaining_revisions` | Integer | The number of revisions the history still retains |
+| `history.lifecycle.deleted_at_ms` | Integer | The block time the document was deleted at. Zero unless it was deleted |
+| `history.lifecycle.erasing_started_at_ms` | Integer | The block time an erasure started at. Zero unless one has started |
+| `history.lifecycle.erasing_from_time_ms`, `history.lifecycle.erasing_from_revision` | Integer | The time and revision of the newest revision retained when the erasure started |
+| `proof` | Object | Returned instead of `history` when `prove` is `true`. One proof covers the page and the lifecycle state |
+| `metadata` | Object | Metadata about the blockchain state. See [metadata details](#data-proofs-and-metadata) for complete information |
+
+Lifecycle fields at their proto3 default (an `ACTIVE` state or a zero timestamp) are omitted from the response.
+
 **Example Request**
 
 ::::{tab-set}
-:::{tab-item} gRPCurl
-:sync: grpcurl
+:::{tab-item} v1 (gRPCurl)
+:sync: v1-grpcurl
 ```shell
 # `data_contract_id` and `document_id` must be represented in base64
+grpcurl -proto protos/platform/v0/platform.proto \
+  -d '{
+    "v1": {
+      "data_contract_id": "nfpmJoj9R+rFTYLo/ddAuhHA4Si2YlK6BAAvEGmUIdo=",
+      "document_type_name": "review",
+      "document_id": "wZiWoQCwYKPVjAZ8NDXpbSMb7IEh++hGXzB38niWrIg=",
+      "limit": 2,
+      "start_at_ms": "0",
+      "prove": false
+    }
+  }' \
+  seed-1.testnet.networks.dash.org:1443 \
+  org.dash.platform.dapi.v0.Platform/getDocumentHistory
+```
+:::
+
+:::{tab-item} v0 (gRPCurl)
+:sync: v0-grpcurl
+```shell
+# `data_contract_id` and `document_id` must be represented in base64
+# Nodes on protocol version 15 or later reject v0 requests
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
     "v0": {
@@ -1881,8 +2173,43 @@ grpcurl -proto protos/platform/v0/platform.proto \
 ::::
 
 ::::{tab-set}
-:::{tab-item} Response (gRPCurl)
-:sync: grpcurl
+:::{tab-item} v1 (gRPCurl)
+:sync: v1-grpcurl
+```json
+{
+  "v1": {
+    "history": {
+      "entries": [
+        {
+          "timeMs": "1782423220252",
+          "revision": "1",
+          "document": "AsGYlqEAsGCj1YwGfDQ16W0jG+yBIfvoRl8wd/J4lqyIM1bHElsMayy0ZD9WkprWAf6lYDIwqyC8dsdzc++MmRsBAAMAAAGfALPwHAAAAZ8As/AcCGRhc2hub3RlBQEuV2Fsa3Rocm91Z2ggcmV2aWV3IGNyZWF0ZSAyMDI2LTA2LTI1VDIxOjMzOjM1Wg=="
+        },
+        {
+          "timeMs": "1782423230374",
+          "revision": "2",
+          "document": "AsGYlqEAsGCj1YwGfDQ16W0jG+yBIfvoRl8wd/J4lqyIM1bHElsMayy0ZD9WkprWAf6lYDIwqyC8dsdzc++MmRsCAAMAAAGfALPwHAAAAZ8AtBemCGRhc2hub3RlBQEsV2Fsa3Rocm91Z2ggcmV2aWV3IGVkaXQgMjAyNi0wNi0yNVQyMTozMzo0NVo="
+        }
+      ],
+      "lifecycle": {
+        "remainingRevisions": "3"
+      }
+    },
+    "metadata": {
+      "height": "762408",
+      "coreChainLockedHeight": 1601439,
+      "epoch": 20751,
+      "timeMs": "1796057940315",
+      "protocolVersion": 15,
+      "chainId": "dash-testnet-51"
+    }
+  }
+}
+```
+:::
+
+:::{tab-item} v0 (gRPCurl)
+:sync: v0-grpcurl
 ```json
 {
   "v0": {
@@ -1904,6 +2231,93 @@ grpcurl -proto protos/platform/v0/platform.proto \
       "epoch": 17082,
       "timeMs": "1782851061688",
       "protocolVersion": 12,
+      "chainId": "dash-testnet-51"
+    }
+  }
+}
+```
+:::
+::::
+
+### getPrivateDocumentEntries
+
+:::{versionadded} 5.1.0
+Requires protocol version 15.
+:::
+
+Returns a page of the entries of a [private document type](../protocol-ref/data-contract-document.md#private-document-types). A private type keeps no documents that a query can find. Instead, it keeps a store of fixed-size encrypted entries in the order they were appended, which clients read by position.
+
+**Returns**: A page of the store's entries and the number of entries it holds, or a cryptographic proof.
+
+**Parameters**:
+
+| Name                 | Type    | Required | Description |
+| -------------------- | ------- | -------- | ----------- |
+| `data_contract_id`   | Bytes   | Yes      | The 32-byte ID of the data contract that defines the private document type |
+| `document_type_name` | String  | Yes      | The name of the private document type |
+| `start_position`     | Integer | No       | The position of the page's first entry. Positions count from 0 in append order |
+| `prove`              | Boolean | No       | Set to `true` to receive a proof that contains the requested page |
+
+The request has no `count` or `limit`. A store is divided into chunks of a fixed power of two entries, set when the store is created, and a page runs from `start_position` to the end of the chunk that holds it. A page that ends before its chunk does ends at the store's last entry. To read the next page, request the position after the last returned entry. A `start_position` at or beyond `total_count` returns an empty page with the same `total_count`.
+
+A request is rejected with `INVALID_ARGUMENT` before protocol version 15, or if the document type is not private. A data contract or document type that does not exist returns `NOT_FOUND`.
+
+**Response Object**
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `entries.entries` | Array | The page's entries, in append order. Each has its `position`, the `block_height` and `block_time_ms` of the block that appended it, and its `data`: the entry itself, as many bytes as the type's entry size |
+| `entries.total_count` | Integer | The number of entries the store holds |
+| `proof` | Object | Returned instead of `entries` when `prove` is `true` |
+| `metadata` | Object | Metadata about the blockchain state. See [metadata details](#data-proofs-and-metadata) for complete information |
+
+Platform does not read an entry's `data`. The block height and time are written by Platform when the entry is appended, so a recipient can rely on them once they come from a verified proof. In an unproved response, they are the node's word.
+
+**Example Request and Response**
+
+::::{tab-set}
+:::{tab-item} gRPCurl
+:sync: grpcurl
+```shell
+# `data_contract_id` must be represented in base64
+grpcurl -proto protos/platform/v0/platform.proto \
+  -d '{
+    "v0": {
+      "data_contract_id": "oqG0rG/vIuoqGmjoEjZEs1eHX2tBLBgQkoHBRueycbw=",
+      "document_type_name": "privateContactRequest",
+      "start_position": "8",
+      "prove": false
+    }
+  }' \
+  seed-1.testnet.networks.dash.org:1443 \
+  org.dash.platform.dapi.v0.Platform/getPrivateDocumentEntries
+```
+:::
+::::
+
+::::{tab-set}
+:::{tab-item} Response (gRPCurl)
+:sync: grpcurl
+```json
+{
+  "v0": {
+    "entries": {
+      "entries": [
+        {
+          "position": "8",
+          "blockHeight": "741415",
+          "blockTimeMs": "1795651652455",
+          "data": "aykfGlHXUya/uZabSj5/LUYROViJBjYJUJTxwdkoR2ECPJjBpov4fAftkgoOVHBI54fsXMEeryObd5IoCQjYQdTs73nf9XztEkCmmmcztsX6xXGd75Irpk7Pc1LLQB0iQmnFH9mtnvD/zgJqmWj5l+BvpL2NCmBSSgwdrYACuWMiDjX2yR4G5MTVeK9himo0PPDE0/5HtQgo/qtG61k/fQVu0anfCWfbpHc+4bu8uxFkRXwk/wSI+R23ZDPjYZBqhjZFfnBf2UgPxYv/Pff9L+ZH7SrWcAhIpM8Qm0ROXkyAIMicBrjEF/OUYSngNrQYknqE8yIk9NSB+zC8Q9bikOshMm+WW1rTCMz+cCfDsP3v4wi1kdH44gY/Ra7SjNS1bkYKB6IPnjk5D47hXHi7/kUXQEC/mH2g2nj7HtxdnyRAGRHMVCx+p/bLzMoV4i3QkbcmDe7vMpKNdbZaxJa1Lleu6QKwi+FnoSQSn3qH/OfVwGCrGaIkPE5aBGcmCy54lEWqEmeeHs+Ceu8szDKcwiyqisQ43PmpyTGeO1DrQzeI5T1p38vF+zWLKHPm2Tbqnu3iHZEUwY87V0hV5Wp7mUNoXXmeg3KZLB7nSSJy6784+I1tVCDumMCvcpyL2WATwotLXyua3eXFdyqjKMqQjptH2t2xkyZBboZ1lXLSXNF7j+GX+5h1NoYNS5yJKeOkuddStHmTZc/uTTcdUSatZ6uSkZ7EantUM3XQylHZHAgE6mUV51pBWFc1DJ2y3EeUE4O6TDQgsedOBIgOPw=="
+        }
+      ],
+      "totalCount": "9"
+    },
+    "metadata": {
+      "height": "762409",
+      "coreChainLockedHeight": 1601439,
+      "epoch": 20751,
+      "timeMs": "1796057948527",
+      "protocolVersion": 15,
       "chainId": "dash-testnet-51"
     }
   }
@@ -4173,6 +4587,244 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
   [/block]
 ```
+
+### getRecentStateTransitionStatus
+
+:::{versionadded} 5.1.0
+Supported from protocol version 15. The Rust SDK checks that the network runs protocol version 15 and, until it does, refuses the call without sending it.
+:::
+
+Reports what the answering node knows of a state transition, by hash, without waiting: committed in a block of its chain, pending in its mempool, or unknown to it. The node reads its own Tenderdash and broadcasts nothing.
+
+**Returns**: The state transition's status as this node sees it. The answer is never proved.
+
+**Parameters**:
+
+| Name                    | Type  | Required | Description |
+| ----------------------- | ----- | -------- | ----------- |
+| `state_transition_hash` | Bytes | Yes      | Hash of the state transition. Must be exactly 32 bytes (the SHA-256 of the serialized state transition); any other length is rejected with `INVALID_ARGUMENT` |
+
+**Response Object**
+
+Exactly one of `committed`, `pending`, or `unknown` is set.
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `committed.height` | Integer | The state transition is in a block of this node's chain, at this height |
+| `committed.error` | Object | Set only when the committed state transition failed: its `code`, `message`, and `data`, as [`waitForStateTransitionResult`](#waitforstatetransitionresult) reports a committed transition's error |
+| `pending` | Object | The state transition is in this node's mempool |
+| `unknown` | Object | The state transition is in neither this node's mempool nor its chain. It may be in another node's mempool, may have been dropped, or may never have been broadcast |
+| `metadata` | Object | The node's latest block when it answered, unproved. Left out when the node's status cannot be read in time, or when it is behind the block a `committed` answer names |
+
+:::{attention}
+Mempools differ between nodes, anyone who has seen a signed state transition can broadcast it again, and nothing in the answer is proved. Use this endpoint to decide whether waiting longer makes sense, never to conclude that a state transition cannot execute. A client that must know that should read the state transition's inputs with proofs.
+
+Shielded and private document clients should ask only the node they broadcast to. Asking several nodes about one state transition spreads the link between the client's address and the transition.
+:::
+
+**Example Request and Response**
+
+::::{tab-set}
+:::{tab-item} gRPCurl
+:sync: grpcurl
+```shell
+# `state_transition_hash` must be represented in base64
+grpcurl -proto protos/platform/v0/platform.proto \
+  -d '{
+    "v0": {
+      "state_transition_hash": "+YkR8KwBi4H+lmOqEZ6W44BixSVsY8ChekIHPXzr6jc="
+    }
+  }' \
+  seed-1.testnet.networks.dash.org:1443 \
+  org.dash.platform.dapi.v0.Platform/getRecentStateTransitionStatus
+```
+:::
+::::
+
+::::{tab-set}
+:::{tab-item} Response (gRPCurl)
+:sync: grpcurl
+```json
+{
+  "v0": {
+    "committed": {
+      "height": "762380"
+    },
+    "metadata": {
+      "height": "762408",
+      "coreChainLockedHeight": 1601439,
+      "epoch": 20751,
+      "timeMs": "1796057940315",
+      "protocolVersion": 15,
+      "chainId": "dash-testnet-51"
+    }
+  }
+}
+```
+:::
+::::
+
+## Block Endpoints
+
+:::{versionadded} 5.1.0
+:::
+
+The endpoints in this section read Platform chain blocks from the node's Tenderdash rather than from Platform state. Without `prove`, a client trusts the node it asks. With `prove`, the response carries a [Tenderdash block proof](../reference/platform-proofs.md#tenderdash-block-proofs) instead of the standard `Proof` message, and the responses carry no [metadata](#data-proofs-and-metadata).
+
+A node serves a bounded number of concurrent requests on each endpoint. Once saturated, further calls return `RESOURCE_EXHAUSTED`; back off and retry, or connect to a different node. A height the node's chain does not hold returns `NOT_FOUND`. The node stores a block's execution results just after the block, so a request for the newest block can briefly return `UNAVAILABLE`, with a `retry-after` metadata entry giving the seconds to wait before retrying.
+
+### getBlocks
+
+Returns consecutive Platform chain blocks with their state transitions and execution results.
+
+:::{note}
+This endpoint is for looking blocks up, not for syncing the chain. The gateway of a node allows each IP very few `getBlocks` requests and returns `RESOURCE_EXHAUSTED` beyond that.
+:::
+
+**Returns**: The requested blocks, each with a proof when `prove` is `true`.
+
+**Parameters**:
+
+| Name           | Type    | Required | Description |
+| -------------- | ------- | -------- | ----------- |
+| `start_height` | Integer | Yes      | The height of the first block, from 1. It and the last height it implies with `count` must be below 2^63; otherwise the request is rejected with `INVALID_ARGUMENT` |
+| `count`        | Integer | Yes      | The number of blocks to return, from 1 to 10. Any other value is rejected with `INVALID_ARGUMENT` |
+| `prove`        | Boolean | No       | Set to `true` to receive a block proof with each block |
+
+The first available block is always returned, whatever its size. Each further block is added only if the response stays within about 4 MB, so the response can hold fewer blocks than `count` when the next block would pass that limit or the node's chain ends. To continue, request the height after the last returned block. If the node does not hold the first requested block, the request fails with `NOT_FOUND`.
+
+**Response Object**
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `blocks` | Array | Consecutive blocks from `start_height`. See the block fields below |
+
+**Block fields**
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `height` | Integer | The block height |
+| `hash` | Bytes | The block hash |
+| `time_ms` | Integer | The block time, in milliseconds since the Unix epoch |
+| `core_chain_locked_height` | Integer | The Core chain-locked height the block was built on |
+| `app_hash` | Bytes | The Platform state root after the block's state transitions |
+| `proposer_pro_tx_hash` | Bytes | The ProTx hash of the evonode that proposed the block |
+| `transactions` | Array | The block's state transitions, in block order. Each has the serialized `state_transition`, its `hash` (the SHA-256 that Tenderdash knows it by), its result `code` (`0` if it executed, otherwise the code of the error it paid for), and its execution result's `result_data` and `gas_used` |
+| `proof` | Object | Present only when `prove` is `true`. A Tenderdash block proof for this block. Only the block header is signed, so a verifier recomputes the transaction and result Merkle roots from `transactions` and compares the block fields above with the proof's header |
+
+**Example Request and Response**
+
+::::{tab-set}
+:::{tab-item} gRPCurl
+:sync: grpcurl
+```shell
+grpcurl -proto protos/platform/v0/platform.proto \
+  -d '{
+    "v0": {
+      "start_height": "762380",
+      "count": 1
+    }
+  }' \
+  seed-1.testnet.networks.dash.org:1443 \
+  org.dash.platform.dapi.v0.Platform/getBlocks
+```
+:::
+::::
+
+::::{tab-set}
+:::{tab-item} Response (gRPCurl)
+:sync: grpcurl
+```json
+{
+  "v0": {
+    "blocks": [
+      {
+        "height": "762380",
+        "hash": "kDdEYfE2vXQSRNnbkkMZiqyKmXBqBTyM5bacOqwLhLA=",
+        "timeMs": "1796057820319",
+        "coreChainLockedHeight": 1601438,
+        "appHash": "QZ1SDaTmo4SCHQBWpeBzY7pAU/1A9WxpNhBXHjJQKyg=",
+        "proposerProTxHash": "OXQa2D3XkeHnOPGe2ugtbAMily5qRVmBQk2jdps9vUo=",
+        "transactions": [
+          {
+            "stateTransition": "AgHiTKwsadCaQfu0YWv7ohvFhA0i5GULzEP0ftpx5T8ZTQEAAgACYD3tu9/32SPoFAyK79ggUviN9ZSYlqCJL6j2V21+Hba3BGxpa2UbZCWzESS9NLOnmnESvYotCZ49UUTFi8E0rHCvxGArSQAAAAJBIPW6DO7a7lMY5wFRs2QMf73sCpn2RjHsln5tDgKMDOOfG89y0N/q86+BBOzsbfxU5ZXLGzdH6NQzkTUEqcsBdY8=",
+            "hash": "+YkR8KwBi4H+lmOqEZ6W44BixSVsY8ChekIHPXzr6jc=",
+            "gasUsed": "4517360"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+:::
+::::
+
+### getOwnerTransactionsInBlock
+
+Returns the state transitions of one owner identity in the block at a given height, with their execution results.
+
+**Returns**: The owner's state transitions in block order, and a block proof with a Merkle proof for each transition when `prove` is `true`.
+
+**Parameters**:
+
+| Name       | Type    | Required | Description |
+| ---------- | ------- | -------- | ----------- |
+| `height`   | Integer | Yes      | The block height, from 1. A height of 2^63 or more is rejected with `INVALID_ARGUMENT` |
+| `owner_id` | Bytes   | Yes      | The 32-byte ID of the owner: the identity that a state transition reports as its owner. A recipient is not an owner, and state transitions funded from addresses or the shielded pool have no owner, so they never match. An ID that is not 32 bytes is rejected with `INVALID_ARGUMENT` |
+| `prove`    | Boolean | No       | Set to `true` to receive what proves the returned state transitions |
+
+When a block holds so many of the owner's state transitions that the proved response would pass about 4 MB, a proved request fails with `FAILED_PRECONDITION`. Read the block with [`getBlocks`](#getblocks) instead.
+
+**Response Object**
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `transactions` | Array | The owner's state transitions, in block order. Each has the same fields as a [`getBlocks`](#getblocks) transaction, plus a `proof` when `prove` is `true`: the transition's position in the block (`index`), the number of transitions the block holds (`total`), and its Merkle paths to the block's transaction root (`transaction_path`) and result root (`result_path`) |
+| `proof` | Object | Present only when `prove` is `true`. A Tenderdash block proof for the block |
+
+:::{attention}
+A proof shows that each returned state transition is in the block. It does not show that the list is complete. A verifier must also check that the proof is for the requested height and that each returned transition names the requested owner, not only that its Merkle paths lead to the block header. To be sure no transition of the owner was left out, verify the whole block with [`getBlocks`](#getblocks) and filter its transitions locally.
+:::
+
+**Example Request and Response**
+
+::::{tab-set}
+:::{tab-item} gRPCurl
+:sync: grpcurl
+```shell
+# `owner_id` must be represented in base64
+grpcurl -proto protos/platform/v0/platform.proto \
+  -d '{
+    "v0": {
+      "height": "762380",
+      "owner_id": "4kysLGnQmkH7tGFr+6IbxYQNIuRlC8xD9H7aceU/GU0="
+    }
+  }' \
+  seed-1.testnet.networks.dash.org:1443 \
+  org.dash.platform.dapi.v0.Platform/getOwnerTransactionsInBlock
+```
+:::
+::::
+
+::::{tab-set}
+:::{tab-item} Response (gRPCurl)
+:sync: grpcurl
+```json
+{
+  "v0": {
+    "transactions": [
+      {
+        "stateTransition": "AgHiTKwsadCaQfu0YWv7ohvFhA0i5GULzEP0ftpx5T8ZTQEAAgACYD3tu9/32SPoFAyK79ggUviN9ZSYlqCJL6j2V21+Hba3BGxpa2UbZCWzESS9NLOnmnESvYotCZ49UUTFi8E0rHCvxGArSQAAAAJBIPW6DO7a7lMY5wFRs2QMf73sCpn2RjHsln5tDgKMDOOfG89y0N/q86+BBOzsbfxU5ZXLGzdH6NQzkTUEqcsBdY8=",
+        "hash": "+YkR8KwBi4H+lmOqEZ6W44BixSVsY8ChekIHPXzr6jc=",
+        "gasUsed": "4517360"
+      }
+    ]
+  }
+}
+```
+:::
+::::
 
 ## System Info Endpoints
 
@@ -6455,7 +7107,7 @@ A nullifier's `is_spent` field is omitted from the response when `false` (proto3
 
 ## Deprecated Endpoints
 
-There are no recently deprecated endpoints. For older endpoints, see the [previous version of this documentation](https://docs.dash.org/projects/platform/en/4.1.0/docs/reference/dapi-endpoints-platform-endpoints.html).
+There are no recently deprecated endpoints. For older endpoints, see the [previous version of this documentation](https://docs.dash.org/projects/platform/en/5.0.0/docs/reference/dapi-endpoints-platform-endpoints.html).
 
 ## Code Reference
 

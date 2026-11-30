@@ -68,7 +68,7 @@ These security options can be set at the root level of the data contract or the 
 
 **Example**
 
-The following example (from the [DashPay contract's `contactRequest` document](https://github.com/dashpay/platform/blob/v5.0.1/packages/dashpay-contract/schema/v2/dashpay.schema.json#L166-L170)) demonstrates the use of both key-related options at the document level:
+The following example (from the [DashPay contract's `contactRequest` document](https://github.com/dashpay/platform/blob/v5.1.1/packages/dashpay-contract/schema/v3/dashpay.schema.json#L170-L174)) demonstrates the use of both key-related options at the document level:
 
 ``` json
 "contactRequest": {
@@ -113,6 +113,8 @@ Documents support the following configuration options to provide flexibility in 
 | `keepsPurchaseHistory`               | boolean  | If true, purchases of these documents are recorded in the document history system contract. Default: false. |
 | `keepsPricingHistory`                | boolean  | If true, price updates on these documents are recorded in the document history system contract. Default: false. |
 | `indexOnly`                          | boolean  | If true, documents are never written to primary storage - the index entries are the rows. Requires protocol version 14; see [indexOnly document types](#indexonly-document-types). Default: false. |
+| `canBeErased`                        | boolean  | If true, the retained revisions of a deleted document can be erased. Requires protocol version 15, `documentsKeepHistory: true`, and `canBeDeleted: true`. See [Document Removal](../protocol-ref/data-contract-document.md#document-removal). Default: false. |
+| `private`                            | object   | `{"entrySize": <bytes>}` makes the type hold fixed-size encrypted entries, appended from the shielded pool, instead of documents. Requires protocol version 15; see [Private Document Types](../protocol-ref/data-contract-document.md#private-document-types). |
 
 | Security option | Type | Description |
 |-----------------|------|-------------|
@@ -128,7 +130,7 @@ Document types can opt into aggregate queries with the flags `documentsCountable
 
 :::{dropdown} List of all usable document properties
 
-  This list of properties is defined in the [Rust DPP implementation](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/data_contract/document_type/mod.rs#L51) and the [document meta-schema](https://github.com/dashpay/platform/blob/master/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json).
+  This list of properties is defined in the [Rust DPP implementation](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/mod.rs#L71) and the [document meta-schema](https://github.com/dashpay/platform/blob/master/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json).
 
   | Property Name | Type | Description |
   |---------------|------|-------------|
@@ -213,15 +215,15 @@ Requires protocol version 14.
 
 Beyond the standard JSON Schema constraints, Dash Platform defines its own property keywords.
 
-**`refersTo`** declares that a property - typically an identifier - points at another Platform object, so consensus can enforce that the target exists and stays consistent. Its `type` names what is referenced - `identity`, `contract`, `token`, `identityPublicKey`, or a document (`permanentDocument`, `moderatedDocument`, or `deletableDocument`, depending on how the referenced document type's documents can be [removed](../protocol-ref/data-contract-document.md#document-removal)). Further members such as `findBy`, `where`, `inList`, `consume`, and `keyRequirements` refine the target, and `anyOf` / `allOf` combine declarations. See [Property References](../protocol-ref/data-contract-document.md#property-references) for the full grammar. The earlier `lookup` and `propertyAgreement` keywords and the `listElement` type are rejected.
+**`refersTo`** declares that a property - typically an identifier - points at another Platform object, so consensus can enforce that the target exists and stays consistent. Its `type` names what is referenced - `identity`, `contract`, `token`, `identityPublicKey`, or a document (`permanentDocument`, `moderatedDocument`, or `deletableDocument`, depending on how the referenced document type's documents can be [removed](../protocol-ref/data-contract-document.md#document-removal)). Further members such as `findBy`, `where`, `inList`, `consume`, and `keyRequirements` refine the target, and `anyOf` / `allOf` combine declarations. See [Property References](../protocol-ref/data-contract-document.md#property-references) for the full grammar. The earlier `lookup` and `propertyAgreement` keywords and the `listElement` type are rejected. From protocol version 15, a `permanentDocument` or `moderatedDocument` reference may also read its target contract and document type from the document being written (`"$self.<property>"`), with `documentTypeRequirements` stating what the named type must declare. See [Targets named by the document](../protocol-ref/data-contract-document.md#targets-named-by-the-document).
 
-A `permanentDocument` `refersTo` is what makes a property usable as the join property of a [chained query](../reference/query-syntax.md#chained-queries) or the by-ID binding of a [composite query](../reference/query-syntax.md#composite-queries).
+A by-ID `refersTo` (`permanentDocument`, `deletableDocument`, or `moderatedDocument`) that names its target document type in the schema, rather than reading it through `$self`, is what makes a property usable as the join property of a [chained query](../reference/query-syntax.md#chained-queries) or the by-ID binding of a [composite query](../reference/query-syntax.md#composite-queries).
 
-**`requiredSince`** is an integer naming the contract version from which the property is required, letting a later contract version add a required property without invalidating documents written under earlier versions. On a contract update, a newly required property must carry a `requiredSince` equal to the new contract version; an existing property cannot become required.
+**`requiredSince`** is an integer naming the contract version from which the property is required, letting a later contract version add a required property without invalidating documents written under earlier versions. On a contract update, a newly required property must carry a `requiredSince` equal to the new contract version; an existing property cannot become required. From protocol version 15, the members of nested objects follow the same rules, so `requiredSince` is also allowed on a member that its object's `required` list names. See [Adding required properties in a contract update](../protocol-ref/data-contract-document.md#adding-required-properties-in-a-contract-update).
 
-Other property keywords - `maxBytes`, `generatedFrom`, `distinctFrom`, and `encryptedFor` - are described in [Additional Property Keywords](../protocol-ref/data-contract-document.md#additional-property-keywords).
+Other property keywords - `maxBytes`, `generatedFrom` (which from protocol version 15 can also generate a token's decimals), `distinctFrom`, and `encryptedFor` - are described in [Additional Property Keywords](../protocol-ref/data-contract-document.md#additional-property-keywords).
 
-Document types can also declare Platform-specific keywords at the type level: `ownerRefersTo` and `creatorRefersTo` ([Property References](../protocol-ref/data-contract-document.md#property-references)), `propertyConstraints`, `immutable`, `retractedWhen`, and `entryPayload` ([Document Configuration](../protocol-ref/data-contract-document.md#document-configuration)), `deleteConstraints` and `ttl` ([Document Removal](../protocol-ref/data-contract-document.md#document-removal)), `moderatorAbilities` ([Moderator Abilities](../protocol-ref/data-contract-document.md#moderator-abilities)), and `actionFees` ([Action Fees](../protocol-ref/data-contract-document.md#action-fees)).
+Document types can also declare Platform-specific keywords at the type level: `private` ([Private Document Types](../protocol-ref/data-contract-document.md#private-document-types)), `ownerRefersTo` and `creatorRefersTo` ([Property References](../protocol-ref/data-contract-document.md#property-references)), `propertyConstraints`, `immutable`, `retractedWhen`, and `entryPayload` ([Document Configuration](../protocol-ref/data-contract-document.md#document-configuration)), `deleteConstraints`, `ttl`, and `canBeErased` ([Document Removal](../protocol-ref/data-contract-document.md#document-removal)), `moderatorAbilities` ([Moderator Abilities](../protocol-ref/data-contract-document.md#moderator-abilities)), and `actionFees` ([Action Fees](../protocol-ref/data-contract-document.md#action-fees)).
 
 #### Property Constraints
 
@@ -229,15 +231,15 @@ There are a variety of constraints currently defined for performance and securit
 
 | Description | Value |
 | ----------- | ----- |
-| Minimum number of properties | [1](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L2761) |
-| Maximum number of properties | [100](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L2762) |
-| Minimum property name length | [1](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L2740) |
-| Maximum property name length | [64](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L2740) |
+| Minimum number of properties | [1](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L2761) |
+| Maximum number of properties | [100](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L2762) |
+| Minimum property name length | [1](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L2740) |
+| Maximum property name length | [64](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L2740) |
 | Property name characters     | Alphanumeric (`A-Z`, `a-z`, `0-9`)<br>Underscore (`_`)<br>Hyphen (`-`) allowed only before protocol version 14 |
 
 #### Assigning property `position`
 
-Each property in a level must be assigned a unique `position` value, with ordering starting at zero and incrementing with each property. When using nested objects, position counting resets to zero for each level. This structure supports backward compatibility in data contracts by [ensuring consistent ordering](https://github.com/dashpay/platform/pull/1594) for serialization and deserialization processes.
+Each top-level property of a document type must be assigned a unique `position` value, with ordering starting at zero and incrementing with each property. From protocol version 15, every nested object a contract gains must list its members at consecutive positions in the order its `properties` lists them in the submitted schema, starting at any position, and a contract update may add members only after the existing ones, starting one above the object's highest stored position. See [Assigning Position](../protocol-ref/data-contract-document.md#assigning-position) for details. This structure supports backward compatibility in data contracts by [ensuring consistent ordering](https://github.com/dashpay/platform/pull/1594) for serialization and deserialization processes.
 
 #### Special requirements for `object` properties
 
@@ -378,7 +380,7 @@ The `indices` array consists of one or more objects that each contain:
 
 Contested unique indices provide a way for multiple identities to compete for ownership when a new document field matches a predefined pattern. This system enables fair distribution of valuable documents through community-driven decision-making.
 
-A two week contest begins when a match occurs. For the first week, additional contenders can join by paying the [contested document vote resolution fund](../protocol-ref/protocol-constants.md#voting) fee (0.1 Dash from protocol version 14; 0.2 Dash in earlier versions). Starting in protocol version 14, the fee doubles for every 50 contenders beyond the first 250, and a contest accepts at most [1,000](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L177) contenders. During this period, masternodes and evonodes vote on the outcome. The contest can result in the awarding of the document to the winner, a locked vote where no document is awarded, or potentially a restart of the contest if specific conditions are met.
+A two week contest begins when a match occurs. For the first week, additional contenders can join by paying the [contested document vote resolution fund](../protocol-ref/protocol-constants.md#voting) fee (0.1 Dash from protocol version 14; 0.2 Dash in earlier versions). Starting in protocol version 14, the fee doubles for every 50 contenders beyond the first 250, and a contest accepts at most [1,000](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L202) contenders. During this period, masternodes and evonodes vote on the outcome. The contest can result in the awarding of the document to the winner, a locked vote where no document is awarded, or potentially a restart of the contest if specific conditions are met.
 
 The table below describes the properties used to configure a contested index:
 
@@ -387,7 +389,9 @@ The table below describes the properties used to configure a contested index:
 | fieldMatches | array | Array containing conditions to check |
 | fieldMatches.field | string | Name of the field to check for matches |
 | fieldMatches.regexPattern | string | Regex used to check for matches |
-| resolution | integer | Method to resolve the contest:<br>`0` - masternode voting |
+| resolution | integer | Method to resolve the contest:<br>`0` - masternode voting<br>`1` - masternode voting without a Lock choice (requires protocol version 14)<br>`2` - masternode voting among documents, where each document is a contender of its own (requires protocol version 15) |
+
+From protocol version 15, a contested index must be decided and keyed by its own top-level properties, and a document type that keeps history cannot have one. See [Contested Indices](../protocol-ref/data-contract-document.md#contested-indices) for the registration rules.
 
 **Example**
 
@@ -419,6 +423,8 @@ An index can carry aggregate flags so the node answers `COUNT`, `SUM`, and `AVG`
 | averageable | string | Shorthand for `countable: "countable"` plus `summable: "<property>"`, enabling average queries. If both `averageable` and `summable` are set they must name the same property. |
 | rangeAverageable | boolean | Shorthand for `rangeCountable: true` plus `rangeSummable: true`. Requires `averageable`. |
 
+From protocol version 15, unless a summed property declares both a `minimum` and a `maximum` within ±2^27, it must declare a `minimum` of at least 0, and the type must declare `documentsSummable` or `documentsAverageable` on that property. Types that allow no document creation are exempt from these two requirements. A type whose summed property is not declared within ±2^27 keeps its sums with 128-bit totals. A transient property cannot be summed. See [Aggregate Query Flags](../protocol-ref/data-contract-document.md#aggregate-query-flags).
+
 #### Ranked index flags
 
 :::{versionadded} 5.0.0
@@ -441,7 +447,7 @@ An index may also declare a `timeRange` transform, which buckets the first index
 | range | integer | Yes | Window length in seconds. Must be an exact multiple of `step`. |
 | step | integer | Yes | Spacing between consecutive window starts, in seconds. When `range` is greater than `step` the windows overlap. |
 | phase | integer | No | Offset of the grid's origin, in seconds. Must be less than `step` and less than one year. Defaults to 0. |
-| ttl | integer | No | Entry lifetime in seconds, measured from the start of its window. Must be at least `range` and at most [604,800](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L190) (one week) at protocol version 14. Indices that bucket the same timestamp on the same grid must all declare the same `ttl` or all omit it. Expired windows cannot be queried. Omit it for entries that live forever. |
+| ttl | integer | No | Entry lifetime in seconds, measured from the start of its window. Must be at least `range` and at most [604,800](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L215) (one week) at protocol version 14. Indices that bucket the same timestamp on the same grid must all declare the same `ttl` or all omit it. Expired windows cannot be queried. Omit it for entries that live forever. |
 
 The stored key is each window's start as a millisecond timestamp. Several indices may bucket the same timestamp with different grids; each grid gets its own subtree. At most 24 windows may overlap a single timestamp at protocol version 14. A time-range index may be unique only when `range` equals `step` and `on` is `$createdAt`, and it cannot be contested. A single-property time-range index cannot be ranked, because its only level is the bucketed one, and a time-range index cannot declare `preallocated`. Query these windows with the [`inTimeRange` operator](../reference/query-syntax.md#time-range-selection).
 
@@ -471,13 +477,13 @@ For performance and security reasons, indices have the following constraints. Th
 
 | Description | Value |
 | ----------- | ----- |
-| Minimum / maximum length of index `name` | [1](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L2067) / [32](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L2068) |
-| Maximum number of indices | [10](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L2456) |
-| Maximum number of unique indices | [10](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-platform-version/src/version/dpp_versions/dpp_validation_versions/v3.rs#L29) |
-| Maximum number of properties in a single index | [10](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L2087) |
-| Maximum length of indexed string property | [63](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/data_contract/document_type/class_methods/try_from_schema/mod.rs#L77) |
-| Maximum length of indexed byte array property | [255](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/data_contract/document_type/class_methods/try_from_schema/mod.rs#L78) |
-| Maximum number of elements in an indexed typed array | [16](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L198), or [4](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L199) when the index also has a `timeRange` or `integerRange` (protocol version 14) |
+| Minimum / maximum length of index `name` | [1](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L2067) / [32](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L2068) |
+| Maximum number of indices | [10](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L2456) |
+| Maximum number of unique indices | [10](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/dpp_versions/dpp_validation_versions/v3.rs#L29) |
+| Maximum number of properties in a single index | [10](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L2087) |
+| Maximum length of indexed string property | [63](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/class_methods/try_from_schema/mod.rs#L86) |
+| Maximum length of indexed byte array property | [255](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/class_methods/try_from_schema/mod.rs#L87) |
+| Maximum number of elements in an indexed typed array | [16](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L225), or [4](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L226) when the index also has a `timeRange` or `integerRange` (protocol version 14) |
 | Usage of `$id` in an index [disallowed](https://github.com/dashpay/platform/pull/178) | N/A |
 
 **Example**  
@@ -512,6 +518,7 @@ It is not exhaustive. The [aggregate index flags](#aggregate-index-flags), and t
     "documentsKeepHistory": true|false,
     "documentsMutable": true|false,
     "canBeDeleted": true|false|"onlyWhenConsumed",
+    "canBeErased": true|false,
     "transferable": 0|1,
     "tradeMode": 0|1,
     "creationRestrictionMode": 0|1|2,
@@ -584,24 +591,24 @@ There are a variety of constraints currently defined for performance and securit
 | ------- | ---------- |
 | `default`             | Restricted - cannot be used (defined in DPP logic) |
 | `propertyNames`       | Restricted - cannot be used (defined in DPP logic) |
-| `pattern: <something>` | `maxLength` must be defined (maximum: [50000](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L1838)) |
-| `format: <something>` | `maxLength` must be defined (maximum: [50000](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L1851)) |
+| `pattern: <something>` | `maxLength` must be defined (maximum: [50000](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L1838)) |
+| `format: <something>` | `maxLength` must be defined (maximum: [50000](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L1851)) |
 | `$ref: <something>`   | Internal references only - the value must begin with `#` (e.g. `#/$defs/myType`). External and remote references, and reference cycles, are rejected |
 | `if`, `then`, `else`, `allOf`, `anyOf`, `oneOf`, `not` | Disabled for data contracts |
 | `dependencies`        | Not supported. Use `dependentRequired` instead |
 | `dependentSchemas`    | Not supported. Schema-based dependencies are not available in document schemas; use `dependentRequired` for property-presence dependencies |
-| `type: array`         | Must be a byte array (`byteArray: true`) or, from protocol version 14 (5.0.0), a typed array whose `items` is an element schema of one scalar type: integer, number, string, boolean, or byte array (including identifiers). Objects and arrays of arrays are not allowed as elements. A typed array must define `maxItems`, at most [1024](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L138). See [Keyword Constraints](../protocol-ref/data-contract-document.md#keyword-constraints) |
+| `type: array`         | Must be a byte array (`byteArray: true`) or, from protocol version 14 (5.0.0), a typed array whose `items` is an element schema of one scalar type: integer, number, string, boolean, or byte array (including identifiers). Objects and arrays of arrays are not allowed as elements. A typed array must define `maxItems`, at most [1024](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L141). See [Keyword Constraints](../protocol-ref/data-contract-document.md#keyword-constraints) |
 | `additionalItems`     | Not supported. `prefixItems` is not available in document schemas, and `items` is limited to the typed array element schema described above |
 | `patternProperties`   | Restricted - cannot be used for data contracts |
-| `pattern`             | Accept only [RE2](https://github.com/google/re2/wiki/Syntax) compatible regular expressions (defined in DPP logic) |
+| `pattern`             | Accept only [RE2](https://github.com/google/re2/wiki/Syntax) compatible regular expressions (defined in DPP logic). From protocol version 15, a contract holds at most 32 patterns of at most 256 bytes each and 4 KiB together, each compiling within 128 KiB. See [Keyword Constraints](../protocol-ref/data-contract-document.md#keyword-constraints) |
 
 ### Data Size
 
 **Note:** These constraints are defined in the Dash Platform Protocol logic (not in JSON Schema).
 
-A state transition is limited to a maximum size of [20 KiB](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L145) (`max_state_transition_size`). Oversized transitions are rejected.
+A state transition is limited to a maximum size of [20 KiB](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L163) (`max_state_transition_size`). Oversized transitions are rejected.
 
-An individual document field value is limited to [5 KiB](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L134) (`max_field_value_size`).
+An individual document field value is limited to [5 KiB](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L137) (`max_field_value_size`).
 
 ### Additional Properties
 

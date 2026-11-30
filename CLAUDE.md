@@ -68,6 +68,7 @@ The site uses a hierarchical structure with:
 
 ## Key Development Notes
 
+- Branch from `develop` and open pull requests against `develop`. Release branches (for example, `5.1.0`) are split off `develop` only when the docs go live; see [RELEASE.md](RELEASE.md).
 - Uses MyST parser for enhanced Markdown features with reStructuredText compatibility
 - Custom sidebar template requires syncing via `scripts/sync_sidebar.py` after structural changes
 - Intersphinx links to related Dash documentation (user and core docs)
