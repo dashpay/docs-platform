@@ -765,14 +765,12 @@ Returns how a masternode voted on a yes/no vote poll and how many times it has v
 :::{tab-item} gRPCurl
 :sync: grpcurl
 ```shell
-# TODO: Replace with a request for a masternode that voted on the poll, which
-# would make a better example.
-# This masternode has not voted on the poll, so the response's `entry` is empty.
 # `pro_tx_hash` and `vote_poll_id` must be represented in base64
+# The response omits `choice` because `YES` is the enum's default (zero) value
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
     "v0": {
-      "pro_tx_hash": "IBB+xQ6BiA3KGBeLt+U+LQRJwHNBBqYHJTua8v/qAGw=",
+      "pro_tx_hash": "jspLy7OhJKsoOv1C2tO9sgd7OAlll4ig8dr/zlufAB8=",
       "vote_poll_id": "kxsFU4287jCAYkLKdGH4CBgVneYKI3XY526IVLTsTd0=",
       "prove": false
     }
@@ -789,12 +787,16 @@ grpcurl -proto protos/platform/v0/platform.proto \
 ```json
 {
   "v0": {
-    "entry": {},
+    "entry": {
+      "vote": {
+        "timesVoted": 1
+      }
+    },
     "metadata": {
-      "height": "762408",
-      "coreChainLockedHeight": 1601439,
+      "height": "762680",
+      "coreChainLockedHeight": 1601445,
       "epoch": 20751,
-      "timeMs": "1796057940315",
+      "timeMs": "1796058953779",
       "protocolVersion": 15,
       "chainId": "dash-testnet-51"
     }
