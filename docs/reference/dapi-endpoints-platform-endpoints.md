@@ -623,7 +623,7 @@ Requires protocol version 15. Earlier protocol versions reject these requests wi
 
 Yes/no vote polls put a question to the masternodes, which answer yes, no, or abstain. Each poll carries the rule that decides it: it passes when its yes voting power is strictly more than a set fraction of the yes plus no voting power, and the yes plus no voting power reaches a set minimum. Abstaining voting power counts toward neither. Polls are opened by [decision proposals](../explanations/decision-proposals.md).
 
-A poll is identified by a 32-byte ID, a hash of what the poll decides (for a decision proposal, the proposal document's ID) that leaves out its rule. An ID that is not 32 bytes is rejected with `INVALID_ARGUMENT`.
+A poll is identified by a 32-byte ID derived from what the poll decides, leaving out its rule. For a decision proposal, the ID is the double SHA-256 of the string `dash platform yes/no vote poll id`, a `0x00` byte, and the proposal document's ID ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/voting/vote_polls/yes_no_vote_poll/mod.rs#L210-L216)). An ID that is not 32 bytes is rejected with `INVALID_ARGUMENT`.
 
 ### getYesNoVotePollState
 

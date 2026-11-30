@@ -130,11 +130,14 @@ instead of a `Proof` message:
 To verify a block proof, recompute the block hash and state ID from `header`, compare them with
 `block_id.hash` and `block_id.state_id`, look up the public key of the quorum that `quorum_type`
 and `quorum_hash` name, and verify `signature` with it over the precommit vote for `block_id`. The header's `data_hash` and `results_hash` then vouch for the block's transactions and
-their results:
+their results. A transaction's leaf is the SHA-256 of its returned `state_transition` bytes, so
+compute it from those bytes rather than trusting the transaction's `hash` field:
 
 - A `getBlocks` block includes all its transactions, so the verifier recomputes both roots from
   them. Only the header is signed, so the block fields outside the proof, such as its height,
-  time, and app hash, must also be compared with `proof.header`.
+  time, and app hash, must also be compared with `proof.header`. The verifier must also check that
+  the blocks run consecutively from the requested `start_height` and number no more than `count`;
+  a response can hold fewer.
 - Each `getOwnerTransactionsInBlock` transaction carries a [`TenderdashTransactionProof`](https://github.com/dashpay/platform/blob/v5.1.1/packages/dapi-grpc/protos/platform/v0/platform.proto#L4631-L4641):
   its position in the block and Merkle paths from the transaction to `data_hash` and from its
   execution result to `results_hash`. The verifier must also check that `proof.header` is at the
@@ -147,8 +150,9 @@ their results:
 verifies both proof kinds, including the quorum's BLS signature. DAPI does not verify the
 signature: it [takes the signature from
 Tenderdash](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dapi/src/services/platform_service/block_proof.rs#L164-L199)
-and checks only that the header matches the block ID (and, for `getBlocks`, that the block it
-returns matches the header). A block proof authenticates the block only once a client has verified
+and checks only that the header matches the block ID and that the transactions and results it
+returns hash to the header's roots (and, for `getBlocks`, that the other block fields match the
+header). A block proof authenticates the block only once a client has verified
 the signature.
 
 ## Related topics

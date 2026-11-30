@@ -92,7 +92,7 @@ Moves credits *out of* the pool into the balance of an identity that already exi
 
 ### Private document create from shielded pool
 
-Adds one or more entries to a [private document type](./platform-protocol-document.md#private-documents), paying a fixed fee from the pool. No identity signs the transition, so nothing on chain names who added the entries. Observers can see which contract and document type received entries, how many there were, and their size, but not who sent them or what they say. The fee is the usual fee for the shielded spend, plus storage for each entry and a flat per-entry charge. Any change returns to the pool as a new note.
+Adds one or more entries to a [private document type](./platform-protocol-document.md#private-documents), paying a fixed fee from the pool. No identity signs the transition, so nothing on chain names who added the entries. Observers can see which contract and document type received entries, how many there were, and their size, but not who sent them. Platform stores entries as submitted, so clients encrypt each one before submitting it to keep its content private. The fee is the usual fee for the shielded spend, plus storage for each entry and a flat per-entry charge. Any change returns to the pool as a new note.
 
 ## Token shielded pools
 
