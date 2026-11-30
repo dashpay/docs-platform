@@ -107,7 +107,7 @@ For more detailed information, see the [Platform Protocol Reference - Data Contr
 
 ## Example Contract
 
-The [DashPay contract](https://github.com/dashpay/platform/blob/master/packages/dashpay-contract/schema/v2/dashpay.schema.json) is included below for reference. It defines a `contactRequest` document, a `profile` document, and a `contactInfo` document. Each of these documents then defines the properties and indices they require:
+The [DashPay contract](https://github.com/dashpay/platform/blob/v5.1.1/packages/dashpay-contract/schema/v3/dashpay.schema.json) is included below for reference. It defines `profile`, `contactInfo`, `contactRequest`, and `privateContactRequest` documents. Each of these documents then defines the properties and indices they require:
 
 :::{dropdown} DashPay contract
   ```json
@@ -177,7 +177,7 @@ The [DashPay contract](https://github.com/dashpay/platform/blob/master/packages/
           "byteArray": true,
           "minItems": 21,
           "maxItems": 21,
-          "description": "Core chain address in storage form (type byte 0x00 P2PKH / 0x01 P2SH followed by the 20-byte HASH160, i.e. RIPEMD160 of SHA256, of the public key or redeem script) for public payments. The type byte is consensus-enforced by a data trigger; clients render the address as Base58Check for the network they are on. Payments to it are publicly linkable to this profile.",
+          "description": "Core chain address in storage form (type byte 0x00 P2PKH / 0x01 P2SH followed by the 20-byte HASH160, i.e. RIPEMD160 of SHA256, of the public key or redeem script) for public payments. The corePaymentAddressType rule holds the type byte; clients render the address as Base58Check for the network they are on. Payments to it are publicly linkable to this profile.",
           "position": 5
         },
         "platformPaymentAddress": {
@@ -185,7 +185,7 @@ The [DashPay contract](https://github.com/dashpay/platform/blob/master/packages/
           "byteArray": true,
           "minItems": 21,
           "maxItems": 21,
-          "description": "Platform address in storage form (type byte 0x00 P2PKH / 0x01 P2SH followed by the 20-byte HASH160, i.e. RIPEMD160 of SHA256, of the public key or redeem script) for public payments. The type byte is consensus-enforced by a data trigger.",
+          "description": "Platform address in storage form (type byte 0x00 P2PKH / 0x01 P2SH followed by the 20-byte HASH160, i.e. RIPEMD160 of SHA256, of the public key or redeem script) for public payments. The platformPaymentAddressType rule holds the type byte.",
           "position": 6
         },
         "shieldedAddress": {
@@ -202,6 +202,10 @@ The [DashPay contract](https://github.com/dashpay/platform/blob/master/packages/
         "avatarUrl": ["avatarHash", "avatarFingerprint"],
         "avatarHash": ["avatarUrl", "avatarFingerprint"],
         "avatarFingerprint": ["avatarUrl", "avatarHash"]
+      },
+      "propertyConstraints": {
+        "corePaymentAddressType": { "in": [{ "byteAt": ["corePaymentAddress", 0] }, [0, 1]] },
+        "platformPaymentAddressType": { "in": [{ "byteAt": ["platformPaymentAddress", 0] }, [0, 1]] }
       },
       "required": [
         "$createdAt",
@@ -339,23 +343,35 @@ The [DashPay contract](https://github.com/dashpay/platform/blob/master/packages/
           "minItems": 32,
           "maxItems": 32,
           "position": 0,
-          "contentMediaType": "application/x.dash.dpp.identifier"
+          "contentMediaType": "application/x.dash.dpp.identifier",
+          "refersTo": {
+            "type": "identity"
+          },
+          "distinctFrom": "$ownerId"
         },
         "encryptedPublicKey": {
           "type": "array",
           "byteArray": true,
           "minItems": 96,
           "maxItems": 96,
+          "encryptedFor": {
+            "recipient": "toUserId",
+            "recipientKey": "recipientKeyIndex",
+            "senderKey": "senderKeyIndex",
+            "scheme": "ecdh-secp256k1-aes256-cbc"
+          },
           "position": 1
         },
         "senderKeyIndex": {
           "type": "integer",
           "minimum": 0,
+          "maximum": 4294967295,
           "position": 2
         },
         "recipientKeyIndex": {
           "type": "integer",
           "minimum": 0,
+          "maximum": 4294967295,
           "position": 3
         },
         "accountReference": {
@@ -368,6 +384,12 @@ The [DashPay contract](https://github.com/dashpay/platform/blob/master/packages/
           "byteArray": true,
           "minItems": 48,
           "maxItems": 80,
+          "encryptedFor": {
+            "recipient": "toUserId",
+            "recipientKey": "recipientKeyIndex",
+            "senderKey": "senderKeyIndex",
+            "scheme": "ecdh-secp256k1-aes256-cbc"
+          },
           "position": 5
         },
         "autoAcceptProof": {
@@ -376,6 +398,20 @@ The [DashPay contract](https://github.com/dashpay/platform/blob/master/packages/
           "minItems": 38,
           "maxItems": 102,
           "position": 6
+        },
+        "encryptedShieldedAddress": {
+          "type": "array",
+          "byteArray": true,
+          "minItems": 64,
+          "maxItems": 80,
+          "encryptedFor": {
+            "recipient": "toUserId",
+            "recipientKey": "recipientKeyIndex",
+            "senderKey": "senderKeyIndex",
+            "scheme": "ecdh-secp256k1-aes256-cbc"
+          },
+          "position": 7,
+          "description": "Sender's per-contact shielded payment address (43 bytes), encrypted to the contact with the DIP-15 shared key"
         }
       },
       "required": [
@@ -386,6 +422,56 @@ The [DashPay contract](https://github.com/dashpay/platform/blob/master/packages/
         "senderKeyIndex",
         "recipientKeyIndex",
         "accountReference"
+      ],
+      "additionalProperties": false
+    },
+    "privateContactRequest": {
+      "type": "object",
+      "description": "A contact request nobody else can see: an entry encrypted to the recipient's DashPay decryption key and appended, without an identity, by a transition paid from the shielded pool. These properties describe the plaintext the recipient decrypts; the chain never reads it.",
+      "private": {
+        "entrySize": 589
+      },
+      "documentsMutable": false,
+      "canBeDeleted": false,
+      "properties": {
+        "accountReference": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "position": 0
+        },
+        "extendedPublicKey": {
+          "type": "array",
+          "byteArray": true,
+          "minItems": 69,
+          "maxItems": 69,
+          "description": "The DIP-15 compact extended public key the recipient pays to: the parent fingerprint (4 bytes), the chain code (32) and the public key (33).",
+          "position": 1
+        },
+        "accountLabel": {
+          "type": "string",
+          "maxBytes": 63,
+          "position": 2
+        },
+        "autoAcceptProof": {
+          "type": "array",
+          "byteArray": true,
+          "minItems": 38,
+          "maxItems": 102,
+          "position": 3
+        },
+        "shieldedAddress": {
+          "type": "array",
+          "byteArray": true,
+          "minItems": 43,
+          "maxItems": 43,
+          "description": "Raw Orchard receiving address for this contact: 11-byte diversifier followed by 32-byte diversified transmission key.",
+          "position": 4
+        }
+      },
+      "required": [
+        "accountReference",
+        "extendedPublicKey"
       ],
       "additionalProperties": false
     }
