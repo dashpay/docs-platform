@@ -55,6 +55,7 @@ The `$type` discriminator and camelCase `redeemScript` field name apply to the J
 2. Recover public key from recoverable signature
 3. Hash160 the recovered pubkey
 4. Compare with address hash
+5. Starting in protocol version 15, reject a signature whose S value is in the upper half of the curve order or whose header names an uncompressed key (only the low-S, compressed-key form a standard signer produces is accepted)
 
 **P2SH Multisig Verification:**
 

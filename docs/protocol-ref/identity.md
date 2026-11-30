@@ -146,7 +146,7 @@ A key can carry a credit budget (`totalBudget`), an expiry time (`expiresAt`), o
 
 Limits are allowed only on authentication keys ([purpose](#public-key-purpose) `0`) below the master [security level](#public-key-securitylevel). A limit on any other key is rejected, and so is a `totalBudget` of `0`. See the [key structure validation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/identity/public_key_in_creation/methods/validate_identity_public_keys_structure/v1/mod.rs#L47-L68).
 
-A transition signed with a limited key is rejected once the block time reaches `expiresAt`, once the key's budget is spent, or when its spend does not fit in the key's remaining budget (metered processing fees may exceed it). Adding a key whose `expiresAt` the block time has already reached is rejected. Keys with limits, and keys bound to a contract group, are also rejected in [identity create from shielded pool](shielded-pool.md#identity-create-from-shielded-pool). A key's limits can only be loosened, using the [identity key limits update](#identity-key-limits-update) transition.
+A transition signed with a limited key is rejected once the block time reaches `expiresAt`, once the key's budget is spent, or when its spend does not fit in the key's remaining budget (metered processing fees may exceed it). Adding a key whose `expiresAt` the block time has already reached is rejected. Keys with limits, and keys bound to a contract group, are also rejected in [identity create from shielded pool](shielded-pool.md#identity-create-from-shielded-pool). A key's limits can only be loosened, using the [identity key limits update](#identity-key-limits-update) transition. Starting in protocol version 15, a key with limits cannot sign a [data contract create or update](data-contract.md) transition.
 
 ### Identity balance
 
@@ -359,6 +359,8 @@ The InstantSend asset lock proof is used for transactions that have received an 
 | transaction | array of bytes | The asset lock transaction |
 | outputIndex | integer        | Index of the transaction output to be used |
 
+The asset lock transaction carried in an InstantSend proof may have at most [100 inputs](protocol-constants.md#identity-create-fees), which keeps the state transition that carries it small. See the [structure validation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/identity/state_transition/asset_lock_proof/instant/methods/validate_structure/v1/mod.rs#L16-L37).
+
 #### ChainLock Asset Lock Proof
 
 The ChainLock asset lock proof is used for transactions that have not received an InstantSend lock, but have been included in a block that has received a ChainLock. Asset locks using a ChainLock as proof must comply with this structure established in [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/identity/state_transition/asset_lock_proof/chain/chain_asset_lock_proof.rs#L24-L29).
@@ -368,6 +370,8 @@ The ChainLock asset lock proof is used for transactions that have not received a
 | $type                 | string         | The asset lock proof type (`"chain"` for ChainLocks) |
 | coreChainLockedHeight | integer        | Height of the ChainLocked Core block containing the transaction |
 | outPoint              | string         | The [outpoint](https://docs.dash.org/en/stable/docs/core/resources/glossary.html#outpoint) being used as the asset lock. JSON encodes it as `"<txid>:<vout>"`. The `platform_value` representation is an object containing `txid` as 32 bytes and `vout` as an unsigned 32-bit integer. |
+
+Starting in protocol version 15, the asset lock transaction input cap does not apply to ChainLock proofs, which carry only the outpoint. A ChainLock proof can therefore redeem an asset lock transaction with more than 100 inputs. Before protocol version 15, the cap also applied to the transaction of a ChainLock proof.
 
 ### Identity State Transition Signing
 
