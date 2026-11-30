@@ -28,7 +28,7 @@ The Where clause is an optional array of conditions. If omitted or empty, all do
 
 ### Fields
 
-Valid fields consist of the indices defined for the document being queried. For example, the [DPNS data contract](https://github.com/dashpay/platform/blob/master/packages/dpns-contract/schema/v2/dpns-contract-documents.json) defines two indices for domain documents:
+Valid fields consist of the indices defined for the document being queried. For example, the [DPNS data contract](https://github.com/dashpay/platform/blob/v5.1.1/packages/dpns-contract/schema/v3/dpns-contract-documents.json) defines two indices for domain documents:
 
 | Index Field(s) | Index Type | Unique |
 | - | - | :-: |
