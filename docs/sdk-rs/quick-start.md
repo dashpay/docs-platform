@@ -76,7 +76,7 @@ Restart Dash Core to apply the changes.
 get quorum public keys from Dash's quorum service by passing a `TrustedHttpContextProvider` (from
 the `rs-sdk-trusted-context-provider` crate) to `SdkBuilder::with_context_provider()`. Proofs are
 still verified, but the quorum keys come from that service rather than from your own node. See the
-[SDK examples](https://github.com/dashpay/platform/tree/v5.0.3/packages/rs-sdk/examples) for usage.
+[SDK examples](https://github.com/dashpay/platform/tree/v5.1.1/packages/rs-sdk/examples) for usage.
 The [JavaScript SDK](../tutorials/introduction.md) uses the same approach and also verifies proofs.
 
 The Rust DAPI client can also perform read operations without a full node if proofs are not
@@ -102,9 +102,9 @@ Add the following dependencies to `Cargo.toml`:
 
 ``` toml
 [dependencies]
-dash-sdk = { git = "https://github.com/dashpay/platform", tag = "v5.0.3" }
-dpp = { git = "https://github.com/dashpay/platform", tag = "v5.0.3", features = ["client",] }
-rs-dapi-client = { git = "https://github.com/dashpay/platform", tag = "v5.0.3" }
+dash-sdk = { git = "https://github.com/dashpay/platform", tag = "v5.1.1" }
+dpp = { git = "https://github.com/dashpay/platform", tag = "v5.1.1", features = ["client",] }
+rs-dapi-client = { git = "https://github.com/dashpay/platform", tag = "v5.1.1" }
 tokio = { version = "1", features = ["full"] }
 ```
 
@@ -193,9 +193,9 @@ Add the following dependencies to `Cargo.toml`:
 ``` toml
 [dependencies]
 tokio = { version = "1", features = ["full"] }
-dapi-grpc = { git = "https://github.com/dashpay/platform", tag = "v5.0.3", features = ["client",] }
-rs-dapi-client = { git = "https://github.com/dashpay/platform", tag = "v5.0.3" }
-dpp = { git = "https://github.com/dashpay/platform", tag = "v5.0.3", features = ["client",] }
+dapi-grpc = { git = "https://github.com/dashpay/platform", tag = "v5.1.1", features = ["client",] }
+rs-dapi-client = { git = "https://github.com/dashpay/platform", tag = "v5.1.1" }
+dpp = { git = "https://github.com/dashpay/platform", tag = "v5.1.1", features = ["client",] }
 ```
 
 Open `src/main.rs` and replace the contents with this code:

@@ -295,7 +295,7 @@ curl -k --request POST \
 
 ## Deprecated Endpoints
 
-There are no recently deprecated endpoints. For older endpoints, see the [previous version of this documentation](https://docs.dash.org/projects/platform/en/4.1.0/docs/reference/dapi-endpoints-json-rpc-endpoints.html).
+There are no recently deprecated endpoints. For older endpoints, see the [previous version of this documentation](https://docs.dash.org/projects/platform/en/5.0.0/docs/reference/dapi-endpoints-json-rpc-endpoints.html).
 
 ## Code Reference
 

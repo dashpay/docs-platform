@@ -214,7 +214,7 @@ Platform status.
 
 :::{note}
 See the [previous version of this
-documentation](https://docs.dash.org/projects/platform/en/4.1.0/docs/reference/dapi-endpoints.html)
+documentation](https://docs.dash.org/projects/platform/en/5.0.0/docs/reference/dapi-endpoints.html)
 for older endpoints.
 :::
 

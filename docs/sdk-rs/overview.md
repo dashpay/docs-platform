@@ -22,7 +22,7 @@ newer.
 ```toml
 [dependencies]
 
-dash-sdk = { git="https://github.com/dashpay/platform", tag="v5.0.3" }
+dash-sdk = { git="https://github.com/dashpay/platform", tag="v5.1.1" }
 ```
 
 ### Examples

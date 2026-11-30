@@ -6,7 +6,7 @@
 
 ## Overview
 
-Shielded state transitions were [enabled in Protocol Version 12](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-platform-version/src/version/feature_initial_protocol_versions.rs#L4). They use the [Orchard](https://zips.z.cash/protocol/protocol.pdf) shielded protocol to move credits into, within, and out of a pool that hides amounts, senders, and recipients.
+Shielded state transitions were [enabled in Protocol Version 12](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/feature_initial_protocol_versions.rs#L4). They use the [Orchard](https://zips.z.cash/protocol/protocol.pdf) shielded protocol to move credits into, within, and out of a pool that hides amounts, senders, and recipients.
 
 For the conceptual overview of how the pool works and when to use it, see [Shielded Pool](../explanations/shielded-pool.md).
 
@@ -43,7 +43,7 @@ Every shielded transition includes an Orchard bundle proving that a set of note 
 | proof | array of bytes | Varies | Halo 2 zero-knowledge proof that the actions are valid |
 | bindingSignature | array of bytes | 64 bytes | RedPallas signature binding the bundle's actions to its net value balance |
 
-See the [Orchard bundle primitives in rs-dpp](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/shielded/mod.rs).
+See the [Orchard bundle primitives in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/mod.rs).
 
 ### Actions
 
@@ -60,17 +60,17 @@ Each action publishes:
 | cvNet | array of bytes | 32 bytes | Net value commitment (Pedersen commitment to the action's value contribution) |
 | spendAuthSig | array of bytes | 64 bytes | Per-action spend authorization signature — see [Shielded Transition Signing](#shielded-transition-signing) |
 
-Each action permanently stores [344 bytes](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-platform-version/src/version/drive_abci_versions/drive_abci_validation_versions/v9.rs#L423-L425) (312 bytes in the note commitment tree + 32 bytes in the nullifier tree). The [minimum shielded fee](protocol-constants.md#shielded-fees) charges a per-action storage allowance of `shielded_storage_bytes_per_action` bytes at the storage rate: 344 bytes through protocol version 13, and [550 bytes](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-platform-version/src/version/drive_abci_versions/drive_abci_validation_versions/v10.rs#L496) from protocol version 14 to cover tree framing overhead.
+Each action permanently stores [344 bytes](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/drive_abci_versions/drive_abci_validation_versions/v9.rs#L438-L440) (312 bytes in the note commitment tree + 32 bytes in the nullifier tree). The [minimum shielded fee](protocol-constants.md#shielded-fees) charges a per-action storage allowance of `shielded_storage_bytes_per_action` bytes at the storage rate: 344 bytes through protocol version 13, and [550 bytes](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/drive_abci_versions/drive_abci_validation_versions/v10.rs#L511) from protocol version 14 to cover tree framing overhead.
 
 From protocol version 14, the nullifiers revealed by the dummy spends of outputs-only bundles (Shield, Shield from Asset Lock, Shield from Identity, and the token pool transitions that only create notes) are recorded like the nullifiers of real spends. A bundle that repeats one within itself or reuses one already recorded is rejected.
 
-See the [serialized action implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/shielded/mod.rs).
+See the [serialized action implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/mod.rs).
 
 ### Anchors
 
 An **anchor** is the Sinsemilla root of the note commitment tree at the time the bundle was constructed. Each shielded transition specifies the anchor it was built against; the platform validates that the anchor was previously published. Clients fetch anchors using [`getShieldedAnchors`](../reference/dapi-endpoints-platform-endpoints.md#getshieldedanchors) or [`getMostRecentShieldedAnchor`](../reference/dapi-endpoints-platform-endpoints.md#getmostrecentshieldedanchor).
 
-Anchors are not retained indefinitely. Nodes keep a rolling window governed by [`shielded_anchor_retention_blocks` and `shielded_anchor_pruning_interval`](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-platform-version/src/version/drive_abci_versions/drive_abci_validation_versions/v10.rs#L471-L472), pruning anchors older than the retention window at each pruning boundary. A prover selecting an anchor must therefore choose one from the current window, not from arbitrary history.
+Anchors are not retained indefinitely. Nodes keep a rolling window governed by [`shielded_anchor_retention_blocks` and `shielded_anchor_pruning_interval`](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/drive_abci_versions/drive_abci_validation_versions/v10.rs#L486-L487), pruning anchors older than the retention window at each pruning boundary. A prover selecting an anchor must therefore choose one from the current window, not from arbitrary history.
 
 ### Platform Sighash
 
@@ -80,7 +80,7 @@ Every Orchard bundle is signed over a platform sighash computed as:
 SHA-256(SIGHASH_DOMAIN || bundle_commitment || extra_data)
 ```
 
-`SIGHASH_DOMAIN` is the ASCII string [`DashPlatformSighash`](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/shielded/sighash.rs#L25-L26). The `extra_data` binds the bundle to the transition that carries it. For transitions with transparent fields it carries those fields, which prevents replay attacks where an attacker substitutes transparent fields while reusing a valid Orchard bundle. For outputs-only bundles, which have no spends and so are never checked against a pool's anchors, it carries a kind tag and whatever funds the bundle, so a third party cannot wrap a proved bundle in a transition of their own. See the [platform sighash implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/shielded/sighash.rs#L62-L90).
+`SIGHASH_DOMAIN` is the ASCII string [`DashPlatformSighash`](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/sighash.rs#L28-L29). The `extra_data` binds the bundle to the transition that carries it. For transitions with transparent fields it carries those fields, which prevents replay attacks where an attacker substitutes transparent fields while reusing a valid Orchard bundle. For outputs-only bundles, which have no spends and so are never checked against a pool's anchors, it carries a kind tag and whatever funds the bundle, so a third party cannot wrap a proved bundle in a transition of their own. See the [platform sighash implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/sighash.rs#L68-L96).
 
 :::{versionchanged} 5.0.0
 Protocol version 14 binds the outputs-only bundles of Shield and Shield from Asset Lock to a kind tag and their funding source. Earlier protocol versions use empty `extra_data` for both. Shield from Identity, added in the same version, is bound from the start.
@@ -90,19 +90,19 @@ Protocol version 14 uses the following `extra_data` layouts (`||` is concatenati
 
 | Transition | `extra_data` |
 | --- | --- |
-| [Shield](#shield) | [Tag `0x84` \|\| SHA-256 of the input addresses](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/shielded/sighash.rs#L791-L819), each in its 21-byte [Platform address](address-system.md#platform-address) encoding, in `inputs` map order |
+| [Shield](#shield) | [Tag `0x84` \|\| SHA-256 of the input addresses](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/sighash.rs#L900-L928), each in its 21-byte [Platform address](address-system.md#platform-address) encoding, in `inputs` map order |
 | [Shielded Transfer](#shielded-transfer) | Empty. The bundle spends notes, so its anchor and nullifiers already pin it to the pool |
-| [Unshield](#unshield) | [`outputAddress` (21 bytes) \|\| `unshieldingAmount` (u64)](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/shielded/sighash.rs#L183-L188) |
-| [Shield from Asset Lock](#shield-from-asset-lock) | [Tag `0x86` \|\| asset lock identifier](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/shielded/sighash.rs#L866-L882) (the double SHA-256 of the locked outpoint) |
-| [Shielded Withdrawal](#shielded-withdrawal) | [`outputScript` \|\| `unshieldingAmount` (u64) \|\| `coreFeePerByte` (u32) \|\| `pooling` (u8)](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/shielded/sighash.rs#L142-L154) |
-| [Identity Create From Shielded Pool](#identity-create-from-shielded-pool) | [`identityId` \|\| `denomination` (u64) \|\| `sendToAddressOnCreationFailure` \|\| the full public key set](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/shielded/sighash.rs#L288-L348) |
-| [Shield from Identity](#shield-from-identity) | [Tag `0x85` \|\| `identityId`](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/shielded/sighash.rs#L832-L848) |
-| [Identity Top Up From Shielded Pool](#identity-top-up-from-shielded-pool) | [`identityId` \|\| `topUpAmount` (u64)](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/shielded/sighash.rs#L218-L226) |
-| [Token Shielded Transfer With Shielded Fee](#token-shielded-transfer-with-shielded-fee) | Token bundle: [type `26` (u8) \|\| `tokenId`](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/shielded/sighash.rs#L501-L509). Fee bundle: see below |
-| [Token Unshield With Shielded Fee](#token-unshield-with-shielded-fee) | Token bundle: [type `27` (u8) \|\| `tokenId` \|\| `recipientId` \|\| `amount` (u64)](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/shielded/sighash.rs#L534-L547). Fee bundle: see below |
-| [Token Purchase From Shielded Pool](#token-purchase-from-shielded-pool) | Token bundle: [type `28` (u8) \|\| `tokenId` \|\| `tokenCount` (u64) \|\| `totalAgreedPrice` (u64)](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/shielded/sighash.rs#L571-L584). Fee bundle: see below |
+| [Unshield](#unshield) | [`outputAddress` (21 bytes) \|\| `unshieldingAmount` (u64)](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/sighash.rs#L189-L194) |
+| [Shield from Asset Lock](#shield-from-asset-lock) | [Tag `0x86` \|\| asset lock identifier](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/sighash.rs#L975-L991) (the double SHA-256 of the locked outpoint) |
+| [Shielded Withdrawal](#shielded-withdrawal) | [`outputScript` \|\| `unshieldingAmount` (u64) \|\| `coreFeePerByte` (u32) \|\| `pooling` (u8)](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/sighash.rs#L148-L160) |
+| [Identity Create From Shielded Pool](#identity-create-from-shielded-pool) | [`identityId` \|\| `denomination` (u64) \|\| `sendToAddressOnCreationFailure` \|\| the full public key set](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/sighash.rs#L294-L354) |
+| [Shield from Identity](#shield-from-identity) | [Tag `0x85` \|\| `identityId`](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/sighash.rs#L941-L957) |
+| [Identity Top Up From Shielded Pool](#identity-top-up-from-shielded-pool) | [`identityId` \|\| `topUpAmount` (u64)](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/sighash.rs#L224-L232) |
+| [Token Shielded Transfer With Shielded Fee](#token-shielded-transfer-with-shielded-fee) | Token bundle: [type `26` (u8) \|\| `tokenId`](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/sighash.rs#L508-L516). Fee bundle: see below |
+| [Token Unshield With Shielded Fee](#token-unshield-with-shielded-fee) | Token bundle: [type `27` (u8) \|\| `tokenId` \|\| `recipientId` \|\| `amount` (u64)](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/sighash.rs#L543-L556). Fee bundle: see below |
+| [Token Purchase From Shielded Pool](#token-purchase-from-shielded-pool) | Token bundle: [type `28` (u8) \|\| `tokenId` \|\| `tokenCount` (u64) \|\| `totalAgreedPrice` (u64)](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/sighash.rs#L582-L595). Fee bundle: see below |
 
-The credit pool fee bundle of types 26-28 binds [the transition type (u8) \|\| `tokenId` \|\| the SHA-256 digest of the token bundle's serialized actions](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/shielded/sighash.rs#L609-L621), so a fee bundle can only pay for the exact token bundle it was built with. The layouts of the batch token pool transitions are listed under [Token Shielded Pool Transitions](token.md#token-shielded-pool-transitions). A document [token cost](data-contract-document.md#token-costs) paid from a token's pool ([`$tokenPaymentInfo.shieldedPayment`](document.md#token-payment-info)) binds its spend bundle to [`tokenId` \|\| `ownerId` \|\| `dataContractId` \|\| `documentId` \|\| `amount` (u64)](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/shielded/sighash.rs#L465-L482).
+The credit pool fee bundle of types 26-28 binds [the transition type (u8) \|\| `tokenId` \|\| the SHA-256 digest of the token bundle's serialized actions](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/sighash.rs#L673-L685), so a fee bundle can only pay for the exact token bundle it was built with. The layouts of the batch token pool transitions are listed under [Token Shielded Pool Transitions](token.md#token-shielded-pool-transitions). A document [token cost](data-contract-document.md#token-costs) paid from a token's pool ([`$tokenPaymentInfo.shieldedPayment`](document.md#token-payment-info)) binds its spend bundle to [`tokenId` \|\| `ownerId` \|\| `dataContractId` \|\| `documentId` \|\| `amount` (u64)](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/sighash.rs#L471-L488).
 
 ## Shielded State Transition Details
 
@@ -128,7 +128,7 @@ Maximum actions per transition: [`max_shielded_transition_actions`](protocol-con
 **Constraints:** Minimum inputs: 1. Maximum inputs: `max_address_inputs`. Minimum per input: 100,000 credits. One witness per input. `amount` must be greater than zero and at most `i64::MAX`, and the input sum must cover the amount plus the minimum shielded fee. The fee strategy must be non-empty, contain no duplicate steps, and have at most `max_address_fee_strategies` steps.
 :::
 
-See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/state_transition/state_transitions/shielded/shield_transition/v0/mod.rs#L41-L71).
+See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/shielded/shield_transition/v0/mod.rs#L41-L71).
 
 ### Shielded Transfer
 
@@ -146,7 +146,7 @@ Move credits within the pool between notes. There is no transparent surface — 
 Maximum actions per transition: [`max_shielded_transition_actions`](protocol-constants.md).
 :::
 
-See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/state_transition/state_transitions/shielded/shielded_transfer_transition/v0/mod.rs#L35-L50).
+See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/shielded/shielded_transfer_transition/v0/mod.rs#L35-L50).
 
 ### Unshield
 
@@ -165,7 +165,7 @@ Move credits from the pool to a [Platform address](address-system.md#platform-ad
 The `outputAddress` is bound to the Orchard bundle through the [platform sighash](#platform-sighash) to prevent substitution attacks. Maximum actions per transition: [`max_shielded_transition_actions`](protocol-constants.md).
 :::
 
-See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/state_transition/state_transitions/shielded/unshield_transition/v0/mod.rs#L36-L53).
+See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/shielded/unshield_transition/v0/mod.rs#L36-L53).
 
 ### Shield from Asset Lock
 
@@ -190,7 +190,7 @@ Move credits from a Dash Core (L1) asset-lock transaction directly into the shie
 Protocol version 14 accepts only transition version 1 of Shield from Asset Lock, which has the same fields as version 0 but carries a bundle proved against the bound platform sighash. A version 0 transition is rejected when it is decoded, without a fee, and its asset lock remains unspent.
 :::
 
-See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/state_transition/state_transitions/shielded/shield_from_asset_lock_transition/v1/mod.rs#L49-L74).
+See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/shielded/shield_from_asset_lock_transition/v1/mod.rs#L49-L74).
 
 ### Shielded Withdrawal
 
@@ -210,10 +210,10 @@ Move credits from the pool back to Dash Core (L1). The funds leave Platform enti
 :::{note}
 Transparent fields (`coreFeePerByte`, `pooling`, `outputScript`) are bound to the Orchard bundle through the [platform sighash](#platform-sighash). Maximum actions per transition: [`max_shielded_transition_actions`](protocol-constants.md).
 
-**Constraints:** Pooling must be `Never` (others not yet implemented). `coreFeePerByte` must be a non-zero Fibonacci number. Output script must be P2PKH or P2SH. Starting in protocol version 14, `coreFeePerByte` must be at most 6,765, and the Core transaction fee is deducted from the amount reserved for Core (`unshieldingAmount` minus the [shielded withdrawal fee](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/shielded/compute_minimum_shielded_fee/mod.rs#L56-L90)). The reserved amount must be at least the [min withdrawal amount](protocol-constants.md) plus the Core fee (190-byte asset unlock transaction × `coreFeePerByte` × 1,000 credits) and at most the [max withdrawal amount](protocol-constants.md) ([validation in rs-dpp](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/state_transition/state_transitions/shielded/shielded_withdrawal_transition/v0/state_transition_validation/v1.rs#L24-L66)).
+**Constraints:** Pooling must be `Never` (others not yet implemented). `coreFeePerByte` must be a non-zero Fibonacci number. Output script must be P2PKH or P2SH. Starting in protocol version 14, `coreFeePerByte` must be at most 6,765, and the Core transaction fee is deducted from the amount reserved for Core (`unshieldingAmount` minus the [shielded withdrawal fee](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/compute_minimum_shielded_fee/mod.rs#L56-L90)). The reserved amount must be at least the [min withdrawal amount](protocol-constants.md) plus the Core fee (190-byte asset unlock transaction × `coreFeePerByte` × 1,000 credits) and at most the [max withdrawal amount](protocol-constants.md) ([validation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/shielded/shielded_withdrawal_transition/v0/state_transition_validation/v1.rs#L24-L66)).
 :::
 
-See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/state_transition/state_transitions/shielded/shielded_withdrawal_transition/v0/mod.rs#L37-L62).
+See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/shielded/shielded_withdrawal_transition/v0/mod.rs#L37-L62).
 
 ### Identity Create From Shielded Pool
 
@@ -247,9 +247,9 @@ The `denomination` field must exactly match one of the values accepted by the ac
 | 14 | 0.03 DASH (3,000,000,000 credits), 0.1 DASH (10,000,000,000), 0.25 DASH (25,000,000,000), 0.5 DASH (50,000,000,000), 1 DASH (100,000,000,000) |
 | 12 | 0.1 DASH (10,000,000,000 credits), 0.3 DASH (30,000,000,000), 0.5 DASH (50,000,000,000), 1 DASH (100,000,000,000) |
 
-Protocol version 13 added 0.03 and 0.25 DASH and retired 0.3 DASH. Protocol version 14 keeps the version 13 set unchanged. The protocol version 12 set is retained for chain replay. See the [denomination set in rs-platform-version](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-platform-version/src/version/drive_abci_versions/drive_abci_validation_versions/v10.rs#L506-L512).
+Protocol version 13 added 0.03 and 0.25 DASH and retired 0.3 DASH. Protocol version 14 keeps the version 13 set unchanged. The protocol version 12 set is retained for chain replay. See the [denomination set in rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/drive_abci_versions/drive_abci_validation_versions/v10.rs#L521-L527).
 
-See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/state_transition/state_transitions/shielded/identity_create_from_shielded_pool_transition/v0/mod.rs#L31-L68).
+See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/shielded/identity_create_from_shielded_pool_transition/v0/mod.rs#L31-L68).
 
 ### Shield from Identity
 
@@ -278,7 +278,7 @@ Move credits from an identity's balance directly into the shielded pool. The tra
 **Constraints:** `amount` must be greater than zero and at most `i64::MAX`. The identity balance must cover `amount` plus the minimum shielded fee for the action count plus a 20-byte balance write at the storage rate. At execution the identity pays the metered fee plus the shielded compute fee (proof verification and per-action processing). A bundle that fails verification charges the proof failure penalty and bumps the identity nonce.
 :::
 
-See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/state_transition/state_transitions/shielded/shield_from_identity_transition/v0/mod.rs#L48-L73).
+See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/shielded/shield_from_identity_transition/v0/mod.rs#L48-L73).
 
 ### Identity Top Up From Shielded Pool
 
@@ -303,7 +303,7 @@ Move credits from the shielded pool to an existing identity's balance. The spend
 **Constraints:** `topUpAmount` must be greater than zero and at most `i64::MAX`, and the pool balance must cover it. The identity must exist; otherwise the transition fails with [`IdentityNotFoundError`](errors.md) (code 20000). The fee is the minimum shielded fee for the action count plus an 8-byte balance write at the storage rate.
 :::
 
-See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/state_transition/state_transitions/shielded/identity_top_up_from_shielded_pool_transition/v0/mod.rs#L41-L58).
+See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/shielded/identity_top_up_from_shielded_pool_transition/v0/mod.rs#L41-L58).
 
 ### Token Shielded Transfer With Shielded Fee
 
@@ -331,10 +331,10 @@ Move tokens within a token's shielded pool without involving any identity. The t
 :::{note}
 The token bundle and the fee bundle are each bound to this transition through the [platform sighash](#platform-sighash).
 
-**Constraints:** Both bundles must pass the stateless checks every shielded bundle passes: at most [`max_shielded_transition_actions`](protocol-constants.md) actions, correctly sized encrypted notes, a non-empty proof, and a non-zero anchor. `tokenId` must match the contract and position. `creditAmount` must be greater than zero and at most `i64::MAX`. `creditAmount` must equal the [fee for both bundles](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/shielded/compute_minimum_shielded_fee/mod.rs#L262-L270) exactly. The token must have a [shielded pool](data-contract-token.md#shielded-pool) and must not be paused. The fee bundle's anchor must be recorded for the credit pool, its nullifiers must be unspent, and the credit pool must hold `creditAmount`. Each transition is unique by the nullifiers of both bundles. The token bundle's anchor must be recorded for the token pool and its nullifiers must be unspent there.
+**Constraints:** Both bundles must pass the stateless checks every shielded bundle passes: at most [`max_shielded_transition_actions`](protocol-constants.md) actions, correctly sized encrypted notes, a non-empty proof, and a non-zero anchor. `tokenId` must match the contract and position. `creditAmount` must be greater than zero and at most `i64::MAX`. `creditAmount` must equal the [fee for both bundles](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/compute_minimum_shielded_fee/mod.rs#L262-L270) exactly. The token must have a [shielded pool](data-contract-token.md#shielded-pool) and must not be paused. The fee bundle's anchor must be recorded for the credit pool, its nullifiers must be unspent, and the credit pool must hold `creditAmount`. Each transition is unique by the nullifiers of both bundles. The token bundle's anchor must be recorded for the token pool and its nullifiers must be unspent there.
 :::
 
-See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/state_transition/state_transitions/shielded/token_shielded_transfer_with_shielded_fee_transition/v0/mod.rs#L45-L78) and the [state validation in rs-drive-abci](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-drive-abci/src/execution/validation/state_transition/state_transitions/token_shielded_transfer_with_shielded_fee/transform_into_action/v0/mod.rs#L30-L79).
+See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/shielded/token_shielded_transfer_with_shielded_fee_transition/v0/mod.rs#L46-L79) and the [state validation in rs-drive-abci](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-drive-abci/src/execution/validation/state_transition/state_transitions/token_shielded_transfer_with_shielded_fee/transform_into_action/v0/mod.rs#L30-L79).
 
 ### Token Unshield With Shielded Fee
 
@@ -364,10 +364,10 @@ Move tokens from a token's shielded pool into an identity's token balance withou
 :::{note}
 `recipientId` and `amount` are bound to the token bundle through the [platform sighash](#platform-sighash), so the tokens cannot be redirected.
 
-**Constraints:** Both bundles must pass the stateless checks every shielded bundle passes: at most [`max_shielded_transition_actions`](protocol-constants.md) actions, correctly sized encrypted notes, a non-empty proof, and a non-zero anchor. `tokenId` must match the contract and position. `creditAmount` must be greater than zero and at most `i64::MAX`. `amount` must be from 1 to 2^48 - 1. `creditAmount` must equal the [fee for both bundles](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/shielded/compute_minimum_shielded_fee/mod.rs#L272-L291) exactly, which includes the storage for a new token balance whether or not the recipient already holds the token. The token must have a [shielded pool](data-contract-token.md#shielded-pool) and must not be paused. The fee bundle's anchor must be recorded for the credit pool, its nullifiers must be unspent, and the credit pool must hold `creditAmount`. Each transition is unique by the nullifiers of both bundles. The recipient identity must exist. The token pool must hold at least the token's [`minimumPoolNotesForOutgoing`](data-contract-token.md#shielded-pool) notes. The token bundle's anchor must be recorded for the token pool, its nullifiers must be unspent there, and the pool must hold `amount`.
+**Constraints:** Both bundles must pass the stateless checks every shielded bundle passes: at most [`max_shielded_transition_actions`](protocol-constants.md) actions, correctly sized encrypted notes, a non-empty proof, and a non-zero anchor. `tokenId` must match the contract and position. `creditAmount` must be greater than zero and at most `i64::MAX`. `amount` must be from 1 to 2^48 - 1. `creditAmount` must equal the [fee for both bundles](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/compute_minimum_shielded_fee/mod.rs#L272-L291) exactly, which includes the storage for a new token balance whether or not the recipient already holds the token. The token must have a [shielded pool](data-contract-token.md#shielded-pool) and must not be paused. The fee bundle's anchor must be recorded for the credit pool, its nullifiers must be unspent, and the credit pool must hold `creditAmount`. Each transition is unique by the nullifiers of both bundles. The recipient identity must exist. The token pool must hold at least the token's [`minimumPoolNotesForOutgoing`](data-contract-token.md#shielded-pool) notes. The token bundle's anchor must be recorded for the token pool, its nullifiers must be unspent there, and the pool must hold `amount`.
 :::
 
-See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/state_transition/state_transitions/shielded/token_unshield_with_shielded_fee_transition/v0/mod.rs#L46-L83) and the [state validation in rs-drive-abci](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-drive-abci/src/execution/validation/state_transition/state_transitions/token_unshield_with_shielded_fee/transform_into_action/v0/mod.rs#L34-L112).
+See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/shielded/token_unshield_with_shielded_fee_transition/v0/mod.rs#L48-L85) and the [state validation in rs-drive-abci](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-drive-abci/src/execution/validation/state_transition/state_transitions/token_unshield_with_shielded_fee/transform_into_action/v0/mod.rs#L34-L112).
 
 ### Token Purchase From Shielded Pool
 
@@ -397,10 +397,10 @@ Buy tokens at the token's [direct purchase price](token.md#token-set-purchase-pr
 :::{note}
 `tokenCount` and `totalAgreedPrice` are bound to the token bundle through the [platform sighash](#platform-sighash).
 
-**Constraints:** Both bundles must pass the stateless checks every shielded bundle passes: at most [`max_shielded_transition_actions`](protocol-constants.md) actions, correctly sized encrypted notes, a non-empty proof, and a non-zero anchor. `tokenId` must match the contract and position. `creditAmount` must be greater than zero and at most `i64::MAX`. `tokenCount` must be from 1 to 2^48 - 1, and `totalAgreedPrice` must not exceed `creditAmount`. `creditAmount` minus `totalAgreedPrice` must equal the [fee for both bundles](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/shielded/compute_minimum_shielded_fee/mod.rs#L293-L307) exactly. The token must have a [shielded pool](data-contract-token.md#shielded-pool) and must not be paused. The fee bundle's anchor must be recorded for the credit pool, its nullifiers must be unspent, and the credit pool must hold `creditAmount`. Each transition is unique by the nullifiers of both bundles. The token must have a direct purchase price, and `totalAgreedPrice` must cover the price for `tokenCount` under the current pricing schedule. The total supply plus `tokenCount` must not exceed `maxSupply` (or `i64::MAX` when no maximum is set). The token bundle's dummy nullifiers must not already be recorded in the token pool. Because the price leaves the credit pool for the contract owner, the credit pool must hold at least [250 notes](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-platform-version/src/version/drive_abci_versions/drive_abci_validation_versions/v10.rs#L470), the same threshold other transitions that move value out of the credit pool must meet.
+**Constraints:** Both bundles must pass the stateless checks every shielded bundle passes: at most [`max_shielded_transition_actions`](protocol-constants.md) actions, correctly sized encrypted notes, a non-empty proof, and a non-zero anchor. `tokenId` must match the contract and position. `creditAmount` must be greater than zero and at most `i64::MAX`. `tokenCount` must be from 1 to 2^48 - 1, and `totalAgreedPrice` must not exceed `creditAmount`. `creditAmount` minus `totalAgreedPrice` must equal the [fee for both bundles](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/compute_minimum_shielded_fee/mod.rs#L293-L307) exactly. The token must have a [shielded pool](data-contract-token.md#shielded-pool) and must not be paused. The fee bundle's anchor must be recorded for the credit pool, its nullifiers must be unspent, and the credit pool must hold `creditAmount`. Each transition is unique by the nullifiers of both bundles. The token must have a direct purchase price, and `totalAgreedPrice` must cover the price for `tokenCount` under the current pricing schedule. The total supply plus `tokenCount` must not exceed `maxSupply` (or `i64::MAX` when no maximum is set). The token bundle's dummy nullifiers must not already be recorded in the token pool. Because the price leaves the credit pool for the contract owner, the credit pool must hold at least [250 notes](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/drive_abci_versions/drive_abci_validation_versions/v10.rs#L485), the same threshold other transitions that move value out of the credit pool must meet.
 :::
 
-See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/state_transition/state_transitions/shielded/token_purchase_from_shielded_pool_transition/v0/mod.rs#L46-L83) and the [state validation in rs-drive-abci](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-drive-abci/src/execution/validation/state_transition/state_transitions/token_purchase_from_shielded_pool/transform_into_action/v0/mod.rs#L39-L174).
+See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/shielded/token_purchase_from_shielded_pool_transition/v0/mod.rs#L48-L85) and the [state validation in rs-drive-abci](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-drive-abci/src/execution/validation/state_transition/state_transitions/token_purchase_from_shielded_pool/transform_into_action/v0/mod.rs#L39-L174).
 
 ## Shielded Transition Signing
 

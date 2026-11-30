@@ -48,11 +48,11 @@ Token creation incurs specific fees based on which token features are used:
 
 | Operation | Fee (DASH)| Description |
 |-----------|-----------|-------------|
-| Token registration | [0.1](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-platform-version/src/version/fee/data_contract_registration/v2.rs#L11)| Base fee for adding a token to a contract |
-| Perpetual distribution | [0.1](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-platform-version/src/version/fee/data_contract_registration/v2.rs#L12) | Fee for enabling perpetual distribution |
-| Pre-programmed distribution | [0.1](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-platform-version/src/version/fee/data_contract_registration/v2.rs#L13) | Fee for enabling pre-programmed distribution |
-| Once-per-identity distribution | [0.1](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-platform-version/src/version/fee/data_contract_registration/v3.rs#L8) | **Added in 5.0.0.** Fee for enabling a [once-per-identity distribution](#once-per-identity-distribution) |
-| Search keyword fee | [0.1](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-platform-version/src/version/fee/data_contract_registration/v2.rs#L15) | Per keyword fee for including search keywords |
+| Token registration | [0.1](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/data_contract_registration/v2.rs#L11)| Base fee for adding a token to a contract |
+| Perpetual distribution | [0.1](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/data_contract_registration/v2.rs#L12) | Fee for enabling perpetual distribution |
+| Pre-programmed distribution | [0.1](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/data_contract_registration/v2.rs#L13) | Fee for enabling pre-programmed distribution |
+| Once-per-identity distribution | [0.1](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/data_contract_registration/v3.rs#L8) | **Added in 5.0.0.** Fee for enabling a [once-per-identity distribution](#once-per-identity-distribution) |
+| Search keyword fee | [0.1](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/data_contract_registration/v2.rs#L15) | Per keyword fee for including search keywords |
 
 ## Assigning Position
 
@@ -134,7 +134,7 @@ Token configuration controls behavioral aspects of token operations, including s
 | `maxSupply` | unsigned integer | null | Maximum number of tokens that can ever exist (null for unlimited) |
 
 :::{versionchanged} 5.0.0
-From protocol version 14, a token added to an existing contract by a [contract update](data-contract.md#data-contract-update) is set up like a token registered with the contract: its `baseSupply` is minted to the token's `newTokensDestinationIdentity` (or to the contract owner when none is set), and the storage for its distributions and shielded pool is created. Earlier versions did neither, and nothing is minted retroactively for a token added under an earlier version. See the [contract update in rs-drive](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-drive/src/drive/contract/update/update_contract/v2/mod.rs#L251-L343).
+From protocol version 14, a token added to an existing contract by a [contract update](data-contract.md#data-contract-update) is set up like a token registered with the contract: its `baseSupply` is minted to the token's `newTokensDestinationIdentity` (or to the contract owner when none is set), and the storage for its distributions and shielded pool is created. Earlier versions did neither, and nothing is minted retroactively for a token added under an earlier version. See the [contract update in rs-drive](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-drive/src/drive/contract/update/update_contract/v2/mod.rs#L245-L337).
 :::
 
 ### Operational Controls
@@ -176,17 +176,17 @@ A token can have its own [shielded pool](shielded-pool.md) that holds that token
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
 | `hasShieldedPool` | boolean | false | Whether the token has its own shielded pool. Fixed when the token is created |
-| `minimumPoolNotesForOutgoing` | unsigned integer | null | Number of notes the token's pool must hold before tokens may leave it for a visible destination (unshielding to an identity, burning from the pool, or paying a document's token cost from the pool). Transfers inside the pool are not limited. `null` or `0` means no threshold. At most [250](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L188) |
+| `minimumPoolNotesForOutgoing` | unsigned integer | null | Number of notes the token's pool must hold before tokens may leave it for a visible destination (unshielding to an identity, burning from the pool, or paying a document's token cost from the pool). Transfers inside the pool are not limited. `null` or `0` means no threshold. At most [250](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L213) |
 | `minimumPoolNotesForOutgoingChangeRules` | object | No one | [Change control rules](#change-rule-structure) for changing `minimumPoolNotesForOutgoing` with a [token config update](token.md#token-config-update-transition) |
 
-A token with `hasShieldedPool: true` must meet the following [constraints](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/data_contract/associated_token/token_configuration/mod.rs#L100-L149), checked on contract create and update:
+A token with `hasShieldedPool: true` must meet the following [constraints](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/associated_token/token_configuration/mod.rs#L124-L223), checked on contract create and update:
 
 - `freezeRules`, `unfreezeRules`, and `destroyFrozenFundsRules` must each have `authorizedToMakeChange` and `adminActionTakers` set to `{"$type": "noOne"}`, because notes in the pool belong to no identity and cannot be frozen. Otherwise registration fails.
 - `transferable` must be `true`. Otherwise registration fails.
 
-In every format version `1` configuration, with or without a pool, `minimumPoolNotesForOutgoing` must not exceed 250 (`KeyWrongBounds`), checked on contract create and update ([rs-dpp](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/data_contract/associated_token/token_configuration/mod.rs#L180-L200)).
+In every format version `1` configuration, with or without a pool, `minimumPoolNotesForOutgoing` must not exceed 250 (`KeyWrongBounds`), checked on contract create and update ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/associated_token/token_configuration/mod.rs#L255-L279)).
 
-The `minimumPoolNotesForOutgoing` threshold items can only be applied to a token that has a shielded pool. Both configuration format versions reject unknown keys ([version 0](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/data_contract/associated_token/token_configuration/v0/mod.rs#L36-L45), [version 1](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/data_contract/associated_token/token_configuration/v1/mod.rs#L31-L36)), so a key such as `hasShieldedPool` next to `"$formatVersion": "0"` is rejected rather than ignored. See the [token configuration version 1 in rs-dpp](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/data_contract/associated_token/token_configuration/v1/mod.rs#L37-L72).
+The `minimumPoolNotesForOutgoing` threshold items can only be applied to a token that has a shielded pool. Both configuration format versions reject unknown keys ([version 0](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/associated_token/token_configuration/v0/mod.rs#L36-L45), [version 1](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/associated_token/token_configuration/v1/mod.rs#L31-L36)), so a key such as `hasShieldedPool` next to `"$formatVersion": "0"` is rejected rather than ignored. See the [token configuration version 1 in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/associated_token/token_configuration/v1/mod.rs#L37-L72).
 
 **Example:**
 
@@ -215,7 +215,7 @@ Change control rules define authorization requirements for modifying various asp
 
 ### Authorized Parties
 
-Rules can authorize no one, specific identities, or multiparty groups. The complete set of options [defined by DPP](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/data_contract/change_control_rules/authorized_action_takers.rs#L28-L35) is:
+Rules can authorize no one, specific identities, or multiparty groups. The complete set of options [defined by DPP](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/change_control_rules/authorized_action_takers.rs#L28-L35) is:
 
 | Authorized Party | JSON value | Description |
 | - | - | - |
@@ -235,7 +235,7 @@ At action time, a group action authorized by `MainGroup` succeeds only when the 
 
 ### Change Rule Structure
 
-Each rule consists of the following parameters [defined in DPP](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/data_contract/change_control_rules/v0/mod.rs) that control its behavior:
+Each rule consists of the following parameters [defined in DPP](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/change_control_rules/v0/mod.rs) that control its behavior:
 
 | Field | Description |
 | - | - |
@@ -341,7 +341,7 @@ The `distributionType` field accepts one of three schedule types:
 
 Each type wraps an `interval` (the period length) and a `function` (the emission pattern from the options below). There is no separate `start` field on the distribution type; the schedule begins at contract registration by default and a later start can be set through the function's start offset parameter (`start_step`, `start_moment`, or `start_decreasing_offset`, depending on the function).
 
-The `interval` has a network specific minimum, checked when the contract is registered or updated. Block based intervals must be at least 100 blocks on mainnet (5 on testnet, 2 on devnet, 1 on regtest). Time based intervals must be at least 3,600,000 ms (1 hour) on mainnet (600,000 ms on testnet, 60,000 ms on devnet and regtest) and must be a multiple of 60,000 ms. Epoch based intervals must be [at least 1 epoch](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/data_contract/associated_token/token_perpetual_distribution/reward_distribution_type/validation/v1/mod.rs#L72-L83) starting with protocol version 14 (Dash Platform 5.0.0); a zero interval is rejected. Earlier protocol versions have no epoch interval minimum.
+The `interval` has a network specific minimum, checked when the contract is registered or updated. Block based intervals must be at least 100 blocks on mainnet (5 on testnet, 2 on devnet, 1 on regtest). Time based intervals must be at least 3,600,000 ms (1 hour) on mainnet (600,000 ms on testnet, 60,000 ms on devnet and regtest) and must be a multiple of 60,000 ms. Epoch based intervals must be [at least 1 epoch](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/associated_token/token_perpetual_distribution/reward_distribution_type/validation/v1/mod.rs#L72-L83) starting with protocol version 14 (Dash Platform 5.0.0); a zero interval is rejected. Earlier protocol versions have no epoch interval minimum.
 
 #### Perpetual Distribution Options
 
@@ -569,7 +569,7 @@ Pre-programmed distribution allows scheduling specific token allocations at pred
 ```
 
 :::{versionchanged} 5.0.0
-From protocol version 14, a release whose amounts sum to more than `i64::MAX` is rejected. The check runs on contract create and, for tokens that a contract update adds, on contract update. See the [validation in rs-dpp](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/data_contract/associated_token/token_pre_programmed_distribution/methods/validate_amounts/v0/mod.rs#L10-L31).
+From protocol version 14, a release whose amounts sum to more than `i64::MAX` is rejected. The check runs on contract create and, for tokens that a contract update adds, on contract update. See the [validation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/associated_token/token_pre_programmed_distribution/methods/validate_amounts/v0/mod.rs#L10-L31).
 :::
 
 ### Once-Per-Identity Distribution
@@ -590,12 +590,12 @@ A once-per-identity distribution lets every identity claim a fixed amount of the
 }
 ```
 
-The `distributionRules` object must use format version `1` to carry `oncePerIdentityDistribution`, and a version `1` object must include it. Version `1` accepts the same properties as version `0`. The [validation rules in rs-dpp](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/data_contract/associated_token/token_distribution_rules/methods/validate_once_per_identity_distribution/v0/mod.rs#L14-L39) also require:
+The `distributionRules` object must use format version `1` to carry `oncePerIdentityDistribution`, and a version `1` object must include it. Version `1` accepts the same properties as version `0`. The [validation rules in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/associated_token/token_distribution_rules/methods/validate_once_per_identity_distribution/v0/mod.rs#L14-L39) also require:
 
 - `amount` must be from 1 to `i64::MAX`. Otherwise registration fails.
 - The distribution is fixed at registration. It has no change control rule and no configuration update item.
 
-Adding a once-per-identity distribution incurs the [once-per-identity distribution fee](#token-creation-fees). See the [distribution rules version 1 in rs-dpp](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/data_contract/associated_token/token_distribution_rules/v1/mod.rs#L27-L48).
+Adding a once-per-identity distribution incurs the [once-per-identity distribution fee](#token-creation-fees). See the [distribution rules version 1 in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/associated_token/token_distribution_rules/v1/mod.rs#L27-L48).
 
 ### Direct Purchase Pricing
 
@@ -733,27 +733,27 @@ The keyword and description limits below apply to the data contract that holds t
 
 | Parameter | Value |
 |-----------|-------|
-| Maximum number of keywords | [50](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/data_contract/methods/validate_update/common/mod.rs#L329-L335) |
-| Keyword length | [3 to 50 bytes](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/data_contract/methods/validate_update/common/mod.rs#L340-L345) |
-| Description length | [3 to 100 characters](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/data_contract/methods/validate_update/common/mod.rs#L379-L386) |
-| Maximum note length | [2048 bytes](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/tokens/mod.rs#L19) |
+| Maximum number of keywords | [50](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/methods/validate_update/common/mod.rs#L329-L335) |
+| Keyword length | [3 to 50 bytes](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/methods/validate_update/common/mod.rs#L340-L345) |
+| Description length | [3 to 100 characters](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/methods/validate_update/common/mod.rs#L379-L386) |
+| Maximum note length | [2048 bytes](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/tokens/mod.rs#L19) |
 | Maximum number of tokens per contract | Only limited by [maximum contract size](./data-contract.md#data-size) |
 
 ### Convention Constraints
 
 | Parameter | Value |
 |-----------|-------|
-| Language code length | [2 to 12 characters](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/data_contract/associated_token/token_configuration_convention/methods/validate_localizations/v0/mod.rs#L97-L101) |
-| Token name length (singular) | [3 to 25 characters](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/data_contract/associated_token/token_configuration_convention/methods/validate_localizations/v0/mod.rs#L84-L89) |
-|  Token name length (plural)  | [3 to 25 characters](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/data_contract/associated_token/token_configuration_convention/methods/validate_localizations/v0/mod.rs#L90-L95) |
-| Decimal places | [0 to 16](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/data_contract/associated_token/token_configuration_convention/methods/validate_localizations/v0/mod.rs#L31-L36) |
+| Language code length | [2 to 12 characters](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/associated_token/token_configuration_convention/methods/validate_localizations/v0/mod.rs#L97-L101) |
+| Token name length (singular) | [3 to 25 characters](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/associated_token/token_configuration_convention/methods/validate_localizations/v0/mod.rs#L84-L89) |
+|  Token name length (plural)  | [3 to 25 characters](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/associated_token/token_configuration_convention/methods/validate_localizations/v0/mod.rs#L90-L95) |
+| Decimal places | [0 to 16](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/associated_token/token_configuration_convention/methods/validate_localizations/v0/mod.rs#L31-L36) |
 | Maximum localization entries | Only limited by [maximum contract size](./data-contract.md#data-size) |
 
 ### Supply Constraints
 
 | Parameter | Value |
 |-----------|-------|
-| Maximum token amount | [i64::MAX (2^63 - 1 = 9,223,372,036,854,775,807)](https://github.com/dashpay/platform/blob/v5.0.1/packages/rs-dpp/src/errors/consensus/basic/data_contract/invalid_token_base_supply_error.rs#L24-L28) |
+| Maximum token amount | [i64::MAX (2^63 - 1 = 9,223,372,036,854,775,807)](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/errors/consensus/basic/data_contract/invalid_token_base_supply_error.rs#L24-L28) |
 
 ## Example Syntax
 
