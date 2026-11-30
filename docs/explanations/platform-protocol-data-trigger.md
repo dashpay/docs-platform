@@ -44,6 +44,4 @@ In addition to DPNS, Drive ships data triggers for a small set of other system c
 | Withdrawals | `withdrawal` | [`REPLACE`](https://github.com/dashpay/platform/blob/master/packages/rs-drive-abci/src/execution/validation/state_transition/state_transitions/batch/data_triggers/triggers/reject/v0/mod.rs) | Prevents direct external mutation of withdrawal documents |
 | Withdrawals | `withdrawal` | [`DELETE`](https://github.com/dashpay/platform/tree/master/packages/rs-drive-abci/src/execution/validation/state_transition/state_transitions/batch/data_triggers/triggers/withdrawals) | Allows deletion in `COMPLETE` status or terminal `FAILED` status |
 
-[DashPay](../explanations/dashpay.md) has no data triggers. Its rules, such as requiring a contact request's recipient to be an existing identity other than the sender, are declared in its data contract.
-
 When document state transitions are received, Drive checks if there is a trigger associated with the document type and action. If a trigger is found, Drive executes the trigger logic. Successful execution of the trigger logic is necessary for the document to be accepted and applied to the [platform state](../explanations/drive-platform-state.md).

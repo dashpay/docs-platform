@@ -40,16 +40,12 @@ The DashPay contract enables an improved Dash wallet experience with features in
 The contract defines the `contactRequest`, `privateContactRequest`, `profile`, and `contactInfo` document types.
 
 * ContactRequest documents are the most important. They are used to establish relationships and
-payment channels between Dash identities. A contact request can also carry the sender's shielded
-payment address for that contact, encrypted with the key the two users share, so only the sender
-and the recipient can read it.
-* PrivateContactRequest documents serve the same purpose, but hide who is involved. They are
-[private documents](../explanations/platform-protocol-document.md#private-documents): encrypted
-entries paid for from the [shielded pool](../explanations/shielded-pool.md), so no identity appears
-on chain as the sender. Anyone can see that an entry was added and in which block, but not who sent
-it, who it is for, or what it holds. The sender's signature is inside the encrypted entry. The
-recipient finds its requests by trying to decrypt each entry, and the sender can recover the
-requests it sent with its own keys, for example when restoring its wallet.
+payment channels between Dash identities. A contact request can also carry an encrypted shielded
+payment address for the contact.
+* PrivateContactRequest documents serve the same purpose as contact requests, but are
+[private documents](../explanations/platform-protocol-document.md#private-documents) paid for from
+the [shielded pool](../explanations/shielded-pool.md), so the chain does not reveal who sent them or
+who they are for.
 * Profile documents are used to store public facing information about Dash identities including
 avatars and display names. A profile can also publish optional public
 payment addresses (a Core chain address, a Platform address, and/or a shielded receiving
@@ -95,11 +91,7 @@ reveal who sent it or who it is for.
 
 DashPay has many constraints as defined in the [DashPay data
 contract](https://github.com/dashpay/platform/blob/v5.1.1/packages/dashpay-contract/schema/v3/dashpay.schema.json).
-The contract itself declares all of DashPay's validation rules, with no
-[data triggers](../explanations/platform-protocol-data-trigger.md). For example, a contact request's
-recipient must be an existing identity other than the sender, its encrypted fields must have
-lengths that fit their encryption scheme, and the Core and Platform payment addresses of a profile must
-carry a supported address type. Note: as a system data
+Note: as a system data
 contract, the version active on a network is determined by that network's active protocol version.
 
 :::{tip}
