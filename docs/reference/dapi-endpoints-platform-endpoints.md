@@ -2153,6 +2153,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 :sync: v0-grpcurl
 ```shell
 # `data_contract_id` and `document_id` must be represented in base64
+# Nodes on protocol version 15 or later reject v0 requests
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
     "v0": {

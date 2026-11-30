@@ -423,7 +423,7 @@ An index can carry aggregate flags so the node answers `COUNT`, `SUM`, and `AVG`
 | averageable | string | Shorthand for `countable: "countable"` plus `summable: "<property>"`, enabling average queries. If both `averageable` and `summable` are set they must name the same property. |
 | rangeAverageable | boolean | Shorthand for `rangeCountable: true` plus `rangeSummable: true`. Requires `averageable`. |
 
-From protocol version 15, a summed property whose bounds are not within ±2^27 must declare a `minimum` of at least 0 on a type that declares `documentsSummable` or `documentsAverageable`, and the type keeps its sums with 128-bit totals. A transient property cannot be summed. See [Aggregate Query Flags](../protocol-ref/data-contract-document.md#aggregate-query-flags).
+From protocol version 15, a summed property whose bounds are not within ±2^27 must declare a `minimum` of at least 0, and the type must declare `documentsSummable` or `documentsAverageable` on that property. Types that allow no document creation are exempt. A type whose summed property is not bounded within ±2^27 keeps its sums with 128-bit totals. A transient property cannot be summed. See [Aggregate Query Flags](../protocol-ref/data-contract-document.md#aggregate-query-flags).
 
 #### Ranked index flags
 
