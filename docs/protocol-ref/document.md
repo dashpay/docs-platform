@@ -10,6 +10,8 @@ Once a [data contract](./data-contract.md) has been created, data can be stored 
 
 On a [moderated contract](./data-contract.md#contract-moderation), the contract's moderators act on documents with the [contract user moderation](./data-contract.md#contract-user-moderation) state transition rather than with document transitions.
 
+Starting in protocol version 15, a batch rejects every document transition on a [private document type](./data-contract-document.md#private-document-types). Entries of a private type are appended with the [Private Document Create From Shielded Pool](./shielded-pool.md#private-document-create-from-shielded-pool) state transition instead.
+
 ## Document State Transition Details
 
 All document transitions include the [document base transition fields](#document-base-transition). Some document transitions (e.g., [document create](#document-create-transition)) require additional fields to provide their functionality.
@@ -149,7 +151,7 @@ fn generate(&self) -> anyhow::Result<[u8; 32]> {
 
 #### Document Transition Action
 
-Document transition actions indicate what operation platform should perform with the provided transition data. Documents provide CRUD functionality, ownership transfer, and NFT features as [defined in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/document/batch_transition/batched_transition/document_transition_action_type.rs#L6-L16). The Action column is the enum index. In the JSON form, `$action` carries the camelCase name instead: `create`, `replace`, `delete`, `transfer`, `purchase`, `updatePrice`, or `indexOnlyDelete`.
+Document transition actions indicate what operation platform should perform with the provided transition data. Documents provide CRUD functionality, ownership transfer, and NFT features as [defined in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/document/batch_transition/batched_transition/document_transition_action_type.rs#L6-L16). The Action column is the enum index. In the JSON form, `$action` carries the camelCase name instead: `create`, `replace`, `delete`, `transfer`, `purchase`, `updatePrice`, `indexOnlyDelete`, or `erase`.
 
 | Action | Name | Description |
 | :-: | - | - |
@@ -161,6 +163,7 @@ Document transition actions indicate what operation platform should perform with
 | 5 | [Update price](#document-update-price-transition) | Update the price for the document |
 | 6 | IgnoreWhileBumpingRevision | Internal action type used to bypass revision bump |
 | 7 | [Index-only delete](#document-index-only-delete-transition) | Delete an [indexOnly](../reference/data-contracts.md#indexonly-document-types) document by its property values. Only valid for document types with `indexOnly` set (protocol version 14+). JSON `$action` value: `indexOnlyDelete`. |
+| 8 | [Erase](#document-erase-transition) | Remove the retained revisions of a deleted document whose type keeps history and allows erasure (protocol version 15+). JSON `$action` value: `erase`. |
 
 ### Document Create Transition
 
@@ -170,7 +173,7 @@ The document create transition extends the [base transition](#document-base-tran
 | - | - | - | - |
 | $entropy | array | 32 bytes | Entropy used in creating the [document ID](#document-id). Generated as [shown here](#entropy-generation). |
 | data | object | Varies | Document data being submitted. |
-| $prefundedVotingBalance | array | 2 elements | (Optional) Contested index name and amount of credits for unique index conflict resolution voting (e.g., [premium DPNS name](../explanations/dpns.md#conflict-resolution)). Required when the document resolves to a contested index. Starting in protocol version 14:<br>- The named index must be the contested index resolved for the submitted document values, and the field is rejected when the document resolves to no contested index.<br>- The amount is the most the contender is willing to pay. The contender is charged the fund to join the contest, which doubles once the contest holds 250 contenders and again for every 50 more, and keeps the rest. A smaller amount is rejected, and the identity must hold the amount it states.<br>- A contest holds at most [1,000](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L202) contenders; the next one is rejected.<br>Before protocol version 14, the amount had to equal the contest's fund. |
+| $prefundedVotingBalance | array | 2 elements | (Optional) Contested index name and amount of credits for unique index conflict resolution voting (e.g., [premium DPNS name](../explanations/dpns.md#conflict-resolution)). Required when the document resolves to a contested index. Starting in protocol version 14:<br>- The named index must be the contested index resolved for the submitted document values, and the field is rejected when the document resolves to no contested index.<br>- The amount is the most the contender is willing to pay. The contender is charged the fund to join the contest, which doubles once the contest holds 250 contenders and again for every 50 more, and keeps the rest. A smaller amount is rejected, and the identity must hold the amount it states.<br>- A contest holds at most [1,000](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L202) contenders; the next one is rejected.<br>Before protocol version 14, the amount had to equal the contest's fund.<br>Starting in protocol version 15, a `proposal` create on the decision proposals system contract must state exactly the [decision proposal fund](./protocol-constants.md#voting) under the name `proposal`. The fund prefunds the votes on the yes/no poll the proposal opens. |
 
 Each document create transition must comply with the structure defined in [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/document/batch_transition/batched_transition/document_create_transition/v0/mod.rs#L70-L104) (in addition to the [document base transition](#document-base-transition) that is required for all document transitions).
 
@@ -244,6 +247,22 @@ The following example document replace transition and subsequent table demonstra
 The document delete transition only requires the fields found in the [base document transition](#document-base-transition). See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/document/batch_transition/batched_transition/document_delete_transition/v0/mod.rs#L24-L27) for details.
 
 The owner can delete a document only if its document type sets [`canBeDeleted`](./data-contract-document.md#document-removal) to `true`. Starting in protocol version 14, the stored document must also meet the type's `deleteConstraints` rules.
+
+Starting in protocol version 15, a document of a type that keeps history (`documentsKeepHistory`) can be deleted when the type sets `canBeDeleted` to `true`, unless the type has a contested index. The delete removes the document and its index entries from ordinary reads but keeps its revisions and a lifecycle record. If the type also sets `canBeErased`, the retained revisions can later be removed with the [erase transition](#document-erase-transition). See the [validation in rs-drive-abci](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-drive-abci/src/execution/validation/state_transition/state_transitions/batch/action_validation/document/document_delete_transition_action/advanced_structure_v2/mod.rs#L24-L83).
+
+### Document Erase Transition
+
+:::{versionadded} 5.1.0
+:::
+
+The document erase transition removes the retained revisions of a document that has already been [deleted](#document-delete-transition). It only requires the fields found in the [base document transition](#document-base-transition) and applies only to document types that keep history and set [`canBeErased`](./data-contract-document.md#document-removal) to `true`.
+
+- A document that is still current cannot be erased. It must be deleted first.
+- Each erase removes at most [100](./protocol-constants.md#document-and-index-limits) retained revisions, newest first. A document with more revisions is erased over several transitions, and the last one also removes the document's lifecycle record.
+- Only the document's owner can start an erasure. Once it has started, any identity may submit the remaining erase transitions and pay for them, so an erasure cannot be left half finished.
+- Erase has no token cost of its own. The storage refunds for the removed revisions go to the identities that paid for them, and the erase pays a fee for those balance updates.
+
+See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/document/batch_transition/batched_transition/document_erase_transition/v0/mod.rs#L29-L32) and the [state validation in rs-drive-abci](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-drive-abci/src/execution/validation/state_transition/state_transitions/batch/action_validation/document/document_erase_transition_action/state_v0/mod.rs#L50-L142).
 
 ### Expired Documents
 

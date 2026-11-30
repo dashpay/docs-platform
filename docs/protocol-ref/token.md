@@ -210,6 +210,8 @@ The token config update transition extends the [base transition](#token-base-tra
 `TokenConfigurationChangeItem` adds `MinimumPoolNotesForOutgoing`, `MinimumPoolNotesForOutgoingControlGroup`, and `MinimumPoolNotesForOutgoingAdminGroup`. They change a token's [`minimumPoolNotesForOutgoing`](data-contract-token.md#shielded-pool) and its change control rules, and apply only to a token that has a shielded pool. The new threshold may not exceed 250. `hasShieldedPool` and `transferable` cannot be changed.
 :::
 
+Starting in protocol version 15, a token config update on a token whose data contract is [read-only](../reference/data-contracts.md#contract-configuration) (`readonly`) is rejected, whether it is performed directly or is a group member's vote. Earlier protocol versions accepted such an update in validation, but it then failed when its block was executed. A performed update stores the contract again in its compiled form, which must fit within the [max compiled contract size](protocol-constants.md#system-limits). See the [validation in rs-drive-abci](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-drive-abci/src/execution/validation/state_transition/state_transitions/batch/action_validation/token/token_config_update_transition_action/structure_v0/mod.rs#L44-L54).
+
 Each token configuration update transition must comply with the [token config update transition defined in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/document/batch_transition/batched_transition/token_config_update_transition/v0/mod.rs#L22-L30).
 
 ### Token Set Purchase Price Transition

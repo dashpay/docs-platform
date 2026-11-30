@@ -25,10 +25,11 @@ The shielded pool is implemented through state transition types that share a com
 | 26 | [Token Shielded Transfer With Shielded Fee](#token-shielded-transfer-with-shielded-fee) | Move tokens within a token's shielded pool, paying the fee from the credit shielded pool (protocol version 14+) |
 | 27 | [Token Unshield With Shielded Fee](#token-unshield-with-shielded-fee) | Move tokens from a token's shielded pool to an identity's token balance, paying the fee from the credit shielded pool (protocol version 14+) |
 | 28 | [Token Purchase From Shielded Pool](#token-purchase-from-shielded-pool) | Buy tokens at the direct purchase price and mint them into the token's shielded pool, paying from the credit shielded pool (protocol version 14+) |
+| 29 | [Private Document Create From Shielded Pool](#private-document-create-from-shielded-pool) | Append entries to a [private document type](data-contract-document.md#private-document-types), paying a fixed fee from the credit shielded pool (protocol version 15+) |
 
 All transitions share a common Orchard bundle (anchor, actions, proof, binding signature). Transitions that touch the transparent side (Shield, Unshield, Shield from Asset Lock, Shielded Withdrawal, Identity Create From Shielded Pool, Shield from Identity, Identity Top Up From Shielded Pool) layer the transparent fields on top of that bundle. Shielded Transfer has no transparent surface beyond the bundle itself.
 
-Types 15-22 operate on the credit shielded pool. From protocol version 14, a token whose configuration sets [`hasShieldedPool`](data-contract-token.md#shielded-pool) also has its own shielded pool of that token, laid out like the credit pool. Types 26-28 carry two bundles: one in the token's pool and one in the credit pool that pays the fee, so no identity signs or pays. Identity-signed token pool operations are [batch token transitions](token.md#token-shielded-pool-transitions) instead. For the conceptual overview, see [Token Shielded Pools](../explanations/shielded-pool.md#token-shielded-pools).
+Types 15-22 and 29 operate on the credit shielded pool. From protocol version 14, a token whose configuration sets [`hasShieldedPool`](data-contract-token.md#shielded-pool) also has its own shielded pool of that token, laid out like the credit pool. Types 26-28 carry two bundles: one in the token's pool and one in the credit pool that pays the fee, so no identity signs or pays. Identity-signed token pool operations are [batch token transitions](token.md#token-shielded-pool-transitions) instead. For the conceptual overview, see [Token Shielded Pools](../explanations/shielded-pool.md#token-shielded-pools).
 
 ## Common Components
 
@@ -86,7 +87,11 @@ SHA-256(SIGHASH_DOMAIN || bundle_commitment || extra_data)
 Protocol version 14 binds the outputs-only bundles of Shield and Shield from Asset Lock to a kind tag and their funding source. Earlier protocol versions use empty `extra_data` for both. Shield from Identity, added in the same version, is bound from the start.
 :::
 
-Protocol version 14 uses the following `extra_data` layouts (`||` is concatenation; integers are little-endian):
+:::{versionchanged} 5.1.0
+Protocol version 15 appends the fee bundle's commitment to the token bundle layouts of types 26-28. A token pool transition signed with the protocol version 14 layout is refused.
+:::
+
+Protocol version 15 uses the following `extra_data` layouts (`||` is concatenation; integers are little-endian):
 
 | Transition | `extra_data` |
 | --- | --- |
@@ -98,11 +103,12 @@ Protocol version 14 uses the following `extra_data` layouts (`||` is concatenati
 | [Identity Create From Shielded Pool](#identity-create-from-shielded-pool) | [`identityId` \|\| `denomination` (u64) \|\| `sendToAddressOnCreationFailure` \|\| the full public key set](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/sighash.rs#L294-L354) |
 | [Shield from Identity](#shield-from-identity) | [Tag `0x85` \|\| `identityId`](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/sighash.rs#L941-L957) |
 | [Identity Top Up From Shielded Pool](#identity-top-up-from-shielded-pool) | [`identityId` \|\| `topUpAmount` (u64)](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/sighash.rs#L224-L232) |
-| [Token Shielded Transfer With Shielded Fee](#token-shielded-transfer-with-shielded-fee) | Token bundle: [type `26` (u8) \|\| `tokenId`](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/sighash.rs#L508-L516). Fee bundle: see below |
-| [Token Unshield With Shielded Fee](#token-unshield-with-shielded-fee) | Token bundle: [type `27` (u8) \|\| `tokenId` \|\| `recipientId` \|\| `amount` (u64)](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/sighash.rs#L543-L556). Fee bundle: see below |
-| [Token Purchase From Shielded Pool](#token-purchase-from-shielded-pool) | Token bundle: [type `28` (u8) \|\| `tokenId` \|\| `tokenCount` (u64) \|\| `totalAgreedPrice` (u64)](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/sighash.rs#L582-L595). Fee bundle: see below |
+| [Token Shielded Transfer With Shielded Fee](#token-shielded-transfer-with-shielded-fee) | Token bundle: [type `26` (u8) \|\| `tokenId`](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/sighash.rs#L508-L516) \|\| [`feeBundleCommitment`](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/sighash.rs#L722-L730). Fee bundle: see below |
+| [Token Unshield With Shielded Fee](#token-unshield-with-shielded-fee) | Token bundle: [type `27` (u8) \|\| `tokenId` \|\| `recipientId` \|\| `amount` (u64)](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/sighash.rs#L543-L556) \|\| [`feeBundleCommitment`](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/sighash.rs#L722-L730). Fee bundle: see below |
+| [Token Purchase From Shielded Pool](#token-purchase-from-shielded-pool) | Token bundle: [type `28` (u8) \|\| `tokenId` \|\| `tokenCount` (u64) \|\| `totalAgreedPrice` (u64)](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/sighash.rs#L582-L595) \|\| [`feeBundleCommitment`](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/sighash.rs#L722-L730). Fee bundle: see below |
+| [Private Document Create From Shielded Pool](#private-document-create-from-shielded-pool) | [Type `29` (u8) \|\| SHA-256 of (`dataContractId` \|\| type name length (u32) \|\| `documentTypeName` \|\| entry count (u32) \|\| each entry's length (u32) and bytes, in order)](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/sighash.rs#L625-L648) |
 
-The credit pool fee bundle of types 26-28 binds [the transition type (u8) \|\| `tokenId` \|\| the SHA-256 digest of the token bundle's serialized actions](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/sighash.rs#L673-L685), so a fee bundle can only pay for the exact token bundle it was built with. The layouts of the batch token pool transitions are listed under [Token Shielded Pool Transitions](token.md#token-shielded-pool-transitions). A document [token cost](data-contract-document.md#token-costs) paid from a token's pool ([`$tokenPaymentInfo.shieldedPayment`](document.md#token-payment-info)) binds its spend bundle to [`tokenId` \|\| `ownerId` \|\| `dataContractId` \|\| `documentId` \|\| `amount` (u64)](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/sighash.rs#L471-L488).
+The credit pool fee bundle of types 26-28 binds [the transition type (u8) \|\| `tokenId` \|\| the SHA-256 digest of the token bundle's serialized actions](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/sighash.rs#L673-L685), so a fee bundle can only pay for the exact token bundle it was built with. From protocol version 15, the token bundle in turn binds `feeBundleCommitment`, the [Orchard bundle commitment of the fee bundle](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/sighash.rs#L687-L702). The commitment covers the fee bundle's actions without their signatures, its flags, value balance, and anchor, but not its proof or signatures. A builder therefore takes the commitment from the fee bundle before proving it, signs the token bundle, and then signs the fee bundle. The layouts of the batch token pool transitions are listed under [Token Shielded Pool Transitions](token.md#token-shielded-pool-transitions). A document [token cost](data-contract-document.md#token-costs) paid from a token's pool ([`$tokenPaymentInfo.shieldedPayment`](document.md#token-payment-info)) binds its spend bundle to [`tokenId` \|\| `ownerId` \|\| `dataContractId` \|\| `documentId` \|\| `amount` (u64)](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/sighash.rs#L471-L488).
 
 ## Shielded State Transition Details
 
@@ -402,6 +408,35 @@ Buy tokens at the token's [direct purchase price](token.md#token-set-purchase-pr
 
 See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/shielded/token_purchase_from_shielded_pool_transition/v0/mod.rs#L48-L85) and the [state validation in rs-drive-abci](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-drive-abci/src/execution/validation/state_transition/state_transitions/token_purchase_from_shielded_pool/transform_into_action/v0/mod.rs#L39-L174).
 
+### Private Document Create From Shielded Pool
+
+:::{versionadded} 5.1.0
+Protocol version 15 added this transition.
+:::
+
+Append entries to the store of a [private document type](data-contract-document.md#private-document-types), paying a fixed fee from the credit shielded pool. The bundle spends notes in the credit pool, and its value balance is exactly the fee. No identity signs or pays, and the transition carries no `userFeeIncrease`.
+
+| Field | Type | Size | Description |
+| --- | --- | --- | --- |
+| dataContractId | array of bytes | 32 bytes | The [data contract](data-contract.md) that defines the private document type |
+| documentTypeName | string | Varies | The private document type the entries are appended to |
+| entries | array of byte arrays | Varies | The entries, appended in this order. Each must take exactly the type's `entrySize` |
+| actions | array | Varies | Orchard [actions](#actions) of the credit pool bundle that pays the fee |
+| valueBalance | unsigned integer | 64 bits | Credits leaving the credit pool (the bundle's value balance). This is the fee |
+| anchor | array of bytes | 32 bytes | [Anchor](#anchors) |
+| proof | array of bytes | Varies | Halo 2 proof |
+| bindingSignature | array of bytes | 64 bytes | RedPallas binding signature |
+
+:::{note}
+`dataContractId`, `documentTypeName`, and every entry are bound to the Orchard bundle through the [platform sighash](#platform-sighash), so the payment cannot be moved to other entries or another type.
+
+**Constraints:** The transition must carry from 1 to [`max_private_document_entries_per_transition`](protocol-constants.md#document-type-limits) entries. Each entry must be non-empty, at most [`max_private_document_entry_size`](protocol-constants.md#document-type-limits) bytes, and the same size as the first entry, and no two entries may be identical. The whole transition must still fit within the [maximum state transition size](protocol-constants.md), so larger entries leave room for fewer of them. The bundle must pass the stateless checks every shielded bundle passes: at most [`max_shielded_transition_actions`](protocol-constants.md) actions, correctly sized encrypted notes, a non-empty proof, and a non-zero anchor. `valueBalance` must be greater than zero, at most `i64::MAX`, and equal to the [fee](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/compute_minimum_shielded_fee/mod.rs#L323-L342) exactly. The credit pool must hold at least [250 notes](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/drive_abci_versions/drive_abci_validation_versions/v10.rs#L485), the bundle's anchor must be recorded, its nullifiers must be unspent, and the pool must hold `valueBalance`. The contract and document type must exist, the type must be private, and the entries must take the type's `entrySize`.
+
+**Fee:** the [minimum shielded fee](protocol-constants.md#shielded-fees) for the bundle's actions plus, for each entry, its bytes and 32 overhead bytes at the [storage rate](protocol-constants.md#storage) and a flat [private document entry fee](protocol-constants.md#shielded-fees). The fee depends only on the action count, the entry count, and the entry size, so a wallet computes it before building the bundle.
+:::
+
+See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/shielded/private_document_create_from_shielded_pool_transition/v0/mod.rs#L45-L67) and the [state validation in rs-drive-abci](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-drive-abci/src/execution/validation/state_transition/state_transitions/private_document_create_from_shielded_pool/transform_into_action/v0/mod.rs#L43-L176).
+
 ## Shielded Transition Signing
 
 With one exception, shielded transitions are not signed by an identity public key, and the identity-signed `signature` and `signaturePublicKeyId` fields listed in the [common fields](state-transition.md#common-fields) do not appear on them. The exception is [Shield from Identity](#shield-from-identity), which the funding identity signs with a CRITICAL transfer key. Authorization is instead carried by cryptographic primitives attached to the Orchard bundle and, where applicable, to the transparent side of the transition. This includes the asset-lock ECDSA `signature` carried by [Shield from Asset Lock](#shield-from-asset-lock) described below.
@@ -415,7 +450,7 @@ Every shielded transition includes:
 
 ### Platform sighash
 
-Unshield, Shielded Withdrawal, Identity Create From Shielded Pool, Identity Top Up From Shielded Pool, and the token bundles of types 26-28 bind their transparent fields to the Orchard bundle through the [platform sighash](#platform-sighash) (non-empty `extra_sighash_data`). Any modification to those transparent fields invalidates the Orchard signatures, preventing replay attacks that substitute transparent fields while reusing a valid bundle. From protocol version 14, Shield, Shield from Asset Lock, and Shield from Identity bind a kind tag and their funding source (input addresses, asset lock, or identity), so a bundle cannot be moved into another transition. Their transparent side is still authorized by address witnesses (Shield), the asset-lock ECDSA signature (Shield from Asset Lock), or the identity signature (Shield from Identity) over the signable bytes. Shielded Transfer is the only transition with empty `extra_sighash_data`.
+Unshield, Shielded Withdrawal, Identity Create From Shielded Pool, Identity Top Up From Shielded Pool, Private Document Create From Shielded Pool, and the token bundles of types 26-28 bind their transparent fields to the Orchard bundle through the [platform sighash](#platform-sighash) (non-empty `extra_sighash_data`). Any modification to those transparent fields invalidates the Orchard signatures, preventing replay attacks that substitute transparent fields while reusing a valid bundle. From protocol version 14, Shield, Shield from Asset Lock, and Shield from Identity bind a kind tag and their funding source (input addresses, asset lock, or identity), so a bundle cannot be moved into another transition. Their transparent side is still authorized by address witnesses (Shield), the asset-lock ECDSA signature (Shield from Asset Lock), or the identity signature (Shield from Identity) over the signable bytes. Shielded Transfer is the only transition with empty `extra_sighash_data`.
 
 ### Transparent signatures
 
@@ -425,7 +460,7 @@ Several shielded transitions also carry transparent signatures over the transpar
 - **Shield from Asset Lock** includes a 65-byte ECDSA `signature` proving control of the L1 asset-locked output, in the same form used by [Identity Create](identity.md#identity-create). The signature is excluded from the bytes that feed the platform sighash.
 - **Shield from Identity** includes an identity `signature` and `signaturePublicKeyId`, in the same form used by [identity credit transfer](identity.md#identity-credit-transfer). Both are excluded from the signable bytes; the signature covers the Orchard bundle together with the identity and nonce.
 
-Shielded Transfer, Unshield, Shielded Withdrawal, Identity Top Up From Shielded Pool, and the token transitions of types 26-28 have no transparent signatures; the Orchard bundle signatures plus the platform sighash provide full authorization.
+Shielded Transfer, Unshield, Shielded Withdrawal, Identity Top Up From Shielded Pool, the token transitions of types 26-28, and Private Document Create From Shielded Pool have no transparent signatures; the Orchard bundle signatures plus the platform sighash provide full authorization.
 
 ## Querying shielded state
 

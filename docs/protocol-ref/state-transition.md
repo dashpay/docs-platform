@@ -30,10 +30,10 @@ The list of common fields used by multiple state transitions is defined in [rs-d
 | userFeeIncrease | unsigned integer | 16 bits | Extra fee to prioritize processing if the mempool is full. Typically set to zero. |
 | signature       | array of bytes | 65 or 96 bytes | Signature of state transition data. Present on identity-signed and asset-lock-signed transitions (types 0-9, 13, 18, 21, and 23-25): 65 bytes for ECDSA signatures or 96 bytes for BLS signatures. |
 | inputWitnesses  | array | Varies | Address-ownership witnesses. Present on address-authorized transitions (types 10-15); may be empty when the transition has no address inputs. |
-| spendAuthSig<br>bindingSignature | array of bytes | 64 bytes each | Orchard authorization carried by shielded transitions (types 15-22 and 26-28). `spendAuthSig` appears on each action; `bindingSignature` appears at the transition level. Both also appear in the bundles of [token shielded pool transitions](token.md#token-shielded-pool-transitions) carried in a Batch (type 1). See [Shielded Transition Signing](shielded-pool.md#shielded-transition-signing). |
+| spendAuthSig<br>bindingSignature | array of bytes | 64 bytes each | Orchard authorization carried by shielded transitions (types 15-22 and 26-29). `spendAuthSig` appears on each action; `bindingSignature` appears at the transition level. Both also appear in the bundles of [token shielded pool transitions](token.md#token-shielded-pool-transitions) carried in a Batch (type 1). See [Shielded Transition Signing](shielded-pool.md#shielded-transition-signing). |
 
 :::{note}
-The [masternode vote](#masternode-vote) transition does not include the `userFeeIncrease` field. Neither do the shielded transitions other than [Shield](shielded-pool.md#shield) and [Shield from Identity](shielded-pool.md#shield-from-identity): types 16-20, 22, and 26-28 omit it.
+The [masternode vote](#masternode-vote) transition does not include the `userFeeIncrease` field. Neither do the shielded transitions other than [Shield](shielded-pool.md#shield) and [Shield from Identity](shielded-pool.md#shield-from-identity): types 16-20, 22, and 26-29 omit it.
 :::
 
 Additionally, the identity-signed state transitions (types 0, 1, 4-9, 21, and 23-25) include:
@@ -77,6 +77,7 @@ Dash Platform Protocol defines the following [state transition types](https://gi
 | 26 | Token Shielded Transfer With Shielded Fee | [Token Shielded Transfer With Shielded Fee](shielded-pool.md#token-shielded-transfer-with-shielded-fee) (added in 5.0.0) |
 | 27 | Token Unshield With Shielded Fee | [Token Unshield With Shielded Fee](shielded-pool.md#token-unshield-with-shielded-fee) (added in 5.0.0) |
 | 28 | Token Purchase From Shielded Pool | [Token Purchase From Shielded Pool](shielded-pool.md#token-purchase-from-shielded-pool) (added in 5.0.0) |
+| 29 | Private Document Create From Shielded Pool | [Private Document Create From Shielded Pool](shielded-pool.md#private-document-create-from-shielded-pool) (added in 5.1.0) |
 
 ### Batch
 
@@ -96,6 +97,11 @@ More detailed information about the `transitions` array can be found in the [doc
 | vote | [Vote](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/voting/votes/mod.rs#L45-L50) | Varies | Vote information |
 | nonce           | unsigned integer | 64 bits | Identity nonce for this transition to prevent replay attacks |
 
+The `vote` is one of the following kinds:
+
+- **Resource vote**: a vote on a [contested resource](../explanations/dpns.md#conflict-resolution). It carries the vote poll that identifies the contest and the voter's choice for it.
+- **Yes/no vote** (protocol version 15+): a [vote on a yes/no poll](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/voting/votes/yes_no_vote/v0/mod.rs#L34-L39), such as the poll a decision proposal opens. It names the poll by its id (`votePollId`) and answers `yes`, `no`, or `abstain` (`voteChoice`).
+
 See the implementation in [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/identity/masternode_vote_transition/v0/mod.rs#L43-L53).
 
 ## State Transition Signing
@@ -110,11 +116,13 @@ transition type:
 | [Identity](#signing-with-identity)     | Batch, Contract create, Contract update, Identity update, Identity credit transfer, Identity credit transfer to addresses, Identity credit withdrawal, Masternode vote, Shield from identity\*\*, Identity key limits update, Contract user moderation, Contract fee claim |
 | [Asset lock](#signing-with-asset-lock) | Identity create, Identity topup, Address funding from asset lock\*, Shield from asset lock\*\* |
 | [Address witness](#signing-with-address-witness) | Identity create from addresses, Identity topup from addresses, Address funds transfer, Address credit withdrawal, Address funding from asset lock\*, Shield\*\* |
-| [Shielded (Orchard)](shielded-pool.md#shielded-transition-signing) | Shield\*\*, Shielded transfer, Unshield, Shield from asset lock\*\*, Shielded withdrawal, Identity create from shielded pool, Shield from identity\*\*, Identity top up from shielded pool, Token shielded transfer with shielded fee, Token unshield with shielded fee, Token purchase from shielded pool |
+| [Shielded (Orchard)](shielded-pool.md#shielded-transition-signing) | Shield\*\*, Shielded transfer, Unshield, Shield from asset lock\*\*, Shielded withdrawal, Identity create from shielded pool, Shield from identity\*\*, Identity top up from shielded pool, Token shielded transfer with shielded fee, Token unshield with shielded fee, Token purchase from shielded pool, Private document create from shielded pool |
 
 \* Address funding from asset lock requires both an asset lock signature and address witnesses (`input_witnesses`).
 
 \*\* Shielded transitions are always authorized by Orchard bundle signatures (per-action `spendAuthSig` plus the transition-level `bindingSignature`). Shield additionally carries address witnesses for its transparent address inputs; Shield from asset lock additionally carries an asset-lock ECDSA signature; Shield from identity additionally carries an identity signature (`signature` and `signaturePublicKeyId`) made with a CRITICAL transfer key.
+
+Starting in protocol version 15, an ECDSA signature that is checked by recovering its public key must be in low-S form and carry the header of a compressed key (`31 + recovery id`). This covers signatures by an identity's `ECDSA_HASH160` key (including masternode votes), [P2PKH address witnesses](address-system.md#address-witness), and asset lock signatures. A signature with S in the upper half of the curve order, or with a header naming an uncompressed key, is rejected as invalid. Standard signers already produce the accepted form. See the [verification in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/util/ecdsa/verify_hash_signature/v1/mod.rs#L13-L25).
 
 :::{note}
 Address-based state transitions (types 9-14) were introduced in Protocol Version 11. For detailed information on these transitions, see [Address-Based State Transitions](address-system.md).
@@ -153,6 +161,8 @@ requires at least a CRITICAL key (level `1`).
 A batch that contains any token transition (including the [token shielded pool transitions](token.md#token-shielded-pool-transitions)) requires a [CRITICAL (`1`) key](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/document/batch_transition/methods/v0/mod.rs#L151-L156). An identity must therefore
 hold a MASTER key for identity updates and, for the other transitions it will sign, a key meeting
 that transition's minimum level.
+
+Starting in protocol version 15, a key that carries [key limits](identity.md#public-key-limits) (a budget or an expiry) cannot sign a data contract create or data contract update. See the [validation in rs-drive-abci](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-drive-abci/src/execution/validation/state_transition/common/validate_state_transition_identity_signed/v2/mod.rs#L37-L76).
 
 The process to sign state transitions using an identity consists of the following steps:
 

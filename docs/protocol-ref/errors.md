@@ -12,14 +12,14 @@ Platform error codes are organized into four categories. Each category may be fu
 
 | Category                       |  Code range | Description |
 | ------------------------------ | :---------: | ----------- |
-| [Basic](#basic-errors)                | 10000 - 11099 | Errors encountered while validating structure and data |
+| [Basic](#basic-errors)                | 10000 - 11149 | Errors encountered while validating structure and data |
 | [Signature](#signature-errors) | 20000 - 20999 | Errors encountered while validating identity existence and state transition signature |
 | [Fee](#fee-errors)             | 30000 - 30999 | Errors encountered while validating an identity's balance is sufficient to pay fees |
-| [State](#state-errors)         | 40000 - 41299 | Errors encountered while validating state transitions against the platform state |
+| [State](#state-errors)         | 40000 - 41349 | Errors encountered while validating state transitions against the platform state |
 
 ## Basic Errors
 
-Basic errors occupy the codes ranging from 10000 to 11099. This range is divided into several categories for clarity.
+Basic errors occupy the codes ranging from 10000 to 11149. This range is divided into several categories for clarity.
 
 ### Versioning
 
@@ -133,6 +133,9 @@ Code range:  10200-10349
 | 10278 | TokenShieldedPoolIncompatibleRulesError         |         |
 | 10279 | NonTransferableTokenShieldedPoolError           |         |
 | 10280 | NonTransferableTokenPaymentMustBurnError        |         |
+| 10281 | NonTransferableTokenTradeableError              |         |
+| 10282 | DataContractCompiledMaxSizeExceededError        |         |
+| 10283 | DecodedValueBudgetExceeded                      |         |
 
 ### Group
 
@@ -190,6 +193,10 @@ Code range:  10400-10449
 | 10422 | DocumentPropertyConstraintViolatedError              |         |
 | 10423 | DocumentReferencePreimageInvalidError                |         |
 | 10424 | DocumentPropertyNotGeneratedError                    |         |
+| 10425 | DocumentTypePrivateError                             |         |
+| 10426 | InvalidPrivateDocumentEntryCountError                |         |
+| 10427 | InvalidPrivateDocumentEntrySizeError                 |         |
+| 10428 | DuplicatePrivateDocumentEntryError                   |         |
 
 ### Token
 
@@ -335,6 +342,15 @@ Code range: 11000-11099
 | 11000 | ModerationCharterMalformedFieldError           |         |
 | 11001 | ModerationCharterRewardSplitNotOneHundredError |         |
 
+### Decision Proposal
+
+Code range: 11100-11149
+
+| Code  | Error Description                  | Comment |
+| :---: | ---------------------------------- | ------- |
+| 11100 | DecisionProposalFundMismatchError  |         |
+| 11101 | InvalidDecisionProposalRuleError   |         |
+
 ## Signature Errors
 
 | Code  | Error Description                           | Comment        |
@@ -357,6 +373,7 @@ Code range: 11000-11099
 | 20015 | PublicKeyBudgetExhaustedError               |                |
 | 20016 | PublicKeyExpiredError                       |                |
 | 20017 | PublicKeyWithLimitsCannotUpdateKeyLimitsError |                |
+| 20018 | PublicKeyWithLimitsCannotSignDataContractTransitionError |       |
 
 ## Fee Errors
 
@@ -439,6 +456,11 @@ Code range:  40100-40199
 | 40147 | DocumentDeleteConstraintViolatedError                  |         |
 | 40148 | ReferencedDocumentRuleReadInvalidError                 |         |
 | 40149 | ReferencedDocumentPrecededError                        |         |
+| 40150 | ReferencedDocumentTypePrivateError                     |         |
+| 40151 | DocumentTypeNotPrivateError                            |         |
+| 40152 | PrivateDocumentEntrySizeMismatchError                  |         |
+| 40153 | ReferencedDocumentTypeRequirementNotMetError           |         |
+| 40154 | DocumentSumOverflowError                               |         |
 
 ### Token State
 
@@ -517,6 +539,7 @@ Code range:  40300-40399
 | 40305 | MasternodeIncorrectVotingAddressError   |         |
 | 40306 | MasternodeIncorrectVoterIdentityIdError |         |
 | 40307 | VoteChoiceNotAllowedForVotePollError    |         |
+| 40308 | YesNoVotePollNotAvailableForVotingError |         |
 
 ### Prefunded Specialized Balances State
 
@@ -634,3 +657,11 @@ Code range: 41200-41299
 | 41210 | ContractTeamActionAlreadyCompletedError          |         |
 | 41211 | ContractTeamActionDocumentChangedError           |         |
 | 41212 | ContractTeamMemberAddedAfterDocumentError        |         |
+
+### Decision Proposal State
+
+Code range: 41300-41349
+
+| Code  | Error Description                      | Comment |
+| :---: | -------------------------------------- | ------- |
+| 41300 | DecisionProposalEndDateOutOfRangeError |         |
