@@ -222,8 +222,8 @@ See the [DashPay DIP](https://github.com/dashpay/dips/blob/master/dip-0015.md) f
 :::{dropdown} What info is encrypted, how is it encrypted and who can decrypt it?
 
 Your extended public (xPub) key is encrypted with an ECDH shared key when you send a contact request
-to someone else. Only the recipient of the contact request can decrypt the information in the
-document.
+to someone else. Only the sender and the recipient can derive that shared key, so no one else can
+decrypt the information in the document.
 
 See the [DashPay DIP](https://github.com/dashpay/dips/blob/master/dip-0015.md#the-contact-request)
 for more details.
