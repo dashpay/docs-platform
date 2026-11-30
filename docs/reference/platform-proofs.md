@@ -44,10 +44,12 @@ signature that authenticates it. It has six fields:
 }
 ```
 
-Two endpoint families depart from this standard structure: compacted address balance proofs use a
-version-dependent `grovedbProof` encoding, while address-tree sync endpoints use different
-proof-bearing response shapes. See [Proof internals](#proof-internals) and [Address tree sync
-verification](#address-tree-sync-verification), respectively.
+Some endpoints depart from this standard structure: compacted address balance proofs use a
+version-dependent `grovedbProof` encoding, address-tree sync endpoints use different
+proof-bearing response shapes, and the block endpoints return a Tenderdash block proof with no
+GroveDB proof. See [Proof internals](#proof-internals), [Address tree sync
+verification](#address-tree-sync-verification), and [Tenderdash block
+proofs](#tenderdash-block-proofs), respectively.
 
 ## Verifying proofs
 
@@ -104,6 +106,43 @@ at that checkpoint height or signature verification will fail.
 is the further exception: its response carries neither a `Proof` message nor a `metadata` block,
 only a bare `merkProof` byte string with no signature of its own. See the endpoint references for
 the checkpoint workflow and request/response details.
+
+## Tenderdash block proofs
+
+:::{versionadded} 5.1.0
+:::
+
+[`getBlocks`](../reference/dapi-endpoints-platform-endpoints.md#getblocks) and
+[`getOwnerTransactionsInBlock`](../reference/dapi-endpoints-platform-endpoints.md#getownertransactionsinblock)
+read blocks from Tenderdash rather than Platform state, so their proofs authenticate a block, not a
+GroveDB state root. With `prove`, they return a [`TenderdashBlockProof`](https://github.com/dashpay/platform/blob/v5.1.1/packages/dapi-grpc/protos/platform/v0/platform.proto#L4586-L4629)
+instead of a `Proof` message:
+
+| Field | Description |
+| - | - |
+| `header` | The signed block header, including `data_hash` (the Merkle root of the block's transactions), `results_hash` (the Merkle root of their execution results), and `app_hash` (the Platform state after the block) |
+| `block_id` | The block ID: the block `hash`, the part set fields, and the `state_id` |
+| `round` | Consensus round that committed the block |
+| `quorum_hash` | Hash of the validator quorum that signed the block |
+| `quorum_type` | LLMQ type of that quorum |
+| `signature` | The quorum's BLS threshold signature over the block |
+
+To verify a block proof, recompute the block hash and state ID from `header`, compare them with
+`block_id.hash` and `block_id.state_id`, and verify `signature` over the precommit vote for
+`block_id`. The header's `data_hash` and `results_hash` then vouch for the block's transactions and
+their results:
+
+- A `getBlocks` block includes all its transactions, so the verifier recomputes both roots from
+  them. Only the header is signed, so the block fields outside the proof, such as its height,
+  time, and app hash, must also be compared with `proof.header`.
+- Each `getOwnerTransactionsInBlock` transaction carries a [`TenderdashTransactionProof`](https://github.com/dashpay/platform/blob/v5.1.1/packages/dapi-grpc/protos/platform/v0/platform.proto#L4631-L4641):
+  its position in the block and Merkle paths from the transaction to `data_hash` and from its
+  execution result to `results_hash`. This proves that each returned transaction is in the block,
+  but not that the owner has no other transactions there. Only reading the whole block with
+  `getBlocks` shows that.
+
+`rs-drive-proof-verifier` verifies both proof kinds, and DAPI checks each proof it builds the same
+way before returning it.
 
 ## Related topics
 
