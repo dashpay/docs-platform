@@ -150,9 +150,9 @@ compute it from those bytes rather than trusting the transaction's `hash` field:
 verifies both proof kinds, including the quorum's BLS signature. DAPI does not verify the
 signature: it [takes the signature from
 Tenderdash](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dapi/src/services/platform_service/block_proof.rs#L164-L199)
-and checks only that the header matches the block ID and that the transactions and results it
-returns hash to the header's roots (and, for `getBlocks`, that the other block fields match the
-header). A block proof authenticates the block only once a client has verified
+and checks only that the header matches the block ID and that the block's transactions and
+results hash to the header's roots (for `getOwnerTransactionsInBlock`, the results root only when
+it returns transactions; for `getBlocks`, also that the other block fields match the header). A block proof authenticates the block only once a client has verified
 the signature.
 
 ## Related topics
