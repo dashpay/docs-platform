@@ -41,12 +41,15 @@ The contract defines the `contactRequest`, `privateContactRequest`, `profile`, a
 
 * ContactRequest documents are the most important. They are used to establish relationships and
 payment channels between Dash identities. A contact request can also carry the sender's shielded
-payment address for that contact, encrypted so that only the recipient can read it.
-* PrivateContactRequest documents serve the same purpose, but only the recipient can see them. They
-are [private documents](../explanations/platform-protocol-document.md#private-documents): encrypted
+payment address for that contact, encrypted with the key the two users share, so only the sender
+and the recipient can read it.
+* PrivateContactRequest documents serve the same purpose, but hide who is involved. They are
+[private documents](../explanations/platform-protocol-document.md#private-documents): encrypted
 entries paid for from the [shielded pool](../explanations/shielded-pool.md), so no identity appears
-on chain as the sender. The sender's signature is inside the encrypted entry, and the recipient
-finds its requests by trying to decrypt each entry.
+on chain as the sender. Anyone can see that an entry was added and in which block, but not who sent
+it, who it is for, or what it holds. The sender's signature is inside the encrypted entry. The
+recipient finds its requests by trying to decrypt each entry, and the sender can recover the
+requests it sent with its own keys, for example when restoring its wallet.
 * Profile documents are used to store public facing information about Dash identities including
 avatars and display names. A profile can also publish optional public
 payment addresses (a Core chain address, a Platform address, and/or a shielded receiving
@@ -75,8 +78,8 @@ the shielded address before paying.
    relationship. If Bob gets a new device, he can use his recovery phrase from step one and restore
    his wallet, contacts (including Carol) and payments to and from his contacts.
 
-A contact request can instead be sent as a private contact request, so that only its recipient
-learns that it exists and who sent it.
+A contact request can instead be sent as a private contact request, so that the chain does not
+reveal who sent it or who it is for.
 
 ```{eval-rst}
 .. figure:: ./img/dashpay.png
