@@ -277,7 +277,7 @@ Aggregate queries impose extra schema requirements. For unfiltered doctype-wide 
 
 On the raw gRPC layer, `SUM` / `AVG` integer values are delivered to JavaScript clients as strings so they don't lose precision on values larger than `Number.MAX_SAFE_INTEGER`.
 
-From protocol version 15, a document type whose summed property is not bounded within ±2^27 keeps its sums with 128-bit totals (see [Aggregate Query Flags](../protocol-ref/data-contract-document.md#aggregate-query-flags)), so a `SUM` or `AVG` can exceed the 64-bit range. A proved result carries the full value, but an unproved result past the 64-bit range is rejected instead of being truncated. Request a proof to read such a sum ([rs-drive-abci](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-drive-abci/src/query/document_query/v1/dispatch/sum.rs#L215-L225)).
+From protocol version 15, a document type whose summed property is not bounded within ±2^27 keeps its sums with 128-bit totals (see [Aggregate Query Flags](../protocol-ref/data-contract-document.md#aggregate-query-flags)), so the sum behind a `SUM` or `AVG` can exceed the 64-bit range. Writes are still checked against a 64-bit limit on the type's total, so only a type whose documents Platform itself writes reaches such sums. A proved result carries the full sum and, for `AVG`, its document count, but an unproved result past the 64-bit range is rejected instead of being truncated. Request a proof to read such a sum ([rs-drive-abci](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-drive-abci/src/query/document_query/v1/dispatch/sum.rs#L215-L225)).
 
 ### Aggregate query limits
 
