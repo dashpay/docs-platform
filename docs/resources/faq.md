@@ -237,7 +237,7 @@ encrypted to ensure payments between users cannot be linked to their username. H
 possible to see what contact requests someone has sent and which ones they have accepted.
 
 The exception is a private contact request. It is stored as an encrypted entry paid for from the
-[shielded pool](../explanations/shielded-pool.md), so only its recipient can see that it exists
-and who sent it. See [DashPay](../explanations/dashpay.md#details) for details.
+[shielded pool](../explanations/shielded-pool.md). Anyone can see that an entry was added, but not
+who sent it, who it is for, or what it holds. See [DashPay](../explanations/dashpay.md#details) for details.
 
 :::
