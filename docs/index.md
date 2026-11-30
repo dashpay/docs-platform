@@ -129,6 +129,7 @@ explanations/dapi
 explanations/platform-protocol
 explanations/identity
 explanations/dpns
+explanations/decision-proposals
 explanations/drive
 explanations/platform-consensus
 explanations/dashpay

@@ -53,7 +53,7 @@ Since anyone can topup either their own account or any other account, applicatio
 
 Each identity key has a purpose, a security level, and a cryptographic key type. Its purpose defines how the key may be used (for example authentication, encryption, decryption, transferring credits, or voting), while its security level indicates how strongly clients should protect it and which signing requirements it can satisfy. A master key controls changes to the identity's keys, while a transfer key controls its credits. More keys can be added later through an identity update.
 
-Non-master authentication keys can be bound to a contract, a document type, or a [contract group](../explanations/platform-protocol-data-contract.md#contract-groups), restricting them to batch transitions within those bounds. They can also carry a credit budget and an expiry time. Transitions are rejected once the budget is exhausted or the block time reaches the expiry. Credits moved out of the identity, storage fees, fixed fees, and voluntary fee increases must fit in the remaining budget; metered processing fees may exceed it.
+Non-master authentication keys can be bound to a contract, a document type, or a [contract group](../explanations/platform-protocol-data-contract.md#contract-groups), restricting them to batch transitions within those bounds. They can also carry a credit budget and an expiry time. Transitions are rejected once the budget is exhausted or the block time reaches the expiry. A key with a budget or an expiry cannot sign the registration or update of a data contract, since a contract commits its owner beyond any single transition. Credits moved out of the identity, storage fees, fixed fees, and voluntary fee increases must fit in the remaining budget; metered processing fees may exceed it.
 
 A key's limits can be loosened later but never tightened. An identity key limits update transition can raise a key's budget or move its expiry later. It must be signed by a master key or by a critical authentication key that has no limits or contract bounds of its own. To give an application less, disable its key and add a new one.
 
@@ -76,6 +76,8 @@ Platform supports the masternode list formats introduced in Dash Core v24. A sha
 #### Voting
 
 All masternodes can use their identities to vote on Platform polls for contested resources. The best-known example is [DPNS](./dpns.md), where voting resolves cases in which multiple identities attempt to register the same name. Contested resources are a general data contract feature: any contract can mark a unique index as contested, so that competing attempts to claim the same value are settled by a masternode vote.
+
+Masternodes also vote on [decision proposals](./decision-proposals.md), questions that any identity can put to the network. A yes/no proposal passes or fails by a threshold and minimum turnout its proposer sets, while a multiple-choice proposal is decided by a contested resource vote among its choices. The results are signaling only.
 
 #### Reward distribution
 

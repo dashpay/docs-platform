@@ -54,25 +54,29 @@ Timestamp and block height fields are present only when included in the document
 
 ### Data Contract Fields
 
-Each application defines its own fields via document definitions in its data contract. Details of the [DPNS data contract documents](https://github.com/dashpay/platform/blob/master/packages/dpns-contract/schema/v2/dpns-contract-documents.json) are described below as an example. This contract defines two document types (`preorder` and `domain`) and provides the functionality described in the [Name Service explanation](../explanations/dpns.md).
+Each application defines its own fields via document definitions in its data contract. Details of the [DPNS data contract documents](https://github.com/dashpay/platform/blob/v5.1.1/packages/dpns-contract/schema/v3/dpns-contract-documents.json) are described below as an example. This contract defines the `preorder`, `domain`, and `tombstone` document types and provides the functionality described in the [Name Service explanation](../explanations/dpns.md).
 
 | Document Type | Field Name | Data Type |
 | - | - | - |
-| preorder | saltedDomainHash | array (32 bytes) |
+| preorder | ownerNameHash | array (32 bytes) |
+| preorder | nameHash | array (32 bytes) |
 | --- | --- | --- |
 | domain | label | string |
 | domain | normalizedLabel | string |
 | domain | parentDomainName | string |
 | domain | normalizedParentDomainName | string |
-| domain | preorderSalt | array (bytes), [transient](../reference/data-contracts.md#transient-properties) (validated on submission but not stored) |
+| domain | preorderSalt | array (32 bytes), [transient](../reference/data-contracts.md#transient-properties). No longer used; kept so that older domain documents can still be read |
 | domain | records | object |
 | domain | records.identity | array (32 bytes) |
 | domain | subdomainRules | object |
 | domain | subdomainRules.allowSubdomains | boolean |
+| --- | --- | --- |
+| tombstone | normalizedLabel | string |
+| tombstone | normalizedParentDomainName | string |
 
 ### Example Document
 
-The following example shows the structure of a DPNS `domain` document as output from `JSON.stringify()`. Note the `$` prefix indicating the base fields. The `preorderSalt` property is transient, so it is submitted with the document but does not appear when the document is fetched.
+The following example shows the structure of a DPNS `domain` document as output from `JSON.stringify()`. Note the `$` prefix indicating the base fields.
 
 ```json
 {
@@ -108,7 +112,7 @@ On a contract that declares [moderation](../explanations/platform-protocol-data-
 | - | - |
 | type | State transition type (`1` for a Batch) |
 | ownerId | Identity submitting the batch |
-| transitions | Document and token transitions bundled in the batch (e.g. document `create`, `replace`, `delete`, `transfer`, `purchase`, `updatePrice`, and `indexOnlyDelete`) |
+| transitions | Document and token transitions bundled in the batch (e.g. document `create`, `replace`, `delete`, `transfer`, `purchase`, `updatePrice`, `indexOnlyDelete`, and `erase`) |
 | userFeeIncrease | Optional amount the submitter adds to the fee to raise the priority of the batch and improve its chance of timely inclusion |
 | signaturePublicKeyId | The `id` of the identity public key that signed the state transition |
 | signature | Signature of state transition data |
@@ -135,7 +139,7 @@ The document create transition is used to create a new document on Dash Platform
 
 The transition does not carry timestamp or block height fields. Platform assigns those from the block in which the transition is processed, and they appear on the resulting document only when the data contract sets them as required for the document type.
 
-Creating a document on a contested unique index requires setting aside a prefunded voting balance. Those credits fund the masternode vote that decides which of the competing identities receives the resource. This is the mechanism behind contested DPNS names - see the [Name Service explanation](../explanations/dpns.md) for how it applies to username registration.
+Creating a document on a contested unique index requires setting aside a prefunded voting balance. Those credits fund the masternode vote that decides which of the competing identities receives the resource. This is the mechanism behind contested DPNS names - see the [Name Service explanation](../explanations/dpns.md) for how it applies to username registration. A contested index can instead make each document its own contender, so that one identity can enter several and masternodes vote for a document. [Multiple-choice decision proposals](../explanations/decision-proposals.md#multiple-choice-proposals) use this.
 
 ### Document Replace
 
@@ -163,6 +167,12 @@ The document type decides whether its owner may delete a document. A document ca
 | The platform, on expiry | `ttl`. The document is deleted automatically once the given number of seconds has passed since its `$createdAt`. Once it has expired, it can no longer be replaced, transferred, bought, or repriced, but it can still be queried until the platform removes it. |
 
 These choices also determine how other documents may [reference](../reference/data-contracts.md#platform-specific-property-keywords) the type. A `permanentDocument` reference requires a type whose documents can never be removed. A `moderatedDocument` reference targets a type whose documents only moderators remove, always leaving a record. A `deletableDocument` reference covers any other type and is checked again whenever the referring document is replaced.
+
+#### Deleting and erasing history
+
+A document type that keeps revision history can also allow deletion. Deleting such a document removes it from ordinary queries and from its type's indices, but its past revisions remain readable through the document's history.
+
+If the document type also declares that its documents can be erased, the owner of a deleted document can purge its retained history with an erase transition (`erase`). Erasing removes the revisions in bounded chunks, newest first, so a long history takes several erase transitions. Once the owner has submitted the first chunk, any identity can submit the remaining ones. Each removed revision refunds its storage to whoever paid for it. When the last revision is gone, nothing of the document remains in Platform state. See [Document Erase Transition](../protocol-ref/document.md#document-erase-transition) for details.
 
 ### Document Transfer
 
@@ -194,6 +204,14 @@ The document update price transition is used by the current owner to list a docu
 | - | - | - |
 | $revision | integer | Document revision (=> 1) |
 | $price | integer | New price (in credits) at which the document is offered for sale |
+
+## Private Documents
+
+A data contract can declare a document type private. The documents of a private type are fixed-size encrypted entries, and Platform never reads what is inside them. The type's properties describe only the plaintext, so that clients know how to decode an entry once they decrypt it. A typical use is a message that only its recipient should be able to see, such as a [DashPay private contact request](../explanations/dashpay.md#details).
+
+Entries are not submitted in a Batch. They are added only by a state transition that pays a fixed fee from the [shielded pool](../explanations/shielded-pool.md#private-document-create-from-shielded-pool) and carries no identity, so nothing on chain names the sender. No one owns an entry, and entries cannot be replaced or deleted. Recipients find the entries meant for them by reading the type's entries page by page and trying to decrypt each one. Private types are read with a dedicated entries query rather than ordinary document queries, and Batch document transitions on a private type are refused.
+
+Because Platform cannot check anything inside an entry, a private type cannot use features that depend on reading its documents. It cannot declare indices, keep history, allow transfers or trading, charge a token cost, or define rules or references, and no other document type can reference it. Whether a type is private, and the size of its entries, cannot be changed by a contract update. See [Private Document Types](../protocol-ref/data-contract-document.md#private-document-types) for details.
 
 :::{note}
 For more detailed information, see the [Platform Protocol Reference - Document](../protocol-ref/document.md) page.

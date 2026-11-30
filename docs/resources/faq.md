@@ -162,8 +162,18 @@ name.
 
 Yes. Since Dash Platform v4.1, a username can be transferred to another identity, or listed for sale
 and purchased by another identity. After a transfer or sale, the name resolves to its new owner. The
-name record itself remains immutable and permanent - it cannot be edited or deleted, only transferred
-or sold. See [Name transfers and sales](../explanations/dpns.md#name-transfers-and-sales) for details.
+name record itself cannot be edited. See [Name transfers and sales](../explanations/dpns.md#name-transfers-and-sales)
+for details.
+
+:::
+
+:::{dropdown} Can I delete my username?
+
+Yes, with one exception. The owner of a name can delete it, which makes the name available for
+anyone to register again. [Contested (premium) names](../explanations/dpns.md#conflict-resolution)
+cannot be deleted. Instead, the owner of any name, including a contested one, can tombstone it. A
+tombstoned name is removed from its owner and cannot be registered by anyone while the tombstone
+exists. See [Giving up a name](../explanations/dpns.md#giving-up-a-name) for details.
 
 :::
 
@@ -225,5 +235,9 @@ for more details.
 Contact request documents on Dash Platform are public. Certain details, like public keys, are
 encrypted to ensure payments between users cannot be linked to their username. However, it is
 possible to see what contact requests someone has sent and which ones they have accepted.
+
+The exception is a private contact request. It is stored as an encrypted entry paid for from the
+[shielded pool](../explanations/shielded-pool.md), so only its recipient can see that it exists
+and who sent it. See [DashPay](../explanations/dashpay.md#details) for details.
 
 :::

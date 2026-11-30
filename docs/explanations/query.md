@@ -20,7 +20,7 @@ This means:
 - Data retrieval is deterministic and efficient
 
 :::{note}
-By default, queries return the *current finalized state* rather than the sequence of events that created it. Data contracts and document types configured to retain history are the exception: dedicated history queries return their successive revisions, and those responses support proofs like any other query.
+By default, queries return the *current finalized state* rather than the sequence of events that created it. Data contracts and document types configured to retain history are the exception: dedicated history queries return their successive revisions, and those responses support proofs like any other query. A document's history also reports whether the document has been deleted or is being erased.
 :::
 
 ## Deterministic Results
@@ -59,6 +59,8 @@ A query is served only when its filters line up with a leading, gap-free run of 
 An index can also cover the elements of a typed array, which is a list property such as a post's tags. A query can then select the documents whose array holds a given element, or any of several elements. See [Typed array elements](../reference/query-syntax.md#typed-array-elements). Unsigned integer index values are ordered by numeric value, so range filters and ordering on unsigned integer properties return results in value order. The exception is an unsigned property that ends a `rangeSummable` index. In every index of its document type, that property keeps a legacy ordering in which the values in the upper half of its integer type's range (128 and above, for a one-byte integer) sort before the lower values.
 
 Some document types can be declared index-only in the data contract. Their documents are never stored as a body, so queries return documents reconstructed from the index entries themselves. This suits cheap relation-style rows such as likes or follows, and these types are what the chained queries described below are built on. See [indexOnly document types](../reference/data-contracts.md#indexonly-document-types) in the data contract reference.
+
+[Private document types](../explanations/platform-protocol-document.md#private-documents) cannot be read with document queries. Their documents are encrypted entries with no indices, so they are read page by page with a dedicated entries query, and clients look for their own entries by trying to decrypt each one.
 
 Benefits of indexed querying include:
 

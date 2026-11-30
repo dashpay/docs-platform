@@ -46,7 +46,7 @@ The following table contains a list of currently defined payload types:
 | [Identity Update](../protocol-ref/identity.md#identity-update) (`5`) | A set of one or more new public keys to add to the [identity](../explanations/identity.md) or a list of existing keys to disable |
 | [Identity Credit Withdrawal](../protocol-ref/identity.md) (`6`) | Information required to withdraw credits from Dash Platform |
 | [Identity Credit Transfer](../protocol-ref/identity.md) (`7`) | Information required to transfer credits |
-| Masternode Vote (`8`) | Contested resource vote details (e.g., [DPNS premium name vote](../explanations/dpns.md#conflict-resolution)) |
+| Masternode Vote (`8`) | Contested resource vote details (e.g., [DPNS premium name vote](../explanations/dpns.md#conflict-resolution)) or a vote on a [decision proposal](../explanations/decision-proposals.md) |
 | [Identity Credit Transfer To Addresses](../protocol-ref/address-system.md#identity-credit-transfer-to-addresses) (`9`) | Transfer identity credits to one or more Platform addresses |
 | [Identity Create From Addresses](../protocol-ref/address-system.md#identity-create-from-addresses) (`10`) | Create a new identity funded from Platform addresses |
 | [Identity Top Up From Addresses](../protocol-ref/address-system.md#identity-top-up-from-addresses) (`11`) | Add credits to an existing identity from Platform addresses |
@@ -67,12 +67,13 @@ The following table contains a list of currently defined payload types:
 | Token Shielded Transfer With Shielded Fee (`26`) | Transfer tokens privately within a [token shielded pool](../explanations/shielded-pool.md#token-shielded-pools), paying the fee from the credit shielded pool |
 | Token Unshield With Shielded Fee (`27`) | Move tokens from a token shielded pool to an identity's token balance, paying the fee from the credit shielded pool |
 | Token Purchase From Shielded Pool (`28`) | Buy tokens at their direct purchase price into a token shielded pool, paying the price and fee from the credit shielded pool |
+| Private Document Create From Shielded Pool (`29`) | Add encrypted entries to a [private document type](../explanations/platform-protocol-document.md#private-documents), paying the fee from the credit shielded pool |
 
 ### Batch transitions
 
 Batch transitions (payload type `1`) carry either document or token actions:
 
-- **Document actions** — create, replace, delete, transfer, purchase, update price, and index-only delete for index-only document types. See [Document](../explanations/platform-protocol-document.md) for details.
+- **Document actions** — create, replace, delete, transfer, purchase, update price, index-only delete for index-only document types, and erase for document types that allow erasing a deleted document's history. See [Document](../explanations/platform-protocol-document.md) for details.
 - **Token actions** — mint, burn, transfer, freeze/unfreeze, claim, direct purchase, and set price, along with administrative actions. Tokens with a shielded pool also support [shielded pool actions](../explanations/tokens.md#shielded-pool-actions). See [Tokens](../explanations/tokens.md) for details.
 
 ### Application Usage
