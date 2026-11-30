@@ -8,6 +8,8 @@
 
 Generally queries will consist of a `where` clause plus optional [modifiers](#query-modifiers) controlling the specific subset of results returned.
 
+From protocol version 15, document queries on a [private document type](../protocol-ref/data-contract-document.md#private-document-types) are rejected, because it holds encrypted entries rather than documents. Read its entries with [`getPrivateDocumentEntries`](../reference/dapi-endpoints-platform-endpoints.md#getprivatedocumententries) instead ([rs-drive](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-drive/src/query/mod.rs#L1859-L1876)).
+
 ## Where Clause
 
 The Where clause is an optional array of conditions. If omitted or empty, all documents of the queried type are returned (subject to `limit`). For some operators, `value` will be an array. All fields referenced in a query's where clause must be defined in the same index. This includes system timestamp fields (e.g., `$createdAt`, `$updatedAt`, `$transferredAt`, and their block-height variants such as `$createdAtBlockHeight` and `$createdAtCoreBlockHeight`). See the following general syntax example:
@@ -274,6 +276,8 @@ The [getDocuments](../reference/dapi-endpoints-platform-endpoints.md#getdocument
 Aggregate queries impose extra schema requirements. For unfiltered doctype-wide aggregates, the document type must set the doctype-level flags — `COUNT` needs `documentsCountable`, `SUM` needs `documentsSummable`, `AVG` needs `documentsAverageable` (or both base flags). An aggregate with a `where` clause or `groupBy` instead requires an index covering the queried fields that carries the corresponding index-level flags (`countable`, `summable`, `averageable`). Range-grouped aggregates additionally need the `range*` variants, and [ranked](#ranked-aggregate-queries) and [having-range](#having-range-queries) queries need the matching ranked axis (`rankedCountable`, `rankedSummable`, or `rankedAverageable`), each of which costs its own secondary tree and is opted into separately. See the [aggregate query flags](../protocol-ref/data-contract-document.md#aggregate-query-flags) for the schema annotations and the [`getDocuments` reference](../reference/dapi-endpoints-platform-endpoints.md#getdocuments) for the full `select` × `groupBy` shape table.
 
 On the raw gRPC layer, `SUM` / `AVG` integer values are delivered to JavaScript clients as strings so they don't lose precision on values larger than `Number.MAX_SAFE_INTEGER`.
+
+From protocol version 15, a document type whose summed property is not bounded within ±2^27 keeps its sums with 128-bit totals (see [Aggregate Query Flags](../protocol-ref/data-contract-document.md#aggregate-query-flags)), so a `SUM` or `AVG` can exceed the 64-bit range. A proved result carries the full value, but an unproved result past the 64-bit range is rejected instead of being truncated. Request a proof to read such a sum ([rs-drive-abci](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-drive-abci/src/query/document_query/v1/dispatch/sum.rs#L215-L225)).
 
 ### Aggregate query limits
 

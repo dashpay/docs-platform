@@ -113,6 +113,8 @@ Documents support the following configuration options to provide flexibility in 
 | `keepsPurchaseHistory`               | boolean  | If true, purchases of these documents are recorded in the document history system contract. Default: false. |
 | `keepsPricingHistory`                | boolean  | If true, price updates on these documents are recorded in the document history system contract. Default: false. |
 | `indexOnly`                          | boolean  | If true, documents are never written to primary storage - the index entries are the rows. Requires protocol version 14; see [indexOnly document types](#indexonly-document-types). Default: false. |
+| `canBeErased`                        | boolean  | If true, the retained revisions of a deleted document can be erased. Requires protocol version 15, `documentsKeepHistory: true`, and `canBeDeleted: true`. See [Document Removal](../protocol-ref/data-contract-document.md#document-removal). Default: false. |
+| `private`                            | object   | `{"entrySize": <bytes>}` makes the type hold fixed-size encrypted entries, appended from the shielded pool, instead of documents. Requires protocol version 15; see [Private Document Types](../protocol-ref/data-contract-document.md#private-document-types). |
 
 | Security option | Type | Description |
 |-----------------|------|-------------|
@@ -213,15 +215,15 @@ Requires protocol version 14.
 
 Beyond the standard JSON Schema constraints, Dash Platform defines its own property keywords.
 
-**`refersTo`** declares that a property - typically an identifier - points at another Platform object, so consensus can enforce that the target exists and stays consistent. Its `type` names what is referenced - `identity`, `contract`, `token`, `identityPublicKey`, or a document (`permanentDocument`, `moderatedDocument`, or `deletableDocument`, depending on how the referenced document type's documents can be [removed](../protocol-ref/data-contract-document.md#document-removal)). Further members such as `findBy`, `where`, `inList`, `consume`, and `keyRequirements` refine the target, and `anyOf` / `allOf` combine declarations. See [Property References](../protocol-ref/data-contract-document.md#property-references) for the full grammar. The earlier `lookup` and `propertyAgreement` keywords and the `listElement` type are rejected.
+**`refersTo`** declares that a property - typically an identifier - points at another Platform object, so consensus can enforce that the target exists and stays consistent. Its `type` names what is referenced - `identity`, `contract`, `token`, `identityPublicKey`, or a document (`permanentDocument`, `moderatedDocument`, or `deletableDocument`, depending on how the referenced document type's documents can be [removed](../protocol-ref/data-contract-document.md#document-removal)). Further members such as `findBy`, `where`, `inList`, `consume`, and `keyRequirements` refine the target, and `anyOf` / `allOf` combine declarations. See [Property References](../protocol-ref/data-contract-document.md#property-references) for the full grammar. The earlier `lookup` and `propertyAgreement` keywords and the `listElement` type are rejected. From protocol version 15, a `permanentDocument` or `moderatedDocument` reference may also read its target contract and document type from the document being written (`"$self.<property>"`), with `documentTypeRequirements` stating what the named type must declare. See [Targets named by the document](../protocol-ref/data-contract-document.md#targets-named-by-the-document).
 
 A `permanentDocument` `refersTo` is what makes a property usable as the join property of a [chained query](../reference/query-syntax.md#chained-queries) or the by-ID binding of a [composite query](../reference/query-syntax.md#composite-queries).
 
-**`requiredSince`** is an integer naming the contract version from which the property is required, letting a later contract version add a required property without invalidating documents written under earlier versions. On a contract update, a newly required property must carry a `requiredSince` equal to the new contract version; an existing property cannot become required.
+**`requiredSince`** is an integer naming the contract version from which the property is required, letting a later contract version add a required property without invalidating documents written under earlier versions. On a contract update, a newly required property must carry a `requiredSince` equal to the new contract version; an existing property cannot become required. From protocol version 15, the members of nested objects follow the same rules, so `requiredSince` is also allowed on a member that its object's `required` list names. See [Adding required properties in a contract update](../protocol-ref/data-contract-document.md#adding-required-properties-in-a-contract-update).
 
-Other property keywords - `maxBytes`, `generatedFrom`, `distinctFrom`, and `encryptedFor` - are described in [Additional Property Keywords](../protocol-ref/data-contract-document.md#additional-property-keywords).
+Other property keywords - `maxBytes`, `generatedFrom` (which from protocol version 15 can also generate a token's decimals), `distinctFrom`, and `encryptedFor` - are described in [Additional Property Keywords](../protocol-ref/data-contract-document.md#additional-property-keywords).
 
-Document types can also declare Platform-specific keywords at the type level: `ownerRefersTo` and `creatorRefersTo` ([Property References](../protocol-ref/data-contract-document.md#property-references)), `propertyConstraints`, `immutable`, `retractedWhen`, and `entryPayload` ([Document Configuration](../protocol-ref/data-contract-document.md#document-configuration)), `deleteConstraints` and `ttl` ([Document Removal](../protocol-ref/data-contract-document.md#document-removal)), `moderatorAbilities` ([Moderator Abilities](../protocol-ref/data-contract-document.md#moderator-abilities)), and `actionFees` ([Action Fees](../protocol-ref/data-contract-document.md#action-fees)).
+Document types can also declare Platform-specific keywords at the type level: `private` ([Private Document Types](../protocol-ref/data-contract-document.md#private-document-types)), `ownerRefersTo` and `creatorRefersTo` ([Property References](../protocol-ref/data-contract-document.md#property-references)), `propertyConstraints`, `immutable`, `retractedWhen`, and `entryPayload` ([Document Configuration](../protocol-ref/data-contract-document.md#document-configuration)), `deleteConstraints`, `ttl`, and `canBeErased` ([Document Removal](../protocol-ref/data-contract-document.md#document-removal)), `moderatorAbilities` ([Moderator Abilities](../protocol-ref/data-contract-document.md#moderator-abilities)), and `actionFees` ([Action Fees](../protocol-ref/data-contract-document.md#action-fees)).
 
 #### Property Constraints
 
@@ -237,7 +239,7 @@ There are a variety of constraints currently defined for performance and securit
 
 #### Assigning property `position`
 
-Each property in a level must be assigned a unique `position` value, with ordering starting at zero and incrementing with each property. When using nested objects, position counting resets to zero for each level. This structure supports backward compatibility in data contracts by [ensuring consistent ordering](https://github.com/dashpay/platform/pull/1594) for serialization and deserialization processes.
+Each property in a level must be assigned a unique `position` value, with ordering starting at zero and incrementing with each property. From protocol version 15, every nested object a contract gains must list its members at consecutive positions in the order its `properties` lists them, starting at any position, and a contract update may add members only after the existing ones. See [Assigning Position](../protocol-ref/data-contract-document.md#assigning-position) for details. This structure supports backward compatibility in data contracts by [ensuring consistent ordering](https://github.com/dashpay/platform/pull/1594) for serialization and deserialization processes.
 
 #### Special requirements for `object` properties
 
@@ -387,7 +389,9 @@ The table below describes the properties used to configure a contested index:
 | fieldMatches | array | Array containing conditions to check |
 | fieldMatches.field | string | Name of the field to check for matches |
 | fieldMatches.regexPattern | string | Regex used to check for matches |
-| resolution | integer | Method to resolve the contest:<br>`0` - masternode voting |
+| resolution | integer | Method to resolve the contest:<br>`0` - masternode voting<br>`1` - masternode voting without a Lock choice (requires protocol version 14)<br>`2` - masternode voting among documents, where each document is a contender of its own (requires protocol version 15) |
+
+From protocol version 15, a contested index must be decided and keyed by its own top-level properties, and a document type that keeps history cannot have one. See [Contested Indices](../protocol-ref/data-contract-document.md#contested-indices) for the registration rules.
 
 **Example**
 
@@ -418,6 +422,8 @@ An index can carry aggregate flags so the node answers `COUNT`, `SUM`, and `AVG`
 | rangeSummable | boolean | Makes range-sum queries on the indexed property O(log n). Requires `summable`. |
 | averageable | string | Shorthand for `countable: "countable"` plus `summable: "<property>"`, enabling average queries. If both `averageable` and `summable` are set they must name the same property. |
 | rangeAverageable | boolean | Shorthand for `rangeCountable: true` plus `rangeSummable: true`. Requires `averageable`. |
+
+From protocol version 15, a summed property whose bounds are not within ±2^27 must declare a `minimum` of at least 0 on a type that declares `documentsSummable` or `documentsAverageable`, and the type keeps its sums with 128-bit totals. A transient property cannot be summed. See [Aggregate Query Flags](../protocol-ref/data-contract-document.md#aggregate-query-flags).
 
 #### Ranked index flags
 
@@ -512,6 +518,7 @@ It is not exhaustive. The [aggregate index flags](#aggregate-index-flags), and t
     "documentsKeepHistory": true|false,
     "documentsMutable": true|false,
     "canBeDeleted": true|false|"onlyWhenConsumed",
+    "canBeErased": true|false,
     "transferable": 0|1,
     "tradeMode": 0|1,
     "creationRestrictionMode": 0|1|2,
@@ -593,7 +600,7 @@ There are a variety of constraints currently defined for performance and securit
 | `type: array`         | Must be a byte array (`byteArray: true`) or, from protocol version 14 (5.0.0), a typed array whose `items` is an element schema of one scalar type: integer, number, string, boolean, or byte array (including identifiers). Objects and arrays of arrays are not allowed as elements. A typed array must define `maxItems`, at most [1024](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L141). See [Keyword Constraints](../protocol-ref/data-contract-document.md#keyword-constraints) |
 | `additionalItems`     | Not supported. `prefixItems` is not available in document schemas, and `items` is limited to the typed array element schema described above |
 | `patternProperties`   | Restricted - cannot be used for data contracts |
-| `pattern`             | Accept only [RE2](https://github.com/google/re2/wiki/Syntax) compatible regular expressions (defined in DPP logic) |
+| `pattern`             | Accept only [RE2](https://github.com/google/re2/wiki/Syntax) compatible regular expressions (defined in DPP logic). From protocol version 15, a contract holds at most 32 patterns of at most 256 bytes each and 4 KiB together, each compiling within 128 KiB. See [Keyword Constraints](../protocol-ref/data-contract-document.md#keyword-constraints) |
 
 ### Data Size
 
