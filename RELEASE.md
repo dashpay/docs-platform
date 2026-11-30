@@ -2,6 +2,11 @@
 
 Per-release tasks for the docs. For editing conventions, see [CLAUDE.md](CLAUDE.md).
 
+## Branching and pull requests
+
+- Work for an upcoming Platform release happens on branches off `develop`, and pull requests target `develop`.
+- The release branch, named for the docs version (for example, `5.1.0`), is split off `develop` only when the docs are ready to go live. Don't create it while the release updates are still in progress.
+
 ## DAPI endpoint review
 
 1. Diff the platform proto between the previous release tag and the current release branch — that's the source of truth for what changed. Proto source: `https://github.com/dashpay/platform/tree/<branch>/packages/dapi-grpc/protos`.
