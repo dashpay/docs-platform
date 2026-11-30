@@ -81,7 +81,7 @@ applied by the server and cannot be raised by the caller:
 | -------- | ------------ |
 | [`getRecentAddressBalanceChanges`](#getrecentaddressbalancechanges) | 100 blocks |
 | [`getRecentCompactedAddressBalanceChanges`](#getrecentcompactedaddressbalancechanges) | 25 entries |
-| [`getBlocks`](#getblocks) | About 4 MB. A response that reaches the cap holds fewer blocks than requested |
+| [`getBlocks`](#getblocks) | About 4 MB, applied to every block after the first. The first available block is always returned, so a response can hold fewer blocks than requested |
 
 ### Data Proofs and Metadata
 
@@ -526,6 +526,10 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 ### getVotePollsByEndDate
 
+:::{versionchanged} 5.1.0
+From protocol version 15, opening a [yes/no vote poll](#yesno-vote-poll-endpoints) adds it to the same end-date index as a contested resource vote poll, and this endpoint returns both kinds, proved or not, without filtering by kind. Each entry in `serializedVotePolls` is a serialized [`VotePoll`](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/voting/vote_polls/mod.rs#L48-L54) of either kind. Decode each one and check which kind it is rather than assuming a contested resource vote poll.
+:::
+
 Retrieves vote polls that will end within a specified date range.
 
 **Returns**: A list of vote polls or a cryptographic proof.
@@ -545,7 +549,7 @@ Retrieves vote polls that will end within a specified date range.
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| `votePollsByTimestamps` | Array | Vote polls grouped by end timestamp. Each entry has a `timestamp` and a `serializedVotePolls` array holding the serialized vote polls ending at that time |
+| `votePollsByTimestamps` | Array | Vote polls grouped by end timestamp. Each entry has a `timestamp` and a `serializedVotePolls` array holding the serialized vote polls ending at that time, contested resource and yes/no alike |
 | `finishedResults` | Boolean | `true` when the returned page is the last one for the requested range |
 
 **Example Request and Response**
@@ -668,35 +672,39 @@ grpcurl -proto protos/platform/v0/platform.proto \
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
-```json
+```{code-block} json
+:force:
+
+// TODO: Replace with a real example once a decision proposal is published on
+// testnet. The IDs and values below are illustrative only.
 {
   "v0": {
     "state": {
       "started": {
         "height": "<height-of-opening-block>",
-        "coreHeight": "<core-height-of-opening-block>",
+        "coreHeight": <core-height-of-opening-block>,
         "timeMs": "<time-ms-of-opening-block>",
-        "epoch": "<epoch-of-opening-block>"
+        "epoch": <epoch-of-opening-block>
       },
-      "yesVotingPower": "<yes-voting-power>",
-      "noVotingPower": "<no-voting-power>",
-      "abstainVotingPower": "<abstain-voting-power>",
+      "yesVotingPower": <yes-voting-power>,
+      "noVotingPower": <no-voting-power>,
+      "abstainVotingPower": <abstain-voting-power>,
       "votePoll": {
         "decisionProposal": {
           "documentId": "<base64-of-proposal-document-id>"
         },
-        "supermajorityNumerator": "<numerator>",
-        "supermajorityDenominator": "<denominator>",
-        "absolute": "<minimum-voting-power>"
+        "supermajorityNumerator": <numerator>,
+        "supermajorityDenominator": <denominator>,
+        "absolute": <minimum-voting-power>
       }
     },
     "metadata": {
-      "height": "412345",
-      "coreChainLockedHeight": 1520000,
-      "epoch": 18000,
-      "timeMs": "1793000000000",
+      "height": "<platform-height>",
+      "coreChainLockedHeight": <core-chain-locked-height>,
+      "epoch": <epoch>,
+      "timeMs": "<time-ms>",
       "protocolVersion": 15,
-      "chainId": "dash-testnet-51"
+      "chainId": "<chain-id>"
     }
   }
 }
@@ -755,7 +763,11 @@ grpcurl -proto protos/platform/v0/platform.proto \
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
-```json
+```{code-block} json
+:force:
+
+// TODO: Replace with a real example once a decision proposal is published on
+// testnet. The IDs and values below are illustrative only.
 {
   "v0": {
     "entry": {
@@ -765,12 +777,12 @@ grpcurl -proto protos/platform/v0/platform.proto \
       }
     },
     "metadata": {
-      "height": "412345",
-      "coreChainLockedHeight": 1520000,
-      "epoch": 18000,
-      "timeMs": "1793000000000",
+      "height": "<platform-height>",
+      "coreChainLockedHeight": <core-chain-locked-height>,
+      "epoch": <epoch>,
+      "timeMs": "<time-ms>",
       "protocolVersion": 15,
-      "chainId": "dash-testnet-51"
+      "chainId": "<chain-id>"
     }
   }
 }
@@ -1548,7 +1560,7 @@ Protocol version 14 adds [ranked](#ranked-documents), [having-range](#having-ran
 :::{versionchanged} 5.1.0
 A query naming a [private document type](../protocol-ref/data-contract-document.md#private-document-types) is rejected with `INVALID_ARGUMENT` in every mode and request version. A private type's entries are read with [`getPrivateDocumentEntries`](#getprivatedocumententries) instead.
 
-From protocol version 15, Drive can keep a document type's sums at 128 bits. An unproved `SUM` or `AVG` request whose sum does not fit in the 64 bits the response carries is rejected with `INVALID_ARGUMENT` rather than truncated. A proved sum or average is verified at its full width.
+From protocol version 15, Drive can keep a document type's sums at 128 bits. An unproved `SUM` or `AVG` request whose sum is outside the signed 64-bit range the response carries is rejected with `INVALID_ARGUMENT` rather than truncated. A proved sum or average is verified at its full width.
 :::
 
 **Returns**: [Document](../explanations/platform-protocol-document.md) information for the requested document(s), or an aggregate count/sum/average over the matched document set.
@@ -2053,7 +2065,7 @@ Adds a `v1` request and response. From protocol version 15, nodes serve only `v1
 
 **Returns**: The revision history for a single document on a contract that keeps document history, or a cryptographic proof. A `v1` response also reports the document's lifecycle state.
 
-Requests naming a document type that does not keep history, or a private document type, are rejected with `INVALID_ARGUMENT`.
+A request naming a private document type is rejected with `INVALID_ARGUMENT`. A `v1` request naming a document type that does not keep history is also rejected with `INVALID_ARGUMENT`; a `v0` request does not check this.
 
 **Parameters (`v1`)**:
 
@@ -2067,9 +2079,9 @@ Requests naming a document type that does not keep history, or a private documen
 | ---------- | | | |
 | **Exactly one of the following is required:** | | | |
 | `start_at_ms` | Integer | No | Return entries from this time in milliseconds; the bound is inclusive. Must be below 2^63. |
-| `start_after` | Object | No | Cursor to resume after the last entry received: its `time_ms` and `revision`. The bound is exclusive. Several revisions can share a block time, so both fields are needed. `revision` must be greater than 0. |
+| `start_after` | Object | No | Cursor to resume after the last entry received: its `time_ms` and `revision`. The bound is exclusive. Several revisions can share a block time, so both fields are needed. `time_ms` must be below 2^63, and `revision` must be greater than 0. |
 | `start_at_revision` | Integer | No | Return entries from this revision; the bound is inclusive. Must be between 1 and 65,536. |
-| `revision` | Integer | No | Return only this revision. Must be between 1 and 65,536, and `limit` must be omitted or 1. |
+| `revision` | Integer | No | Return only this revision. Must be between 1 and 65,536, and `limit` must be omitted or 1. The response holds at most one entry, even when `limit` is omitted. |
 
 Revision filters require the retained history to hold every revision from 1 to the latest. If it has a gap, the request is rejected with `INVALID_ARGUMENT`; use `start_at_ms` and `start_after` instead.
 
@@ -2152,7 +2164,11 @@ grpcurl -proto protos/platform/v0/platform.proto \
 ::::{tab-set}
 :::{tab-item} v1 (gRPCurl)
 :sync: v1-grpcurl
-```json
+```{code-block} json
+:force:
+
+// TODO: Replace with a real example once testnet runs protocol version 15.
+// The IDs and values below are illustrative only.
 {
   "v1": {
     "history": {
@@ -2173,12 +2189,12 @@ grpcurl -proto protos/platform/v0/platform.proto \
       }
     },
     "metadata": {
-      "height": "412345",
-      "coreChainLockedHeight": 1520000,
-      "epoch": 18000,
-      "timeMs": "1793000000000",
+      "height": "<platform-height>",
+      "coreChainLockedHeight": <core-chain-locked-height>,
+      "epoch": <epoch>,
+      "timeMs": "<time-ms>",
       "protocolVersion": 15,
-      "chainId": "dash-testnet-51"
+      "chainId": "<chain-id>"
     }
   }
 }
@@ -2235,7 +2251,7 @@ Returns a page of the entries of a [private document type](../protocol-ref/data-
 | `start_position`     | Integer | No       | The position of the page's first entry. Positions count from 0 in append order |
 | `prove`              | Boolean | No       | Set to `true` to receive a proof that contains the requested page |
 
-The request has no `count` or `limit`. A store is divided into chunks of a fixed power of two entries, set when the store is created, and a page runs from `start_position` to the end of the chunk that holds it. A page that ends before its chunk does ends at the store's last entry. To read the next page, request the position after the last returned entry.
+The request has no `count` or `limit`. A store is divided into chunks of a fixed power of two entries, set when the store is created, and a page runs from `start_position` to the end of the chunk that holds it. A page that ends before its chunk does ends at the store's last entry. To read the next page, request the position after the last returned entry. A `start_position` at or beyond `total_count` returns an empty page with the same `total_count`.
 
 A request is rejected with `INVALID_ARGUMENT` before protocol version 15, or if the document type is not private. A data contract or document type that does not exist returns `NOT_FOUND`.
 
@@ -2248,7 +2264,7 @@ A request is rejected with `INVALID_ARGUMENT` before protocol version 15, or if 
 | `proof` | Object | Returned instead of `entries` when `prove` is `true` |
 | `metadata` | Object | Metadata about the blockchain state. See [metadata details](#data-proofs-and-metadata) for complete information |
 
-Platform does not read an entry's `data`. The block height and time are written by Platform when the entry is appended, so a recipient can rely on them.
+Platform does not read an entry's `data`. The block height and time are written by Platform when the entry is appended, so a recipient can rely on them once they come from a verified proof. In an unproved response, they are the node's word.
 
 **Example Request and Response**
 
@@ -2278,7 +2294,12 @@ grpcurl -proto protos/platform/v0/platform.proto \
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
-```json
+```{code-block} json
+:force:
+
+// TODO: Replace with a real example once a contract with a private document
+// type that holds entries is published on testnet. The IDs and values below
+// are illustrative only.
 {
   "v0": {
     "entries": {
@@ -2299,12 +2320,12 @@ grpcurl -proto protos/platform/v0/platform.proto \
       "totalCount": "6"
     },
     "metadata": {
-      "height": "412345",
-      "coreChainLockedHeight": 1520000,
-      "epoch": 18000,
-      "timeMs": "1793000000000",
+      "height": "<platform-height>",
+      "coreChainLockedHeight": <core-chain-locked-height>,
+      "epoch": <epoch>,
+      "timeMs": "<time-ms>",
       "protocolVersion": 15,
-      "chainId": "dash-testnet-51"
+      "chainId": "<chain-id>"
     }
   }
 }
@@ -4577,6 +4598,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 ### getRecentStateTransitionStatus
 
 :::{versionadded} 5.1.0
+Supported from protocol version 15. The Rust SDK checks that the network runs protocol version 15 and, until it does, refuses the call without sending it.
 :::
 
 Reports what the answering node knows of a state transition, by hash, without waiting: committed in a block of its chain, pending in its mempool, or unknown to it. The node reads its own Tenderdash and broadcasts nothing.
@@ -4631,19 +4653,23 @@ grpcurl -proto protos/platform/v0/platform.proto \
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
-```json
+```{code-block} json
+:force:
+
+// TODO: Replace with a real example once Dash Platform v5.1 is deployed on
+// testnet. The hash and values below are illustrative only.
 {
   "v0": {
     "committed": {
       "height": "<height-of-committing-block>"
     },
     "metadata": {
-      "height": "412345",
-      "coreChainLockedHeight": 1520000,
-      "epoch": 18000,
-      "timeMs": "1793000000000",
+      "height": "<platform-height>",
+      "coreChainLockedHeight": <core-chain-locked-height>,
+      "epoch": <epoch>,
+      "timeMs": "<time-ms>",
       "protocolVersion": 15,
-      "chainId": "dash-testnet-51"
+      "chainId": "<chain-id>"
     }
   }
 }
@@ -4674,11 +4700,11 @@ This endpoint is for looking blocks up, not for syncing the chain. The gateway o
 
 | Name           | Type    | Required | Description |
 | -------------- | ------- | -------- | ----------- |
-| `start_height` | Integer | Yes      | The height of the first block, from 1 |
+| `start_height` | Integer | Yes      | The height of the first block, from 1. It and the last height it implies with `count` must be below 2^63; otherwise the request is rejected with `INVALID_ARGUMENT` |
 | `count`        | Integer | Yes      | The number of blocks to return, from 1 to 10. Any other value is rejected with `INVALID_ARGUMENT` |
 | `prove`        | Boolean | No       | Set to `true` to receive a block proof with each block |
 
-The response can hold fewer blocks than `count` when the node's chain ends or the response reaches its size limit of about 4 MB. To continue, request the height after the last returned block. If the node does not hold the first requested block, the request fails with `NOT_FOUND`.
+The first available block is always returned, whatever its size. Each further block is added only if the response stays within about 4 MB, so the response can hold fewer blocks than `count` when the next block would pass that limit or the node's chain ends. To continue, request the height after the last returned block. If the node does not hold the first requested block, the request fails with `NOT_FOUND`.
 
 **Response Object**
 
@@ -4724,7 +4750,11 @@ grpcurl -proto protos/platform/v0/platform.proto \
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
-```json
+```{code-block} json
+:force:
+
+// TODO: Replace with a real example once Dash Platform v5.1 is deployed on
+// testnet. The values below are illustrative only.
 {
   "v0": {
     "blocks": [
@@ -4732,7 +4762,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
         "height": "<height>",
         "hash": "<base64-of-block-hash>",
         "timeMs": "<block-time-ms>",
-        "coreChainLockedHeight": "<core-chain-locked-height>",
+        "coreChainLockedHeight": <core-chain-locked-height>,
         "appHash": "<base64-of-app-hash>",
         "proposerProTxHash": "<base64-of-proposer-pro-tx-hash>",
         "transactions": [
@@ -4761,7 +4791,7 @@ Returns the state transitions of one owner identity in the block at a given heig
 
 | Name       | Type    | Required | Description |
 | ---------- | ------- | -------- | ----------- |
-| `height`   | Integer | Yes      | The block height, from 1 |
+| `height`   | Integer | Yes      | The block height, from 1. A height of 2^63 or more is rejected with `INVALID_ARGUMENT` |
 | `owner_id` | Bytes   | Yes      | The 32-byte ID of the owner: the identity that a state transition reports as its owner. A recipient is not an owner, and state transitions funded from addresses or the shielded pool have no owner, so they never match. An ID that is not 32 bytes is rejected with `INVALID_ARGUMENT` |
 | `prove`    | Boolean | No       | Set to `true` to receive what proves the returned state transitions |
 
@@ -4775,7 +4805,7 @@ When a block holds so many of the owner's state transitions that the proved resp
 | `proof` | Object | Present only when `prove` is `true`. A Tenderdash block proof for the block |
 
 :::{attention}
-A proof shows that each returned state transition is in the block. It does not show that the list is complete. To be sure no transition of the owner was left out, read the whole block with [`getBlocks`](#getblocks).
+A proof shows that each returned state transition is in the block. It does not show that the list is complete. A verifier must also check that the proof is for the requested height and that each returned transition names the requested owner, not only that its Merkle paths lead to the block header. To be sure no transition of the owner was left out, verify the whole block with [`getBlocks`](#getblocks) and filter its transitions locally.
 :::
 
 **Example Request and Response**
@@ -4804,7 +4834,11 @@ grpcurl -proto protos/platform/v0/platform.proto \
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
-```json
+```{code-block} json
+:force:
+
+// TODO: Replace with a real example once Dash Platform v5.1 is deployed on
+// testnet. The IDs and values below are illustrative only.
 {
   "v0": {
     "transactions": [
