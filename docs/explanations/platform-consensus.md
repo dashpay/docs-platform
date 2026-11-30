@@ -59,7 +59,7 @@ As with Tendermint, Tenderdash provides Byzantine Fault Tolerant (BFT) State Mac
 - BLS threshold signing results in more compact block headers since only a single BLS threshold signature is required instead of individual signatures from each validator. Notably, this means that any client can easily verify the block signatures using the deterministic masternode list.
 - The validators' signature is produced by an LLMQ, which is secured by the core blockchain’s Proof-of-Work (PoW).
 - Validators can attach signatures over additional data to their votes in the same consensus round. Dash Platform uses this to have the quorum collectively sign withdrawal transactions, so funds leaving Platform carry a signature the core chain can verify.
-- A proposer that is waiting for transactions sends signed heartbeats to the other validators. If they stop hearing from it, they hand the round to the next proposer, so an unresponsive proposer cannot stall the chain.
+- While the chain waits for transactions, the proposer of the current round sends signed heartbeats to the other validators. If the heartbeats stop, the validators agree with a threshold signature to hand the round to the next proposer, so an offline proposer is replaced before new transactions arrive instead of delaying them.
 
 This allows Dash Platform to leverage the best of both worlds - the speed and finality of Tendermint and the security of PoW.
 
