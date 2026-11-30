@@ -41,7 +41,9 @@ Fields may also apply a variety of optional JSON Schema constraints related to t
 
 ### Assigning Position
 
-Each property in a level must be assigned a unique `position` value, with ordering starting at zero and incrementing with each property. When using nested objects, position counting resets to zero for each level. This structure supports backward compatibility in data contracts by [ensuring consistent ordering](https://github.com/dashpay/platform/pull/1594) for serialization and deserialization processes.
+Each property in a level must be assigned a unique `position` value, with ordering starting at zero and incrementing with each property. This structure supports backward compatibility in data contracts by [ensuring consistent ordering](https://github.com/dashpay/platform/pull/1594) for serialization and deserialization processes.
+
+A document type's own properties are stored in `position` order. The members of a nested object are stored in the order the object's `properties` lists them, at every protocol version. From protocol version 15, every object a contract gains, at registration or in an update that adds it (including objects in `$defs`), must list its members at consecutive integer positions in that order, so the two orders agree. A nested object may start at any position; the DPNS `records` object, for example, starts at 1. An object a contract already has keeps its members' order and positions, and a contract update may only add members after them, at the next free positions ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/schema/member_position_order.rs#L1-L14)).
 
 ### Object Properties
 
@@ -106,7 +108,9 @@ The following example (excerpt from the DPNS contract's `domain` document) demon
 :::{versionadded} 5.0.0
 :::
 
-A contract update may add a property to `required` only if the property also sets `requiredSince` to the contract version from which it is required. The value is an integer from 1 to 4294967295 and may not exceed the version of the contract that carries it. `requiredSince` is allowed only on top-level properties that are listed in `required`.
+A contract update may add a property to `required` only if the property also sets `requiredSince` to the contract version from which it is required. The value is an integer from 1 to 4294967295 and may not exceed the version of the contract that carries it. Under protocol version 14, `requiredSince` is allowed only on top-level properties that are listed in `required`.
+
+From protocol version 15, the members of nested objects follow the same rules as the document type's own properties. `requiredSince` is also allowed on a member that its object's `required` list names, and a member added to an object the document type already has must be optional or set `requiredSince` to the version the update creates. A contract update cannot remove a name from an object's `required` list or add a dotted name (such as `records.identity`) to any `required` list, and every `required` list a contract gains must name only members a document can hold ([v15 notes](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/v15.rs#L1106-L1193)).
 
 ```json
 "properties": {
@@ -123,7 +127,7 @@ A contract update may add a property to `required` only if the property also set
 
 Each document may have transient fields that require validation but do not need to be stored by the system once validated. Transient fields are defined in the `transient` array. Only include the `transient` object for documents with at least one transient property.
 
-From protocol version 14, a replace also drops transient properties, and each entry must name a top-level property. No index, `findBy`, `where` (on its referenced side), `encryptedFor`, or `generatedFrom` may read a transient property ([meta-schema](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L2764-L2770)).
+From protocol version 14, a replace also drops transient properties, and each entry must name a top-level property. No index, `findBy`, `where` (on its referenced side), `encryptedFor`, or `generatedFrom` may read a transient property ([meta-schema](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L2764-L2770)). From protocol version 15, a transient property also cannot be the property a document type [sums](#aggregate-query-flags), and a create on a type registered earlier that sums one is rejected ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/methods/validate_no_transient_summed_property/mod.rs)).
 
 **Example**  
 
@@ -175,6 +179,49 @@ A document may carry at most [256](https://github.com/dashpay/platform/blob/v5.1
 
 The `lookup` and `propertyAgreement` keywords and the `listElement` reference type are [rejected](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/class_methods/try_from_schema/mod.rs#L1174-L1204); use `findBy`, `where`, and `permanentDocument` with `inList`.
 
+#### Targets named by the document
+
+:::{versionadded} 5.1.0
+:::
+
+From protocol version 15, a `permanentDocument` or `moderatedDocument` reference on an identifier property may read its target from the document being written. Its `contractId` and `documentType` are written as `"$self.<property>"`, naming a top-level identifier property and a top-level string property of the same document, and the declaration also carries `documentTypeRequirements`. Its `type` may also list both kinds, `["permanentDocument", "moderatedDocument"]`, in which case the reference is checked as whichever kind the named document type is. Such a declaration cannot use `findBy`, `where`, `inList`, `consume`, or `constraints`, cannot be an operand of `anyOf` or `allOf`, and cannot be declared on the elements of a typed array or in `ownerRefersTo` or `creatorRefersTo` ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/property/dynamic_document_reference.rs#L1-L37)).
+
+Since the target is not known at registration, Platform checks it when a document is written: on create, and on a replace that changes the value or a property the target is read from. The named contract and document type must exist, the type must be of the declared kind, must not be [private](#private-document-types) or `indexOnly`, and must meet the requirements, and the referenced document must exist.
+
+`documentTypeRequirements` describes what the named document type must declare:
+
+| Field | Description |
+|-------|-------------|
+| `properties` | (Required) Named slots, at most [4](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L157), each a top-level property the named type must have. A slot holds `name` (`"$any"`, a property name, or `"$self.<string property>"` to use the name the document holds), `type` (`string`, `identifier`, `integer`, `boolean`, or `array`), and optionally `byteArray`, `maxBytes`, `distinctFrom` (other slots that a different property must fill), and `when`. |
+| `require` | (Optional) The slots that must be filled: a slot name, or `anyOf` or `allOf` over slot names. Default: every slot. |
+| `when` | (Optional) A condition judged once for the named type as a whole |
+
+A `when` uses the grammar of a [`propertyConstraints`](#document-configuration) condition over what the named type declares: `$kind` (the type's reference kind), `$property` (the property a slot tries), the type's `moderatorAbilities.deleteKeepsFields` and `moderatorAbilities.changeFields` lists, and, in the type-level `when`, the abilities the contract gives its elected moderators on the type and whether the type declares `moderatorAbilities.deleteWithin` or `moderatorAbilities.deleteSettled`. A `when` holds at most [16](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L158) conditions, with strings of at most [256](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L159) characters. Judging the named type is billed [100 credits](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/document_reference/v1.rs#L42) for each property a slot tries and each condition of its `when`.
+
+The following example, simplified from the decision proposals contract's [`multipleChoiceProposal` document](https://github.com/dashpay/platform/blob/v5.1.1/packages/decision-proposals-contract/schema/v1/decision-proposals-contract-documents.json#L225-L326) by leaving out its `when` conditions, accepts a moderated document of any type that has a string or byte array property:
+
+```json
+"descriptionId": {
+  "type": "array",
+  "byteArray": true,
+  "minItems": 32,
+  "maxItems": 32,
+  "contentMediaType": "application/x.dash.dpp.identifier",
+  "refersTo": {
+    "type": "moderatedDocument",
+    "contractId": "$self.descriptionContractId",
+    "documentType": "$self.descriptionDocumentType",
+    "documentTypeRequirements": {
+      "properties": {
+        "body": { "name": "$any", "type": "string" },
+        "bodyBytes": { "name": "$any", "type": "array", "byteArray": true }
+      },
+      "require": { "anyOf": ["body", "bodyBytes"] }
+    }
+  }
+}
+```
+
 ### Additional Property Keywords
 
 :::{versionadded} 5.0.0
@@ -187,7 +234,7 @@ The v3 meta-schema adds the following property keywords:
 | `distinctFrom` | Identifier properties, or the items of a typed array of identifiers | Another identifier property of the same document (a dotted path for a nested one), or `"$ownerId"`, whose value this one must differ from. Checked on create and replace; an equal pair is rejected. The rule passes when the named property is absent. With `"$ownerId"`, a transfer to or purchase by the identity the property names is rejected too. |
 | `maxBytes` | String properties, or the items of a typed array of strings | Maximum UTF-8 size of the value in bytes, from 1 to 65535 and no lower than `minLength`. `maxLength` counts characters, which can take up to four bytes each. A longer value is rejected. |
 | `encryptedFor` | Byte array properties that are not identifiers | How the ciphertext was produced, so clients can read the recipe from the contract: `recipient` (an identifier property holding the recipient identity, or `"$ownerId"`), `recipientKey` and `senderKey` (integer properties holding the identity key IDs), and `scheme` (`ecdh-secp256k1-aes256-cbc`). All four are required, and the named properties must exist with those types and not be transient. Consensus checks only this shape, not whether the value decrypts. |
-| `generatedFrom` | String properties | `{"function": "sys.stringTransformations.<name>", "params": [...]}`. Platform generates the value by applying `lowercase`, `uppercase`, `capitalize`, `camelCase`, `snakeCase`, or `homographSafeASCII` to 1-16 other string properties of the document. A document may omit the property to have it generated; a supplied value must equal the generated one. Not allowed on the items of a typed array or beside `$ref`. |
+| `generatedFrom` | String properties, or integer properties from protocol version 15 | `{"function": "<function>", "params": ["<property>"]}`. Platform generates the value from another property of the document. A document may omit the property to have it generated; a supplied value must equal the generated one. Not allowed on the items of a typed array or beside `$ref`.<br>`sys.stringTransformations.<name>` generates a string property by applying `lowercase`, `uppercase`, `capitalize`, `camelCase`, `snakeCase`, or `homographSafeASCII` to another string property.<br>`sys.tokens.decimals` (from protocol version 15) generates an integer property holding the decimals of the token whose ID an identifier property holds. The property's bounds must admit 0 to 255, and it cannot declare `enum`, `const`, `exclusiveMinimum`, `exclusiveMaximum`, or `multipleOf`. The value is generated when the document is created and kept unless a replace names another token. Not allowed on `indexOnly` types or in a contested index ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/property/generated_from/system_function/tokens.rs#L1-L18)). |
 
 See the [meta-schema](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L1255-L1298) for the full rules of `distinctFrom`, `maxBytes`, and `generatedFrom`, and its [`encryptedFor` definition](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L737-L769).
 
@@ -341,7 +388,7 @@ The following options apply to document types with [`indexOnly: true`](#document
 
 Contested unique indices provide a way for multiple identities to compete for ownership when a new document field matches a predefined pattern. This system enables fair distribution of valuable documents, such as [premium DPNS names](../explanations/dpns.md#conflict-resolution), through community-driven decision-making.
 
-A two week contest begins when a match occurs. For the first week, additional contenders can join by paying the [contested document vote resolution fund](protocol-constants.md#voting) fee (0.1 Dash from protocol version 14; 0.2 Dash in earlier versions). Starting in protocol version 14, the fee [doubles](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/vote_resolution_fund_fees/v2.rs#L14-L15) for every 50 contenders beyond the first 250, and a contest accepts at most [1,000](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L202) contenders. During this period, masternodes and evonodes vote on the outcome. The contest can result in the awarding of the document to the winner, a locked vote where no document is awarded, or potentially a restart of the contest if specific conditions are met.
+A two week contest begins when a match occurs. For the first week, additional contenders can join by paying the [contested document vote resolution fund](protocol-constants.md#voting) fee (0.1 Dash from protocol version 14; 0.2 Dash in earlier versions). Starting in protocol version 14, the fee [doubles](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/vote_resolution_fund_fees/v2.rs#L14-L15) for every 50 contenders beyond the first 250, and a contest accepts at most [1,000](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L202) contenders. During this period, masternodes and evonodes vote on the outcome. The contest can result in the awarding of the document to the winner, a locked vote where no document is awarded, or potentially a restart of the contest if specific conditions are met. From protocol version 15, a contest whose winner cannot be awarded its document, for example because another document now holds one of its unique index values, is left open: nothing is awarded, recorded, or cleaned up, and votes on it are rejected ([v15 notes](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/v15.rs#L1003-L1031)).
 
 The table below describes the properties used to configure a contested index:
 
@@ -350,8 +397,16 @@ The table below describes the properties used to configure a contested index:
 | fieldMatches | array | Array containing conditions to check |
 | fieldMatches.field | string | Name of the field to check for matches (1-256 characters) |
 | fieldMatches.regexPattern | string | Regex used to check for matches (1-256 characters) |
-| resolution | integer | Method to resolve the contest:<br>`0` - masternode voting<br>`1` - masternode voting without a Lock choice (added in 5.0.0). The contest always ends with a winner, a tie goes to the earliest contender, and a contest that still has a single contender when the join window ends is awarded without a vote. |
+| resolution | integer | Method to resolve the contest:<br>`0` - masternode voting<br>`1` - masternode voting without a Lock choice (added in 5.0.0). The contest always ends with a winner, a tie goes to the earliest contender, and a contest that still has a single contender when the join window ends is awarded without a vote.<br>`2` - masternode voting among documents (added in 5.1.0). Each document entered for the index values is a contender of its own, so an identity may enter several. Votes name a document ID, and the result names the winning document. |
 | description | string | Optional free-text note (1-256 characters) |
+
+From protocol version 15, registration also rejects a contested index that its index values cannot decide or key:
+
+- Every `fieldMatches` field must be a property of the index, and a match on a string that may be empty must not tell `""` from `"\0"`, which share an index key.
+- Every index property must be a top-level property of the document, not a property path or a system property such as `$ownerId`.
+- The document type must not keep history (`documentsKeepHistory: true`).
+
+A contract registered earlier with a contested index that breaks one of the first two rules keeps it, but its updates are rejected like a registration ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/index/contest_decided_by_values.rs#L12-L24), [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/index/contest_keyed_by_top_level_properties.rs)).
 
 **Example**
 
@@ -403,6 +458,7 @@ Documents support the following configuration options to provide flexibility in 
 | `documentsKeepHistory`               | boolean  | If true, documents keep a history of all changes. Default: false. |
 | `documentsMutable`                   | boolean  | If true, documents are mutable. Default: true. |
 | [`canBeDeleted`](#document-removal) | boolean or string | Whether a document's owner can delete it:<br>`true` - The owner can delete it<br>`false` - The owner cannot delete it<br>`"onlyWhenConsumed"` - **Added in 5.0.0.** The owner cannot delete it directly, but a create that [consumes](#property-references) it deletes it<br>Default: the contract config's `documentsCanBeDeletedContractDefault` (true unless set). |
+| [`canBeErased`](#document-removal) | boolean | **Added in 5.1.0.** If true, the retained revisions of a deleted document can be purged with [erase transitions](./document.md#document-erase-transition). Requires `documentsKeepHistory: true` and `canBeDeleted: true`. Default: false. |
 | `transferable`                       | integer  | Transferable without a marketplace sell:<br>`0` - Never<br>`1` - Always<br>See the [NFT page](../explanations/nft.md#transfer-and-trade) for more details |
 | `tradeMode`                          | integer  | Built-in marketplace system:<br>`0` - None<br>`1` - Direct purchase (the purchaser can buy the item without requiring approval)<br>See the [NFT page](../explanations/nft.md#transfer-and-trade) for more details |
 | `creationRestrictionMode`            | integer  | Restriction of document creation:<br>`0` - No restrictions<br>`1` - Contract owner only<br>`2` - No Creation Allowed<br>See the [NFT page](../explanations/nft.md#creation-restrictions) for more details |
@@ -416,8 +472,9 @@ Documents support the following configuration options to provide flexibility in 
 | [`moderatorAbilities`](#moderator-abilities) | object | **Added in 5.0.0.** What the moderators of a [moderated contract](./data-contract.md#contract-moderation) may do with documents of this type. |
 | [`actionFees`](#action-fees) | object | **Added in 5.0.0.** Credit fees charged, on top of processing fees, for actions on documents of this type. |
 | `immutable` | array | **Added in 5.0.0.** Top-level properties of a mutable document type that a replace cannot change, add, or remove. An entry is a property name, which freezes the property when the document is created, or `{"property": "<name>", "when": <condition>}`, which freezes it for any replace where the condition holds. A replace that changes a frozen property is rejected. Only allowed when `documentsMutable` is true. |
-| `propertyConstraints` | object | **Added in 5.0.0.** Named rules (1-64 letters, digits, or underscores per name) that every created or replaced document must meet, such as comparisons between properties or `present`/`absent` checks. A document breaking a rule is rejected. At most [16 rules](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L160) of [32 nodes](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L161) each, reading at most [4](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L162) distinct `countOf` or `sumOf` totals. See the [meta-schema](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L2868-L2878) for the rule grammar. |
+| `propertyConstraints` | object | **Added in 5.0.0.** Named rules (1-64 letters, digits, or underscores per name) that every created or replaced document must meet, such as comparisons between properties or `present`/`absent` checks. A document breaking a rule is rejected. At most [16 rules](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L160) of [32 nodes](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L161) each, reading at most [4](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L162) distinct `countOf` or `sumOf` totals. See the [meta-schema](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L2868-L2878) for the rule grammar. From protocol version 15, a `countOf` or `sumOf` filter may also bind a key to a byte array property of the document, or match a key by any element of a typed array of the document (`{"tag": {"in": "tags"}}`). An element match counts as the array's `maxItems` toward the limit on totals and is not allowed in a total of the rule's own type ([v15 notes](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/v15.rs#L137-L153)). |
 | `retractedWhen` | object | **Added in 5.0.0.** A condition, in the grammar of an `immutable` entry's `when`, that lets a banned or suspended owner on a [moderated contract](./data-contract.md#contract-moderation) still replace a document when the document it writes meets the condition. Only allowed when `documentsMutable` is true and the contract keeps a banlist or a suspension list. Fixed when the document type is created. |
+| [`private`](#private-document-types) | object | **Added in 5.1.0.** `{"entrySize": <bytes>}` makes the type hold fixed-size encrypted entries instead of documents. See [Private Document Types](#private-document-types). |
 
 | Security option | Type | Description |
 |-----------------|------|-------------|
@@ -425,8 +482,8 @@ Documents support the following configuration options to provide flexibility in 
 | [`requiresIdentity`<br>`DecryptionBoundedKey`](./data-contract.md#key-management) | integer  | Key requirements for identity decryption:<br>`0` - Unique non-replaceable<br>`1` - Multiple<br>`2` - Multiple with reference to latest key |
 | `signatureSecurity`<br>`LevelRequirement`  | integer  | Public key security level:<br>`1` - Critical<br>`2` - High<br>`3` - Medium. Default is High if none specified. |
 
-:::{versionchanged} 5.0.0
-A document type with `documentsKeepHistory: true` must also set `canBeDeleted: false`. Since `canBeDeleted` defaults to true, leaving it unset on a keep-history type is rejected when the contract is validated.
+:::{versionchanged} 5.1.0
+From protocol version 15, a document type with `documentsKeepHistory: true` may allow deletion (`canBeDeleted: true`, which is also the default) and may set [`canBeErased`](#document-removal). Deleting such a document keeps its retained revisions. Under protocol version 14, a keep-history type had to set `canBeDeleted: false`, and leaving it unset was rejected.
 :::
 
 ### Token Costs
@@ -458,7 +515,7 @@ The following operation types can each have an independent cost configuration:
 :::{versionadded} 5.0.0
 :::
 
-A document type declares every way its documents can leave the platform state. These choices are fixed when the document type is created and cannot be changed by a contract update, except that a legacy type that keeps history and still has `canBeDeleted: true` may change it to `false`.
+A document type declares every way its documents can leave the platform state. These choices are fixed when the document type is created and cannot be changed by a contract update, except that a type that keeps history and has `canBeDeleted: true` may change it to `false`. From protocol version 15, it can do so only if it does not set `canBeErased`, which itself cannot be added or removed by a contract update ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/methods/validate_update/v2/mod.rs#L1-L14)).
 
 | Removed by | Controlled by |
 |------------|---------------|
@@ -466,12 +523,15 @@ A document type declares every way its documents can leave the platform state. T
 | A create that consumes it | A [`refersTo`](#property-references) declaration with `consume` in the same contract, on a type with `canBeDeleted` `true` or `"onlyWhenConsumed"`, no `deleteConstraints`, and no delete token cost or delete action fee |
 | The contract's moderators | [`moderatorAbilities`](#moderator-abilities) on a [moderated contract](./data-contract.md#contract-moderation) |
 | The platform, on expiry | `ttl` |
+| The document's owner, then anyone continuing the erasure, with [erase transitions](./document.md#document-erase-transition) that purge a deleted document's retained revisions | `canBeErased: true` (added in 5.1.0) |
 
 **`canBeDeleted: "onlyWhenConsumed"`** - The owner cannot delete a document directly, but a create of the same contract whose `refersTo` declares `consume` deletes it. It is rejected on a type that keeps history or is `indexOnly`. See the [meta-schema](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L2487-L2490).
 
 **`deleteConstraints`** - An object of named rules (1-64 letters, digits, or underscores per name), in the grammar of a `propertyConstraints` rule, that the stored document must meet for its owner to delete it. The owner's delete is rejected at the first rule it breaks, in name order. A `countOf` or `sumOf` total is read as it will be once the document is gone, so a rule such as `{"noVotes": {"equal": [{"countOf": ["vote", {"pollId": "$id"}]}, 0]}}` allows a poll to be deleted only while no vote refers to it. Deletions by moderators and by `ttl` expiry are not checked. Allowed only when `canBeDeleted` is `true` and the type is not `indexOnly`. See the [meta-schema](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L2879-L2889).
 
 **`ttl`** - Time to live in seconds, from [3,600](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L217) (one hour) to [31,536,000](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L218) (one year). Platform deletes each document once block time reaches its `$createdAt` plus `ttl`, whoever owns it and whatever `canBeDeleted` says, deleting at most [128](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L219) documents (and at most [1,024](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L220) documents plus their index levels) per block. From its expiry, a document can no longer be replaced, transferred, bought, repriced, or restored or field-changed by a moderator. Its documents are stored without storage flags and refund nothing when deleted; instead of the perpetual storage price, they pay for the time they will live. Requires `$createdAt` in `required`, and is rejected together with `documentsKeepHistory`, `indexOnly`, or a contested index. See the [meta-schema](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L2632-L2637).
+
+**`canBeErased`** - From protocol version 15, deleting a document of a type that keeps history removes the document and its index entries but keeps its retained revisions. With `canBeErased: true`, those revisions can then be purged with [erase transitions](./document.md#document-erase-transition). The document's current owner starts the erasure, and any identity may submit the transitions that continue it. Requires `documentsKeepHistory: true` and `canBeDeleted: true` ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/class_methods/try_from_schema/common/mod.rs#L5817-L5866)).
 
 How a type's documents can be removed also determines how other documents may [reference](#property-references) it:
 
@@ -537,6 +597,7 @@ A transition for a priced action must state the declared fee in its [`$actionFee
   | `documentsKeepHistory`               | boolean  | If true, documents keep a history of all changes. Default: false. |
   | `documentsMutable`                   | boolean  | If true, documents are mutable. Default: true. |
   | [`canBeDeleted`](#document-removal) | boolean or string | Whether the owner can delete documents: `true`, `false`, or `"onlyWhenConsumed"`. Default: the contract's `documentsCanBeDeletedContractDefault`. |
+  | [`canBeErased`](#document-removal) | boolean | Whether a deleted document's retained revisions can be erased |
   | `transferable`                       | integer  | Transferable without a marketplace sell:<br>`0` - Never<br>`1` - Always |
   | `tradeMode`                          | integer  | Built-in marketplace system:<br>`0` - None<br>`1` - Direct purchase (the purchaser can buy the item without requiring approval) |
   | `creationRestrictionMode`            | integer  | Restriction of document creation:<br>`0` - No restrictions<br>`1` - Contract owner only<br>`2` - No Creation Allowed. |
@@ -555,6 +616,7 @@ A transition for a priced action must state the declared fee in its [`$actionFee
   | [`ownerRefersTo`](#property-references) | object | A `refersTo` declaration applied to the document's `$ownerId` |
   | [`creatorRefersTo`](#property-references) | object | A `refersTo` declaration applied to the document's `$creatorId` |
   | [`entryPayload`](#document-configuration) | array | Properties an `indexOnly` type stores in its index entry values |
+  | [`private`](#private-document-types) | object | Makes the type hold fixed-size encrypted entries. See [Private Document Types](#private-document-types). |
   | [`documentsCountable`](#aggregate-query-flags) | boolean | Doctype-wide count support. See [Aggregate Query Flags](#aggregate-query-flags). |
   | [`rangeCountable`](#aggregate-query-flags) | boolean | Per-index range counts. See [Aggregate Query Flags](#aggregate-query-flags). |
   | [`documentsSummable`](#aggregate-query-flags) | string | Doctype-wide sums of the named integer property. See [Aggregate Query Flags](#aggregate-query-flags). |
@@ -632,6 +694,8 @@ Index-level flags configure aggregates along a specific index path. Set them on 
 
 Properties named by `documentsSummable`, `documentsAverageable`, `summable`, or `averageable` must exist on the document type, be listed in `required`, and have an integer type.
 
+From protocol version 15, a summed property whose `minimum` and `maximum` do not both lie within ±2^27 must declare a `minimum` of at least 0, and the document type must declare `documentsSummable` or `documentsAverageable` on it. Types that allow no document creation (`creationRestrictionMode: 2`) are exempt ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/class_methods/try_from_schema/v3/mod.rs#L1697-L1776)). Platform reads that total before a create, or a replace that raises the property, and rejects a write that would take the type's sums past what they can hold. A type whose summed property is not declared within ±2^27 keeps its sums in sum trees with 128-bit totals, so its [SUM and AVG queries](../reference/query-syntax.md#aggregate-queries) can return values past the 64-bit range ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/class_methods/try_from_schema/v3/mod.rs#L1833-L1874)). That width is fixed when the type is registered, so a contract update cannot change the property's bounds in a way that changes it. A transient property cannot be summed.
+
 The averageable flags desugar to the underlying count + sum flags during contract parsing — same on-disk layout — so authors who think in terms of averages get a single flag and downstream code paths (insert, query, estimation) stay unchanged. If both `documentsAverageable` and `documentsSummable` are set, they must name the same property.
 
 These flags were introduced in the v1 document meta-schema and carry forward unchanged into v2 and v3. They are rejected when applied to pre-v12 contracts. The current v3 meta-schema, including these flags and the ranked keywords, is defined [in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json).
@@ -655,6 +719,46 @@ Like the [aggregate query flags](#aggregate-query-flags), these cannot be change
 
 The flags are read only when the contract validates against the v2 or later document meta-schema (protocol version 13 or later). Under earlier meta-schema versions they are treated as false. The current v3 meta-schema is defined [in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json).
 
+## Private Document Types
+
+:::{versionadded} 5.1.0
+:::
+
+A document type that declares `private` holds fixed-size encrypted entries instead of documents. Entries are appended only by the private document create from shielded pool state transition (type `29`, see [Shielded Pool](./shielded-pool.md)), which is paid from the shielded pool and names no identity. Nobody owns, replaces, or deletes an entry, and Platform never reads inside one: recipients find their entries by trying to decrypt each one. The type's `properties` describe the plaintext so clients can decode it, and are checked at registration like any schema but never against an entry ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/private_document.rs#L1-L9)).
+
+**Example**
+
+The following example (from the [DashPay contract's `privateContactRequest` document](https://github.com/dashpay/platform/blob/v5.1.1/packages/dashpay-contract/schema/v3/dashpay.schema.json#L315-L364), with descriptions removed) defines a private document type:
+
+```json
+"privateContactRequest": {
+  "type": "object",
+  "private": { "entrySize": 589 },
+  "documentsMutable": false,
+  "canBeDeleted": false,
+  "properties": {
+    "accountReference": { "type": "integer", "minimum": 0, "maximum": 4294967295, "position": 0 },
+    "extendedPublicKey": { "type": "array", "byteArray": true, "minItems": 69, "maxItems": 69, "position": 1 },
+    "accountLabel": { "type": "string", "maxBytes": 63, "position": 2 },
+    "autoAcceptProof": { "type": "array", "byteArray": true, "minItems": 38, "maxItems": 102, "position": 3 },
+    "shieldedAddress": { "type": "array", "byteArray": true, "minItems": 43, "maxItems": 43, "position": 4 }
+  },
+  "required": ["accountReference", "extendedPublicKey"],
+  "additionalProperties": false
+}
+```
+
+`private` is an object holding only `entrySize`, the number of bytes every entry of the type takes, from 1 to [4096](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v5.rs#L49). A private type may declare only `type`, `properties`, `required`, `additionalProperties`, `description`, `$comment`, `minProperties`, `maxProperties`, `dependentRequired`, `private`, `requiresIdentityEncryptionBoundedKey`, `requiresIdentityDecryptionBoundedKey`, and `documentsMutable`, `canBeDeleted`, and `documentsKeepHistory` set to `false` ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/private_document.rs#L86-L111)). Its documents must be immutable, not deletable, and keep no history, whether the type says so or the contract's defaults do. It cannot name a system field (such as `$ownerId` or `$createdAt`), declare `refersTo`, `distinctFrom`, `generatedFrom`, `encryptedFor`, or `requiredSince` on any property, or be moderated by the contract's elected moderators ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/class_methods/try_from_schema/common/mod.rs#L3755-L3886)).
+
+Other rules apply to private types:
+
+- No reference may name a private type, whether from the same contract or another.
+- Document queries and document history queries on a private type are rejected. Entries are read, with proofs, through the [`getPrivateDocumentEntries`](../reference/dapi-endpoints-platform-endpoints.md#getprivatedocumententries) endpoint.
+- A batch transition that holds any document transition on a private type is rejected.
+- A contract update cannot add, remove, or change a type's `private` declaration. It may add properties only after the existing ones.
+
+`entrySize` cannot change after registration, so size it to hold the largest payload the type's properties allow, in the standard private document envelope that adds [299 bytes](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/private_document.rs#L113-L127) to the payload. Consensus does not check this, but the Rust SDK refuses to register a private type whose `entrySize` is too small ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/private_document.rs#L178-L198)).
+
 ## Keyword Constraints
 
 There are a variety of keyword constraints currently defined for performance and security reasons. The
@@ -672,10 +776,10 @@ schema](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/m
 | `if`, `then`, `else`, `allOf`, `anyOf`, `oneOf`, `not` | Disabled for data contracts |
 | `dependencies`              | Not supported. Use `dependentRequired` instead |
 | `dependentSchemas`          | Not supported. Schema-based dependencies are not available in document schemas; use `dependentRequired` for property-presence dependencies |
-| `type: array`               | Must be a byte array (`byteArray: true`) or, from protocol version 14 (5.0.0), a typed array whose `items` is an element schema of one scalar type: integer, number, string, boolean, or byte array (including identifiers). Objects and arrays of arrays are not allowed as elements. A typed array must define `maxItems`, at most [1024](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L141), and `minItems` and `maxItems` count elements. See the [`documentArrayItem` definition](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L1637) |
+| `type: array`               | Must be a byte array (`byteArray: true`) or, from protocol version 14 (5.0.0), a typed array whose `items` is an element schema of one scalar type: integer, number, string, boolean, or byte array (including identifiers). Objects and arrays of arrays are not allowed as elements. A typed array must define `maxItems`, at most [1024](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L141), and `minItems` and `maxItems` count elements. From protocol version 15, a byte array element pinned to zero bytes (`minItems: 0, maxItems: 0`) is rejected ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/class_methods/try_from_schema/v4/mod.rs#L86-L115)). See the [`documentArrayItem` definition](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L1637) |
 | `additionalItems`           | Not supported. `prefixItems` is not available in document schemas, and `items` is limited to the typed array element schema described above |
 | `patternProperties`         | Restricted - cannot be used for data contracts |
-| `pattern`                   | Patterns are compiled with the Rust [`regex`](https://docs.rs/regex/latest/regex/) crate, whose semantics match [RE2](https://github.com/google/re2/wiki/Syntax) (no backtracking, lookaround, or backreferences), with a 5 MiB compiled-pattern size limit. Patterns using unsupported constructs or exceeding the size limit are rejected as JSON schema compilation errors |
+| `pattern`                   | Patterns are compiled with the Rust [`regex`](https://docs.rs/regex/latest/regex/) crate, whose semantics match [RE2](https://github.com/google/re2/wiki/Syntax) (no backtracking, lookaround, or backreferences). From protocol version 15, a contract holds at most [32](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L143) patterns, counting each contested index `regexPattern` and counting a pattern in `$defs` once for each document type. Together they take at most [4 KiB](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L146), each takes at most [256](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L145) bytes, a case-insensitive pattern's character classes may fold at most [4096](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L147) code points, and each must compile within [128 KiB](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L144). Contracts breaking a bound, or holding a pattern that uses unsupported constructs, are rejected |
 
 ## Example Syntax
 
@@ -733,3 +837,13 @@ This example syntax shows the structure of a documents object that defines two d
 ## Document Schema
 
 See full document schema details in the rs-dpp document meta schema. Protocol version 13 (Dash Platform 4.1) validates against the [v2 meta-schema](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v2/document-meta.json). Protocol version 14 (Dash Platform 5.0.0) validates against the [v3 meta-schema](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json). See the [document type meta-schema](./data-contract.md#document-type-meta-schema) section for the keywords it adds.
+
+From protocol version 15 (Dash Platform 5.1.0), Platform checks document type schemas, and documents against them, with native rules that repeat the v3 meta-schema's, instead of validating them as JSON Schema ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/class_methods/try_from_schema/native_schema/mod.rs#L1-L31)). The native check also admits the keywords protocol version 15 adds, which the v3 JSON meta-schema rejects, and applies these additional rules:
+
+- A document type schema or the contract's `$defs` cannot name the same key twice in any object. A contract stored earlier with such a schema cannot be updated.
+- Arrays count toward the maximum schema depth, as objects do, so a deeply nested `const` or `enum` value can exceed it. A `$ref` is resolved as an [RFC 6901](https://www.rfc-editor.org/rfc/rfc6901) JSON pointer.
+- An index property name takes at most 255 bytes.
+- Every `pattern` must compile, including one reached only through a `$ref`, and patterns are [bounded](#keyword-constraints). A `format: regex` value in a document is checked only for valid regular-expression syntax.
+- In a list whose items must be unique, `0.0` and `-0.0` are the same value.
+- A document whose byte array or identifier is written as a list holding a value that is not a byte is rejected.
+- A document type the native rules cannot represent is rejected.

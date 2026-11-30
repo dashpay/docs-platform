@@ -49,12 +49,15 @@ There are a variety of constraints currently defined for performance and securit
 | Estimated maximum serialized data contract size | [16384 bytes (16 KB)](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L136) |
 | Maximum field value size | [5120 bytes (5 KB)](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L137) |
 | Maximum state transition size | [20480 bytes (20 KB)](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L163) |
+| Maximum stored (compiled) data contract size (added in 5.1.0) | [1048576 bytes (1 MiB)](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v5.rs#L48) |
 
 A document cannot exceed the maximum state transition size in any case. For example, although it is
 possible to define a data contract with 10 document fields that each support the maximum field size
 (5120), it is not possible to create a document where all 10 fields contain the full 5120 bytes.
 This is because the overall document and state transition containing it would be too large (5120 *
 10 = 51200 bytes).
+
+From protocol version 15, Platform stores each contract it creates or updates in a compiled form, with each document type's schema already parsed, so a stored contract keeps the meaning it was registered with. State transitions and unproved query responses still carry the contract's serialized form. The compiled form is larger than the serialized one and is charged for by the byte. Registration, a contract update, or a token configuration update that would make a contract's compiled form larger than the maximum is rejected. A contract stored before protocol version 15 is re-stored compiled on its next update or token configuration update, and the sender of that transition pays for the growth ([v15 notes](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/v15.rs#L252-L281)).
 
 #### Additional Properties
 
@@ -97,7 +100,8 @@ Each document type defined within a data contract is validated against the docum
 
 | Meta-schema | Protocol version |
 | - | - |
-| v3 | 14 and later |
+| v3 rules, checked natively | 15 and later |
+| v3 | 14 |
 | v2 | 13 |
 | v1 | 12 |
 | v0 | 11 and earlier |
@@ -108,7 +112,15 @@ This page reflects the v3 meta-schema. On top of the v2 [document history flags]
 - Property keywords: `refersTo`, `requiredSince`, `distinctFrom`, `maxBytes`, `encryptedFor`, `generatedFrom`, and `items` for typed arrays of scalars
 - Index keywords: `rankedCountable`, `rankedSummable`, `rankedAverageable`, `timeRange`, `integerRange`, `skipIfAbsent`, `preallocated`, `terminal`, `outlivesDelete`, and `summableOffCountIndex`, plus contested index `resolution` `1`
 
-The v3 meta-schema also refuses `-` in property names. The full schema is [defined in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json) and can be viewed by expanding this dropdown:
+The v3 meta-schema also refuses `-` in property names.
+
+From protocol version 15, Platform checks document type schemas with native rules that repeat the v3 meta-schema's instead of validating them against the JSON meta-schema, and adds rules of its own (see [Document Schema](./data-contract-document.md#document-schema)). The native check also admits the following, which the v3 JSON meta-schema rejects ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/class_methods/try_from_schema/native_schema/mod.rs#L1-L31)):
+
+- Document type keywords: [`private`](./data-contract-document.md#private-document-types) and [`canBeErased`](./data-contract-document.md#document-removal)
+- Property keywords: [`refersTo` targets named by the document](./data-contract-document.md#targets-named-by-the-document) (`"$self.<property>"`, `documentTypeRequirements`, and a `type` listing both document kinds), the [`sys.tokens.decimals`](./data-contract-document.md#additional-property-keywords) function of `generatedFrom`, and [`requiredSince`](./data-contract-document.md#adding-required-properties-in-a-contract-update) on members of nested objects
+- Index keywords: contested index [`resolution`](./data-contract-document.md#contested-indices) `2`
+
+The full v3 schema is [defined in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json) and can be viewed by expanding this dropdown:
 
 ::: {dropdown} Full schema
 
@@ -3366,6 +3378,26 @@ The contest winner's `electedCharter` is the seated charter for its target contr
 
 See the [contract schema in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/moderation-charters-contract/schema/v1/moderation-charters-contract-documents.json).
 
+### Decision proposals system contract
+
+:::{versionadded} 5.1.0
+:::
+
+The decision proposals contract is a [system data contract](https://github.com/dashpay/platform/blob/v5.1.1/packages/data-contracts/src/lib.rs#L46-L74) whose documents put questions to masternodes and evonodes. It is registered from protocol version 15. Its results are signaling only: nothing on Platform acts on them.
+
+| Property | Value |
+| - | - |
+| Contract ID | `3iNyoNwjCTkb7XS3RHyWUtLx7pgC6AFAEQNNDHzxqngF` |
+| Owner ID | `11111111111111111111111111111111` |
+
+| Document type | Purpose and key properties |
+| - | - |
+| `proposal` | A yes/no question: `title`, `description`, an optional `url`, `passPercent` (50-80), `minimumTurnoutPercent` (0-50), and `endDate` (one to four weeks after the block that creates it). Creating one opens a yes/no masternode vote poll and must state the [0.5 DASH](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/vote_resolution_fund_fees/v3.rs#L8) decision proposal fund as its [`$prefundedVotingBalance`](./document.md#document-create-transition), under the name `proposal`. Its rule never changes; its owner may edit its title, description, and url for a limited time after creating it, and every version is kept. |
+| `multipleChoiceProposal` | A question whose answers are the `choice` documents entered for it: `title`, `open` (whether anyone may enter choices, or only the proposal's owner), and a description given as a `url`, a moderated document it [refers to](./data-contract-document.md#targets-named-by-the-document), or both. Creating one opens no poll and pays a [0.2 DASH](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/vote_resolution_fund_fees/v3.rs#L11) processing fee. |
+| `choice` | An answer to a multiple choice proposal: `proposalId`, `title`, and an optional `description`. Its `byProposal` index is a [contested index](./data-contract-document.md#contested-indices) with `resolution` `2`, so entering a choice opens or joins the masternode vote among the proposal's choices. |
+
+See the [contract schema in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/decision-proposals-contract/schema/v1/decision-proposals-contract-documents.json).
+
 ## Data Contract State Transition Details
 
 There are four data contract-related state transitions: [data contract create](#data-contract-create), [data contract update](#data-contract-update), [contract user moderation](#contract-user-moderation), and [contract fee claim](#contract-fee-claim). Details are provided in this section.
@@ -3411,18 +3443,20 @@ Existing data contracts can be updated in certain backwards-compatible ways. The
 of a data contract can be updated:
 
 - Adding a new document
-- Adding a new property to an existing document type. The property may be optional, or required if it carries a `requiredSince` value equal to the contract version the update creates. Existing properties and system (`$`-prefixed) fields cannot become required, and required fields cannot be removed. Document types added by the update must set `requiredSince` to that same version on any required property, and on contract creation `requiredSince` may only be `1`.
+- Adding a new property to an existing document type. The property may be optional, or required if it carries a `requiredSince` value equal to the contract version the update creates. Existing properties and system (`$`-prefixed) fields cannot become required, and required fields cannot be removed. Document types added by the update must set `requiredSince` to that same version on any required property, and on contract creation `requiredSince` may only be `1`. From protocol version 15, an existing object property may gain members under the same rules, and new properties and members are added after the existing ones, at the next free [positions](./data-contract-document.md#assigning-position).
 - Reordering the `indices` array. Index definitions are immutable once the document type is registered: an index cannot be added, removed, or changed (including its `unique`, `properties`, aggregate, or ranked flags).
 - Adding a new token at a previously unused position
 - Adding a new group at a previously unused position
 - Changing the `keywords` array
 - Changing the `description`
 - Enabling `sizedIntegerTypes`. This is a one-way change; it cannot be disabled once enabled. From 5.0.0, it cannot be enabled if that would change the stored type of an existing integer property (see below), so it can only be enabled while every existing integer property would still be stored as a signed 64-bit integer
-- Changing `canBeDeleted` from `true` to `false` on a document type whose `documentsKeepHistory` is `true`
+- Changing `canBeDeleted` from `true` to `false` on a document type whose `documentsKeepHistory` is `true`, unless the type sets `canBeErased` (protocol version 15)
 - Adding properties to a document type's `immutable` list, or removing the condition from a conditional `immutable` entry (added in 5.0.0)
 - Changing the moderators of a contract that is not elected (added in 5.0.0). See [Moderation Config Updates](#moderation-config-updates) for what cannot change.
 
 An update cannot change how existing values are stored. A byte array property cannot switch between fixed size (`minItems` equal to `maxItems`) and variable size, or change its fixed size. From 5.0.0, an integer property also keeps its stored width and signedness, which its `minimum`, `maximum`, or `enum` values select when `sizedIntegerTypes` is enabled: raising `maximum` past the type's range, lowering `minimum` below 0, removing a bound, or adding `enum` values outside the type's range is refused when it changes the type, while bound changes that keep the type are allowed ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/methods/validate_update/v1/mod.rs#L179-L231)). Also from 5.0.0, the elements of a typed array keep their encoding in the same way, and on a document type with a [`ttl`](./data-contract-document.md#document-removal), the `maxItems` of an indexed typed array cannot be raised.
+
+From protocol version 15, an update also cannot add, remove, or change a document type's [`private`](./data-contract-document.md#private-document-types) declaration or its [`canBeErased`](./data-contract-document.md#document-removal) setting, or change a summed property's bounds in a way that changes whether the type keeps [128-bit sums](./data-contract-document.md#aggregate-query-flags). The objects and `required` lists an update adds must meet the [registration rules](./data-contract-document.md#adding-required-properties-in-a-contract-update), and a contract whose stored schema names a key twice in one object cannot be updated ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/methods/validate_update/v2/mod.rs#L19-L43), [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/methods/validate_update/v2/mod.rs#L1-L35)).
 
 Existing tokens and groups cannot be removed or modified once the contract is registered.
 
@@ -3539,7 +3573,7 @@ Each pot can be paid out at most once per epoch. A claim by an identity that may
 
 ### Data Contract State Transition Signing
 
-Data contract create and update state transitions must be signed by a private key associated with the contract owner's identity. Contract user moderation and contract fee claim transitions are signed by the moderator or claimant. See the [state transition signing](./state-transition.md#state-transition-signing) page for full signing details.
+Data contract create and update state transitions must be signed by a private key associated with the contract owner's identity. From protocol version 15, the signing key cannot carry a [`totalBudget` or `expiresAt` limit](./identity.md#public-key-limits) ([rs-drive-abci](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-drive-abci/src/execution/validation/state_transition/common/validate_state_transition_identity_signed/v2/mod.rs#L27-L36)). Contract user moderation and contract fee claim transitions are signed by the moderator or claimant. See the [state transition signing](./state-transition.md#state-transition-signing) page for full signing details.
 
 ```{toctree}
 :maxdepth: 2
