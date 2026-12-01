@@ -645,7 +645,7 @@ The properties below are token-level and are nested under the token's `keepsHist
 
 ## Token Marketplace Rules
 
-Marketplace rules define how tokens can be traded within Platform's built-in marketplace system.
+Marketplace rules define whether a token can be traded on a Platform marketplace. Token trading is not yet active, so `NotTradeable` is currently the only trade mode Platform accepts.
 
 ### Trade Modes
 

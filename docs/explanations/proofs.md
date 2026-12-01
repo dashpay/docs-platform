@@ -120,6 +120,10 @@ Dash Platform supports proofs for all core data types:
 
 - [Shielded pool](../explanations/shielded-pool.md) state, including anchors and nullifiers
 
+**Blocks**
+
+- Blocks and the state transitions they hold, with their execution results, proven by the signed block header and the validator quorum's signature rather than a GroveDB proof — see [Tenderdash block proofs](../reference/platform-proofs.md#tenderdash-block-proofs)
+
 **System State**
 
 - Current epoch information
