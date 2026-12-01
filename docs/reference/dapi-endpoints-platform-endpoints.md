@@ -148,15 +148,6 @@ DPNS names.
 The endpoints in this section allow clients to check the status of active contests, retrieve
 contestants, and obtain the outcome.
 
-:::{versionadded} 4.1.0
-Serialized index and cursor values are now bounded. A request to `getContestedResources`,
-`getContestedResourceVotersForIdentity`, or `getContestedResourceVoteState` is rejected with
-`InvalidArgument` if it supplies more values than the contested index has properties, if any single
-encoded value exceeds 4 KiB, if the combined encoded size of all index and cursor values in the
-request exceeds 4 KiB, if a value nests arrays or maps more than 64 levels deep, or if a value has
-trailing bytes after its encoding. Previously these values were decoded without bounds.
-:::
-
 :::{versionchanged} 5.1.0
 From protocol version 15, a contested index can declare [`resolution`
 `2`](../protocol-ref/data-contract-document.md#contested-indices), which the [decision
@@ -168,6 +159,15 @@ so a contender's `identifier`, a `TOWARDS_IDENTITY` vote choice's
 `contestant_id`, and
 [`wonByIdentityId`](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/voting/vote_info_storage/contested_document_vote_poll_winner_info/mod.rs#L21-L25)
 are document IDs rather than identity IDs. The enum and field names are unchanged.
+:::
+
+:::{versionadded} 4.1.0
+Serialized index and cursor values are now bounded. A request to `getContestedResources`,
+`getContestedResourceVotersForIdentity`, or `getContestedResourceVoteState` is rejected with
+`InvalidArgument` if it supplies more values than the contested index has properties, if any single
+encoded value exceeds 4 KiB, if the combined encoded size of all index and cursor values in the
+request exceeds 4 KiB, if a value nests arrays or maps more than 64 levels deep, or if a value has
+trailing bytes after its encoding. Previously these values were decoded without bounds.
 :::
 
 ### getContestedResources
