@@ -373,7 +373,7 @@ carry no `identityId`.
 
 ### getContestedResourceVotersForIdentity
 
-Retrieves the voters for a specific identity associated with a contested resource.
+Retrieves the voters for a specific contender associated with a contested resource.
 
 **Returns**: A list of voters or a cryptographic proof.
 
