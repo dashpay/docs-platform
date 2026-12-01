@@ -87,7 +87,7 @@ Each document may have some fields that are required for the document to be vali
 ```
 
 **Example**  
-The following example (excerpt from the DPNS contract's `domain` document) demonstrates a document with required fields:
+The following example (excerpt from the [DPNS contract's `domain` document](https://github.com/dashpay/platform/blob/v5.1.1/packages/dpns-contract/schema/v3/dpns-contract-documents.json#L164-L173)) demonstrates a document with required fields:
 
 ```json
 "required": [
@@ -97,7 +97,6 @@ The following example (excerpt from the DPNS contract's `domain` document) demon
   "label",
   "normalizedLabel",
   "normalizedParentDomainName",
-  "preorderSalt",
   "records",
   "subdomainRules"
 ]
@@ -131,7 +130,7 @@ From protocol version 14, a replace also drops transient properties, and each en
 
 **Example**  
 
-The following example (from the [DPNS contract's `domain` document](https://github.com/dashpay/platform/blob/master/packages/dpns-contract/schema/v2/dpns-contract-documents.json)) demonstrates a document that has 1 transient field:
+The following example (from the [DPNS contract's `domain` document](https://github.com/dashpay/platform/blob/v5.1.1/packages/dpns-contract/schema/v3/dpns-contract-documents.json#L174-L176)) demonstrates a document that has 1 transient field:
 
 ```json
     "transient": [
@@ -174,6 +173,8 @@ See [Document Removal](#document-removal) for which document types each document
 | `identityProperty` | `identityPublicKey` | Declared on the key ID property instead: names the identity as `$ownerId`, `$creatorId`, or an identifier property path. Takes the place of `keyIdProperty`. |
 | `keyRequirements` | `identityPublicKey` | What the referenced key must be: `purpose` and/or `boundTo` (a document type of the declaring contract the key must be bound to). An unmet requirement rejects the write. |
 | `anyOf`, `allOf` | Reference expressions | Instead of `type`, an object holding only `anyOf` (at least one operand holds) or only `allOf` (every operand holds), with 2 or more operands that are `identity`, `permanentDocument`, or `deletableDocument` (with `findBy`) declarations or nested expressions. At most [4](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L155) operands per list and [4](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L156) levels of nesting. |
+
+From protocol version 15, a create that opens or joins a contest is not held to the order of a `chooseFirst` that the contest decides. This applies when the declaring type's [contest](#contested-indices) is decided by its index values, `validWhen` reads exactly the properties of the contested index, `by` is `$createdAtBlockHeight` (ascending) alone, and the reference declares `minimumAgeBlocks`. Such a create reads no competing commitments, but its own commitment must still be found and valid, and the masternode vote decides between the contenders. The DPNS contract's `domain` type meets these conditions, so a contested name is open to every identity holding its own valid preorder ([v15 notes](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/v15.rs#L1071-L1105)).
 
 A document may carry at most [256](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L154) references, a typed array of references counting its `maxItems`. A changed reference declaration is an incompatible change on contract update.
 
@@ -250,7 +251,7 @@ The v3 meta-schema adds the following property keywords:
 |---------|------------|-------------|
 | `distinctFrom` | Identifier properties, or the items of a typed array of identifiers | Another identifier property of the same document (a dotted path for a nested one), or `"$ownerId"`, whose value this one must differ from. Checked on create and replace; an equal pair is rejected. The rule passes when the named property is absent. With `"$ownerId"`, a transfer to or purchase by the identity the property names is rejected too. |
 | `maxBytes` | String properties, or the items of a typed array of strings | Maximum UTF-8 size of the value in bytes, from 1 to 65535 and no lower than `minLength`. `maxLength` counts characters, which can take up to four bytes each. A longer value is rejected. |
-| `encryptedFor` | Byte array properties that are not identifiers | How the ciphertext was produced, so clients can read the recipe from the contract: `recipient` (an identifier property holding the recipient identity, or `"$ownerId"`), `recipientKey` and `senderKey` (integer properties holding the identity key IDs), and `scheme` (`ecdh-secp256k1-aes256-cbc`). All four are required, and the named properties must exist with those types and not be transient. Consensus checks only this shape, not whether the value decrypts. |
+| `encryptedFor` | Byte array properties that are not identifiers | How the ciphertext was produced, so clients can read the recipe from the contract: `recipient` (an identifier property holding the recipient identity, or `"$ownerId"`), `recipientKey` and `senderKey` (integer properties holding the identity key IDs), and `scheme` (`ecdh-secp256k1-aes256-cbc`). All four are required, and the named properties must exist with those types and not be transient. Consensus checks this shape and, from protocol version 14, that a document's value is at least 32 bytes and a multiple of 16 bytes (an IV followed by whole AES blocks), not whether the value decrypts. |
 | `generatedFrom` | String properties, or integer properties from protocol version 15 | `{"function": "<function>", "params": ["<property>"]}`. Platform generates the value from another property of the document. A document may omit the property to have it generated; a supplied value must equal the generated one. Not allowed on the items of a typed array or beside `$ref`.<br>`sys.stringTransformations.<name>` generates a string property by applying `lowercase`, `uppercase`, `capitalize`, `camelCase`, `snakeCase`, or `homographSafeASCII` to another string property.<br>`sys.tokens.decimals` (from protocol version 15) generates an integer property holding the decimals of the token whose ID an identifier property holds. The property's bounds must admit 0 to 255, and it cannot declare `enum`, `const`, `exclusiveMinimum`, `exclusiveMaximum`, or `multipleOf`. The value is generated when the document is created and kept unless a replace names another token. Not allowed on `indexOnly` types or in a contested index ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/property/generated_from/system_function/tokens.rs#L1-L18)). |
 
 See the [meta-schema](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L1255-L1298) for the full rules of `distinctFrom`, `maxBytes`, and `generatedFrom`, and its [`encryptedFor` definition](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L737-L769).
@@ -353,15 +354,18 @@ The following template shows the required shape and commonly used optional field
 
 **Example**
 
-The following example (excerpt from the DPNS contract's `preorder` document) creates an index named `saltedHash` on the `saltedDomainHash` property and enforces uniqueness across all documents of that type:
+The following example (excerpt from the [DPNS contract's `preorder` document](https://github.com/dashpay/platform/blob/v5.1.1/packages/dpns-contract/schema/v3/dpns-contract-documents.json#L217-L228)) creates an index named `ownerAndNameHash` on the `$ownerId` and `nameHash` properties and enforces uniqueness of each combination across all documents of that type:
 
 ```json
 "indices": [
   {
-    "name": "saltedHash",
+    "name": "ownerAndNameHash",
     "properties": [
       {
-        "saltedDomainHash": "asc"
+        "$ownerId": "asc"
+      },
+      {
+        "nameHash": "asc"
       }
     ],
     "unique": true
@@ -407,14 +411,16 @@ Contested unique indices provide a way for multiple identities to compete for ow
 
 A two week contest begins when a match occurs. For the first week, additional contenders can join by paying the [contested document vote resolution fund](protocol-constants.md#voting) fee (0.1 Dash from protocol version 14; 0.2 Dash in earlier versions). Starting in protocol version 14, the fee [doubles](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/vote_resolution_fund_fees/v2.rs#L14-L15) for every 50 contenders beyond the first 250, and a contest accepts at most [1,000](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L202) contenders. During this period, masternodes and evonodes vote on the outcome. The contest can result in the awarding of the document to the winner, a locked vote where no document is awarded, or potentially a restart of the contest if specific conditions are met. From protocol version 15, a contest whose winner cannot be awarded its document, for example because another document now holds one of its unique index values, is left open: nothing is awarded, recorded, or cleaned up, and votes on it are rejected ([v15 notes](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/v15.rs#L1003-L1031)).
 
+From protocol version 15, the index values of a contested create are written in one form for each property type, the form a query of the contest returns, so equivalent values sent in different forms (for example, one integer in two integer widths) name a single vote poll. A contest opened under an earlier protocol version keeps the poll naming of that version until it ends. A masternode vote names its poll by the values exactly as sent, so voters should send the values as the contest query returns them. For a contest opened under an earlier protocol version, the vote must use the form in which the poll was opened, which can differ from the form the query returns ([v15 notes](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/v15.rs#L892-L916)).
+
 The table below describes the properties used to configure a contested index:
 
 | Property Name | Type | Description |
 |-|-|-|
-| fieldMatches | array | Array containing conditions to check |
+| fieldMatches | array | (Optional) Array containing conditions to check. Without it, every document entered for the index values contends |
 | fieldMatches.field | string | Name of the field to check for matches (1-256 characters) |
 | fieldMatches.regexPattern | string | Regex used to check for matches (1-256 characters) |
-| resolution | integer | Method to resolve the contest:<br>`0` - masternode voting<br>`1` - masternode voting without a Lock choice (added in 5.0.0). The contest always ends with a winner, a tie goes to the earliest contender, and a contest that still has a single contender when the join window ends is awarded without a vote.<br>`2` - masternode voting among documents (added in 5.1.0). Each document entered for the index values is a contender of its own, so an identity may enter several. Votes name a document ID, and the result names the winning document. |
+| resolution | integer | Method to resolve the contest:<br>`0` - masternode voting<br>`1` - masternode voting without a Lock choice (added in 5.0.0). The contest ends with a winner unless it is left open (see above), a tie goes to the earliest contender, and a contest that still has a single contender when the join window ends is awarded without a vote.<br>`2` - masternode voting among documents (added in 5.1.0). Each document entered for the index values is a contender of its own, so an identity may enter several. Votes name a document ID, and the result names the winning document. |
 | description | string | Optional free-text note (1-256 characters) |
 
 From protocol version 15, registration also rejects a contested index that its index values cannot decide or key:
@@ -423,11 +429,11 @@ From protocol version 15, registration also rejects a contested index that its i
 - Every index property must be a top-level property of the document, not a property path or a system property such as `$ownerId`.
 - The document type must not keep history (`documentsKeepHistory: true`).
 
-A contract registered earlier with a contested index that breaks one of the first two rules keeps it, but its updates are rejected like a registration ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/index/contest_decided_by_values.rs#L12-L24), [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/index/contest_keyed_by_top_level_properties.rs)).
+A contract registered earlier with a contested index that breaks one of the first two rules keeps it, but its updates are rejected like a registration ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/index/contest_decided_by_values.rs#L12-L24), [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/index/contest_keyed_by_top_level_properties.rs)). If such a contest is not decided by its index values (the first rule), a create outside the contest is rejected while a contest is under way whose unique index entry the create would share, since the contest awards that entry when it ends. This applies only when the create holds a value for every index property, so it could address the contest's vote poll ([rs-drive-abci](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-drive-abci/src/execution/validation/state_transition/state_transitions/batch/action_validation/document/document_create_transition_action/state_v3/mod.rs#L91-L183)).
 
 **Example**
 
-This example (from the [DPNS contract's `domain` document](https://github.com/dashpay/platform/blob/master/packages/dpns-contract/schema/v2/dpns-contract-documents.json)) demonstrates the use of a contested index:
+This example (from the [DPNS contract's `domain` document](https://github.com/dashpay/platform/blob/v5.1.1/packages/dpns-contract/schema/v3/dpns-contract-documents.json#L23-L32)) demonstrates the use of a contested index:
 
 ``` json
 "contested": {
@@ -438,7 +444,7 @@ This example (from the [DPNS contract's `domain` document](https://github.com/da
     }
   ],
   "resolution": 0,
-  "description": "If the normalized label part of this index is less than 20 characters (all alphabet a-z, A-Z, 0, 1, and -) then a masternode vote contest takes place to give out the name"
+  "description": "Normalized labels of 3 to 19 a-z, 0, 1 or - characters go to a masternode vote"
 }
 ```
 
@@ -656,7 +662,7 @@ A transition for a priced action must state the declared fee in its [`$actionFee
 
 **Example**
 
-The following example (from the [DPNS contract's `domain` document](https://github.com/dashpay/platform/blob/master/packages/dpns-contract/schema/v2/dpns-contract-documents.json)) demonstrates the use of several configuration options:
+The following example (from the [DPNS contract's `domain` document](https://github.com/dashpay/platform/blob/v5.1.1/packages/dpns-contract/schema/v3/dpns-contract-documents.json#L2-L9)) demonstrates the use of several configuration options:
 
 ```json
 {

@@ -37,13 +37,13 @@ In the registration phase, the domain name (e.g. `alice.dash`) is submitted in f
 
 ### Conflict resolution
 
-Since some names may be popular, the registration process includes a voting mechanism to resolve conflicts when multiple identities request the same name. Identities requesting premium names must pay a fee of 0.1 DASH to cover the masternode voting costs. Once a contest has 250 contenders, the fee for each new contender doubles, and it doubles again for every 50 contenders after that, up to the limit of 1,000 contenders per contest.
+Since some names may be popular, the registration process includes a voting mechanism to resolve conflicts when multiple identities request the same name. For these names, an earlier pre-order does not take priority: every identity holding its own valid pre-order of the name can join the contest, and the masternode vote decides between them. Identities requesting premium names must pay a fee of 0.1 DASH to cover the masternode voting costs. Once a contest has 250 contenders, the fee for each new contender doubles, and it doubles again for every 50 contenders after that, up to the limit of 1,000 contenders per contest.
 
 :::{note}
 This process only applies to valid names that meet the following conditions:
 
 * Between 3 and 19 characters long (i.e. "alice", "quantumexplorer") AND
-* Contain no numbers other than 0 and/or 1, and no characters besides letters and hyphens (i.e. "bob", "carol01", "quantum-explorer")
+* Contain only letters, hyphens, and the digits 0 and 1 (i.e. "bob", "carol01", "quantum-explorer")
 
 All other available names can be registered immediately.
 :::

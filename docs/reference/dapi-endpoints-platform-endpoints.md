@@ -138,7 +138,8 @@ console.log(`Masternode owner identity id (base64): ${base64Protx}`);
 ## Contested Resource Endpoints
 
 Contested resources are a special class of Dash Platform documents that require deterministic
-conflict resolution when multiple identities request the same logical resource (e.g., a DPNS name).
+conflict resolution when multiple identities request the same logical resource (e.g., a DPNS name),
+or when multiple documents are entered for it.
 These resources are defined at the data contract level using [contested
 indexes](./data-contracts.md#contested-indices). See the [DPNS conflict resolution
 section](../explanations/dpns.md#conflict-resolution) for an example of how this works for premium
@@ -146,6 +147,19 @@ DPNS names.
 
 The endpoints in this section allow clients to check the status of active contests, retrieve
 contestants, and obtain the outcome.
+
+:::{versionchanged} 5.1.0
+From protocol version 15, a contested index can declare [`resolution`
+`2`](../protocol-ref/data-contract-document.md#contested-indices), which the [decision
+proposals](../explanations/decision-proposals.md) `choice` document type uses. In a resolution 2
+contest, each document entered is a [contender of its
+own](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/index/mod.rs#L221-L228),
+so a contender's `identifier`, a `TOWARDS_IDENTITY` vote choice's
+[`identityId`](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/voting/vote_choices/resource_vote_choice/mod.rs#L36-L40),
+`contestant_id`, and
+[`wonByIdentityId`](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/voting/vote_info_storage/contested_document_vote_poll_winner_info/mod.rs#L21-L25)
+are document IDs rather than identity IDs. The enum and field names are unchanged.
+:::
 
 :::{versionadded} 4.1.0
 Serialized index and cursor values are now bounded. A request to `getContestedResources`,
@@ -353,12 +367,13 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 Each `voteChoice` carries a `voteChoiceType` of `TOWARDS_IDENTITY`, `ABSTAIN`, or `LOCK`. Because
 `TOWARDS_IDENTITY` is the proto3 default it is omitted from JSON output, so the entries above are all
-`TOWARDS_IDENTITY` votes. `identityId` is present only for `TOWARDS_IDENTITY`; abstain and lock votes
+`TOWARDS_IDENTITY` votes. `identityId` (the contender's identity ID, or its document ID in a resolution 2
+contest) is present only for `TOWARDS_IDENTITY`; abstain and lock votes
 carry no `identityId`.
 
 ### getContestedResourceVotersForIdentity
 
-Retrieves the voters for a specific identity associated with a contested resource.
+Retrieves the voters for a specific contender associated with a contested resource.
 
 **Returns**: A list of voters or a cryptographic proof.
 
@@ -370,7 +385,7 @@ Retrieves the voters for a specific identity associated with a contested resourc
 | `document_type_name`   | String   | Yes      | The name of the document type associated with the contested resource        |
 | `index_name`           | String   | Yes      | The name of the document type's contested index. A document type has at most one contested index; naming any other index is rejected with `INVALID_ARGUMENT` |
 | `index_values`         | Array    | Yes      | The values used to query the contested resource. Must contain exactly one value per contested index property; supplying more returns `INVALID_ARGUMENT`, and supplying fewer surfaces as an `InvalidParameter` error from Drive. |
-| `contestant_id`        | Bytes    | Yes      | The ID of the identity for which to retrieve voters                         |
+| `contestant_id`        | Bytes    | Yes      | The ID of the identity for which to retrieve voters (the contender's document ID in a resolution 2 contest) |
 | `start_at_identifier_info` | Object | No      | Start identifier information for pagination                                 |
 | `count`                | Integer  | No       | Number of results to return. See [Result limits and pagination](#result-limits-and-pagination) |
 | `order_ascending`      | Boolean  | No       | Sort order for results                                                      |
@@ -456,7 +471,7 @@ Retrieves the state of a vote for a specific contested resource.
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| `contenders` | Array | Contenders in the contest. Each has an `identifier`, an optional `voteCount`, and an optional serialized `document` |
+| `contenders` | Array | Contenders in the contest. Each has an `identifier` (an identity ID, or a document ID in a resolution 2 contest), an optional `voteCount`, and an optional serialized `document` |
 | `abstainVoteTally` | Integer | Number of abstain votes. Returned only when `allow_include_locked_and_abstaining_vote_tally` is `true` |
 | `lockVoteTally` | Integer | Number of lock votes. Returned only when `allow_include_locked_and_abstaining_vote_tally` is `true` |
 | `finishedVoteInfo` | Object | Present only once the contest has concluded. See below |
@@ -466,7 +481,7 @@ When the contest has finished, `finishedVoteInfo` contains:
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `finishedVoteOutcome` | Enum | `TOWARDS_IDENTITY`, `LOCKED`, or `NO_PREVIOUS_WINNER`. `TOWARDS_IDENTITY` is the proto3 default and is omitted from JSON output |
-| `wonByIdentityId` | Bytes | The winning identity. Present only when the outcome is `TOWARDS_IDENTITY` |
+| `wonByIdentityId` | Bytes | The winning identity (the winning document's ID in a resolution 2 contest). Present only when the outcome is `TOWARDS_IDENTITY` |
 | `finishedAtBlockHeight` | String (uint64) | Platform block height at which the contest concluded |
 | `finishedAtCoreBlockHeight` | Integer | Core block height at which the contest concluded |
 | `finishedAtBlockTimeMs` | String (uint64) | Block time in milliseconds at which the contest concluded |
@@ -4491,7 +4506,7 @@ DAPI now rejects an oversized state transition with `INVALID_ARGUMENT` before at
 :::
 
 :::{versionadded} 5.0.0
-DAPI throttles shielded state transitions (those carrying Orchard actions) from a source address whose recent broadcasts failed shielded proof verification (consensus code 40902), and limits how many shielded actions one address may have in flight at once. A refused broadcast returns `RESOURCE_EXHAUSTED` with the message `too many rejected shielded state transitions from this address; retry later` and a `ratelimit-reset` metadata entry giving the seconds to wait. Wallets that submit valid proofs are not affected.
+DAPI throttles shielded state transitions (those carrying Orchard actions) from a source address whose recent broadcasts failed shielded proof verification ([`InvalidShieldedProofError`](../protocol-ref/errors.md#shielded-state)), and limits how many shielded actions one address may have in flight at once. A refused broadcast returns `RESOURCE_EXHAUSTED` with the message `too many rejected shielded state transitions from this address; retry later` and a `ratelimit-reset` metadata entry giving the seconds to wait. Wallets that submit valid proofs are not affected.
 :::
 
 ```{eval-rst}

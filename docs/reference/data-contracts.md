@@ -164,7 +164,7 @@ Document types can opt into aggregate queries with the flags `documentsCountable
 
 **Example**
 
-The following example (from the [DPNS contract's `domain` document](https://github.com/dashpay/platform/blob/master/packages/dpns-contract/schema/v2/dpns-contract-documents.json)) demonstrates the use of several configuration options:
+The following example (from the [DPNS contract's `domain` document](https://github.com/dashpay/platform/blob/v5.1.1/packages/dpns-contract/schema/v3/dpns-contract-documents.json#L2-L9)) demonstrates the use of several configuration options:
 
 ```json
 {
@@ -276,7 +276,7 @@ const contractDocuments = {
 Each document may have some fields that are required for the document to be valid and other optional fields. Required fields are defined via the `required` array, which contains a list of the field names that must be present in the document. The `required` object should only be included for documents with at least one required property.
 
 **Example**  
-The following example (excerpt from the DPNS contract's `domain` document) demonstrates a document that has defined required fields:
+The following example (excerpt from the [DPNS contract's `domain` document](https://github.com/dashpay/platform/blob/v5.1.1/packages/dpns-contract/schema/v3/dpns-contract-documents.json#L164-L173)) demonstrates a document that has defined required fields:
 
 ```json
 "required": [
@@ -286,7 +286,6 @@ The following example (excerpt from the DPNS contract's `domain` document) demon
   "label",
   "normalizedLabel",
   "normalizedParentDomainName",
-  "preorderSalt",
   "records",
   "subdomainRules"
 ],
@@ -302,7 +301,7 @@ A replace also drops transient properties, and each entry must name a top-level 
 
 **Example**  
 
-The following example (from the [DPNS contract's `domain` document](https://github.com/dashpay/platform/blob/master/packages/dpns-contract/schema/v2/dpns-contract-documents.json)) demonstrates a document that has 1 transient field:
+The following example (from the [DPNS contract's `domain` document](https://github.com/dashpay/platform/blob/v5.1.1/packages/dpns-contract/schema/v3/dpns-contract-documents.json#L174-L176)) demonstrates a document that has 1 transient field:
 
 ```json
     "transient": [
@@ -395,7 +394,7 @@ From protocol version 15, a contested index must be decided and keyed by its own
 
 **Example**
 
-This example (from the [DPNS contract's `domain` document](https://github.com/dashpay/platform/blob/master/packages/dpns-contract/schema/v2/dpns-contract-documents.json)) demonstrates the use of a contested index:
+This example (from the [DPNS contract's `domain` document](https://github.com/dashpay/platform/blob/v5.1.1/packages/dpns-contract/schema/v3/dpns-contract-documents.json#L23-L32)) demonstrates the use of a contested index:
 
 ``` json
 "contested": {
@@ -406,7 +405,7 @@ This example (from the [DPNS contract's `domain` document](https://github.com/da
     }
   ],
   "resolution": 0,
-  "description": "If the normalized label part of this index is less than 20 characters (all alphabet a-z, A-Z, 0, 1, and -) then a masternode vote contest takes place to give out the name"
+  "description": "Normalized labels of 3 to 19 a-z, 0, 1 or - characters go to a masternode vote"
 }
 ```
 
@@ -487,14 +486,15 @@ For performance and security reasons, indices have the following constraints. Th
 | Usage of `$id` in an index [disallowed](https://github.com/dashpay/platform/pull/178) | N/A |
 
 **Example**  
-The following example (excerpt from the DPNS contract's `preorder` document) creates an index on `saltedDomainHash` that also enforces uniqueness across all documents of that type:
+The following example (excerpt from the [DPNS contract's `preorder` document](https://github.com/dashpay/platform/blob/v5.1.1/packages/dpns-contract/schema/v3/dpns-contract-documents.json#L217-L228)) creates an index on the `$ownerId` and `nameHash` properties that also enforces uniqueness of each combination across all documents of that type:
 
 ```json
 "indices": [
   {
-    "name": "saltedHash",
+    "name": "ownerAndNameHash",
     "properties": [
-      { "saltedDomainHash": "asc" }
+      { "$ownerId": "asc" },
+      { "nameHash": "asc" }
     ],
     "unique": true
   }

@@ -222,7 +222,7 @@ A local regression testing environment in which developers can almost instantly 
 
 ## Shielded Pool
 
-Platform's privacy pool, holding value whose ownership and amounts are hidden from public state. Shielded-pool [state transitions](#state-transition) carry no owner identity. See [Shielded pool](../explanations/shielded-pool.md).
+Platform's privacy pool, holding value whose ownership and amounts are hidden from public state. Most shielded-pool [state transitions](#state-transition) carry no owner identity. See [Shielded pool](../explanations/shielded-pool.md).
 
 ## Simple Payment Verification
 
@@ -238,7 +238,7 @@ The application that validates state transitions and updates state in Drive
 
 ## State Transition
 
-A signed change to platform state. Most state transitions are submitted by an identity, but some are not owned by one - the address-system and shielded-pool transitions carry no owner identity. State transitions cover a range of operations, including data contract creation and updates, document and token changes (batched), identity lifecycle operations (create, top-up, update), credit transfers and withdrawals, address-system and shielded-pool operations, and masternode voting (cast by masternode and evonode operators)
+A signed change to platform state. Most state transitions are submitted by an identity, but some are not owned by one - the address-system transitions and most shielded-pool transitions carry no owner identity. State transitions cover a range of operations, including data contract creation and updates, document and token changes (batched), identity lifecycle operations (create, top-up, update), credit transfers and withdrawals, address-system and shielded-pool operations, and masternode voting (cast by masternode and evonode operators)
 
 ## Tenderdash
 
