@@ -114,7 +114,7 @@ example, once "Alice" is registered, none of the following will be available:
 Any name meeting the following criteria is considered premium:
 
 * Between 3 and 19 characters long (i.e. "alice", "quantumexplorer") AND
-* Contain no numbers other than 0 and/or 1, and no characters besides letters and hyphens (i.e. "bob", "carol01", "quantum-explorer")
+* Contain only letters, hyphens, and the digits 0 and 1 (i.e. "bob", "carol01", "quantum-explorer")
 
 These names require a two-week waiting period during which masternodes and evonodes vote to
 determine who (if anyone) receives the name. To pay for the voting, anyone requesting the name must

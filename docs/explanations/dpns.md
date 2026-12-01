@@ -43,7 +43,7 @@ Since some names may be popular, the registration process includes a voting mech
 This process only applies to valid names that meet the following conditions:
 
 * Between 3 and 19 characters long (i.e. "alice", "quantumexplorer") AND
-* Contain no numbers other than 0 and/or 1, and no characters besides letters and hyphens (i.e. "bob", "carol01", "quantum-explorer")
+* Contain only letters, hyphens, and the digits 0 and 1 (i.e. "bob", "carol01", "quantum-explorer")
 
 All other available names can be registered immediately.
 :::
