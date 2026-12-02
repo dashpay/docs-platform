@@ -88,10 +88,10 @@ try {
 
 The code fetches the current DPNS document, verifies ownership, and increments its revision. It then
 calls `sdk.documents.setPrice()` with a `bigint` price and the owner's signing credentials. Only the
-current owner can add, change, or remove a listing.
+current owner can set or change a listing's price.
 
-Set `DOCUMENT_PRICE=0` and run the tutorial again to remove the document from sale. Setting a price
-does not transfer ownership; another identity completes that step with the
+The tutorial requires a price of at least 1 credit because a price of 0 doesn't remove the document
+from sale; it stays listed at 0. Setting a price does not transfer ownership; another identity completes that step with the
 [Purchase documents](purchase-documents.md) tutorial.
 
 See [Name transfers and sales](../../explanations/dpns.md#name-transfers-and-sales),
@@ -99,5 +99,5 @@ See [Name transfers and sales](../../explanations/dpns.md#name-transfers-and-sal
 [document update-price protocol reference](../../protocol-ref/document.md#document-update-price-transition).
 
 :::{tip}
-See this in an example app: [DashMint Lab — Set or remove a sale price](../example-apps/dashmint-lab.md#set-or-remove-a-sale-price).
+See this in an example app: [DashMint Lab — Set a sale price](../example-apps/dashmint-lab.md#set-a-sale-price).
 :::

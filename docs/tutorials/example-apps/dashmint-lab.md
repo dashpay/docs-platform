@@ -73,7 +73,7 @@ Every Platform SDK call lives in its own file under `src/dash/`:
 | Mint a card | `src/dash/mintCard.ts` | `sdk.documents.create` + `tokenPaymentInfo` |
 | Transfer DashMint tokens | `src/dash/transferDashMintTokens.ts` | `sdk.tokens.transfer` |
 | Transfer a card | `src/dash/transferCard.ts` | `sdk.documents.transfer` |
-| Set / remove price | `src/dash/setPrice.ts` | `sdk.documents.setPrice` |
+| Set price | `src/dash/setPrice.ts` | `sdk.documents.setPrice` |
 | Purchase a card | `src/dash/purchaseCard.ts` | `sdk.documents.purchase` |
 | Burn (delete) a card | `src/dash/burnCard.ts` | `sdk.documents.delete` |
 
@@ -279,7 +279,7 @@ If you want to understand how data shows up in the UI, start with `src/dash/quer
 ```{code-block} typescript
 :caption: queries.ts
 :name: dashmint-queries.ts
-:emphasize-lines: 53-58,75-80,93-97,110-115
+:emphasize-lines: 65-70,87-92,105-109,122-127
 
 /**
  * Read queries over the card data contract.
@@ -566,14 +566,14 @@ export async function transferCard({
 }
 ```
 
-### Set or remove a sale price
+### Set a sale price
 
-Pricing a card adds a `$price` field to its document on-chain. That's what the Marketplace tab filters by. Passing `price = 0n` removes the card from sale.
+Pricing a card adds a `$price` field to its document on-chain. That's what the Marketplace tab filters by. A price of 0 doesn't take a card off sale; it stays listed at 0, so `setPrice()` requires a price of at least 1 credit.
 
 ```{code-block} typescript
 :caption: setPrice.ts
 :name: dashmint-setPrice.ts
-:emphasize-lines: 32-33,51-56
+:emphasize-lines: 35-40,54-59
 
 /**
  * Set the sale price on a card.

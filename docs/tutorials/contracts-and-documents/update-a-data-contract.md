@@ -76,7 +76,7 @@ try {
 
 :::{tab-item} Contract with history
 
-Note: This code includes a workaround for a known bug ([dashpay/platform#3165](https://github.com/dashpay/platform/issues/3165)) where `sdk.contracts.fetch()` returns undefined for contracts with `keepsHistory: true`. Instead, it uses `sdk.contracts.getHistory()` to retrieve the contract and takes the latest revision. It also calls `setConfig()` to enable history tracking on the contract before submitting the update.
+Note: This example expects a contract registered with `keepsHistory: true` (see the "Contract with history" example in [Register a data contract](register-a-data-contract.md)). Platform stores each update to that contract as a new revision, which you can read with the [Retrieve data contract history](retrieve-data-contract-history.md) tutorial.
 
 ```javascript
 import { setupDashClient } from '../setupDashClient.mjs';
