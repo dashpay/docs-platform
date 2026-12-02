@@ -114,7 +114,7 @@ example, once "Alice" is registered, none of the following will be available:
 Any name meeting the following criteria is considered premium:
 
 * Between 3 and 19 characters long (i.e. "alice", "quantumexplorer") AND
-* Contain no numbers or only contain the number(s) 0 and/or 1 (i.e. "bob", "carol01")
+* Contain only letters, hyphens, and the digits 0 and 1 (i.e. "bob", "carol01", "quantum-explorer")
 
 These names require a two-week waiting period during which masternodes and evonodes vote to
 determine who (if anyone) receives the name. To pay for the voting, anyone requesting the name must
@@ -162,8 +162,18 @@ name.
 
 Yes. Since Dash Platform v4.1, a username can be transferred to another identity, or listed for sale
 and purchased by another identity. After a transfer or sale, the name resolves to its new owner. The
-name record itself remains immutable and permanent - it cannot be edited or deleted, only transferred
-or sold. See [Name transfers and sales](../explanations/dpns.md#name-transfers-and-sales) for details.
+name record itself cannot be edited. See [Name transfers and sales](../explanations/dpns.md#name-transfers-and-sales)
+for details.
+
+:::
+
+:::{dropdown} Can I delete my username?
+
+Yes, with one exception. The owner of a name can delete it, which makes the name available for
+anyone to register again. [Contested (premium) names](../explanations/dpns.md#conflict-resolution)
+cannot be deleted. Instead, the owner of any name, including a contested one, can tombstone it. A
+tombstoned name is removed from its owner and cannot be registered by anyone while the tombstone
+exists. See [Giving up a name](../explanations/dpns.md#giving-up-a-name) for details.
 
 :::
 
@@ -212,8 +222,8 @@ See the [DashPay DIP](https://github.com/dashpay/dips/blob/master/dip-0015.md) f
 :::{dropdown} What info is encrypted, how is it encrypted and who can decrypt it?
 
 Your extended public (xPub) key is encrypted with an ECDH shared key when you send a contact request
-to someone else. Only the recipient of the contact request can decrypt the information in the
-document.
+to someone else. Only the sender and the recipient can derive that shared key, so no one else can
+decrypt the information in the document.
 
 See the [DashPay DIP](https://github.com/dashpay/dips/blob/master/dip-0015.md#the-contact-request)
 for more details.
@@ -225,5 +235,9 @@ for more details.
 Contact request documents on Dash Platform are public. Certain details, like public keys, are
 encrypted to ensure payments between users cannot be linked to their username. However, it is
 possible to see what contact requests someone has sent and which ones they have accepted.
+
+The exception is a private contact request. It is stored as an encrypted entry paid for from the
+[shielded pool](../explanations/shielded-pool.md). Anyone can see that an entry was added, but not
+who sent it, who it is for, or what it holds. See [DashPay](../explanations/dashpay.md#details) for details.
 
 :::

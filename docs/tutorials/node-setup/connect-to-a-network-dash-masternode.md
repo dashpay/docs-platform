@@ -122,7 +122,7 @@ To setup a testnet masternode, please refer to the comprehensive documentation o
     </div>
 ```
 
-A full node with all Platform services can be started by running the [setup command](https://github.com/dashpay/platform/blob/v5.0.1/packages/dashmate/docs/commands/setup.md), selecting `evolution fullnode` when prompted for the node type, and then starting the node.
+A full node with all Platform services can be started by running the [setup command](https://github.com/dashpay/platform/blob/v5.1.1/packages/dashmate/docs/commands/setup.md), selecting `evolution fullnode` when prompted for the node type, and then starting the node.
 
 ``` text
 dashmate setup testnet

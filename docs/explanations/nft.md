@@ -63,7 +63,7 @@ NFTs can be immutable or mutable, depending on their intended use. Immutable NFT
 
 Since some NFTs may represent transient or consumable things, Dash Platform allows NFTs to be deleted. This is more efficient than the "burn" mechanism many projects use to make an NFT unusable and provides flexibility in managing assets that may no longer be needed or valid.
 
-Whether deletion is permitted is set when the document type is defined in the data contract and cannot be changed afterward. Document types that keep revision history cannot allow deletion. The one exception is a legacy correction: a contract registered before this rule was enforced may update a history-keeping document type to turn deletion off, since it was never actually possible for that type.
+Whether deletion is permitted is set when the document type is defined in the data contract and cannot be changed afterward. The one exception is a document type that keeps revision history, which may later turn deletion off unless its documents can be erased. Deleting a document whose type keeps revision history removes it from ordinary queries, but its past revisions stay readable through its history. If the type also allows erasing, the owner can then erase the deleted document to purge that history. See [Document Delete](../explanations/platform-protocol-document.md#document-delete).
 
 An NFT can also be removed in other ways if its document type allows it. A moderated contract's moderators can delete it if the document type allows anyone to create its documents, or the platform can delete it automatically once its time to live (`ttl`) has passed. See [Document Delete](../explanations/platform-protocol-document.md#document-delete) for each of the ways a document can be removed.
 

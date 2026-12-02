@@ -6,7 +6,7 @@
 
 ## Overview
 
-The shielded pool is an optional privacy layer on Dash Platform that lets users hold and move credits without revealing balances, sender, or recipient on-chain. Funds move *into* the pool through a shield transition, move *within* the pool privately, and exit through an unshield, a shielded withdrawal, or by funding a newly created identity. While funds remain inside the pool, only their owner can see them. A token can also have its own [token shielded pool](#token-shielded-pools) that holds the token instead of credits.
+The shielded pool is an optional privacy layer on Dash Platform that lets users hold and move credits without revealing balances, sender, or recipient on-chain. Funds move *into* the pool through a shield transition, move *within* the pool privately, and exit through an unshield, a shielded withdrawal, or by funding a newly created identity. While funds remain inside the pool, only their owner can see them. The pool can also pay for [private document](./platform-protocol-document.md#private-documents) entries without revealing who added them. A token can also have its own [token shielded pool](#token-shielded-pools) that holds the token instead of credits.
 
 The pool uses the [Orchard](https://zips.z.cash/protocol/protocol.pdf) shielded protocol — the same zero-knowledge design (Halo 2 proofs, with no trusted setup) used by Zcash for its current shielded pool. Transactions inside the pool prove their own validity without disclosing the amounts or parties involved.
 
@@ -50,7 +50,7 @@ A shielded transition is composed of one or more **actions**. Each action struct
 
 Several state transition types interact with the shielded pool. The wire-level structure of each — including field-by-field tables and source links — is documented in the [Shielded Pool protocol reference](../protocol-ref/shielded-pool.md).
 
-Consensus gates every transition that moves credits *out of* the pool on the pool holding a minimum number of encrypted notes. This is not a soft privacy recommendation: until the pool reaches that size, unshields, shielded withdrawals, identity creation from the pool, and identity top-ups from the pool are rejected outright. The gate exists so that exits always draw from a meaningful anonymity set, but its practical effect is that funds shielded into a young or lightly used pool cannot leave it immediately. The threshold is given in the [Shielded Pool protocol reference](../protocol-ref/shielded-pool.md).
+Consensus gates every transition that moves credits *out of* the pool on the pool holding a minimum number of encrypted notes. This is not a soft privacy recommendation: until the pool reaches that size, unshields, shielded withdrawals, identity creation from the pool, identity top-ups from the pool, and private document entries paid from the pool are rejected outright. The gate exists so that exits always draw from a meaningful anonymity set, but its practical effect is that funds shielded into a young or lightly used pool cannot leave it immediately. The threshold is given in the [Shielded Pool protocol reference](../protocol-ref/shielded-pool.md).
 
 ### Shield
 
@@ -89,6 +89,10 @@ Moves credits *into* the pool from an identity's balance, without first moving t
 ### Identity top up from shielded pool
 
 Moves credits *out of* the pool into the balance of an identity that already exists. Like an unshield, the amount and the destination identity are visible; only the source notes stay private.
+
+### Private document create from shielded pool
+
+Adds one or more entries to a [private document type](./platform-protocol-document.md#private-documents), paying a fixed fee from the pool. No identity signs the transition, so nothing on chain names who added the entries. Observers can see which contract and document type received entries, how many there were, and their size, but not who sent them. Platform stores entries as submitted, so clients encrypt each one before submitting it to keep its content private. The fee is the usual fee for the shielded spend, plus storage for each entry and a flat per-entry charge. Any change returns to the pool as a new note.
 
 ## Token shielded pools
 

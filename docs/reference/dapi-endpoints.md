@@ -23,9 +23,21 @@ without introducing issues for endpoint consumers.
 | -------- | ----------- |
 | [`getContestedResources`](../reference/dapi-endpoints-platform-endpoints.md#getcontestedresources) | *Added in Dash Platform v1.0.0*<br>Retrieves the contested resources for a specific contract, document type, and index. |
 | [`getContestedResourceIdentityVotes`](../reference/dapi-endpoints-platform-endpoints.md#getcontestedresourceidentityvotes) | **Updated in Dash Platform v5.0.0**<br>Retrieves the voting record of a specific identity. Rejects a non-zero `offset` on proved requests. |
-| [`getContestedResourceVotersForIdentity`](../reference/dapi-endpoints-platform-endpoints.md#getcontestedresourcevotersforidentity) | *Added in Dash Platform v1.0.0*<br>Retrieves the voters for a specific identity associated with a contested resource. |
+| [`getContestedResourceVotersForIdentity`](../reference/dapi-endpoints-platform-endpoints.md#getcontestedresourcevotersforidentity) | *Added in Dash Platform v1.0.0*<br>Retrieves the voters for a specific contender associated with a contested resource. |
 | [`getContestedResourceVoteState`](../reference/dapi-endpoints-platform-endpoints.md#getcontestedresourcevotestate) | *Added in Dash Platform v1.0.0*<br>Retrieves the state of a vote for a specific contested resource. |
-| [`getVotePollsByEndDate`](../reference/dapi-endpoints-platform-endpoints.md#getvotepollsbyenddate) | Retrieves vote polls that will end within a specified date range |
+| [`getVotePollsByEndDate`](../reference/dapi-endpoints-platform-endpoints.md#getvotepollsbyenddate) | **Updated in Dash Platform v5.1.0**<br>Retrieves vote polls that will end within a specified date range. From protocol version 15, results can include yes/no vote polls as well as contested resource vote polls. |
+
+### Yes/No Vote Polls
+
+:::{versionadded} 5.1.0
+:::
+
+Yes/no vote polls, introduced in protocol version 15, put a question to the masternodes, which answer yes, no, or abstain. A poll passes when its yes voting power is more than a set fraction of the yes plus no voting power and enough voting power took part. Polls are opened by [decision proposals](../explanations/decision-proposals.md). The endpoints in this section read a poll's state and a masternode's vote on it.
+
+| Endpoint | Description |
+| -------- | ----------- |
+| [`getYesNoVotePollState`](../reference/dapi-endpoints-platform-endpoints.md#getyesnovotepollstate) | Returns the state of a yes/no vote poll: whether it is open or finished, its result and tallies, and the rule that decides it. |
+| [`getMasternodeYesNoVote`](../reference/dapi-endpoints-platform-endpoints.md#getmasternodeyesnovote) | Returns how a masternode voted on a yes/no vote poll and how many times it has voted on it. |
 
 ### Data Contracts and Documents
 
@@ -37,8 +49,9 @@ without introducing issues for endpoint consumers.
 | [`getDataContractsByRange`](../reference/dapi-endpoints-platform-endpoints.md#getdatacontractsbyrange) | **Added in Dash Platform v5.0.0**<br>Enumerates every data contract on Platform, one page at a time, in ascending contract ID order. |
 | [`getDataContractsLatestVersions`](../reference/dapi-endpoints-platform-endpoints.md#getdatacontractslatestversions) | **Added in Dash Platform v5.0.0**<br>Returns the current version number of each requested data contract. Clients can use this to check whether contracts they already hold are still current without downloading the contracts again. |
 | [`getContractFeePots`](../reference/dapi-endpoints-platform-endpoints.md#getcontractfeepots) | **Added in Dash Platform v5.0.0**<br>Returns the two fee pots of a data contract. |
-| [`getDocuments`](../reference/dapi-endpoints-platform-endpoints.md#getdocuments) | **Updated in Dash Platform v5.0.0**<br>Returns the requested document(s), or an aggregate count/sum/average over the matched document set. Includes ranked, having-range, chained, and composite query modes, the `IN_TIME_RANGE` and `IN_INTEGER_RANGE` window operators, and the `CONTAINS` / `CONTAINS_ANY` typed-array operators. |
-| [`getDocumentHistory`](../reference/dapi-endpoints-platform-endpoints.md#getdocumenthistory) | **Updated in Dash Platform v5.0.0**<br>Returns the revision history for a single document on a contract that keeps document history. Rejects a non-zero `offset` on proved requests. |
+| [`getDocuments`](../reference/dapi-endpoints-platform-endpoints.md#getdocuments) | **Updated in Dash Platform v5.1.0**<br>Returns the requested document(s), or an aggregate count/sum/average over the matched document set. Includes ranked, having-range, chained, and composite query modes, the `IN_TIME_RANGE` and `IN_INTEGER_RANGE` window operators, and the `CONTAINS` / `CONTAINS_ANY` typed-array operators. Rejects queries on private document types, and unproved `SUM` and `AVG` requests whose sum is outside the signed 64-bit range. |
+| [`getDocumentHistory`](../reference/dapi-endpoints-platform-endpoints.md#getdocumenthistory) | **Updated in Dash Platform v5.1.0**<br>Returns the revision history for a single document on a contract that keeps document history. From protocol version 15, only the `v1` request is served: it pages by time, revision, or cursor and reports the document's lifecycle state. |
+| [`getPrivateDocumentEntries`](../reference/dapi-endpoints-platform-endpoints.md#getprivatedocumententries) | **Added in Dash Platform v5.1.0**<br>Returns a page of the encrypted entries of a private document type, in the order they were appended. |
 
 ### Contract Moderation
 
@@ -105,6 +118,19 @@ From protocol version 14, contract groups organize data contracts, document type
 | -------- | ----------- |
 | [`broadcastStateTransition`](../reference/dapi-endpoints-platform-endpoints.md#broadcaststatetransition) | **Updated in Dash Platform v5.0.0**<br>Broadcasts the provided State Transition. Shielded broadcasts from an address that keeps submitting invalid proofs are rate limited. |
 | [`waitForStateTransitionResult`](../reference/dapi-endpoints-platform-endpoints.md#waitforstatetransitionresult) | **Updated in Dash Platform v5.0.0**<br>Responds with the state transition hash and either a proof that the state transition was confirmed in a block, the owner's credit balance (if requested without a proof), or an error |
+| [`getRecentStateTransitionStatus`](../reference/dapi-endpoints-platform-endpoints.md#getrecentstatetransitionstatus) | **Added in Dash Platform v5.1.0**<br>Reports what the answering node knows of a state transition, without waiting: committed in a block, pending in its mempool, or unknown to it. The answer is unproved and can differ between nodes. |
+
+### Platform Blocks
+
+:::{versionadded} 5.1.0
+:::
+
+These endpoints read Platform chain blocks from the node's Tenderdash rather than from Platform state. With `prove`, they return a Tenderdash block proof instead of the standard GroveDB proof. See [Platform proofs](../reference/platform-proofs.md#tenderdash-block-proofs).
+
+| Endpoint | Description |
+| -------- | ----------- |
+| [`getBlocks`](../reference/dapi-endpoints-platform-endpoints.md#getblocks) | Returns up to 10 consecutive Platform chain blocks with their state transitions and execution results. Intended for looking blocks up, not for syncing the chain. |
+| [`getOwnerTransactionsInBlock`](../reference/dapi-endpoints-platform-endpoints.md#getownertransactionsinblock) | Returns the state transitions of one owner identity in the block at a given height, with their execution results. A proof shows that each returned transition is in the block, but not that the list is complete. |
 
 ### System Info
 
@@ -210,11 +236,11 @@ Platform status.
 | [`getTransaction`](../reference/dapi-endpoints-core-grpc-endpoints.md#gettransaction) | Returns details for the requested transaction |
 | [`subscribeTo` `BlockHeadersWithChainLocks`](../reference/dapi-endpoints-core-grpc-endpoints.md#subscribetoblockheaderswithchainlocks) | **Updated in Dash Platform v5.0.0**<br>Returns the requested block headers along with the associated ChainLocks. Supports Dash Core v24 blocks and transactions. |
 | [`subscribeToMasternodeList`](../reference/dapi-endpoints-core-grpc-endpoints.md#subscribetomasternodelist) | *Added in Dash Platform v1.0.0*<br>Returns the full masternode list from the genesis block to the chain tip as the first message and provides update messages with every new block |
-| [`subscribeTo` `TransactionsWithProofs`](../reference/dapi-endpoints-core-grpc-endpoints.md#subscribetotransactionswithproofs) | **Updated in Dash Platform v5.0.0**<br>Returns transactions matching the provided bloom filter along with the associated [`islock` message](https://docs.dash.org/en/stable/docs/core/reference/p2p-network-instantsend-messages.html#islock) and [merkle block](https://docs.dash.org/en/stable/docs/core/reference/p2p-network-data-messages.html#merkleblock). Supports Dash Core v24 blocks and transactions. |
+| [`subscribeTo` `TransactionsWithProofs`](../reference/dapi-endpoints-core-grpc-endpoints.md#subscribetotransactionswithproofs) | **Updated in Dash Platform v5.1.0**<br>Returns transactions matching the provided bloom filter along with the associated [`islock` message](https://docs.dash.org/en/stable/docs/core/reference/p2p-network-instantsend-messages.html#islock) and [merkle block](https://docs.dash.org/en/stable/docs/core/reference/p2p-network-data-messages.html#merkleblock). Supports Dash Core v24 blocks and transactions. Can deliver more than one transaction with the same txid when Platform re-signs an asset unlock. |
 
 :::{note}
 See the [previous version of this
-documentation](https://docs.dash.org/projects/platform/en/4.1.0/docs/reference/dapi-endpoints.html)
+documentation](https://docs.dash.org/projects/platform/en/5.0.0/docs/reference/dapi-endpoints.html)
 for older endpoints.
 :::
 

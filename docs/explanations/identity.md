@@ -77,6 +77,8 @@ Platform supports the masternode list formats introduced in Dash Core v24. A sha
 
 All masternodes can use their identities to vote on Platform polls for contested resources. The best-known example is [DPNS](./dpns.md), where voting resolves cases in which multiple identities attempt to register the same name. Contested resources are a general data contract feature: any contract can mark a unique index as contested, so that competing attempts to claim the same value are settled by a masternode vote.
 
+Masternodes also vote on [decision proposals](./decision-proposals.md), questions that any identity can put to the network. A yes/no proposal passes or fails by a threshold and minimum turnout its proposer sets, while a multiple-choice proposal is decided by a contested resource vote among its choices. The results are signaling only.
+
 #### Reward distribution
 
 Evonodes receive their Platform-specific block rewards and Platform fees with their masternode identity. The credits paid as state transition fees are distributed to masternode-related identities similar to how rewards are currently distributed to masternodes on the core blockchain. Each masternode's share of an epoch's fees and rewards is paid to its owner identity. The protocol also defines a reward-sharing mechanism that lets a masternode owner direct portions of that payout to other identities. See the [data trigger reference](../protocol-ref/data-trigger.md#other-system-contract-triggers) for current restrictions on reward share records.

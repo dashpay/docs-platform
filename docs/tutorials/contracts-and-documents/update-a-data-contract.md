@@ -76,7 +76,7 @@ try {
 
 :::{tab-item} Contract with history
 
-Note: This code includes a workaround for a known bug ([dashpay/platform#3165](https://github.com/dashpay/platform/issues/3165)) where `sdk.contracts.fetch()` returns undefined for contracts with `keepsHistory: true`. Instead, it uses `sdk.contracts.getHistory()` to retrieve the contract and takes the latest revision. It also calls `setConfig()` to enable history tracking on the contract before submitting the update.
+Note: This example expects a contract registered with `keepsHistory: true` (see the "Contract with history" example in [Register a data contract](register-a-data-contract.md)). Platform stores each update to that contract as a new revision, which you can read with the [Retrieve data contract history](retrieve-data-contract-history.md) tutorial.
 
 ```javascript
 import { setupDashClient } from '../setupDashClient.mjs';
@@ -97,19 +97,7 @@ if (!DATA_CONTRACT_ID || DATA_CONTRACT_ID === 'YOUR_DATA_CONTRACT_ID') {
 }
 
 try {
-  // Workaround: sdk.contracts.fetch() returns undefined for contracts with
-  // keepsHistory: true due to a proof verification bug (dashpay/platform#3165).
-  // Use getHistory() and take the latest version instead.
-  // Note: for contracts with many revisions, history results may be paginated
-  // and the last entry here may not be the true latest version.
-  const history = await sdk.contracts.getHistory({
-    dataContractId: DATA_CONTRACT_ID,
-  });
-
-  let existingContract;
-  for (const [, contract] of history) {
-    existingContract = contract;
-  }
+  const existingContract = await sdk.contracts.fetch(DATA_CONTRACT_ID);
 
   if (!existingContract) {
     throw new Error(`Contract ${DATA_CONTRACT_ID} not found`);
@@ -128,14 +116,9 @@ try {
   // Apply the updated schemas (enable full validation)
   existingContract.setSchemas(updatedSchemas, undefined, true, undefined);
 
-  // Enable storing of contract history
-  existingContract.setConfig({
-    canBeDeleted: false,
-    readonly: false,
-    keepsHistory: true,
-    documentsKeepHistoryContractDefault: false,
-    documentsMutableContractDefault: true,
-  });
+  // A contract registered with keepsHistory: true (contract-register-history.mjs)
+  // stores this update as a new revision. Read past revisions with
+  // contract-retrieve-history.mjs.
 
   // Submit the update
   await sdk.contracts.update({

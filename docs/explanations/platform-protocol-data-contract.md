@@ -35,7 +35,7 @@ Each data contract must define several fields. When using the [reference impleme
 * Optional groups (sets of identities with assigned power) used to jointly authorize privileged contract actions such as token minting, burning, or configuration changes
 * Optional keywords used to surface the contract through discovery features, plus an optional contract description
 
-Each document type's schema also determines how applications can query and relate its documents. Contracts declare indexes for efficient queries and can opt into capabilities such as aggregation, ranking, time-range selection, and relationships to other Platform objects. They can also define index-only document types for compact, immutable relationship data such as likes, follows, or memberships. Document types also decide who may remove their documents and whether documents expire; see [Document Delete](../explanations/platform-protocol-document.md#document-delete). Because these choices affect how data is stored and queried, they should be planned during contract design. See [Query Capabilities](./query.md), [Document Indices](../reference/data-contracts.md#document-indices), and [Platform-specific property keywords](../reference/data-contracts.md#platform-specific-property-keywords).
+Each document type's schema also determines how applications can query and relate its documents. Contracts declare indexes for efficient queries and can opt into capabilities such as aggregation, ranking, time-range selection, and relationships to other Platform objects. They can also define index-only document types for compact, immutable relationship data such as likes, follows, or memberships. Document types also decide who may remove their documents and whether documents expire. A document type that keeps revision history can allow its documents to be deleted while keeping their past revisions, and can also allow a deleted document to be erased, purging that history; see [Document Delete](../explanations/platform-protocol-document.md#document-delete). A document type can also be declared private, so that its documents are encrypted entries only their recipients can read; see [Private Documents](../explanations/platform-protocol-document.md#private-documents). Because these choices affect how data is stored and queried, they should be planned during contract design. See [Query Capabilities](./query.md), [Document Indices](../reference/data-contracts.md#document-indices), and [Platform-specific property keywords](../reference/data-contracts.md#platform-specific-property-keywords).
 
 For a practical example, see the [DashPay contract](#example-contract).
 
@@ -95,7 +95,7 @@ Permitted changes include:
 * Adding new groups to the contract
 * Updating contract keywords and description
 
-Restricted changes include modifications that would break existing stored documents - for example, removing or renaming existing properties, changing their types, making an existing property required, or altering the index definitions of an existing document type. Whether a document type records the history of its transfers, sales, and price changes is also fixed when the document type is created and cannot be turned on or off by a later contract update. One narrow exception exists: a document type that keeps revision history cannot allow deletion, and an existing history-keeping type that was registered with deletion allowed may be updated to forbid it. Apart from that exception, the rules for how a document type's documents can be removed are also fixed when the type is defined. This covers deletion rules, time to live, and moderator abilities, along with the type's `refersTo` references.
+Restricted changes include modifications that would break existing stored documents - for example, removing or renaming existing properties, changing their types, making an existing property required, or altering the index definitions of an existing document type. Whether a document type records the history of its transfers, sales, and price changes is also fixed when the document type is created and cannot be turned on or off by a later contract update. One narrow exception exists: a document type that keeps revision history may be updated to stop allowing deletion, unless its documents can be erased. Apart from that exception, the rules for how a document type's documents can be removed are also fixed when the type is defined. This covers deletion and erasing rules, time to live, and moderator abilities, along with the type's `refersTo` references. A contract update also cannot make a document type [private](../explanations/platform-protocol-document.md#private-documents) or make a private type public.
 
 A contract update cannot remove or modify an existing token or group. Changing an existing token's configuration is done with a [token configuration update transition](../explanations/tokens.md#configuration-updates), governed by that token's own change control rules, and existing groups are immutable once the contract is registered.
 
@@ -107,7 +107,7 @@ For more detailed information, see the [Platform Protocol Reference - Data Contr
 
 ## Example Contract
 
-The [DashPay contract](https://github.com/dashpay/platform/blob/master/packages/dashpay-contract/schema/v2/dashpay.schema.json) is included below for reference. It defines a `contactRequest` document, a `profile` document, and a `contactInfo` document. Each of these documents then defines the properties and indices they require:
+The [DashPay contract](https://github.com/dashpay/platform/blob/v5.1.1/packages/dashpay-contract/schema/v3/dashpay.schema.json) is included below for reference. It defines `profile`, `contactInfo`, `contactRequest`, and `privateContactRequest` documents. Each of these documents then defines the properties and indices they require:
 
 :::{dropdown} DashPay contract
   ```json
@@ -177,7 +177,7 @@ The [DashPay contract](https://github.com/dashpay/platform/blob/master/packages/
           "byteArray": true,
           "minItems": 21,
           "maxItems": 21,
-          "description": "Core chain address in storage form (type byte 0x00 P2PKH / 0x01 P2SH followed by the 20-byte HASH160, i.e. RIPEMD160 of SHA256, of the public key or redeem script) for public payments. The type byte is consensus-enforced by a data trigger; clients render the address as Base58Check for the network they are on. Payments to it are publicly linkable to this profile.",
+          "description": "Core chain address in storage form (type byte 0x00 P2PKH / 0x01 P2SH followed by the 20-byte HASH160, i.e. RIPEMD160 of SHA256, of the public key or redeem script) for public payments. The corePaymentAddressType rule holds the type byte; clients render the address as Base58Check for the network they are on. Payments to it are publicly linkable to this profile.",
           "position": 5
         },
         "platformPaymentAddress": {
@@ -185,7 +185,7 @@ The [DashPay contract](https://github.com/dashpay/platform/blob/master/packages/
           "byteArray": true,
           "minItems": 21,
           "maxItems": 21,
-          "description": "Platform address in storage form (type byte 0x00 P2PKH / 0x01 P2SH followed by the 20-byte HASH160, i.e. RIPEMD160 of SHA256, of the public key or redeem script) for public payments. The type byte is consensus-enforced by a data trigger.",
+          "description": "Platform address in storage form (type byte 0x00 P2PKH / 0x01 P2SH followed by the 20-byte HASH160, i.e. RIPEMD160 of SHA256, of the public key or redeem script) for public payments. The platformPaymentAddressType rule holds the type byte.",
           "position": 6
         },
         "shieldedAddress": {
@@ -202,6 +202,10 @@ The [DashPay contract](https://github.com/dashpay/platform/blob/master/packages/
         "avatarUrl": ["avatarHash", "avatarFingerprint"],
         "avatarHash": ["avatarUrl", "avatarFingerprint"],
         "avatarFingerprint": ["avatarUrl", "avatarHash"]
+      },
+      "propertyConstraints": {
+        "corePaymentAddressType": { "in": [{ "byteAt": ["corePaymentAddress", 0] }, [0, 1]] },
+        "platformPaymentAddressType": { "in": [{ "byteAt": ["platformPaymentAddress", 0] }, [0, 1]] }
       },
       "required": [
         "$createdAt",
@@ -339,23 +343,35 @@ The [DashPay contract](https://github.com/dashpay/platform/blob/master/packages/
           "minItems": 32,
           "maxItems": 32,
           "position": 0,
-          "contentMediaType": "application/x.dash.dpp.identifier"
+          "contentMediaType": "application/x.dash.dpp.identifier",
+          "refersTo": {
+            "type": "identity"
+          },
+          "distinctFrom": "$ownerId"
         },
         "encryptedPublicKey": {
           "type": "array",
           "byteArray": true,
           "minItems": 96,
           "maxItems": 96,
+          "encryptedFor": {
+            "recipient": "toUserId",
+            "recipientKey": "recipientKeyIndex",
+            "senderKey": "senderKeyIndex",
+            "scheme": "ecdh-secp256k1-aes256-cbc"
+          },
           "position": 1
         },
         "senderKeyIndex": {
           "type": "integer",
           "minimum": 0,
+          "maximum": 4294967295,
           "position": 2
         },
         "recipientKeyIndex": {
           "type": "integer",
           "minimum": 0,
+          "maximum": 4294967295,
           "position": 3
         },
         "accountReference": {
@@ -368,6 +384,12 @@ The [DashPay contract](https://github.com/dashpay/platform/blob/master/packages/
           "byteArray": true,
           "minItems": 48,
           "maxItems": 80,
+          "encryptedFor": {
+            "recipient": "toUserId",
+            "recipientKey": "recipientKeyIndex",
+            "senderKey": "senderKeyIndex",
+            "scheme": "ecdh-secp256k1-aes256-cbc"
+          },
           "position": 5
         },
         "autoAcceptProof": {
@@ -376,6 +398,20 @@ The [DashPay contract](https://github.com/dashpay/platform/blob/master/packages/
           "minItems": 38,
           "maxItems": 102,
           "position": 6
+        },
+        "encryptedShieldedAddress": {
+          "type": "array",
+          "byteArray": true,
+          "minItems": 64,
+          "maxItems": 80,
+          "encryptedFor": {
+            "recipient": "toUserId",
+            "recipientKey": "recipientKeyIndex",
+            "senderKey": "senderKeyIndex",
+            "scheme": "ecdh-secp256k1-aes256-cbc"
+          },
+          "position": 7,
+          "description": "Sender's per-contact shielded payment address (43 bytes), encrypted to the contact with the DIP-15 shared key"
         }
       },
       "required": [
@@ -386,6 +422,56 @@ The [DashPay contract](https://github.com/dashpay/platform/blob/master/packages/
         "senderKeyIndex",
         "recipientKeyIndex",
         "accountReference"
+      ],
+      "additionalProperties": false
+    },
+    "privateContactRequest": {
+      "type": "object",
+      "description": "A contact request nobody else can see: an entry encrypted to the recipient's DashPay decryption key and appended, without an identity, by a transition paid from the shielded pool. These properties describe the plaintext the recipient decrypts; the chain never reads it.",
+      "private": {
+        "entrySize": 589
+      },
+      "documentsMutable": false,
+      "canBeDeleted": false,
+      "properties": {
+        "accountReference": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "position": 0
+        },
+        "extendedPublicKey": {
+          "type": "array",
+          "byteArray": true,
+          "minItems": 69,
+          "maxItems": 69,
+          "description": "The DIP-15 compact extended public key the recipient pays to: the parent fingerprint (4 bytes), the chain code (32) and the public key (33).",
+          "position": 1
+        },
+        "accountLabel": {
+          "type": "string",
+          "maxBytes": 63,
+          "position": 2
+        },
+        "autoAcceptProof": {
+          "type": "array",
+          "byteArray": true,
+          "minItems": 38,
+          "maxItems": 102,
+          "position": 3
+        },
+        "shieldedAddress": {
+          "type": "array",
+          "byteArray": true,
+          "minItems": 43,
+          "maxItems": 43,
+          "description": "Raw Orchard receiving address for this contact: 11-byte diversifier followed by 32-byte diversified transmission key.",
+          "position": 4
+        }
+      },
+      "required": [
+        "accountReference",
+        "extendedPublicKey"
       ],
       "additionalProperties": false
     }

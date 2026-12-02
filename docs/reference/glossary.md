@@ -92,6 +92,10 @@ Describes data structures and validation rules for the data structures used by t
 
 An organization where decision making is governed according to a set of rules that is transparent, controlled by organization members, and lacking any central authority. Financial records are tracked using a blockchain, which provides the transparency and trust required by organization members.
 
+## Decision Proposal
+
+A question that any [identity](#identity) puts to the masternode network as a document in the decision proposals system data contract. A yes/no proposal passes when yes votes exceed a threshold and a minimum turnout is reached. A multiple-choice proposal is decided by a masternode vote among the choices entered for it. Results are signaling only: nothing on Platform acts on them. Introduced at protocol version 15. See [Decision Proposals](../explanations/decision-proposals.md).
+
 ## Devnet
 
 A development environment in which developers can obtain and spend Dash that has no real-world value on a network that is very similar to the Dash [mainnet](#mainnet). Multiple independent devnets can coexist without interference. Devnets can be either public or private networks. See the <a href="https://docs.dash.org/en/stable/docs/core/examples/testing-applications.html" target="_blank">Testing Applications page</a> for a more detailed description of network types.
@@ -136,7 +140,7 @@ The record of successive revisions of a [data contract](#data-contract), retaine
 
 ## History (document revision)
 
-The record of successive revisions of an individual [document](#document), retained when its document type sets `documentsKeepHistory`. Retrieved with [`getDocumentHistory`](../reference/dapi-endpoints-platform-endpoints.md#getdocumenthistory). This tracks edits to a document's own fields, not its transfers or sales.
+The record of successive revisions of an individual [document](#document), retained when its document type sets `documentsKeepHistory`. Retrieved with [`getDocumentHistory`](../reference/dapi-endpoints-platform-endpoints.md#getdocumenthistory). This tracks edits to a document's own fields, not its transfers or sales. Deleting a document keeps its retained revisions readable. If the document type allows erasing, the owner can then erase the deleted document's history.
 
 ## History (document ownership and pricing)
 
@@ -188,6 +192,10 @@ All Platform data including contracts, documents (user data), [tokens](#token), 
 
 A consensus algorithm designed to work efficiently in asynchronous environments while assuming the presence of adversarial actors. Advantages of pBFT include energy efficiency, transaction finality, and low reward variance.
 
+## Private Document Type
+
+A [document](#document) type whose documents are fixed-size encrypted entries that Platform never reads. Entries are added by a [shielded pool](#shielded-pool) transition that carries no identity, cannot be replaced or deleted, and are read with a dedicated entries query instead of document queries. Recipients find their entries by trying to decrypt each one. Introduced at protocol version 15. See [Private Documents](../explanations/platform-protocol-document.md#private-documents).
+
 ## Proof of Service (PoSe)  
 
 Ability to trustlessly prove that a [masternode](#masternode) provided the required service to the network in order to earn a reward
@@ -214,7 +222,7 @@ A local regression testing environment in which developers can almost instantly 
 
 ## Shielded Pool
 
-Platform's privacy pool, holding value whose ownership and amounts are hidden from public state. Shielded-pool [state transitions](#state-transition) carry no owner identity. See [Shielded pool](../explanations/shielded-pool.md).
+Platform's privacy pool, holding value whose ownership and amounts are hidden from public state. Most shielded-pool [state transitions](#state-transition) carry no owner identity. See [Shielded pool](../explanations/shielded-pool.md).
 
 ## Simple Payment Verification
 
@@ -230,7 +238,7 @@ The application that validates state transitions and updates state in Drive
 
 ## State Transition
 
-A signed change to platform state. Most state transitions are submitted by an identity, but some are not owned by one - the address-system and shielded-pool transitions carry no owner identity. State transitions cover a range of operations, including data contract creation and updates, document and token changes (batched), identity lifecycle operations (create, top-up, update), credit transfers and withdrawals, address-system and shielded-pool operations, and masternode voting (cast by masternode and evonode operators)
+A signed change to platform state. Most state transitions are submitted by an identity, but some are not owned by one - the address-system transitions and most shielded-pool transitions carry no owner identity. State transitions cover a range of operations, including data contract creation and updates, document and token changes (batched), identity lifecycle operations (create, top-up, update), credit transfers and withdrawals, address-system and shielded-pool operations, and masternode voting (cast by masternode and evonode operators)
 
 ## Tenderdash
 

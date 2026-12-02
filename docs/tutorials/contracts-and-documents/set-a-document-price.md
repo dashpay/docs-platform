@@ -34,16 +34,26 @@ const { identity, identityKey, signer } = await keyManager.getAuth();
 const DPNS_CONTRACT_ID = 'GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec';
 const NAME_LABEL = process.env.NAME_LABEL || 'alice';
 
-// Price in credits. A price of 0 removes the document from sale.
+// Price in credits. A price of 0 doesn't delist a document: it stays
+// listed at 0. Only a purchase or a transfer clears the price.
 const PRICE = BigInt(process.env.DOCUMENT_PRICE || 100_000_000);
 
 try {
+  if (PRICE < 1n) {
+    throw new Error(
+      'DOCUMENT_PRICE must be at least 1. A price of 0 does not delist the name; it stays listed at 0.',
+    );
+  }
+
+  // Convert label to homograph-safe form for normalized lookup
+  const normalizedLabel = await sdk.dpns.convertToHomographSafe(NAME_LABEL);
+
   const documents = await sdk.documents.query({
     dataContractId: DPNS_CONTRACT_ID,
     documentTypeName: 'domain',
     where: [
       ['normalizedParentDomainName', '==', 'dash'],
-      ['normalizedLabel', '==', NAME_LABEL.toLowerCase()],
+      ['normalizedLabel', '==', normalizedLabel],
     ],
   });
   const document = [...documents.values()][0];
@@ -68,11 +78,7 @@ try {
     signer,
   });
 
-  console.log(
-    PRICE === 0n
-      ? `Document for "${NAME_LABEL}.dash" removed from sale.`
-      : `Document for "${NAME_LABEL}.dash" listed for ${PRICE} credits.`,
-  );
+  console.log(`Document for "${NAME_LABEL}.dash" listed for ${PRICE} credits.`);
 } catch (e) {
   console.error('Something went wrong:\n', e.message);
 }
@@ -82,10 +88,10 @@ try {
 
 The code fetches the current DPNS document, verifies ownership, and increments its revision. It then
 calls `sdk.documents.setPrice()` with a `bigint` price and the owner's signing credentials. Only the
-current owner can add, change, or remove a listing.
+current owner can set or change a listing's price.
 
-Set `DOCUMENT_PRICE=0` and run the tutorial again to remove the document from sale. Setting a price
-does not transfer ownership; another identity completes that step with the
+The tutorial requires a price of at least 1 credit because a price of 0 doesn't remove the document
+from sale; it stays listed at 0. Setting a price does not transfer ownership; another identity completes that step with the
 [Purchase documents](purchase-documents.md) tutorial.
 
 See [Name transfers and sales](../../explanations/dpns.md#name-transfers-and-sales),
@@ -93,5 +99,5 @@ See [Name transfers and sales](../../explanations/dpns.md#name-transfers-and-sal
 [document update-price protocol reference](../../protocol-ref/document.md#document-update-price-transition).
 
 :::{tip}
-See this in an example app: [DashMint Lab — Set or remove a sale price](../example-apps/dashmint-lab.md#set-or-remove-a-sale-price).
+See this in an example app: [DashMint Lab — Set a sale price](../example-apps/dashmint-lab.md#set-a-sale-price).
 :::
