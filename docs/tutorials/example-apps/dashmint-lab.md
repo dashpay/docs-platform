@@ -73,7 +73,7 @@ Every Platform SDK call lives in its own file under `src/dash/`:
 | Mint a card | `src/dash/mintCard.ts` | `sdk.documents.create` + `tokenPaymentInfo` |
 | Transfer DashMint tokens | `src/dash/transferDashMintTokens.ts` | `sdk.tokens.transfer` |
 | Transfer a card | `src/dash/transferCard.ts` | `sdk.documents.transfer` |
-| Set / remove price | `src/dash/setPrice.ts` | `sdk.documents.setPrice` |
+| Set price | `src/dash/setPrice.ts` | `sdk.documents.setPrice` |
 | Purchase a card | `src/dash/purchaseCard.ts` | `sdk.documents.purchase` |
 | Burn (delete) a card | `src/dash/burnCard.ts` | `sdk.documents.delete` |
 
@@ -279,7 +279,7 @@ If you want to understand how data shows up in the UI, start with `src/dash/quer
 ```{code-block} typescript
 :caption: queries.ts
 :name: dashmint-queries.ts
-:emphasize-lines: 53-58,75-80,93-97,110-115
+:emphasize-lines: 65-70,87-92,105-109,122-127
 
 /**
  * Read queries over the card data contract.
@@ -287,7 +287,7 @@ If you want to understand how data shows up in the UI, start with `src/dash/quer
  * Three variants backing the Collection tab's sub-tabs:
  *   listMyCards — cards owned by the signed-in identity (uses where $ownerId)
  *   listAllCards — every card across the network (capped limit)
- *   listMarketplaceCards — every card that has a non-null $price
+ *   listMarketplaceCards — every card that has a $price (0 included)
  *
  * normalizeCards() hides the three possible shapes the SDK may return
  * (Array, Map, or plain object) so UI code always sees a plain array of
@@ -318,7 +318,15 @@ export interface Card {
 }
 
 function hasSalePrice(card: Card): boolean {
-  return card.$price != null && card.$price !== 0 && card.$price !== 0n;
+  return card.$price != null;
+}
+
+/**
+ * A price of 0 is still a listing, but Platform doesn't support a purchase
+ * at 0, so the app shows these cards without a Buy button.
+ */
+export function isListedAtZero(card: Card): boolean {
+  return card.$price === 0 || card.$price === 0n;
 }
 
 function toCard(id: string | null, raw: DashCardQueryDocument): Card {
@@ -400,7 +408,7 @@ export async function listMarketplaceCards({
     limit,
   });
   const cards = normalizeCards(results).filter(hasSalePrice);
-  log?.(`Found ${cards.length} card(s) for sale.`);
+  log?.(`Found ${cards.length} listed card(s).`);
   return cards;
 }
 ```
@@ -558,21 +566,24 @@ export async function transferCard({
 }
 ```
 
-### Set or remove a sale price
+### Set a sale price
 
-Pricing a card adds a `$price` field to its document on-chain. That's what the Marketplace tab filters by. Passing `price = 0n` removes the card from sale.
+Pricing a card adds a `$price` field to its document on-chain. That's what the Marketplace tab filters by. A price of 0 doesn't take a card off sale; it stays listed at 0, so `setPrice()` requires a price of at least 1 credit.
 
 ```{code-block} typescript
 :caption: setPrice.ts
 :name: dashmint-setPrice.ts
-:emphasize-lines: 32-33,51-56
+:emphasize-lines: 35-40,54-59
 
 /**
- * Set (or remove) the sale price on a card.
+ * Set the sale price on a card.
  *
  * Pricing a card adds a `$price` field to the document on-chain, which is
- * what the Marketplace tab filters by. Passing price = 0n removes the
- * card from sale.
+ * what the Marketplace tab filters by. A price of 0 doesn't take a card off
+ * sale: it stays listed at 0 (dashpay/platform#4405), so prices below 1 are
+ * rejected here. Only a purchase or a transfer clears `$price`. A transfer to
+ * the card's own owner would clear it, but evo-sdk 5.1.1 refuses one
+ * (dashpay/platform#6438); see CLAUDE.md.
  *
  * SDK method: sdk.documents.setPrice({ document, price, identityKey, signer })
  */
@@ -585,7 +596,7 @@ export interface SetPriceParams {
   keyManager: DashKeyManager;
   contractId: string;
   cardId: string;
-  /** Price in credits. Pass 0 to remove the card from sale. */
+  /** Price in credits. Must be at least 1. */
   price: number | bigint;
   log?: Logger;
 }
@@ -599,13 +610,13 @@ export async function setPrice({
   log,
 }: SetPriceParams): Promise<void> {
   const priceBig = typeof price === "bigint" ? price : BigInt(price);
-  const removing = priceBig === 0n;
+  if (priceBig < 1n) {
+    throw new Error(
+      "Price must be at least 1 credit. A price of 0 keeps the card listed; change the price or transfer the card.",
+    );
+  }
 
-  log?.(
-    removing
-      ? `Removing price from card ${cardId}…`
-      : `Setting price ${priceBig} credits on card ${cardId}…`,
-  );
+  log?.(`Setting price ${priceBig} credits on card ${cardId}…`);
 
   await withAuthedCard(
     {
@@ -613,7 +624,7 @@ export async function setPrice({
       keyManager,
       contractId,
       cardId,
-      errorLabel: removing ? "Remove price error" : "Set price error",
+      errorLabel: "Set price error",
       log,
     },
     async ({ doc, identityKey, signer }) => {
@@ -623,7 +634,7 @@ export async function setPrice({
         identityKey,
         signer,
       });
-      log?.(removing ? "Card removed from sale." : "Price set!", "success");
+      log?.("Price set!", "success");
     },
   );
 }

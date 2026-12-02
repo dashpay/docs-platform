@@ -43,6 +43,9 @@ const DPNS_CONTRACT_ID = 'GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec';
 const NAME_LABEL = process.env.NAME_LABEL || 'alice';
 
 try {
+  // Convert label to homograph-safe form for normalized lookup
+  const normalizedLabel = await sdk.dpns.convertToHomographSafe(NAME_LABEL);
+
   // Fetch immediately before purchase so the revision, owner, and price are
   // current. Platform rejects the purchase if the listing changes meanwhile.
   const documents = await sdk.documents.query({
@@ -50,7 +53,7 @@ try {
     documentTypeName: 'domain',
     where: [
       ['normalizedParentDomainName', '==', 'dash'],
-      ['normalizedLabel', '==', NAME_LABEL.toLowerCase()],
+      ['normalizedLabel', '==', normalizedLabel],
     ],
   });
   const document = [...documents.values()][0];
@@ -67,8 +70,13 @@ try {
   // Read the native bigint directly. toJSON() cannot safely represent every
   // possible unsigned 64-bit credit value.
   const price = document.properties?.['$price'];
-  if (typeof price !== 'bigint' || price <= 0n) {
+  if (typeof price !== 'bigint') {
     throw new Error(`Name "${NAME_LABEL}.dash" is not currently for sale`);
+  }
+  if (price <= 0n) {
+    throw new Error(
+      `Name "${NAME_LABEL}.dash" is listed at 0; Platform doesn't support a purchase at 0`,
+    );
   }
 
   document.revision = BigInt(document.revision ?? 0) + 1n;
