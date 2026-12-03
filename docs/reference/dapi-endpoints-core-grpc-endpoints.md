@@ -128,7 +128,7 @@ corePromiseClient.client.getBestBlockHeight(new GetBestBlockHeightRequest())
 ```
 :::
 
-:::{tab-item} Shell (gRPCurl)
+:::{tab-item} gRPCurl
 :sync: grpcurl
 ```shell
 grpcurl -proto protos/core/v0/core.proto \
@@ -225,7 +225,7 @@ corePromiseClient.client.getBlock({
 ```
 :::
 
-:::{tab-item} Shell (gRPCurl)
+:::{tab-item} gRPCurl
 :sync: grpcurl
 ```shell
 grpcurl -proto protos/core/v0/core.proto \
@@ -269,7 +269,7 @@ The response `status` is one of `NOT_STARTED`, `SYNCING`, `READY`, or `ERROR`, d
 #### Example Request and Response
 
 ::::{tab-set}
-:::{tab-item}  JavaScript (dapi-client)
+:::{tab-item} JavaScript (dapi-client)
 :sync: js-dapi-client
 ```javascript
 const DAPIClient = require('@dashevo/dapi-client');
@@ -304,7 +304,7 @@ corePromiseClient.client.getBlockchainStatus(new GetBlockchainStatusRequest())
 ```
 :::
 
-:::{tab-item} Shell (gRPCurl)
+:::{tab-item} gRPCurl
 :sync: grpcurl
 ```shell
 # Run in the platform repository's `packages/dapi-grpc/` directory
@@ -403,7 +403,7 @@ The response `status` is one of `UNKNOWN`, `WAITING_FOR_PROTX`, `POSE_BANNED`, `
 #### Example Request and Response
 
 ::::{tab-set}
-:::{tab-item}  JavaScript (dapi-client)
+:::{tab-item} JavaScript (dapi-client)
 :sync: js-dapi-client
 ```javascript
 const DAPIClient = require('@dashevo/dapi-client');
@@ -438,7 +438,7 @@ corePromiseClient.client.getMasternodeStatus(new GetMasternodeStatusRequest())
 ```
 :::
 
-:::{tab-item} Shell (gRPCurl)
+:::{tab-item} gRPCurl
 :sync: grpcurl
 ```shell
 # Run in the platform repository's `packages/dapi-grpc/` directory
@@ -530,7 +530,7 @@ corePromiseClient.client.getTransaction({ id: txid })
 ```
 :::
 
-:::{tab-item} Shell (gRPCurl)
+:::{tab-item} gRPCurl
 :sync: grpcurl
 ```shell
 grpcurl -proto protos/core/v0/core.proto \
@@ -620,7 +620,7 @@ A node accepts at most 64 concurrent streams on this endpoint. A subscribe attem
 **Example Request and Response**
 
 ::::{tab-set}
-:::{tab-item} Shell (gRPCurl)
+:::{tab-item} gRPCurl
 :sync: grpcurl
 ```shell
 grpcurl -proto protos/core/v0/core.proto \
@@ -672,7 +672,7 @@ A node accepts at most 64 concurrent streams on this endpoint. A subscribe attem
 #### Example Request and Response
 
 ::::{tab-set}
-:::{tab-item} Shell (gRPCurl)
+:::{tab-item} gRPCurl
 :sync: grpcurl
 ```shell
 grpcurl -proto protos/core/v0/core.proto \
@@ -800,7 +800,7 @@ const DAPIClient = require('@dashevo/dapi-client');
 })();
 ```
 :::
-:::{tab-item} Request (gRPCurl)
+:::{tab-item} gRPCurl
 :sync: grpcurl
 ```shell
 grpcurl -proto protos/core/v0/core.proto \

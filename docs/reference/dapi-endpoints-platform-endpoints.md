@@ -4574,7 +4574,7 @@ client.platform.waitForStateTransitionResult(hash, { prove: true })
 ```
 :::
 
-:::{tab-item} Request (gRPCurl)
+:::{tab-item} gRPCurl
 :sync: grpcurl
 ```shell
 # Replace `your_state_transition_hash` with your own before running
