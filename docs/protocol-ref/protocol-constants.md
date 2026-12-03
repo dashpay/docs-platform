@@ -87,7 +87,7 @@ These constants define minimum values required for a state transition to be cons
 | Address Funds Transfer (per output) | 6,000,000 | 0.00006 | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/state_transition_min_fees/v1.rs#L15) |
 | Identity Create (base) | 2,000,000 | 0.00002 | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/state_transition_min_fees/v1.rs#L16) |
 | Identity Key (per key at creation) | 6,500,000 | 0.000065 | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/state_transition_min_fees/v1.rs#L17) |
-| Identity TopUp (base) | 500,000 | 0.000005 | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/state_transition_min_fees/v1.rs#L18) |
+| Identity Top-Up (base) | 500,000 | 0.000005 | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/state_transition_min_fees/v1.rs#L18) |
 
 ### Execution and Resource Pricing
 

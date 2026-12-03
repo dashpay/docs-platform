@@ -51,7 +51,7 @@ Dash Platform Protocol defines the following [state transition types](https://gi
 | 0 | Data Contract Create | [Data Contract Create](data-contract.md#data-contract-create) |
 | 1 | Batch | [Batch](#batch) (below) |
 | 2 | Identity Create | [Identity Create](identity.md#identity-create) |
-| 3 | Identity TopUp | [Identity TopUp](identity.md#identity-topup) |
+| 3 | Identity Top-Up | [Identity Top-Up](identity.md#identity-top-up) |
 | 4 | Data Contract Update | [Data Contract Update](data-contract.md#data-contract-update) |
 | 5 | Identity Update | [Identity Update](identity.md#identity-update) |
 | 6 | Identity Credit Withdrawal | [Identity Credit Withdrawal](identity.md#identity-credit-withdrawal) |
@@ -59,7 +59,7 @@ Dash Platform Protocol defines the following [state transition types](https://gi
 | 8 | Masternode Vote | [Masternode Vote](#masternode-vote) (below) |
 | 9 | Identity Credit Transfer to Addresses | [Identity Credit Transfer to Addresses](address-system.md#identity-credit-transfer-to-addresses) |
 | 10 | Identity Create from Addresses | [Identity Create from Addresses](address-system.md#identity-create-from-addresses) |
-| 11 | Identity TopUp from Addresses | [Identity TopUp from Addresses](address-system.md#identity-top-up-from-addresses) |
+| 11 | Identity Top-Up from Addresses | [Identity Top-Up from Addresses](address-system.md#identity-top-up-from-addresses) |
 | 12 | Address Funds Transfer | [Address Funds Transfer](address-system.md#address-funds-transfer) |
 | 13 | Address Funding from Asset Lock | [Address Funding from Asset Lock](address-system.md#address-funding-from-asset-lock) |
 | 14 | Address Credit Withdrawal | [Address Credit Withdrawal](address-system.md#address-credit-withdrawal) |
@@ -114,8 +114,8 @@ transition type:
 | Signing Method | State Transitions |
 | -------------- | ----------------- |
 | [Identity](#signing-with-identity)     | Batch, Contract create, Contract update, Identity update, Identity credit transfer, Identity credit transfer to addresses, Identity credit withdrawal, Masternode vote, Shield from identity\*\*, Identity key limits update, Contract user moderation, Contract fee claim |
-| [Asset lock](#signing-with-asset-lock) | Identity create, Identity topup, Address funding from asset lock\*, Shield from asset lock\*\* |
-| [Address witness](#signing-with-address-witness) | Identity create from addresses, Identity topup from addresses, Address funds transfer, Address credit withdrawal, Address funding from asset lock\*, Shield\*\* |
+| [Asset lock](#signing-with-asset-lock) | Identity create, Identity top-up, Address funding from asset lock\*, Shield from asset lock\*\* |
+| [Address witness](#signing-with-address-witness) | Identity create from addresses, Identity top-up from addresses, Address funds transfer, Address credit withdrawal, Address funding from asset lock\*, Shield\*\* |
 | [Shielded (Orchard)](shielded-pool.md#shielded-transition-signing) | Shield\*\*, Shielded transfer, Unshield, Shield from asset lock\*\*, Shielded withdrawal, Identity create from shielded pool, Shield from identity\*\*, Identity top up from shielded pool, Token shielded transfer with shielded fee, Token unshield with shielded fee, Token purchase from shielded pool, Private document create from shielded pool |
 
 \* Address funding from asset lock requires both an asset lock signature and address witnesses (`input_witnesses`).
@@ -130,7 +130,7 @@ Address-based state transitions (types 9-14) were introduced in Protocol Version
 
 ### Signing with Asset Lock
 
-The identity create and topup state transition signatures are unique in that they must be signed by
+The identity create and top-up state transition signatures are unique in that they must be signed by
 the private key used in the Core chain asset lock transaction funding the identity. The signing
 process consists of the following steps:
 
@@ -220,7 +220,7 @@ This table shows the fields that must be excluded when creating state transition
 | [Contract create](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/contract/data_contract_create_transition/v1/mod.rs#L60-L63) | Exclude | Exclude | N/A | N/A |
 | [Contract update](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/contract/data_contract_update_transition/v0/mod.rs#L51-L54) | Exclude | Exclude | N/A | N/A |
 | [Identity create](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/identity/identity_create_transition/v0/mod.rs#L49-L53) | Exclude | N/A | Exclude | [Exclude](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/identity/public_key_in_creation/v0/mod.rs#L56-L57) |
-| [Identity topup](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/identity/identity_topup_transition/v0/mod.rs#L44-L45)  | Exclude | N/A | N/A | N/A |
+| [Identity top-up](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/identity/identity_topup_transition/v0/mod.rs#L44-L45)  | Exclude | N/A | N/A | N/A |
 | [Identity update](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/identity/identity_update_transition/v0/mod.rs#L63-L67) | Exclude | Exclude | N/A | [Exclude for any keys being added by the state transition](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/identity/public_key_in_creation/v0/mod.rs#L56-L57) |
 | [Identity credit transfer](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/identity/identity_credit_transfer_transition/v0/mod.rs#L49-L52) | Exclude | Exclude | N/A | N/A |
 | [Identity credit withdrawal](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/identity/identity_credit_withdrawal_transition/v1/mod.rs#L44-L47) | Exclude | Exclude | N/A | N/A |

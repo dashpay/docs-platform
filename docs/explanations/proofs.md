@@ -201,7 +201,7 @@ Uses ChainLocks to prove funds are locked at a specific Core blockchain height:
 This method is used when InstantSend confirmation is not available.
 
 :::{attention}
-Asset lock proofs are verified by the network during identity creation and topup, Platform address funding, and shielding directly from an asset lock. The locked funds cannot be spent on the Core chain once used to create Platform credits.
+Asset lock proofs are verified by the network during identity creation and top-up, Platform address funding, and shielding directly from an asset lock. The locked funds cannot be spent on the Core chain once used to create Platform credits.
 :::
 
 ## Related Topics

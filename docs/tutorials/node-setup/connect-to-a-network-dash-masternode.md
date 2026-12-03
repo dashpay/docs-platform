@@ -46,7 +46,7 @@ dashmate group status
 
 ### Mining Dash
 
-During development it may be necessary to obtain Dash to create and topup [identities](../../explanations/identity.md). This can be done using the dashmate `wallet mint` command, which mines Dash to a Dash Core address. Provide a Core address you control, or omit `--address` to have dashmate generate a new address and private key. The Platform address created in the [Create and Fund a Wallet](../../tutorials/create-and-fund-a-wallet.md) tutorial cannot receive mined Dash directly.
+During development it may be necessary to obtain Dash to create and top up [identities](../../explanations/identity.md). This can be done using the dashmate `wallet mint` command, which mines Dash to a Dash Core address. Provide a Core address you control, or omit `--address` to have dashmate generate a new address and private key. The Platform address created in the [Create and Fund a Wallet](../../tutorials/create-and-fund-a-wallet.md) tutorial cannot receive mined Dash directly.
 
 ::::{tab-set}
 :::{tab-item} Mine to provided address

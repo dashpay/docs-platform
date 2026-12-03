@@ -31,7 +31,7 @@ NFTs can be directly transferred or traded without the need for a marketplace, p
 * Transferring allows the owner to assign a new owner without making the NFT available for purchase.
 * Trading involves a two-step process where the seller sets the NFT's price, and the first buyer that matches this price receives the NFT automatically. Once the transaction is complete, the price is reset to prevent further immediate purchases, ensuring a non-interactive and seamless trading experience.
 
-A document type can also be configured so that each transfer, purchase, and price update is recorded on chain in Platform's document history system contract, giving an NFT a queryable provenance and sale history. Recording is off by default and, like the other document type options, is fixed when the document type is defined in the data contract. See [Document History Flags](../protocol-ref/data-contract-document.md#document-history-flags) in the protocol reference.
+A document type can also be configured so that each transfer, purchase, and price update is recorded on-chain in Platform's document history system contract, giving an NFT a queryable provenance and sale history. Recording is off by default and, like the other document type options, is fixed when the document type is defined in the data contract. See [Document History Flags](../protocol-ref/data-contract-document.md#document-history-flags) in the protocol reference.
 
 On a contract that declares [moderation](../explanations/platform-protocol-data-contract.md#contract-moderation), a banned or suspended identity cannot transfer, buy, or set the price of NFTs from that contract. Transferring an NFT to a barred identity, or buying one that a barred identity has listed, is also refused.
 

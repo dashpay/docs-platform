@@ -45,7 +45,7 @@ A multiple-choice proposal has no pass threshold, minimum turnout, or end date o
 
 Because a proposal can never be deleted, a multiple-choice proposal holds no description text of its own. Text stored in the proposal could never be taken down. Instead, the proposal points to where the question is described: a URL, a description document in another data contract, or both.
 
-A description document must belong to a data contract whose masternode-elected [moderators](../explanations/platform-protocol-data-contract.md#contract-moderation) can remove it at any time. If the moderators remove the description, the proposal and its vote remain, but the text is gone. Nothing on chain checks or moderates what a URL points to.
+A description document must belong to a data contract whose masternode-elected [moderators](../explanations/platform-protocol-data-contract.md#contract-moderation) can remove it at any time. If the moderators remove the description, the proposal and its vote remain, but the text is gone. Nothing on-chain checks or moderates what a URL points to.
 
 The proposal's owner can edit its title and URL, and point it at a different description document, for two hours after creating it. Every version of the proposal is kept.
 

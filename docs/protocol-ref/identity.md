@@ -199,7 +199,7 @@ The following state transitions create, fund, update, or transfer credits to or 
 | Type | Name | Supported protocol versions |
 | --- | --- | --- |
 | 2 | [Identity Create](#identity-create) | ≥ 1 |
-| 3 | [Identity Top-Up](#identity-topup) | ≥ 1 |
+| 3 | [Identity Top-Up](#identity-top-up) | ≥ 1 |
 | 5 | [Identity Update](#identity-update) | ≥ 1 |
 | 6 | [Identity Credit Withdrawal](#identity-credit-withdrawal) | ≥ 1 |
 | 7 | [Identity Credit Transfer](#identity-credit-transfer) | ≥ 1 |
@@ -229,20 +229,20 @@ Starting in protocol version 15, an identity create whose `identityId` does not 
 
 See the [identity create implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/identity/identity_create_transition/v0/mod.rs#L43-L54) for more details.
 
-### Identity TopUp
+### Identity top-up
 
-Identity credit balances are increased by submitting the topup information in an identity topup state transition.
+Identity credit balances are increased by submitting the top-up information in an identity top-up state transition.
 
 | Field           | Type           | Description |
 | --------------- | -------------- | ----------- |
 | $formatVersion  | integer        | The state transition format version (currently `0`) |
-| type            | integer        | State transition type (`3` for identity topup) |
+| type            | integer        | State transition type (`3` for identity top-up) |
 | assetLockProof  | [proof object](#asset-lock) | Asset lock proof object proving the layer 1 locking transaction exists and is locked  |
-| identityId      | array of bytes | An [identity id](#identity-id) for the identity receiving the topup (can be any identity) (32 bytes) |
+| identityId      | array of bytes | An [identity id](#identity-id) for the identity receiving the top-up (can be any identity) (32 bytes) |
 | userFeeIncrease | integer        | Extra fee to prioritize processing if the mempool is full. Typically set to zero. |
 | signature       | array of bytes | Signature of state transition data by the single-use key from the asset lock (65 bytes) |
 
-See the [identity topup implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/identity/identity_topup_transition/v0/mod.rs#L39-L46) for more details.
+See the [identity top-up implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/identity/identity_topup_transition/v0/mod.rs#L39-L46) for more details.
 
 ### Identity Update
 
@@ -346,7 +346,7 @@ See the [identity credit withdrawal implementation in rs-dpp](https://github.com
 
 ### Asset Lock
 
-The [identity create](#identity-create) and [identity topup](#identity-topup) state transitions both include an asset lock proof object. This object references the Core chain [asset lock transaction](inv:user:std#ref-txs-assetlocktx) and includes proof that the transaction is locked.
+The [identity create](#identity-create) and [identity top-up](#identity-top-up) state transitions both include an asset lock proof object. This object references the Core chain [asset lock transaction](inv:user:std#ref-txs-assetlocktx) and includes proof that the transaction is locked.
 
 Currently there are two types of asset lock proofs [defined by rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/identity/state_transition/asset_lock_proof/mod.rs#L46-L49): InstantSend and ChainLock. Transactions almost always receive InstantSend locks, so the InstantSend asset lock proof is the predominate type. See rs-dpp for examples of using [InstantSend](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/identity/state_transition/asset_lock_proof/instant/instant_asset_lock_proof.rs) or [ChainLocks](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/identity/state_transition/asset_lock_proof/chain/chain_asset_lock_proof.rs) as the asset lock proof.
 
@@ -378,7 +378,7 @@ Starting in protocol version 15, the asset lock transaction input cap does not a
 ### Identity State Transition Signing
 
 :::{note}
-The identity create and topup state transition signatures are unique in that they must be signed by the private key used in the layer 1 locking transaction. All other state transitions will be signed by a private key of the identity submitting them.
+The identity create and top-up state transition signatures are unique in that they must be signed by the private key used in the layer 1 locking transaction. All other state transitions will be signed by a private key of the identity submitting them.
 :::
 
 The process to sign an identity create state transition consists of the following steps:

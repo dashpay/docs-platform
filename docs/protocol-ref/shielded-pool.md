@@ -286,7 +286,7 @@ Move credits from an identity's balance directly into the shielded pool. The tra
 
 See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/shielded/shield_from_identity_transition/v0/mod.rs#L48-L73).
 
-### Identity Top Up From Shielded Pool
+### Identity Top-Up From Shielded Pool
 
 :::{versionadded} 5.0.0
 Protocol version 14 added this transition.

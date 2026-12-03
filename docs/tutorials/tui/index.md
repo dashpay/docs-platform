@@ -84,7 +84,7 @@ If you select "Operations", you will be presented with the following screen.
 
 Remember that when adding a number of operations to the strategy, it is the number of operation *per block*. If the strategy runs for 12 blocks, and 5 operations are defined in the strategy, it will total to 5 operations each block for 12 blocks = 60 operations.
 
-- "Add" lets you add specific documents, identity topups, key adds,... a specified number of time per block as shown in the [screenshot below](#add-strategy-operation)
+- "Add" lets you add specific documents, identity top-ups, key adds,... a specified number of time per block as shown in the [screenshot below](#add-strategy-operation)
 - "Register x documents to all contracts" will register x document each block to every contract that has been created in the strategy so far. Adding 3 documents to 4 contracts will result to 12 documents being added per block. This includes both "start contracts" and contracts added by the "add" option.
 
 #### Add strategy operation
