@@ -264,7 +264,7 @@ distribution options are summarized below:
 | [Perpetual Distribution](../protocol-ref/data-contract-token.md#perpetual-distribution-options) | Scheduled release of tokens based on block, time, or epoch intervals | *Emit 100 tokens every 20 blocks*, or *Halve the emission every year* | - Offers ongoing, dynamic token emission patterns.<br>- Supports variable rates (e.g., linear, steps).<br>- Emissions accrue on schedule and are always collected by the recipient via a [claim](#claim). |
 | [Once-per-identity Distribution](../protocol-ref/data-contract-token.md#once-per-identity-distribution) | Every identity may [claim](#claim) a fixed amount of the token once | *Airdrop 10 tokens to any identity that claims them* | - Set when the token is created and cannot be changed later<br>- Total payout is bounded only by `maxSupply`, so set a maximum supply<br>- Enabling it adds a [registration fee](../protocol-ref/data-contract-token.md#token-creation-fees) |
 
-Dash Platform also supports three options to control the destination for newly minted tokens:
+Dash Platform also supports options to control the destination for newly minted tokens:
 
 | Option | Description | Notes |
 | - | - | - |

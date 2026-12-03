@@ -14,7 +14,7 @@ In general, masternodes and miners are incentivized to perform this work by fees
 
 ### Fees
 
-Dash Platform collects fees for three activities:
+Dash Platform collects fees for these activities:
 
 * [Registering a new identity](../tutorials/identities-and-names/register-an-identity.md)
 * [Registering a Data Contract](../tutorials/contracts-and-documents/register-a-data-contract.md)

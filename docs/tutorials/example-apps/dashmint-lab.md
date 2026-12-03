@@ -166,7 +166,7 @@ The Mint tab uses `fetchDashMintTokenBalance()` to disable minting when the sign
 
 ## Shared mutation pattern
 
-Every mutation on an existing card — transfer, set price, purchase, burn — runs the same four steps:
+Every mutation on an existing card — transfer, set price, purchase, burn — runs the same steps:
 
 1. Get an auth signer for the current identity.
 2. Fetch the current on-chain `Document` (needed to know its revision).

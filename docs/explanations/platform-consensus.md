@@ -4,7 +4,7 @@
 
 # Platform consensus
 
-Dash Platform is a decentralized network that requires its own consensus algorithm for decision-making and verifying state transitions. This consensus algorithm must fulfill the following three requirements:
+Dash Platform is a decentralized network that requires its own consensus algorithm for decision-making and verifying state transitions. This consensus algorithm must fulfill the following requirements:
 
 - **Fast write operations**: The Drive block time needs to be small since state transitions must be confirmed and applied to the state as quickly as possible.  
 - **Fast reads**: Each block should update the state so that the data and cryptographic proofs can be read directly from the database. However, this needs to be done fast, so a consensus algorithm with faster reads is needed.  

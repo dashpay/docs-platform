@@ -135,7 +135,7 @@ Dash Platform supports proofs for all core data types:
 
 Beyond proving the existence and contents of individual documents, Dash Platform can produce verifiable answers to aggregate queries — questions about a *set* of documents, answered with one or more aggregate values instead of a list. This avoids streaming and verifying every matching document just to learn how many there are or what they sum to.
 
-Three aggregate primitives are supported:
+These aggregate primitives are supported:
 
 - **Count**: number of documents matching the query
 - **Sum**: sum of an integer field across matching documents

@@ -181,7 +181,7 @@ Minting and burning are enabled and restricted to the contract owner, so the [mi
 To register the contract, we fetch the identity's current nonce and increment it, build a `DataContract` with the document schemas and the token configuration, and call `sdk.contracts.publish()`. Finally, we derive the token ID from the contract ID and token position with `sdk.tokens.calculateId()`.
 
 :::{dropdown} Token configuration details
-The token's behaviour is defined by a `TokenConfiguration`. Each group of rules is a `ChangeControlRules` object that says who may perform an action and who may change that permission. The tutorial uses two presets:
+The token's behaviour is defined by a `TokenConfiguration`. Each group of rules is a `ChangeControlRules` object that says who may perform an action and who may change that permission. The tutorial uses the following presets:
 
 - `ownerRules` — the contract owner is authorized (`AuthorizedActionTakers.ContractOwner()`).
 - `lockedRules` — no one is authorized (`AuthorizedActionTakers.NoOne()`), permanently disabling the action.

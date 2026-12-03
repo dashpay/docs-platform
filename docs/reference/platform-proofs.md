@@ -20,7 +20,7 @@ flow, what can be proven, and asset lock proofs -- see [Proofs](../explanations/
 ## Proof structure
 
 A `Proof` is a unified [GroveDB](https://github.com/dashpay/grovedb) proof plus the consensus
-signature that authenticates it. It has six fields:
+signature that authenticates it. It has the following fields:
 
 | Field | Type | Description |
 | - | - | - |

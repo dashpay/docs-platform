@@ -34,7 +34,7 @@ regardless of which node provides the response.
 Queries can return locally verifiable cryptographic proofs, allowing clients to verify response
 accuracy without trusting the responding node.
 
-Two types of proofs exist:
+Queries support these proof types:
 
 | Proof Type | Purpose |
 |------------|---------|

@@ -8,7 +8,7 @@
 
 Decision proposals let any identity put a question to the masternode network and receive a verifiable answer. A proposal is a document in the decision proposals system data contract, and masternodes and evonodes vote on it using their [masternode identities](../explanations/identity.md#voting).
 
-There are two kinds of proposals:
+Proposals come in these forms:
 
 * **Yes/no proposals** ask whether something should happen. They pass or fail by a rule the proposer sets when creating the proposal.
 * **Multiple-choice proposals** ask masternodes to pick one answer from a set of choices that identities enter for it.

@@ -107,8 +107,8 @@ See the implementation in [rs-dpp](https://github.com/dashpay/platform/blob/v5.1
 ## State transition signing
 
 State transitions must be cryptographically signed to prove that an authorized party submitted them.
-There are three ways to sign state transitions, with the difference being the source of the private
-key used for signing. The following table specifies which signing method is used by each state
+Signing methods differ in the source of the private
+key. The following table specifies which signing method is used by each state
 transition type:
 
 | Signing Method | State Transitions |

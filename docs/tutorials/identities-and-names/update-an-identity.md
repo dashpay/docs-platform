@@ -15,7 +15,7 @@ It is possible to update identities to add new keys or disable existing ones. Pl
 
 ## Code
 
-The two examples below demonstrate updating an existing identity to disable an existing key and to add a new key:
+The examples below demonstrate updating an existing identity to disable an existing key and to add a new key:
 
 :::{attention}
 The identity's master key must be used to sign identity update state transitions.

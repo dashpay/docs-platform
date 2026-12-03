@@ -8,7 +8,7 @@
 
 Dash Platform Protocol implements a comprehensive set of consensus error codes. Refer to the tables below for a list of the codes as specified in [`codes.rs`](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/errors/consensus/codes.rs) of the consensus source code.
 
-Platform error codes are organized into four categories. Each category may be further divided into sub-categories. The four categories and their error code ranges are:
+Platform error codes are organized into categories that may be further divided into sub-categories. The categories and their error code ranges are:
 
 | Category                       |  Code range | Description |
 | ------------------------------ | :---------: | ----------- |

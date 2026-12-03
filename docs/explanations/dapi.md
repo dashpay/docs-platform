@@ -31,7 +31,7 @@ retrieval.
 
 ## Endpoint overview
 
-DAPI currently provides 2 types of endpoints: [JSON-RPC](https://www.jsonrpc.org/) and [gRPC](https://grpc.io/docs/guides/).
+DAPI currently provides [JSON-RPC](https://www.jsonrpc.org/) and [gRPC](https://grpc.io/docs/guides/) endpoints.
 
 - JSON-RPC endpoints are a small surface that mostly exposes layer 1 information, with the exception of a Platform status method.
 - gRPC endpoints cover both Core and Platform.  They are also served over gRPC-Web on the same port, so browser clients can call masternodes without a separate proxy (subject to the node presenting a browser-trusted TLS certificate):

@@ -73,7 +73,7 @@ Every Evo SDK call lives in its own file under `src/dash/`:
 | List notes | `src/dash/queries.ts` | `sdk.documents.query` |
 | Get one note | `src/dash/queries.ts` | `sdk.documents.get` |
 
-Three supporting files glue the operations together:
+These supporting files glue the operations together:
 
 - `src/dash/types.ts` — shared SDK types (`DashSdk`, `DashKeyManager`, query result shapes) wired through every dash helper.
 - `src/lib/logger.ts` — `Logger` function type plus `errorMessage(err)`. Plumbed through every dash call so progress streams to the activity log; `level: "success" | "error"` raises sonner toasts.
@@ -90,7 +90,7 @@ That means the connection and key-derivation behavior are the same as in the Nod
 
 ## The update pattern
 
-Every update on an existing Platform document follows the same three steps:
+Every update on an existing Platform document follows the same steps:
 
 1. Fetch the current on-chain document so you can read its revision.
 2. Set `revision = BigInt(existing.revision ?? 0) + 1n`. Platform rejects state transitions that don't strictly increase the revision.

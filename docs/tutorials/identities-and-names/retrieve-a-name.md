@@ -198,7 +198,7 @@ Tutorial-Test-000000-backup.dash (ID: 98bruK9TdJki5xP8BYpmNXqdH9ZHzBD9phwDRzhaJs
 
 ## What's happening
 
-After we initialize the Client, we request a name. The [code examples](#code) demonstrate the three ways to request a name:
+After we initialize the Client, we request a name. The [code examples](#code) demonstrate the ways to request a name:
 
 1. **Resolve by name**: The `sdk.dpns.resolveName` method takes a single argument: a fully-qualified name (e.g., `quantumexplorer.dash`). It returns the identity ID that the name resolves to.
 2. **Get identity names**: The `sdk.dpns.usernames` method takes an object with an `identityId` property to find all names registered to that identity. It returns an array of fully-qualified names.
