@@ -40,7 +40,7 @@ The word list governs ordinary prose. Capitalize a term normally when it starts 
 
 - **Tutorials** address the reader as "you" and write steps as commands. Don't narrate with "we". Code walkthroughs commonly use `## Prerequisites`, `## Code`, and `## What's happening`.
 - **Explanations** stay conceptual and describe how Platform works now. Don't use release or protocol version labels. Put edge cases, exact rules, and tie-breaks in reference or protocol-ref. When a feature is removed, stop mentioning it rather than noting its absence.
-- **Reference and protocol-ref** carry exact behavior, version history, and error details. They describe the system in the present tense rather than addressing the reader.
+- **Reference and protocol-ref** carry exact behavior, version history, and error details. They describe the system in the present tense rather than addressing the reader. When documenting a new DAPI endpoint, follow the structure of a comparable entry on the same reference page, and apply this guide's formatting rules. For the matching overview row, see [CLAUDE.md](CLAUDE.md).
 
 ### Version annotations
 
@@ -58,7 +58,7 @@ Heading anchors are generated from the heading text, for example `## What's happ
 ### Markdown and MyST
 
 - Put each paragraph on one line. Don't hard-wrap.
-- Write admonitions with colon fences, such as `:::{note}`. Prefer `note`, `tip`, `warning`, `attention`, and `seealso`. Use `warning` for warnings and `attention` for deprecations. Don't fake an admonition with bold text such as `**Note:**`.
+- Use colon-fenced directives, such as `:::{note}`, for callouts. Use `note` for supplementary information, `tip` for optional advice, `seealso` for related documentation, `attention` for requirements, limitations, and steps the reader must not miss, including deprecations, and `warning` for actions or conditions with harmful consequences. Don't fake a callout with bold text such as `**Note:**`.
 - Give every literal code block a language: `shell` (not `bash`), `javascript` (not `js`), `json`, or `text` for output, formulas, and plain-text diagrams. To title a code block, use `{code-block}` with `:caption:`, not words after the language.
 - For gRPCurl examples in the DAPI reference, label the tabs `gRPCurl` and `Response (gRPCurl)`.
 - Tutorial code blocks synced from the platform-tutorials repository are matched by their `:caption:`, `:sync:` option, or tab title. Don't change those without also updating [scripts/tutorial-sync/tutorial-code-map.yml](scripts/tutorial-sync/tutorial-code-map.yml).
