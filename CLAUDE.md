@@ -83,12 +83,12 @@ Follow [STYLE.md](STYLE.md) for all content under `docs/`. It supplements the Go
 
 - Use sentence case for headings at every level.
 - Call the JavaScript SDK "Evo SDK", never "Dash SDK".
-- Write "Dash Platform" at the first mention in a page, then "Platform".
-- In tutorials, address the reader as "you". Don't narrate with "we".
-- Don't put version labels in `docs/explanations/`. Keep explanations conceptual, and put edge cases in reference or protocol-ref.
-- Put stacked `versionadded`/`versionchanged` notes oldest first. Inline labels use `**Added in X.Y.Z.**`.
+- Write "Dash Platform" at the first mention in a page, then "Platform". Use lowercase "platform" only for the generic word.
+- In tutorials, address the reader as "you" and write steps as commands. Don't narrate with "we".
+- Don't put version labels in `docs/explanations/`. Keep explanations conceptual, put edge cases in reference or protocol-ref, and don't mention removed features.
+- Put stacked `versionadded`/`versionchanged` notes oldest first. Inline labels use `**Added in X.Y.Z.**`, except on the DAPI endpoint overview page (see below).
 - Don't pad table columns. Put each paragraph on one line.
-- Where STYLE.md is silent, match the conventions of the section you're editing.
+- Where STYLE.md doesn't cover something, follow the Google guide. Where neither does, match the conventions of the section you're editing.
 
 ## Editing Guidelines
 
