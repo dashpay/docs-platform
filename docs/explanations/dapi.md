@@ -25,8 +25,7 @@ To overcome these obstacles, the Dash decentralized API (DAPI) uses Dash's robus
 DAPI protects connections by using TLS to encrypt communication between clients and the masternodes. TLS is terminated by a gateway that runs in front of the DAPI service on each masternode; the gateway also applies rate limiting. This encryption safeguards transmitted data from unauthorized access, interception, or tampering. [Platform gRPC endpoints](../reference/dapi-endpoints-platform-endpoints.md) provide an additional level of security by optionally returning cryptographic proofs. Successful proof verification guarantees that the server responded without modifying the requested data.
 
 :::{seealso}
-See the [Query Capabilities page](./query.md) for more detailed information regarding Platform data
-retrieval.
+See the [Query Capabilities page](./query.md) for more detailed information regarding Platform data retrieval.
 :::
 
 ## Endpoint overview

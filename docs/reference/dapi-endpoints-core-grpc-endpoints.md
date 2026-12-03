@@ -658,8 +658,7 @@ Note: The gRPCurl response `chainlock` and `headers` data is Base64 encoded
 
 ### subscribeToMasternodeList
 
-This endpoint returns the full masternode list from the genesis block to the chain tip as the first
-message and then streams masternode list updates with every new block.
+This endpoint returns the full masternode list from the genesis block to the chain tip as the first message and then streams masternode list updates with every new block.
 
 **Returns**: Streams the requested masternode list updates
 
@@ -710,8 +709,7 @@ The stream can deliver more than one transaction with the same txid. Platform re
 **Returns**: streams the requested transaction information  
 **Parameters**:
 
-The `bloom_filter` message is optional. Omitting it streams all transactions. When it is supplied,
-`v_data` must be non-empty and `n_hash_funcs` must be between 1 and 50.
+The `bloom_filter` message is optional. Omitting it streams all transactions. When it is supplied, `v_data` must be non-empty and `n_hash_funcs` must be between 1 and 50.
 
 | Name                         | Type    | Required | Description                                                                                              |
 | ---------------------------- | ------- | -------- | -------------------------------------------------------------------------------------------------------- |
@@ -730,9 +728,7 @@ The `bloom_filter` message is optional. Omitting it streams all transactions. Wh
 :::{versionadded} 4.1.0
 `from_block_height` must be at least 1 and `from_block_hash` must be exactly 32 bytes; other values are rejected with `INVALID_ARGUMENT`. Omitting both is also rejected.
 
-An interrupted mempool snapshot has no equivalent cursor because the request specifies only a
-starting block. A reconnecting client therefore requests the snapshot in full and should reconcile
-mempool state rather than assume the interrupted snapshot completed.
+An interrupted mempool snapshot has no equivalent cursor because the request specifies only a starting block. A reconnecting client therefore requests the snapshot in full and should reconcile mempool state rather than assume the interrupted snapshot completed.
 
 A node accepts at most 64 concurrent streams on this endpoint. A subscribe attempt beyond that returns `RESOURCE_EXHAUSTED` — back off and retry, or connect to a different node. An established stream can also be terminated with `RESOURCE_EXHAUSTED`; see [stream termination and backpressure](dapi-endpoints-grpc-overview.md#stream-termination-and-backpressure).
 :::

@@ -38,9 +38,7 @@ Layer 1 blockchain used for payments, governance, and providing the foundation f
 
 ## Credits
 
-Means of paying fees on the layer 2 platform. Credits are the smallest unit of account on Platform:
-1 duff = 1,000 credits, and 1 Dash = 100,000,000,000 credits. See [Protocol
-constants](../protocol-ref/protocol-constants.md#credit-system) for the full conversion table.
+Means of paying fees on the layer 2 platform. Credits are the smallest unit of account on Platform: 1 duff = 1,000 credits, and 1 Dash = 100,000,000,000 credits. See [Protocol constants](../protocol-ref/protocol-constants.md#credit-system) for the full conversion table.
 
 ## DAPI  
 
@@ -48,9 +46,7 @@ Dash's decentralized API for interacting with the core blockchain (layer 1) and 
 
 ## DAPI client
 
-A client that connects to DAPI to read and write Platform data or access Core chain information.
-DAPI exposes gRPC services for Platform and Core, plus JSON-RPC for selected Core information and
-Platform status.
+A client that connects to DAPI to read and write Platform data or access Core chain information. DAPI exposes gRPC services for Platform and Core, plus JSON-RPC for selected Core information and Platform status.
 
 ## DashPay
 

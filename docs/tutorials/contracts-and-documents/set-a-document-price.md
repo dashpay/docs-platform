@@ -4,9 +4,7 @@
 
 # Set a document price
 
-In this tutorial, you list a document for direct purchase by setting its price. The example uses
-a DPNS name, but pricing is available to any document type whose data contract enables direct
-purchases with `tradeMode: 1`.
+In this tutorial, you list a document for direct purchase by setting its price. The example uses a DPNS name, but pricing is available to any document type whose data contract enables direct purchases with `tradeMode: 1`.
 
 ## Prerequisites
 
@@ -16,8 +14,7 @@ purchases with `tradeMode: 1`.
 - A Dash Platform identity: [Tutorial: Register an Identity](../../tutorials/identities-and-names/register-an-identity.md)
 - A DPNS name owned by that identity: [Tutorial: Register a Name](../../tutorials/identities-and-names/register-a-name-for-an-identity.md)
 
-Set `NAME_LABEL` to the name without `.dash`. Set `DOCUMENT_PRICE` to the desired price in Platform
-credits; the example defaults to 100,000,000 credits.
+Set `NAME_LABEL` to the name without `.dash`. Set `DOCUMENT_PRICE` to the desired price in Platform credits; the example defaults to 100,000,000 credits.
 
 ## Code
 
@@ -86,17 +83,11 @@ try {
 
 ## What's happening
 
-The code fetches the current DPNS document, verifies ownership, and increments its revision. It then
-calls `sdk.documents.setPrice()` with a `bigint` price and the owner's signing credentials. Only the
-current owner can set or change a listing's price.
+The code fetches the current DPNS document, verifies ownership, and increments its revision. It then calls `sdk.documents.setPrice()` with a `bigint` price and the owner's signing credentials. Only the current owner can set or change a listing's price.
 
-The tutorial requires a price of at least 1 credit because a price of 0 doesn't remove the document
-from sale; it stays listed at 0. Setting a price does not transfer ownership; another identity completes that step with the
-[Purchase documents](purchase-documents.md) tutorial.
+The tutorial requires a price of at least 1 credit because a price of 0 doesn't remove the document from sale; it stays listed at 0. Setting a price does not transfer ownership; another identity completes that step with the [Purchase documents](purchase-documents.md) tutorial.
 
-See [Name transfers and sales](../../explanations/dpns.md#name-transfers-and-sales),
-[NFT transfer and trade](../../explanations/nft.md#transfer-and-trade), and the
-[document update-price protocol reference](../../protocol-ref/document.md#document-update-price-transition).
+See [Name transfers and sales](../../explanations/dpns.md#name-transfers-and-sales), [NFT transfer and trade](../../explanations/nft.md#transfer-and-trade), and the [document update-price protocol reference](../../protocol-ref/document.md#document-update-price-transition).
 
 :::{seealso}
 See this in an example app: [DashMint Lab — Set a sale price](../example-apps/dashmint-lab.md#set-a-sale-price).

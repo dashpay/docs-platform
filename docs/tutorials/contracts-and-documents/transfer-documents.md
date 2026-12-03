@@ -4,9 +4,7 @@
 
 # Transfer documents
 
-In this tutorial, you transfer ownership of a document directly to another identity. The example
-uses the DPNS `domain` document behind a `.dash` name, but the same API works with any document type
-whose data contract enables transfers with `transferable: 1`.
+In this tutorial, you transfer ownership of a document directly to another identity. The example uses the DPNS `domain` document behind a `.dash` name, but the same API works with any document type whose data contract enables transfers with `transferable: 1`.
 
 ## Prerequisites
 
@@ -17,8 +15,7 @@ whose data contract enables transfers with `transferable: 1`.
 - A DPNS name owned by that identity: [Tutorial: Register a Name](../../tutorials/identities-and-names/register-a-name-for-an-identity.md)
 - The recipient's identity ID, set as `DOCUMENT_RECIPIENT_ID`
 
-Set `NAME_LABEL` to the name without its `.dash` suffix. Transferring the name changes its owner, so
-use a name you intend to give to the recipient.
+Set `NAME_LABEL` to the name without its `.dash` suffix. Transferring the name changes its owner, so use a name you intend to give to the recipient.
 
 ## Code
 
@@ -87,23 +84,15 @@ try {
 
 ## What's happening
 
-After connecting, we query the DPNS contract for the selected name and confirm that the authenticated
-identity owns it. Mutating an existing document requires its current revision plus one, so the code
-increments `document.revision` before calling `sdk.documents.transfer()` with the recipient ID and
-signing credentials.
+After connecting, we query the DPNS contract for the selected name and confirm that the authenticated identity owns it. Mutating an existing document requires its current revision plus one, so the code increments `document.revision` before calling `sdk.documents.transfer()` with the recipient ID and signing credentials.
 
-Only the current owner can transfer a document. A successful transfer clears any active sale price,
-and the recipient becomes the owner immediately. For DPNS names, name resolution follows the new
-owner.
+Only the current owner can transfer a document. A successful transfer clears any active sale price, and the recipient becomes the owner immediately. For DPNS names, name resolution follows the new owner.
 
 :::{note}
-Document transfers use the authentication key returned by `keyManager.getAuth()`. The identity key
-whose purpose is `TRANSFER` is for credit transfers and withdrawals, not document ownership changes.
+Document transfers use the authentication key returned by `keyManager.getAuth()`. The identity key whose purpose is `TRANSFER` is for credit transfers and withdrawals, not document ownership changes.
 :::
 
-See [Name transfers and sales](../../explanations/dpns.md#name-transfers-and-sales),
-[NFT transfer and trade](../../explanations/nft.md#transfer-and-trade), and the
-[document transfer protocol reference](../../protocol-ref/document.md#document-transfer-transition).
+See [Name transfers and sales](../../explanations/dpns.md#name-transfers-and-sales), [NFT transfer and trade](../../explanations/nft.md#transfer-and-trade), and the [document transfer protocol reference](../../protocol-ref/document.md#document-transfer-transition).
 
 :::{seealso}
 See this in an example app: [DashMint Lab — Transfer a card](../example-apps/dashmint-lab.md#transfer-a-card).

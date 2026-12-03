@@ -22,10 +22,7 @@ Once an identity is created, its credit balance is used to pay for activity (e.g
 
 Locking Dash on layer 1 is the primary funding route, but it is not the only one. An identity can also be created or topped up from credits already held at a [Platform address](../protocol-ref/address-system.md), or created and topped up directly from the [shielded pool](./shielded-pool.md) by spending shielded notes. Both routes fund the identity entirely on layer 2, without a Core chain asset lock.
 
-The processes below describe the Core-chain asset-lock path. For the layer 2 paths, see
-[Identity Create From Addresses](../protocol-ref/address-system.md#identity-create-from-addresses),
-[Identity Top Up From Addresses](../protocol-ref/address-system.md#identity-top-up-from-addresses),
-and [Identity Create From Shielded Pool](../protocol-ref/shielded-pool.md#identity-create-from-shielded-pool).
+The processes below describe the Core-chain asset-lock path. For the layer 2 paths, see [Identity Create From Addresses](../protocol-ref/address-system.md#identity-create-from-addresses), [Identity Top Up From Addresses](../protocol-ref/address-system.md#identity-top-up-from-addresses), and [Identity Create From Shielded Pool](../protocol-ref/shielded-pool.md#identity-create-from-shielded-pool).
 
 ### Identity create process
 

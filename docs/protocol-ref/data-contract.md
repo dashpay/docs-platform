@@ -50,11 +50,7 @@ There are a variety of constraints currently defined for performance and securit
 | Maximum state transition size | [20480 bytes (20 KB)](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L163) |
 | Maximum stored (compiled) data contract size **Added in 5.1.0.** | [1048576 bytes (1 MiB)](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v5.rs#L48) |
 
-A document cannot exceed the maximum state transition size in any case. For example, although it is
-possible to define a data contract with 10 document fields that each support the maximum field size
-(5120), it is not possible to create a document where all 10 fields contain the full 5120 bytes.
-This is because the overall document and state transition containing it would be too large (5120 *
-10 = 51200 bytes).
+A document cannot exceed the maximum state transition size in any case. For example, although it is possible to define a data contract with 10 document fields that each support the maximum field size (5120), it is not possible to create a document where all 10 fields contain the full 5120 bytes. This is because the overall document and state transition containing it would be too large (5120 * 10 = 51200 bytes).
 
 From protocol version 15, Platform stores each contract it creates or updates in a compiled form, with each document type's schema already parsed, so a stored contract keeps the meaning it was registered with. State transitions and unproved query responses still carry the contract's serialized form. The compiled form is larger than the serialized one and is charged for by the byte. Registration, a contract update, or a token configuration update that would make a contract's compiled form larger than the maximum is rejected. A contract stored before protocol version 15 is re-stored compiled on its next update or token configuration update, and the sender of that transition pays for the growth ([v15 notes](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/v15.rs#L252-L281)).
 
@@ -3255,9 +3251,7 @@ Groups are also checked against these rules at contract registration:
 - No member may have a power of `0`.
 - `requiredPower` must be greater than `0`.
 - The powers of all members must add up to at least `requiredPower`.
-- If any members have power below `requiredPower` and therefore cannot act alone,
-  their combined power must reach `requiredPower`. This prevents a group where one
-  member can act alone but all remaining members together cannot reach the threshold.
+- If any members have power below `requiredPower` and therefore cannot act alone, their combined power must reach `requiredPower`. This prevents a group where one member can act alone but all remaining members together cannot reach the threshold.
 
 #### Group action info
 
@@ -3438,8 +3432,7 @@ Each entry of `contractGroupMemberships` ([rs-dpp](https://github.com/dashpay/pl
 
 ### Data contract update
 
-Existing data contracts can be updated in certain backwards-compatible ways. The following aspects
-of a data contract can be updated:
+Existing data contracts can be updated in certain backwards-compatible ways. The following aspects of a data contract can be updated:
 
 - Adding a new document
 - Adding a new property to an existing document type. The property may be optional, or required if it carries a `requiredSince` value equal to the contract version the update creates. Existing properties and system (`$`-prefixed) fields cannot become required, and required fields cannot be removed. In a document type added by the update, any `requiredSince` a top-level property sets must equal that same version ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/methods/validate_update/v1/mod.rs#L85-L121)), and on contract creation `requiredSince` may only be `1`. From protocol version 15, an existing object property may gain members under the same rules, with [some exceptions](./data-contract-document.md#adding-required-properties-in-a-contract-update) where an added member must be optional, and new properties and members are added after the existing ones, at the next free [positions](./data-contract-document.md#assigning-position).

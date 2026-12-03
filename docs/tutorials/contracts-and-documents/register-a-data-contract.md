@@ -27,15 +27,11 @@ The most basic example below (tab 1) demonstrates a data contract containing a s
 
 The second tab shows the same data contract with an index defined on the `$ownerId` field. This would allow querying for documents owned by a specific identity using a [where clause](../../reference/query-syntax.md#where-clause).
 
-The third tab shows a data contract requiring the optional `$createdAt` and `$updatedAt` [base
-fields](../../explanations/platform-protocol-document.md#base-fields). Using these fields enables
-retrieving timestamps that indicate when a document was created or modified.
+The third tab shows a data contract requiring the optional `$createdAt` and `$updatedAt` [base fields](../../explanations/platform-protocol-document.md#base-fields). Using these fields enables retrieving timestamps that indicate when a document was created or modified.
 
-The fourth tab shows a data contract using a byte array. This allows a contract to store binary
-data.
+The fourth tab shows a data contract using a byte array. This allows a contract to store binary data.
 
-The fifth tab shows a data contract configured to store contract history. This allows all contract
-revisions to be retrieved in the future as needed.
+The fifth tab shows a data contract configured to store contract history. This allows all contract revisions to be retrieved in the future as needed.
 
 The sixth tab shows a data contract configured for creating NFTs. It allows documents to be deleted, transferred, or traded. It also limits document creation to the contract owner. See the [NFT explanation section](../../explanations/nft.md) for more details about NFTs on Dash Platform.
 

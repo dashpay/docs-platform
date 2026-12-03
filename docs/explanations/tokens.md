@@ -19,8 +19,7 @@ Dash Platform's token functionality provides a straightforward, account-based ap
 - **Token-Based Document [Fees](#token-based-fees)**: Charge tokens for an application's document actions (e.g., create, transfer), with options to burn tokens or reward the contract owner
 - **Optional [Shielded Pool](#shielded-pool)**: Let holders keep and move token balances privately in a pool dedicated to the token
 
-The following sections describe the features and configuration options available for token creators
-using Dash Platform.
+The following sections describe the features and configuration options available for token creators using Dash Platform.
 
 ### Actions
 
@@ -209,8 +208,7 @@ Control level rule settings define who can perform token actions. This includes 
 
 ##### Action rules
 
-Token action rules can be configured to control access to many [token actions](#actions). The
-following table summarizes the configurable rules and their default authorized parties:
+Token action rules can be configured to control access to many [token actions](#actions). The following table summarizes the configurable rules and their default authorized parties:
 
 ###### General controls
 
@@ -254,8 +252,7 @@ following table summarizes the configurable rules and their default authorized p
 
 ##### Distribution rules
 
-Tokens have distribution rules to define how new tokens are introduced over time. The
-distribution options are summarized below:
+Tokens have distribution rules to define how new tokens are introduced over time. The distribution options are summarized below:
 
 | Method | Description |  Example |  Notes |
 | ------ | ----------- | -------- | ------ |

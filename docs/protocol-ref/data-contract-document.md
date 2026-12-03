@@ -784,10 +784,7 @@ Other rules apply to private types:
 
 ## Keyword constraints
 
-There are a variety of keyword constraints currently defined for performance and security reasons. The
-following constraints apply to document definitions. Unless otherwise noted, these
-constraints are defined in Platform's JSON Schema rules (e.g., [rs-dpp document meta
-schema](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json)).
+There are a variety of keyword constraints currently defined for performance and security reasons. The following constraints apply to document definitions. Unless otherwise noted, these constraints are defined in Platform's JSON Schema rules (e.g., [rs-dpp document meta schema](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json)).
 
 | Keyword | Constraint |
 | ------- | ---------- |

@@ -6,16 +6,11 @@
 
 ## Overview
 
-[DAPI](../explanations/dapi.md) provides
-[JSON-RPC](https://www.jsonrpc.org/) and [gRPC](https://grpc.io/docs/guides/) endpoints. The JSON-RPC
-endpoints expose some layer 1 information while the gRPC endpoints support layer 2 as well as
-streaming of events related to blocks and transactions/transitions.
+[DAPI](../explanations/dapi.md) provides [JSON-RPC](https://www.jsonrpc.org/) and [gRPC](https://grpc.io/docs/guides/) endpoints. The JSON-RPC endpoints expose some layer 1 information while the gRPC endpoints support layer 2 as well as streaming of events related to blocks and transactions/transitions.
 
 ## Platform endpoints
 
-In addition to providing the requested data, the following endpoints can also provide proofs that
-the data returned is valid and complete. The endpoints are versioned so updates can be made to them
-without introducing issues for endpoint consumers.
+In addition to providing the requested data, the following endpoints can also provide proofs that the data returned is valid and complete. The endpoints are versioned so updates can be made to them without introducing issues for endpoint consumers.
 
 ### Contested resources
 
@@ -214,8 +209,7 @@ The following endpoints provide information about the Core chain.
 
 ### JSON-RPC endpoints
 
-These endpoints historically expose Core information; `getStatus` is the exception and returns
-Platform status.
+These endpoints historically expose Core information; `getStatus` is the exception and returns Platform status.
 
 | Endpoint | Description |
 | -------- | ----------- |
@@ -239,9 +233,7 @@ Platform status.
 | [`subscribeTo` `TransactionsWithProofs`](../reference/dapi-endpoints-core-grpc-endpoints.md#subscribetotransactionswithproofs) | **Updated in Dash Platform v5.1.0**<br>Returns transactions matching the provided bloom filter along with the associated [`islock` message](https://docs.dash.org/en/stable/docs/core/reference/p2p-network-instantsend-messages.html#islock) and [merkle block](https://docs.dash.org/en/stable/docs/core/reference/p2p-network-data-messages.html#merkleblock). Supports Dash Core v24 blocks and transactions. Can deliver more than one transaction with the same txid when Platform re-signs an asset unlock. |
 
 :::{seealso}
-See the [previous version of this
-documentation](https://docs.dash.org/projects/platform/en/5.0.0/docs/reference/dapi-endpoints.html)
-for older endpoints.
+See the [previous version of this documentation](https://docs.dash.org/projects/platform/en/5.0.0/docs/reference/dapi-endpoints.html) for older endpoints.
 :::
 
 ```{toctree}

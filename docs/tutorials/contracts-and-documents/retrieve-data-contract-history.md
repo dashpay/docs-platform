@@ -4,16 +4,10 @@
 
 # Retrieve data contract history
 
-In this tutorial, you retrieve the history of a data contract created in the [Register a Data
-Contract tutorial](../../tutorials/contracts-and-documents/register-a-data-contract.md). Only
-contracts that have enabled the `keepsHistory` option during contract creation will store revision
-information.
+In this tutorial, you retrieve the history of a data contract created in the [Register a Data Contract tutorial](../../tutorials/contracts-and-documents/register-a-data-contract.md). Only contracts that have enabled the `keepsHistory` option during contract creation will store revision information.
 
 :::{note}
-This retrieves revisions of the contract definition. It does not return the revision history of
-individual documents (see [`getDocumentHistory`](../../reference/dapi-endpoints-platform-endpoints.md#getdocumenthistory))
-or records of document transfers and sales (see [document ownership and pricing
-history](../../reference/glossary.md#history-document-ownership-and-pricing)).
+This retrieves revisions of the contract definition. It does not return the revision history of individual documents (see [`getDocumentHistory`](../../reference/dapi-endpoints-platform-endpoints.md#getdocumenthistory)) or records of document transfers and sales (see [document ownership and pricing history](../../reference/glossary.md#history-document-ownership-and-pricing)).
 :::
 
 ## Prerequisites
@@ -123,9 +117,4 @@ Please refer to the [data contract reference page](../../reference/data-contract
 
 ## What's happening
 
-After we initialize the client, we request a contract's history. The contract ID defaults to a
-testnet tutorial contract but can be overridden via the `DATA_CONTRACT_ID` environment variable. The
-`sdk.contracts.getHistory` method takes an object with a `dataContractId` property. It returns a
-`Map` where each key is a timestamp (`BigInt`) and each value is the contract at that revision.
-After the contract history is retrieved, we iterate over the entries and display each revision on the
-console.
+After we initialize the client, we request a contract's history. The contract ID defaults to a testnet tutorial contract but can be overridden via the `DATA_CONTRACT_ID` environment variable. The `sdk.contracts.getHistory` method takes an object with a `dataContractId` property. It returns a `Map` where each key is a timestamp (`BigInt`) and each value is the contract at that revision. After the contract history is retrieved, we iterate over the entries and display each revision on the console.

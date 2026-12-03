@@ -1,7 +1,6 @@
 # Setup SDK client
 
-This tutorial shows how to configure the client and key managers for use in the remaining
-tutorials.
+This tutorial shows how to configure the client and key managers for use in the remaining tutorials.
 
 ## Prerequisites
 
@@ -9,25 +8,15 @@ tutorials.
 
 ## Code
 
-Save the following two modules side-by-side — <a
-href="https://github.com/dashpay/platform-tutorials/blob/main/setupDashClient-core.mjs"
-target="_blank">setupDashClient-core.mjs</a> and <a
-href="https://github.com/dashpay/platform-tutorials/blob/main/setupDashClient.mjs"
-target="_blank">setupDashClient.mjs</a> — in the same directory. Later Node tutorials import from
-`setupDashClient.mjs`; browser apps can import from `setupDashClient-core.mjs` directly.
+Save the following two modules side-by-side — <a href="https://github.com/dashpay/platform-tutorials/blob/main/setupDashClient-core.mjs" target="_blank">setupDashClient-core.mjs</a> and <a href="https://github.com/dashpay/platform-tutorials/blob/main/setupDashClient.mjs" target="_blank">setupDashClient.mjs</a> — in the same directory. Later Node tutorials import from `setupDashClient.mjs`; browser apps can import from `setupDashClient-core.mjs` directly.
 
 :::{attention}
-After saving, open `setupDashClient.mjs` (the wrapper) and set your mnemonic in
-the `clientConfig` section near the top of the file — either edit the value
-directly or create a `.env` file with `PLATFORM_MNEMONIC`. The core file has no
-configuration to edit.
+After saving, open `setupDashClient.mjs` (the wrapper) and set your mnemonic in the `clientConfig` section near the top of the file — either edit the value directly or create a `.env` file with `PLATFORM_MNEMONIC`. The core file has no configuration to edit.
 :::
 
 ### Browser-safe core
 
-`setupDashClient-core.mjs` holds everything that works in any JS runtime: the
-SDK client factory, DIP-13 path helper, and the two key manager classes.
-Browser apps import from this file directly.
+`setupDashClient-core.mjs` holds everything that works in any JS runtime: the SDK client factory, DIP-13 path helper, and the two key manager classes. Browser apps import from this file directly.
 
 ```{code-block} javascript
 :caption: setupDashClient-core.mjs
@@ -642,11 +631,7 @@ export { IdentityKeyManager, AddressKeyManager };
 
 ### Node wrapper
 
-`setupDashClient.mjs` is a thin Node-only wrapper that loads `.env`, builds
-`clientConfig` from `process.env`, exposes the one-call `setupDashClient()`
-helper, and re-exports everything from the core so Node tutorials can import
-`IdentityKeyManager`, `AddressKeyManager`, `clientConfig`, and friends from a
-single module.
+`setupDashClient.mjs` is a thin Node-only wrapper that loads `.env`, builds `clientConfig` from `process.env`, exposes the one-call `setupDashClient()` helper, and re-exports everything from the core so Node tutorials can import `IdentityKeyManager`, `AddressKeyManager`, `clientConfig`, and friends from a single module.
 
 ```{code-block} javascript
 :caption: setupDashClient.mjs
@@ -774,36 +759,20 @@ export {
 
 ## What's happening
 
-The setup is split across two files so the same code can run under Node and in
-the browser without copy-paste drift. Node tutorials import from
-`setupDashClient.mjs` (the wrapper); browser apps import from
-`setupDashClient-core.mjs` directly.
+The setup is split across two files so the same code can run under Node and in the browser without copy-paste drift. Node tutorials import from `setupDashClient.mjs` (the wrapper); browser apps import from `setupDashClient-core.mjs` directly.
 
 **`setupDashClient-core.mjs` (browser-safe)** provides the substantive pieces:
 
-- **`createClient()`**: creates a connected SDK instance for a given network
-  (testnet, mainnet, or local).
+- **`createClient()`**: creates a connected SDK instance for a given network (testnet, mainnet, or local).
 
-- **`IdentityKeyManager`**: derives 5 standard identity keys from your mnemonic
-  using DIP-9 key paths. Each key serves a specific purpose (authentication,
-  transfers, encryption). Call methods like `getAuth()` to get
-  `{ identity, identityKey, signer }` — everything the SDK needs to sign and
-  submit a transaction.
+- **`IdentityKeyManager`**: derives 5 standard identity keys from your mnemonic using DIP-9 key paths. Each key serves a specific purpose (authentication, transfers, encryption). Call methods like `getAuth()` to get `{ identity, identityKey, signer }` — everything the SDK needs to sign and submit a transaction.
 
-- **`AddressKeyManager`**: derives Platform address keys from your mnemonic
-  using BIP44 paths. These addresses hold credits on the L2 Platform layer and
-  are used for identity creation, top-ups, and credit transfers between
-  addresses.
+- **`AddressKeyManager`**: derives Platform address keys from your mnemonic using BIP44 paths. These addresses hold credits on the L2 Platform layer and are used for identity creation, top-ups, and credit transfers between addresses.
 
-- **`dip13KeyPath()`** / **`KEY_SPECS`**: the DIP-13 path helper and the
-  5-entry spec table used to build identity public keys.
+- **`dip13KeyPath()`** / **`KEY_SPECS`**: the DIP-13 path helper and the 5-entry spec table used to build identity public keys.
 
-**`setupDashClient.mjs` (Node wrapper)** adds the Node-only conveniences and
-re-exports everything from core:
+**`setupDashClient.mjs` (Node wrapper)** adds the Node-only conveniences and re-exports everything from core:
 
-- **`clientConfig`**: your network and mnemonic, defined once. Set values
-  directly or use a `.env` file with `NETWORK` and `PLATFORM_MNEMONIC`.
+- **`clientConfig`**: your network and mnemonic, defined once. Set values directly or use a `.env` file with `NETWORK` and `PLATFORM_MNEMONIC`.
 
-- **`setupDashClient()`**: the main entry point for most tutorials. Connects
-  to the network and creates key managers from `clientConfig`, returning
-  `{ sdk, keyManager, addressKeyManager }`.
+- **`setupDashClient()`**: the main entry point for most tutorials. Connects to the network and creates key managers from `clientConfig`, returning `{ sdk, keyManager, addressKeyManager }`.

@@ -4,17 +4,13 @@
 
 # Repository overview
 
-Dash Platform uses a [monorepo](https://en.wikipedia.org/wiki/Monorepo) structure containing most
-of the source code that powers the network, SDKs, and development tooling. The public source tree
-is available in the [`dashpay/platform`](https://github.com/dashpay/platform) repository.
+Dash Platform uses a [monorepo](https://en.wikipedia.org/wiki/Monorepo) structure containing most of the source code that powers the network, SDKs, and development tooling. The public source tree is available in the [`dashpay/platform`](https://github.com/dashpay/platform) repository.
 
-If you want a higher-level architectural walkthrough of the current Rust codebase, see the
-[Dash Platform Book](https://dashpay.github.io/platform/).
+If you want a higher-level architectural walkthrough of the current Rust codebase, see the [Dash Platform Book](https://dashpay.github.io/platform/).
 
 ## SDKs
 
-These are the primary tools for developers building on Dash Platform. Package names and exact module
-layout can change over time, so treat the monorepo as the source of truth.
+These are the primary tools for developers building on Dash Platform. Package names and exact module layout can change over time, so treat the monorepo as the source of truth.
 
 | Component | Description |
 | - | - |

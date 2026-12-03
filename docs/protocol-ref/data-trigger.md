@@ -58,14 +58,7 @@ The following table details the DPNS constraints applied via data triggers. Thes
 | `domain`   | `UPDATE_PRICE` | Action not allowed (protocol version 12 and earlier only)                                                   |
 
 :::{note}
-The trigger for `domain` `CREATE` attempts to validate that `ownerId` matches
-`records.dashUniqueIdentityId` or `records.dashAliasIdentityId`. However, the
-DPNS v1 schema defines only `records.identity` and sets `additionalProperties:
-false`, so neither field can exist in a valid document. Both checks are
-therefore permanent no-ops and `records.identity` is not validated against
-`ownerId` at the trigger level. Starting in protocol version 15, the DPNS v3
-schema holds a new name's `records.identity` to its owner with a
-`propertyConstraints` rule instead.
+The trigger for `domain` `CREATE` attempts to validate that `ownerId` matches `records.dashUniqueIdentityId` or `records.dashAliasIdentityId`. However, the DPNS v1 schema defines only `records.identity` and sets `additionalProperties: false`, so neither field can exist in a valid document. Both checks are therefore permanent no-ops and `records.identity` is not validated against `ownerId` at the trigger level. Starting in protocol version 15, the DPNS v3 schema holds a new name's `records.identity` to its owner with a `propertyConstraints` rule instead.
 :::
 
 :::{note}

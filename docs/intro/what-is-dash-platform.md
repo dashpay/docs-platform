@@ -4,20 +4,12 @@
 
 # What is Dash Platform
 
-Dash Platform is a [Web3](https://en.wikipedia.org/wiki/Web3) technology stack for building
-decentralized applications on the Dash network. It is best understood as a decentralized data
-storage and application layer on top of Dash: developers define schemas and submit structured state
-transitions instead of deploying arbitrary user-written code on-chain.
+Dash Platform is a [Web3](https://en.wikipedia.org/wiki/Web3) technology stack for building decentralized applications on the Dash network. It is best understood as a decentralized data storage and application layer on top of Dash: developers define schemas and submit structured state transitions instead of deploying arbitrary user-written code on-chain.
 
-Its core components, [Drive](../explanations/drive.md) and [DAPI](../explanations/dapi.md),
-provide structured data storage, identity primitives, rich queries, and verifiable data access on
-top of the Dash network.
+Its core components, [Drive](../explanations/drive.md) and [DAPI](../explanations/dapi.md), provide structured data storage, identity primitives, rich queries, and verifiable data access on top of the Dash network.
 
 :::{seealso}
-Dash Platform is developed in the open. For the current implementation details, package layout, and
-build instructions, see the [Dash Platform monorepo](https://github.com/dashpay/platform). For a
-broader architectural walkthrough of the Rust codebase, see the
-[Dash Platform Book](https://dashpay.github.io/platform/).
+Dash Platform is developed in the open. For the current implementation details, package layout, and build instructions, see the [Dash Platform monorepo](https://github.com/dashpay/platform). For a broader architectural walkthrough of the Rust codebase, see the [Dash Platform Book](https://dashpay.github.io/platform/).
 :::
 
 ```{eval-rst}
@@ -32,13 +24,11 @@ broader architectural walkthrough of the Rust codebase, see the
 
 ### Decentralized cloud storage
 
-Store structured application data on the Dash network with consensus-backed integrity and
-availability.
+Store structured application data on the Dash network with consensus-backed integrity and availability.
 
 ### Reduced data silos
 
-Because application data is stored across the Dash masternode network, it can be shared and queried
-without relying on a single hosted backend.
+Because application data is stored across the Dash masternode network, it can be shared and queried without relying on a single hosted backend.
 
 ### Client libraries
 
@@ -46,8 +36,7 @@ Write code and integrate with Dash Platform using the languages that matter to y
 
 ### Instant data confirmation
 
-Unlike many blockchain-based networks, Platform is designed for fast finality and proof-based data
-verification, making it practical for light clients and user-facing applications.
+Unlike many blockchain-based networks, Platform is designed for fast finality and proof-based data verification, making it practical for light clients and user-facing applications.
 
 ```{eval-rst}
 .. figure:: ../../img/join-community.svg
@@ -65,10 +54,7 @@ DAPI is a *decentralized* HTTP API exposing [gRPC](https://grpc.io/) and [JSON-R
 
 DAPI provides access to Dash network services without the cost and maintenance overhead of running a node. Clients can verify supported Platform responses using cryptographic proofs. Unlike traditional APIs which have a single point of failure, DAPI allows clients to connect to different instances depending on resource availability in the Dash network.
 
-Developers can connect to DAPI directly or use higher-level SDKs and client libraries maintained in
-the Dash Platform monorepo. These libraries handle connection management, data serialization, and
-common application workflows. A major design goal of Platform is that clients can verify responses
-with proofs rather than trusting the node that served them.
+Developers can connect to DAPI directly or use higher-level SDKs and client libraries maintained in the Dash Platform monorepo. These libraries handle connection management, data serialization, and common application workflows. A major design goal of Platform is that clients can verify responses with proofs rather than trusting the node that served them.
 
 The source for these components is available on GitHub:
 

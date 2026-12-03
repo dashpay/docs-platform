@@ -12,13 +12,9 @@ html_theme.sidebar_secondary.remove: true
 
 # Dashnote Lite
 
-The app embedded below is a live, read-only version of Dashnote running against testnet — try
-it out directly in this page.
+The app embedded below is a live, read-only version of Dashnote running against testnet — try it out directly in this page.
 
-It's a stripped-down companion to the full [Dashnote](dashnote.md) notes example app: browse the
-recent notes for any identity ID, or fetch a single note by document ID, against the bundled
-default contract. No wallet, identity, or signing required. Writes (create, update, delete) aren't
-wired up here; for the walkthrough of those SDK calls, see the [Dashnote tutorial](dashnote.md).
+It's a stripped-down companion to the full [Dashnote](dashnote.md) notes example app: browse the recent notes for any identity ID, or fetch a single note by document ID, against the bundled default contract. No wallet, identity, or signing required. Writes (create, update, delete) aren't wired up here; for the walkthrough of those SDK calls, see the [Dashnote tutorial](dashnote.md).
 
 ```{raw} html
 <iframe src="../../../_static/dashnote-lite.html" width="100%" height="600"></iframe>

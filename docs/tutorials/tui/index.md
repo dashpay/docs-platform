@@ -1,11 +1,6 @@
 # Terminal user interface (TUI)
 
-The Dash Platform [Terminal User Interface (TUI)](https://github.com/dashpay/platform-tui) is a
-Rust-based application for interacting with Dash Platform in the terminal. Its purpose is to enable
-users to perform all actions permitted by Dash Platform, which, broadly speaking, means broadcasting
-state transitions and querying the network. The repository can be [cloned from
-GitHub](https://github.com/dashpay/platform-tui) and built according to the instructions found
-there.
+The Dash Platform [Terminal User Interface (TUI)](https://github.com/dashpay/platform-tui) is a Rust-based application for interacting with Dash Platform in the terminal. Its purpose is to enable users to perform all actions permitted by Dash Platform, which, broadly speaking, means broadcasting state transitions and querying the network. The repository can be [cloned from GitHub](https://github.com/dashpay/platform-tui) and built according to the instructions found there.
 
 ## Main screen
 
@@ -97,9 +92,7 @@ Remember that when adding a number of operations to the strategy, it is the numb
 Masternode and evonode owners that want to participate in voting should [load their masternode identity](#load-masternode-identity) before continuing.
 :::
 
-Since some names may be popular, the DPNS name registration process includes a voting mechanism to
-resolve conflicts when multiple identities request the same name. Anyone can view the contested
-resources screen and vote status; however, voting can only be done by masternodes and evonodes.
+Since some names may be popular, the DPNS name registration process includes a voting mechanism to resolve conflicts when multiple identities request the same name. Anyone can view the contested resources screen and vote status; however, voting can only be done by masternodes and evonodes.
 
 ### DPNS contested resources
 
@@ -111,22 +104,18 @@ From the [DPNS main screen](#name-service-dpns), press `v` to open the voting sc
 
 ![DPNS screen](./img/dpns/dpns.png)
 
-The left side of the contested resources screen lists all names requiring votes. Scroll up or down
-to select a name, then press `s` to see the current voting status.
+The left side of the contested resources screen lists all names requiring votes. Scroll up or down to select a name, then press `s` to see the current voting status.
 
 ![DPNS contested resources screen](./img/dpns/dpns-contested-resources.png)
 
-The vote status lists all identities currently requesting the name and the number of votes for each
-one. Vote count for the abstain and lock categories are also shown.
+The vote status lists all identities currently requesting the name and the number of votes for each one. Vote count for the abstain and lock categories are also shown.
 
 ![DPNS contested resources screen showing status](./img/dpns/dpns-contested-resources-status.png)
 
 #### Voting
 
 :::{attention}
-Voting can only be done by masternodes and evonodes, and each node can only modify its vote four
-times. See the [load masternode identity section](#load-masternode-identity) for instructions on
-importing your masternode voting key to vote using the TUI.
+Voting can only be done by masternodes and evonodes, and each node can only modify its vote four times. See the [load masternode identity section](#load-masternode-identity) for instructions on importing your masternode voting key to vote using the TUI.
 :::
 
 To vote on a contested resource, press `v` to open the voting screen, select your preferred option, and press `Enter` to submit your response.
@@ -144,22 +133,17 @@ Check the status again to confirm that your vote was successful.
 ### Load masternode identity
 
 :::{note}
-A bug in the Platform TUI currently requires a wallet to be loaded before a masternode identity can
-be loaded. Go to the [wallet screen](#wallet) and press `r` to create a random wallet if you have
-not already created one.
+A bug in the Platform TUI currently requires a wallet to be loaded before a masternode identity can be loaded. Go to the [wallet screen](#wallet) and press `r` to create a random wallet if you have not already created one.
 :::
 
-From the [Identities main screen](#identity-management), press `m` to load a masternode or evonode
-identity. Paste the node's protx hash and press `Enter`.
+From the [Identities main screen](#identity-management), press `m` to load a masternode or evonode identity. Paste the node's protx hash and press `Enter`.
 
 ![Load masternode protx](./img/identities/identity-load-mn-1-protx.png)
 
 On the next screen, paste the node's voting private key and press `Enter`.
 
 :::{tip}
-If you use the [Dash Masternode Tool](https://github.com/Bertrand256/dash-masternode-tool), you can
-get the key by opening the masternode details screen and copying the value from the *Voting private
-key* field.
+If you use the [Dash Masternode Tool](https://github.com/Bertrand256/dash-masternode-tool), you can get the key by opening the masternode details screen and copying the value from the *Voting private key* field.
 
 ![DMT voting key](./img/dmt-voting-key.png)
 :::
@@ -170,7 +154,6 @@ You will be returned to the Identities main screen and should see "Loaded Evonod
 
 ![Load masternode success](./img/identities/identity-load-mn-3-success.png)
 
-Refresh the screen to see the identity by pressing `q` to return to the main screen, and then reopen
-the Identities screen by pressing `i`.
+Refresh the screen to see the identity by pressing `q` to return to the main screen, and then reopen the Identities screen by pressing `i`.
 
 ![Load masternode refreshed screen](./img/identities/identity-load-mn-4-refresh.png)

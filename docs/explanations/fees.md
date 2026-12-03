@@ -16,8 +16,7 @@ Fees on Dash Platform are divided into two main categories:
 Storage fees cover the costs to store the various types of data throughout the network, while processing fees cover the computational costs incurred by the masternodes to process state transitions. For everyday use, processing fees are minuscule compared to storage fees. However, they are important in the prevention of attacks on the network, in which case they become prohibitively expensive.
 
 :::{seealso}
-For the implementation-level constants and limits currently used by Platform, see the
-[protocol constants reference](../protocol-ref/protocol-constants.md).
+For the implementation-level constants and limits currently used by Platform, see the [protocol constants reference](../protocol-ref/protocol-constants.md).
 :::
 
 ## Costs
@@ -44,9 +43,7 @@ Refer to the [Identity explanation](../explanations/identity.md) section for inf
 
 The *Fee Multiplier* provides a mechanism to balance the cost of fees against network hosting requirements as the Dash price fluctuates. It is recorded per epoch and reported alongside epoch accounting information. At the active fee version it is a reserved parameter: it is not applied when distributing collected fees from the credit pools.
 
-The multiplier does not scale the fee a user is charged. The active fee version fixes it at 1.0x,
-and the final fee charged for a state transition is calculated using the complete formula below,
-including any user fee increase and storage refund.
+The multiplier does not scale the fee a user is charged. The active fee version fixes it at 1.0x, and the final fee charged for a state transition is calculated using the complete formula below, including any user fee increase and storage refund.
 
 Fee parameters, including the multiplier, are fixed by the active fee version. They change only when the network activates a new protocol version, which happens once enough evonodes signal the newer version and the threshold is met at an epoch change.
 
@@ -74,9 +71,7 @@ Some document actions carry a fixed charge on top of their storage and processin
 
 ## User fee increase
 
-Platform supports a user fee increase that can be used to incentivize inclusion of a state
-transition in the next block, especially during periods of high traffic. This is expressed as an
-integer percentage increase applied to the processing fee.
+Platform supports a user fee increase that can be used to incentivize inclusion of a state transition in the next block, especially during periods of high traffic. This is expressed as an integer percentage increase applied to the processing fee.
 
 ## Gas paid by the contract owner
 

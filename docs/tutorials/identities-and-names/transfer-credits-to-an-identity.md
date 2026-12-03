@@ -4,16 +4,13 @@
 
 # Transfer to an identity
 
-The purpose of this tutorial is to walk through the steps necessary to transfer credits to an
-identity. Additional details regarding credits can be found in the [credits description](../../explanations/identity.md#credits).
+The purpose of this tutorial is to walk through the steps necessary to transfer credits to an identity. Additional details regarding credits can be found in the [credits description](../../explanations/identity.md#credits).
 
 ## Prerequisites
 
-- [General prerequisites](../../tutorials/introduction.md#prerequisites) (Node.js / Evo SDK
-  installed)
+- [General prerequisites](../../tutorials/introduction.md#prerequisites) (Node.js / Evo SDK installed)
 - A configured client: [Setup SDK Client](../setup-sdk-client.md)
-- Two Dash Platform Identities: [Tutorial: Register an
-  Identity](../../tutorials/identities-and-names/register-an-identity.md)
+- Two Dash Platform Identities: [Tutorial: Register an Identity](../../tutorials/identities-and-names/register-an-identity.md)
 
 ## Code
 

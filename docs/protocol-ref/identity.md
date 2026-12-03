@@ -108,8 +108,7 @@ The `purpose` field describes which operations are supported by the key. See [DI
 | `2`  | Decryption     | Medium                    |
 | `3`  | Transfer       | Critical                  |
 
-The system automatically creates the following key types for masternodes and evonodes. They cannot
-be created or updated manually:
+The system automatically creates the following key types for masternodes and evonodes. They cannot be created or updated manually:
 
 | Type | Description    | Allowed Security Level |
 | :--: | -------------- | ---------------------- |
@@ -130,8 +129,7 @@ The `securityLevel` field indicates how securely the key should be stored by cli
 
 #### Public key `readOnly`
 
-The `readOnly` field indicates that the public key can't be modified if it is set to `true`. The
-value of this field cannot be changed after adding the key.
+The `readOnly` field indicates that the public key can't be modified if it is set to `true`. The value of this field cannot be changed after adding the key.
 
 #### Public key `disabledAt`
 

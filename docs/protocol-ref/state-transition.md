@@ -106,10 +106,7 @@ See the implementation in [rs-dpp](https://github.com/dashpay/platform/blob/v5.1
 
 ## State transition signing
 
-State transitions must be cryptographically signed to prove that an authorized party submitted them.
-Signing methods differ in the source of the private
-key. The following table specifies which signing method is used by each state
-transition type:
+State transitions must be cryptographically signed to prove that an authorized party submitted them. Signing methods differ in the source of the private key. The following table specifies which signing method is used by each state transition type:
 
 | Signing Method | State Transitions |
 | -------------- | ----------------- |
@@ -130,9 +127,7 @@ Address-based state transitions (types 9-14) were introduced in Protocol Version
 
 ### Signing with asset lock
 
-The identity create and top-up state transition signatures are unique in that they must be signed by
-the private key used in the Core chain asset lock transaction funding the identity. The signing
-process consists of the following steps:
+The identity create and top-up state transition signatures are unique in that they must be signed by the private key used in the Core chain asset lock transaction funding the identity. The signing process consists of the following steps:
 
 1. **Create a canonical, signable state transition** encoded using [Bincode](https://github.com/bincode-org/bincode).
    - Exclude the `signature` field and any other non-signable fields indicated in the [table below](#non-signable-fields).
@@ -144,11 +139,7 @@ process consists of the following steps:
 
 ### Signing with identity
 
-Most state transitions must be signed by a private key associated with the identity creating the
-state transition. Each transition requires a key of a minimum [security
-level](./identity.md#public-key-securitylevel); some accept a range of levels. Only [identity
-update](identity.md#identity-update) requires a MASTER key (level `0`); every other transition
-requires at least a CRITICAL key (level `1`).
+Most state transitions must be signed by a private key associated with the identity creating the state transition. Each transition requires a key of a minimum [security level](./identity.md#public-key-securitylevel); some accept a range of levels. Only [identity update](identity.md#identity-update) requires a MASTER key (level `0`); every other transition requires at least a CRITICAL key (level `1`).
 
 | State transition | Accepted security level(s) |
 | ---------------- | -------------------------- |
@@ -158,9 +149,7 @@ requires at least a CRITICAL key (level `1`).
 | Data contract create | CRITICAL or HIGH (`1`-`2`) |
 | Batch (document/token), Masternode vote | CRITICAL, HIGH, or MEDIUM (`1`-`3`) |
 
-A batch that contains any token transition (including the [token shielded pool transitions](token.md#token-shielded-pool-transitions)) requires a [CRITICAL (`1`) key](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/document/batch_transition/methods/v0/mod.rs#L151-L156). An identity must therefore
-hold a MASTER key for identity updates and, for the other transitions it signs, a key meeting
-that transition's minimum level.
+A batch that contains any token transition (including the [token shielded pool transitions](token.md#token-shielded-pool-transitions)) requires a [CRITICAL (`1`) key](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/document/batch_transition/methods/v0/mod.rs#L151-L156). An identity must therefore hold a MASTER key for identity updates and, for the other transitions it signs, a key meeting that transition's minimum level.
 
 Starting in protocol version 15, a key that carries [key limits](identity.md#public-key-limits) (a budget or an expiry) cannot sign a data contract create or data contract update. See the [validation in rs-drive-abci](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-drive-abci/src/execution/validation/state_transition/common/validate_state_transition_identity_signed/v2/mod.rs#L37-L76).
 

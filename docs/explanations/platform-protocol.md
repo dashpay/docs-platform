@@ -59,19 +59,11 @@ For additional detail, see the [Data Contract](../explanations/platform-protocol
 
 ## Versions
 
-Platform Protocol carries its own protocol version, which is distinct from the Dash Platform release
-version. Each protocol version selects a coherent set of feature versions - the specific serialization,
-validation, and execution behavior in effect - so that every node processing a given block agrees on
-exactly which rules apply.
+Platform Protocol carries its own protocol version, which is distinct from the Dash Platform release version. Each protocol version selects a coherent set of feature versions - the specific serialization, validation, and execution behavior in effect - so that every node processing a given block agrees on exactly which rules apply.
 
-The active protocol version advances by network consensus rather than by deploying new software.
-Evonodes signal the version they are prepared to run, and once enough of them signal a newer version,
-it activates at the following epoch boundary. This is why a feature can be present in a release but
-inactive on the network until activation occurs.
+The active protocol version advances by network consensus rather than by deploying new software. Evonodes signal the version they are prepared to run, and once enough of them signal a newer version, it activates at the following epoch boundary. This is why a feature can be present in a release but inactive on the network until activation occurs.
 
-For the latest implementation details and release history, see the
-[Dash Platform monorepo](https://github.com/dashpay/platform) and the
-[GitHub releases page](https://github.com/dashpay/platform/releases).
+For the latest implementation details and release history, see the [Dash Platform monorepo](https://github.com/dashpay/platform) and the [GitHub releases page](https://github.com/dashpay/platform/releases).
 
 ```{toctree}
 :maxdepth: 2
