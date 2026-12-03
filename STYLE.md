@@ -77,6 +77,7 @@ Heading anchors are generated from the heading text, for example `## What's happ
 ### Links and labels
 
 - Link to other pages in these docs with relative `.md` links, and to headings with `#anchor` links. Use `{ref}` with a label only when the target is a label rather than a heading, or when the link is inside reStructuredText, such as an `eval-rst` block or a grid card.
+- Don't link to other pages in these docs with absolute `docs.dash.org` URLs. They send readers of every docs version to one version, and Sphinx can't check them. The exceptions are links to a previous version of these docs and links to other Dash documentation, such as the User and Core docs.
 - Point links to specific lines of source code in GitHub at a release tag, not `master`, and keep the `[value](url#Lnn)` markup. To check line anchors, follow the "Editing Guidelines" in [CLAUDE.md](CLAUDE.md).
 - Define page labels in an `eval-rst` block at the top of the page as `.. _section-slug:`, for example `.. _explanations-identity:`. The leading underscore is required. Without it, the line is an RST comment and defines no label.
 
