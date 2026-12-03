@@ -20,9 +20,9 @@ Install these required build and utility packages:
 sudo apt install -y build-essential libssl-dev pkg-config clang cmake llvm unzip jq
 ```
 
-### NodeJS
+### Node.js
 
-Install the [Node Version Manager](https://github.com/nvm-sh/nvm) and use it to install NodeJS:
+Install the [Node Version Manager](https://github.com/nvm-sh/nvm) and use it to install Node.js:
 
 ``` shell
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash

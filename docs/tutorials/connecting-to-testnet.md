@@ -12,7 +12,7 @@ Platform services are provided via a combination of HTTP and gRPC connections to
 
 ## Prerequisites
 
-- An installation of [NodeJS v22 or higher](https://nodejs.org/en/download/)
+- An installation of [Node.js v22 or higher](https://nodejs.org/en/download/)
 
 ## Connect via Evo SDK
 

@@ -6,9 +6,9 @@
 
 ## Overview
 
-As described briefly in the [Dash Platform Protocol explanation](../explanations/platform-protocol.md#data-contract), Dash Platform uses data contracts to define the schema (structure) of data it stores. Therefore, an application must first register a data contract before using the platform to store its data. Then, when the application attempts to store or change data, the request will only succeed if the new data matches the data contract's schema.
+As described briefly in the [Dash Platform Protocol explanation](../explanations/platform-protocol.md#data-contract), Dash Platform uses data contracts to define the schema (structure) of data it stores. Therefore, an application must first register a data contract before using Platform to store its data. Then, when the application attempts to store or change data, the request will only succeed if the new data matches the data contract's schema.
 
-The first two data contracts are the [DashPay wallet](https://www.dash.org/dashpay/) and [Dash Platform Name Service (DPNS)](../explanations/dpns.md). The concept of the social, username-based DashPay wallet served as the catalyst for development of the platform, with DPNS providing the mechanism to support usernames.
+The first two data contracts are the [DashPay wallet](https://www.dash.org/dashpay/) and [Dash Platform Name Service (DPNS)](../explanations/dpns.md). The concept of the social, username-based DashPay wallet served as the catalyst for development of Platform, with DPNS providing the mechanism to support usernames.
 
 ```{eval-rst}
 .. raw:: html
@@ -28,7 +28,7 @@ Data contracts are owned by the [identity](../explanations/identity.md) that reg
 
 Each data contract must define several fields. When using the [reference implementation](https://github.com/dashpay/platform/tree/master/packages/rs-dpp) of the Dash Platform Protocol, some of these fields are automatically set to a default value and do not have to be explicitly provided. These include:
 
-* The platform protocol schema it uses
+* The Platform protocol schema it uses
 * A contract ID (generated from a hash of the data contract's owner identity and the identity nonce)
 * One or more [documents](../explanations/platform-protocol-document.md)
 * Optional [tokens](../explanations/tokens.md) with their own configuration, distribution, and authorization rules
@@ -69,7 +69,7 @@ These abilities are fixed when the document type is defined. Any document type, 
 
 ### Registration
 
-Once a [Dash Platform Protocol](../explanations/platform-protocol.md) compliant data contract has been defined, it may be registered on the platform. Registration is completed by submitting a state transition containing the data contract to [DAPI](../explanations/dapi.md).
+Once a [Dash Platform Protocol](../explanations/platform-protocol.md) compliant data contract has been defined, it may be registered on Platform. Registration is completed by submitting a state transition containing the data contract to [DAPI](../explanations/dapi.md).
 
 The drawing below illustrates the steps an application developer follows to complete registration.
 
@@ -485,9 +485,9 @@ The [DashPay contract](https://github.com/dashpay/platform/blob/v5.1.1/packages/
     :class: no-scaled-link
     :align: center
     :width: 90%
-    :alt: Dashpay Contract Diagram
+    :alt: DashPay Contract Diagram
 
-    Dashpay Contract Diagram
+    DashPay Contract Diagram
   ```
 
   View [a full-size copy of this diagram](./img/dashpay-uml.png).

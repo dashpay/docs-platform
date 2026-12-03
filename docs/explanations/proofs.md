@@ -10,7 +10,7 @@ Proofs are a fundamental security feature of Dash Platform that enable trustless
 
 This is particularly important in a decentralized system where any single node could potentially return incorrect or malicious data. With proofs, clients can mathematically verify that:
 
-- The data exists (or doesn't exist) in the platform state
+- The data exists (or doesn't exist) in the Platform state
 - The state was agreed upon by the network's validator quorum
 - No tampering occurred between the node and the client
 
@@ -22,7 +22,7 @@ Dash Platform uses a two-layer proof architecture that combines Merkle proofs fr
 
 ### GroveDB Merkle Proofs
 
-The first layer of verification uses [GroveDB](https://github.com/dashpay/grovedb), Dash Platform's authenticated data structure. GroveDB organizes all platform data in a tree structure where each piece of data contributes to a cryptographic hash that rolls up to a single root hash.
+The first layer of verification uses [GroveDB](https://github.com/dashpay/grovedb), Dash Platform's authenticated data structure. GroveDB organizes all Platform data in a tree structure where each piece of data contributes to a cryptographic hash that rolls up to a single root hash.
 
 When a client requests data with a proof, GroveDB returns:
 
@@ -169,7 +169,7 @@ The Dash Platform SDKs handle proof verification automatically when proofs are r
 
 When a proof verifies successfully, the client has cryptographic assurance that:
 
-1. **Data integrity**: The data matches exactly what is stored in platform state
+1. **Data integrity**: The data matches exactly what is stored in Platform state
 2. **Consensus agreement**: A valid validator quorum signed this state at a specific block height
 3. **Temporal accuracy**: The proof is tied to a specific block height and timestamp
 4. **Completeness**: For queries, all matching results are included (nothing omitted)
@@ -178,7 +178,7 @@ Proof verification also detects proof-of-absence, confirming when requested data
 
 ## Asset Lock Proofs
 
-Asset lock proofs are a special category used when bringing Dash onto Platform. They prove that Dash has been locked on the core blockchain (layer 1) to establish credits on Dash Platform (layer 2). The credits can fund an [identity](../explanations/identity.md), a [Platform address](../protocol-ref/address-system.md), or the [shielded pool](../explanations/shielded-pool.md).
+Asset lock proofs are a special category used when bringing Dash onto Platform. They prove that Dash has been locked on the Core blockchain (layer 1) to establish credits on Dash Platform (layer 2). The credits can fund an [identity](../explanations/identity.md), a [Platform address](../protocol-ref/address-system.md), or the [shielded pool](../explanations/shielded-pool.md).
 
 ### Instant Asset Lock Proof
 
@@ -192,16 +192,16 @@ This is the preferred method as it allows near-instant identity creation.
 
 ### Chain Asset Lock Proof
 
-Uses ChainLocks to prove funds are locked at a specific core blockchain height:
+Uses ChainLocks to prove funds are locked at a specific Core blockchain height:
 
 - References the asset lock transaction by its outpoint
-- Specifies the core chain height where the transaction was chain-locked
+- Specifies the Core chain height where the transaction was chain-locked
 - Provides finality guarantee through Dash's ChainLock mechanism
 
 This method is used when InstantSend confirmation is not available.
 
 :::{attention}
-Asset lock proofs are verified by the network during identity creation and topup, Platform address funding, and shielding directly from an asset lock. The locked funds cannot be spent on the core chain once used to create platform credits.
+Asset lock proofs are verified by the network during identity creation and topup, Platform address funding, and shielding directly from an asset lock. The locked funds cannot be spent on the Core chain once used to create Platform credits.
 :::
 
 ## Related Topics

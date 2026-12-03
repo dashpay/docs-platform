@@ -5,7 +5,7 @@
 The `documents` object defines each type of document in the data contract. At a minimum, a document must consist of 1 or more properties. The `additionalProperties` properties keyword must be included as described in the [constraints](./data-contract.md#additional-properties) section and each property must be [assigned a position](#assigning-position).
 
 :::{note}
-The `$schema` property is required for each document type but is automatically injected by the platform during [contract enrichment](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/schema/enrich_with_base_schema/v1/mod.rs). Do not include it in user-submitted document type definitions — providing it will result in a validation error.
+The `$schema` property is required for each document type but is automatically injected by Platform during [contract enrichment](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/schema/enrich_with_base_schema/v1/mod.rs). Do not include it in user-submitted document type definitions — providing it will result in a validation error.
 :::
 
 The following example shows a minimal `documents` object defining a single document (`note`) with one property (`message`).
@@ -538,14 +538,14 @@ The following operation types can each have an independent cost configuration:
 :::{versionadded} 5.0.0
 :::
 
-A document type declares every way its documents can leave the platform state. These choices are fixed when the document type is created and cannot be changed by a contract update, except that a type that keeps history and has `canBeDeleted: true` may change it to `false`. From protocol version 15, it can do so only if it does not set `canBeErased: true`, and a contract update cannot change whether a type's documents can be erased (leaving `canBeErased` out is the same as setting it to `false`) ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/methods/validate_update/v2/mod.rs#L1-L14)).
+A document type declares every way its documents can leave Platform state. These choices are fixed when the document type is created and cannot be changed by a contract update, except that a type that keeps history and has `canBeDeleted: true` may change it to `false`. From protocol version 15, it can do so only if it does not set `canBeErased: true`, and a contract update cannot change whether a type's documents can be erased (leaving `canBeErased` out is the same as setting it to `false`) ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/methods/validate_update/v2/mod.rs#L1-L14)).
 
 | Removed by | Controlled by |
 |------------|---------------|
 | The document's owner, with a [delete transition](./document.md#document-delete-transition) | `canBeDeleted: true`. `deleteConstraints` can add rules the stored document must meet first. |
 | A create that consumes it | A [`refersTo`](#property-references) declaration with `consume` in the same contract, on a type with `canBeDeleted` `true` or `"onlyWhenConsumed"`, no `deleteConstraints`, and no delete token cost or delete action fee |
 | The contract's moderators | [`moderatorAbilities`](#moderator-abilities) on a [moderated contract](./data-contract.md#contract-moderation) |
-| The platform, on expiry | `ttl` |
+| Platform, on expiry | `ttl` |
 | The document's owner, then anyone continuing the erasure, with [erase transitions](./document.md#document-erase-transition) that purge a deleted document's retained revisions | `canBeErased: true` (added in 5.1.0) |
 
 **`canBeDeleted: "onlyWhenConsumed"`** - The owner cannot delete a document directly, but a create of the same contract whose `refersTo` declares `consume` deletes it. It is rejected on a type that keeps history or is `indexOnly`. See the [meta-schema](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L2487-L2490).
@@ -631,7 +631,7 @@ A transition for a priced action must state the declared fee in its [`$actionFee
   | [`tokenCost`](#token-costs)          | object   | Defines token costs for document operations (create, replace, update_price, delete, transfer, purchase) |
   | [`actionFees`](#action-fees) | object | Credit fees for document operations, paid into the contract's fee pots |
   | [`moderatorAbilities`](#moderator-abilities) | object | What the contract's moderators may do with documents of this type |
-  | [`ttl`](#document-removal) | integer | Seconds after `$createdAt` at which the platform deletes each document |
+  | [`ttl`](#document-removal) | integer | Seconds after `$createdAt` at which Platform deletes each document |
   | [`deleteConstraints`](#document-removal) | object | Rules the stored document must meet for its owner to delete it |
   | [`immutable`](#document-configuration) | array | Properties a replace cannot change, unconditionally or under a condition |
   | [`propertyConstraints`](#document-configuration) | object | Rules every created or replaced document must meet |
@@ -786,7 +786,7 @@ Other rules apply to private types:
 
 There are a variety of keyword constraints currently defined for performance and security reasons. The
 following constraints apply to document definitions. Unless otherwise noted, these
-constraints are defined in the platform's JSON Schema rules (e.g., [rs-dpp document meta
+constraints are defined in Platform's JSON Schema rules (e.g., [rs-dpp document meta
 schema](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json)).
 
 | Keyword | Constraint |

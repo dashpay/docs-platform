@@ -5,7 +5,7 @@
 # Platform Proofs
 
 Platform proofs are an important part of Dash Platform's trust model. A proof is a self-contained
-cryptographic object that lets anyone verify a piece of platform state is authentic and was
+cryptographic object that lets anyone verify a piece of Platform state is authentic and was
 agreed upon by the validator network -- without trusting whoever supplied the data.
 
 The most common way to obtain a proof is to request one over [DAPI](../explanations/dapi.md): set

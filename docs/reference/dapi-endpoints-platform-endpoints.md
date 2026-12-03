@@ -87,7 +87,7 @@ Some [additional metadata](https://github.com/dashpay/platform/blob/v5.1.1/packa
 
 | Metadata field          | Description                                           |
 | :---------------------- | :---------------------------------------------------- |
-| `height`                | Last committed platform chain height                  |
+| `height`                | Last committed Platform chain height                  |
 | `coreChainLockedHeight` | Height of the most recent ChainLock on the core chain |
 | `epoch`                 | The current Platform epoch                            |
 | `timeMs`                | Unix timestamp in milliseconds for the response       |
@@ -4487,7 +4487,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 ### broadcastStateTransition
 
-Broadcasts a [state transition](../explanations/platform-protocol-state-transition.md) to the platform via DAPI to make a change to layer 2 data. The `broadcastStateTransition` call returns once the state transition has been accepted into the mempool.
+Broadcasts a [state transition](../explanations/platform-protocol-state-transition.md) to Platform via DAPI to make a change to layer 2 data. The `broadcastStateTransition` call returns once the state transition has been accepted into the mempool.
 
 **Returns**: Nothing or error
 
@@ -5289,7 +5289,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 ### getPathElements
 
-Retrieves elements for a specified path in the platform.
+Retrieves elements for a specified path in Platform.
 
 **Returns**: The elements or a cryptographic proof.
 
@@ -5638,7 +5638,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 ### getTotalCreditsInPlatform
 
-Retrieves the total credits in the platform.
+Retrieves the total credits in Platform.
 
 **Returns**: The total amount of credits or a cryptographic proof.
 

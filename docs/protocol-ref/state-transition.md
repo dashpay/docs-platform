@@ -6,7 +6,7 @@
 
 ## State Transition Overview
 
- State transitions are the means for submitting data that creates, updates, or deletes platform data and results in a change to a new state. Each one must contain:
+ State transitions are the means for submitting data that creates, updates, or deletes Platform data and results in a change to a new state. Each one must contain:
 
 - [Common fields](#common-fields) present in all state transitions
 - Additional fields specific to the type of action the state transition provides (e.g., [creating an identity](../protocol-ref/identity.md#identity-create))
@@ -25,7 +25,7 @@ The list of common fields used by multiple state transitions is defined in [rs-d
 
 | Field           | Type           | Size | Description |
 | --------------- | -------------- | ---- | ----------- |
-| $formatVersion  | unsigned integer | 16 bits | The state transition format version (FeatureVersion). Currently `0` for most transitions, `1` for Batch. This is not the global platform protocol version, which is negotiated separately. |
+| $formatVersion  | unsigned integer | 16 bits | The state transition format version (FeatureVersion). Currently `0` for most transitions, `1` for Batch. This is not the global Platform protocol version, which is negotiated separately. |
 | type            | unsigned integer | 8 bits  | State transition type discriminator (defined in [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transition_types.rs#L22)). See [State Transition Types](#state-transition-types) for the full list. |
 | userFeeIncrease | unsigned integer | 16 bits | Extra fee to prioritize processing if the mempool is full. Typically set to zero. |
 | signature       | array of bytes | 65 or 96 bytes | Signature of state transition data. Present on identity-signed and asset-lock-signed transitions (types 0-9, 13, 18, 21, and 23-25): 65 bytes for ECDSA signatures or 96 bytes for BLS signatures. |
@@ -206,7 +206,7 @@ Public keys can be added to an identity by the identity create or identity updat
 
 ### Signing Shielded Transitions
 
-With one exception, shielded transitions are not signed by an identity public key or an address private key at the transition level and do not include `signature` or `signaturePublicKeyId` fields. The exception is Shield from identity, which is signed by the funding identity like an identity credit transfer; only its `signature` and `signaturePublicKeyId` are excluded from the signable bytes. Authorization is carried instead by Orchard primitives attached to each action and to the bundle as a whole. Shield additionally carries [address witnesses](#signing-with-address-witness) over its address inputs, and Shield from asset lock additionally carries an [asset-lock ECDSA signature](#signing-with-asset-lock). Both `input_witnesses` (on Shield) and `signature` (on Shield from asset lock) are omitted from the bytes that feed the platform sighash. The token shielded pool transitions (types 26-28) carry no transparent signature at all: each is authorized only by the Orchard signatures of its two bundles.
+With one exception, shielded transitions are not signed by an identity public key or an address private key at the transition level and do not include `signature` or `signaturePublicKeyId` fields. The exception is Shield from identity, which is signed by the funding identity like an identity credit transfer; only its `signature` and `signaturePublicKeyId` are excluded from the signable bytes. Authorization is carried instead by Orchard primitives attached to each action and to the bundle as a whole. Shield additionally carries [address witnesses](#signing-with-address-witness) over its address inputs, and Shield from asset lock additionally carries an [asset-lock ECDSA signature](#signing-with-asset-lock). Both `input_witnesses` (on Shield) and `signature` (on Shield from asset lock) are omitted from the bytes that feed the Platform sighash. The token shielded pool transitions (types 26-28) carry no transparent signature at all: each is authorized only by the Orchard signatures of its two bundles.
 
 See [Shielded Transition Signing](shielded-pool.md#shielded-transition-signing) for the full signing model.
 

@@ -24,7 +24,7 @@ The pool is well-suited to:
 
 ### Notes, commitments, and the note tree
 
-Each unit of value in the pool is held as a **note** — an off-chain record describing an owner, an amount, and a unique randomness value. When a note is created, the platform records only its **commitment** (a hash of the note) into an append-only Merkle tree called the **note commitment tree**. The note itself is never published; only its commitment is, and the commitment reveals nothing about the note's contents.
+Each unit of value in the pool is held as a **note** — an off-chain record describing an owner, an amount, and a unique randomness value. When a note is created, Platform records only its **commitment** (a hash of the note) into an append-only Merkle tree called the **note commitment tree**. The note itself is never published; only its commitment is, and the commitment reveals nothing about the note's contents.
 
 The root of the note commitment tree is called an **anchor**. Anchors serve as snapshots that shielded transitions reference to prove "the note I am spending was added to the tree by some earlier transition." Spenders prove membership against an anchor without revealing *which* note they are spending.
 
@@ -32,15 +32,15 @@ Anchors do not remain valid indefinitely. Only a recent window of anchors is ret
 
 ### Nullifiers
 
-When a note is spent, the spender publishes a unique **nullifier** derived from the note. The platform tracks all nullifiers ever published; spending the same note twice would produce the same nullifier and be rejected as a double-spend.
+When a note is spent, the spender publishes a unique **nullifier** derived from the note. Platform tracks all nullifiers ever published; spending the same note twice would produce the same nullifier and be rejected as a double-spend.
 
 Nullifiers are unlinkable to their notes' commitments. An observer can see that *some* note was spent but cannot tell which one. This is how the pool prevents double-spends while preserving privacy.
 
-Transitions that only add notes to the pool also reveal a nullifier for each action. The platform records these as well, so resubmitting the same shield cannot create a duplicate note that could never be spent.
+Transitions that only add notes to the pool also reveal a nullifier for each action. Platform records these as well, so resubmitting the same shield cannot create a duplicate note that could never be spent.
 
 ### Encrypted notes
 
-When a note is created for a recipient, the platform stores an **encrypted note payload** alongside the commitment. The recipient scans new encrypted notes, attempts trial decryption with their viewing key, and learns about notes addressed to them. Other observers see only opaque ciphertext.
+When a note is created for a recipient, Platform stores an **encrypted note payload** alongside the commitment. The recipient scans new encrypted notes, attempts trial decryption with their viewing key, and learns about notes addressed to them. Other observers see only opaque ciphertext.
 
 ### Actions and the action-count limit
 
@@ -70,7 +70,7 @@ Moves credits *out of* the pool to a [Platform address](../protocol-ref/address-
 
 ### Shielded withdrawal
 
-Moves credits *out of* the pool back to Dash Core (L1) via the platform's withdrawal mechanism. Like an unshield, it reveals an amount and an L1 destination, but the funds leave Platform entirely rather than landing in a Platform address.
+Moves credits *out of* the pool back to Dash Core (L1) via Platform's withdrawal mechanism. Like an unshield, it reveals an amount and an L1 destination, but the funds leave Platform entirely rather than landing in a Platform address.
 
 ### Identity create from shielded pool
 

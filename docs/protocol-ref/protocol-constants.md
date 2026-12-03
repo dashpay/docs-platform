@@ -8,7 +8,7 @@ This page provides a comprehensive reference for all constants, limits, and defa
 
 ## System Limits
 
-Maximum sizes and limits for various platform components.
+Maximum sizes and limits for various Platform components.
 
 | Limit | Value | Description | Source |
 |-------|-------|-------------|--------|

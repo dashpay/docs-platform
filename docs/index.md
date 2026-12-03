@@ -63,7 +63,7 @@ Looking for the current source tree or lower-level implementation details? See t
         :link-type: ref
         :link: protocol-ref-overview
         
-        Dash Platform protocol reference
+        Dash Platform Protocol reference
         
         +++
         :ref:`Click to begin <protocol-ref-overview>`

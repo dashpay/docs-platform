@@ -110,7 +110,7 @@ See [Connect to a Local Devnet](../connecting-to-testnet.md#connect-to-a-local-d
 Running a masternode requires familiarity with Dash Platform services. Improper configuration may impact testing so please exercise caution if running a masternode.
 :::
 
-When upgrading an existing node, check the [platform release notes](https://github.com/dashpay/platform/releases) for per-release upgrade steps and breaking changes.
+When upgrading an existing node, check the [Platform release notes](https://github.com/dashpay/platform/releases) for per-release upgrade steps and breaking changes.
 
 To setup a testnet masternode, please refer to the comprehensive documentation of the process as described [here](https://docs.dash.org/en/stable/masternodes/setup-testnet.html#dashmate-installation). The following video also details how to complete the process.
 

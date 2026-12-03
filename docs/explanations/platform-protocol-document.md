@@ -104,7 +104,7 @@ The following example shows the structure of a DPNS `domain` document as output 
 
 ## Document Submission
 
-Once a document has been created, it must be encapsulated in a Batch state transition to be sent to the platform. Batch state transitions (type `1`) bundle document and/or token transitions submitted together by the same identity. Although the format allows one or more transitions, Platform currently accepts exactly one transition per batch. For additional details, see the [State Transition](../explanations/platform-protocol-state-transition.md) explanation.
+Once a document has been created, it must be encapsulated in a Batch state transition to be sent to Platform. Batch state transitions (type `1`) bundle document and/or token transitions submitted together by the same identity. Although the format allows one or more transitions, Platform currently accepts exactly one transition per batch. For additional details, see the [State Transition](../explanations/platform-protocol-state-transition.md) explanation.
 
 On a contract that declares [moderation](../explanations/platform-protocol-data-contract.md#contract-moderation), document transitions from a banned or suspended identity are refused, except deletions and, on document types that define a retracted form, replaces that retract a document. Actions the moderators take on documents, such as deleting or restoring them, are not batch transitions; they are submitted with the contract user moderation state transition.
 
@@ -157,14 +157,14 @@ The document delete transition is used to delete an existing Dash Platform docum
 
 Documents of [index-only document types](#details) have no stored body to reference by ID. They are removed with an index-only delete transition (`indexOnlyDelete`) that carries the property values identifying the index entry to remove.
 
-The document type decides whether its owner may delete a document. A document can also leave the platform state in other ways, and each document type declares which of them apply:
+The document type decides whether its owner may delete a document. A document can also leave the Platform state in other ways, and each document type declares which of them apply:
 
 | Removed by | Controlled by |
 | - | - |
 | The document's owner, with a delete transition | `canBeDeleted`. `deleteConstraints` can add rules the stored document must meet before its owner may delete it, such as "only before anyone has voted on it". |
 | A create that consumes it | A `refersTo` reference declaring `consume` deletes the writer's own referenced document when the referring document is created, as in a commit-and-reveal scheme. `canBeDeleted: "onlyWhenConsumed"` stops the owner from deleting such a document directly, so consuming it is the only way the owner can remove it. |
 | The contract's moderators | `moderatorAbilities` on a [moderated contract](../explanations/platform-protocol-data-contract.md#contract-moderation). By default, the deletion leaves a removal record and does not refund the owner's storage. |
-| The platform, on expiry | `ttl`. The document is deleted automatically once the given number of seconds has passed since its `$createdAt`. Once it has expired, it can no longer be replaced, transferred, bought, or repriced, but it can still be queried until the platform removes it. |
+| Platform, on expiry | `ttl`. The document is deleted automatically once the given number of seconds has passed since its `$createdAt`. Once it has expired, it can no longer be replaced, transferred, bought, or repriced, but it can still be queried until Platform removes it. |
 
 These choices also determine how other documents may [reference](../reference/data-contracts.md#platform-specific-property-keywords) the type. A `permanentDocument` reference requires a type whose documents can never be removed. A `moderatedDocument` reference targets a type whose documents only moderators remove, always leaving a record. A `deletableDocument` reference covers any other type and is checked again whenever the referring document is replaced.
 

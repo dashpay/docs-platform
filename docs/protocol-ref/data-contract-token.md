@@ -294,7 +294,7 @@ Tokens support the following change control rules:
 
 ## Token Distribution Rules
 
-Distribution rules govern how tokens are created, allocated, and priced within the platform. These rules provide flexible mechanisms for token distribution and marketplace integration.
+Distribution rules govern how tokens are created, allocated, and priced within Platform. These rules provide flexible mechanisms for token distribution and marketplace integration.
 
 ### Distribution Properties
 

@@ -44,7 +44,7 @@ constants](../protocol-ref/protocol-constants.md#credit-system) for the full con
 
 ## DAPI  
 
-Dash's decentralized API for interacting with the core blockchain (layer 1) and the platform (layer 2)
+Dash's decentralized API for interacting with the core blockchain (layer 1) and Platform (layer 2)
 
 ## DAPI Client  
 
@@ -58,15 +58,15 @@ Dash Platform based wallet supporting payments via usernames
 
 ## DashPay Contact Request
 
-A platform document that defines a one way relationship between a sender and a recipient. It includes an encrypted extended public key which will allow the sender to pay the recipient using addresses that other users have no knowledge of. The sender creates and publishes this document. When two users have both sent contact requests to each other, then each is considered a fully established contact with the other.
+A Platform document that defines a one way relationship between a sender and a recipient. It includes an encrypted extended public key which will allow the sender to pay the recipient using addresses that other users have no knowledge of. The sender creates and publishes this document. When two users have both sent contact requests to each other, then each is considered a fully established contact with the other.
 
 ## DashPay Contact Info
 
-A platform document containing an identity's set of private information related to other identities that are contacts.
+A Platform document containing an identity's set of private information related to other identities that are contacts.
 
 ## DashPay Profile
 
-A platform document containing a set of public information for an identity that includes a display name, a public message (bio/status) and an avatar URL. The display name and avatar help complement the identity's username from DPNS to better visually identify an identity in a user interface. An identity can only have a single DashPay profile.
+A Platform document containing a set of public information for an identity that includes a display name, a public message (bio/status) and an avatar URL. The display name and avatar help complement the identity's username from DPNS to better visually identify an identity in a user interface. An identity can only have a single DashPay profile.
 
 ## Dash Core  
 
@@ -82,11 +82,11 @@ A client application that leverages Dash Platform services
 
 ## Dash Platform Name Service (DPNS)
 
-A service used to register names on the Dash Platform. Can be extended to work in a DNS-like mode. Implemented as an application on top of the platform that leverages platform capabilities
+A service used to register names on the Dash Platform. Can be extended to work in a DNS-like mode. Implemented as an application on top of Platform that leverages Platform capabilities
 
 ## Dash Platform Protocol (DPP)
 
-Describes data structures and validation rules for the data structures used by the platform (e.g. Data Contract, Document, and State Transition). Data structures are defined using JSON-Schema based format
+Describes data structures and validation rules for the data structures used by Platform (e.g. Data Contract, Document, and State Transition). Data structures are defined using JSON-Schema based format
 
 ## Decentralized Autonomous Organization (DAO)
 
@@ -110,11 +110,11 @@ Distributed key generation (DKG) is a cryptographic process in which multiple pa
 
 ## Document
 
-A data entry, similar to a  document in a document-oriented database. Represented as a JSON.  An atomic entity used by the platform to store the user-submitted data
+A data entry, similar to a  document in a document-oriented database. Represented as a JSON.  An atomic entity used by Platform to store the user-submitted data
 
 ## Drive  
 
-Layer 2 platform storage
+Layer 2 Platform storage
 
 ## Epoch
 
@@ -182,7 +182,7 @@ An account in Platform's address system, holding a credit balance that is not ti
 
 ## Platform Chain
 
-Layer 2 blockchain that propagates platform data among masternodes, propagates platform blocks among masternodes, applies Layer 2 consensus, authoritatively orders state transitions, and controls platform state consistency
+Layer 2 blockchain that propagates Platform data among masternodes, propagates Platform blocks among masternodes, applies Layer 2 consensus, authoritatively orders state transitions, and controls Platform state consistency
 
 ## Platform State
 
@@ -238,7 +238,7 @@ The application that validates state transitions and updates state in Drive
 
 ## State Transition
 
-A signed change to platform state. Most state transitions are submitted by an identity, but some are not owned by one - the address-system transitions and most shielded-pool transitions carry no owner identity. State transitions cover a range of operations, including data contract creation and updates, document and token changes (batched), identity lifecycle operations (create, top-up, update), credit transfers and withdrawals, address-system and shielded-pool operations, and masternode voting (cast by masternode and evonode operators)
+A signed change to Platform state. Most state transitions are submitted by an identity, but some are not owned by one - the address-system transitions and most shielded-pool transitions carry no owner identity. State transitions cover a range of operations, including data contract creation and updates, document and token changes (batched), identity lifecycle operations (create, top-up, update), credit transfers and withdrawals, address-system and shielded-pool operations, and masternode voting (cast by masternode and evonode operators)
 
 ## Tenderdash
 
@@ -256,8 +256,8 @@ An [index](../reference/data-contracts.md#document-indices) that buckets a times
 
 ## Token
 
-A fungible asset defined by a [data contract](#data-contract) and tracked in [platform state](#platform-state). A contract may define multiple tokens, each with its own supply rules, distribution schedule, and authorization - which may be delegated to a [group](#group-data-contract). See [Tokens](../explanations/tokens.md).
+A fungible asset defined by a [data contract](#data-contract) and tracked in [Platform state](#platform-state). A contract may define multiple tokens, each with its own supply rules, distribution schedule, and authorization - which may be delegated to a [group](#group-data-contract). See [Tokens](../explanations/tokens.md).
 
 ## Validator Set
 
-The group of masternodes responsible for the layer 2 blockchain (platform chain) consensus at a given time. They vote on the content of each platform chain block and are analogous to miners on the layer 1's core blockchain
+The group of masternodes responsible for the layer 2 blockchain (Platform chain) consensus at a given time. They vote on the content of each Platform chain block and are analogous to miners on the layer 1's core blockchain

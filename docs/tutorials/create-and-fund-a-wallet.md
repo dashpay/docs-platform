@@ -4,7 +4,7 @@
 
 # Create and fund a wallet
 
-In order to make create an identity on Dash Platform, you need a platform address with a balance. This tutorial explains how to generate a new wallet, derive a platform address from it, and transfer test funds to the address.
+In order to make create an identity on Dash Platform, you need a Platform address with a balance. This tutorial explains how to generate a new wallet, derive a Platform address from it, and transfer test funds to the address.
 
 ## Prerequisites
 
@@ -62,11 +62,11 @@ Please save your mnemonic for the next step and for re-use in subsequent tutoria
 
 # What's Happening
 
-We use the SDK's `wallet` utilities to generate a BIP39 mnemonic phrase, then derive a platform
+We use the SDK's `wallet` utilities to generate a BIP39 mnemonic phrase, then derive a Platform
 address from it using the BIP44 derivation path. Platform addresses are bech32m-encoded addresses
 (prefixed with `tdash1` on testnet) that hold credits directly on Dash Platform.
 
 # Next Step
 
-Using the [Core -> Platform bridge](https://bridge.thepasta.org/), send test funds to the platform
+Using the [Core -> Platform bridge](https://bridge.thepasta.org/), send test funds to the Platform
 address from the console output.

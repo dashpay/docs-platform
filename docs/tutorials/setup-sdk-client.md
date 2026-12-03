@@ -790,8 +790,8 @@ the browser without copy-paste drift. Node tutorials import from
   `{ identity, identityKey, signer }` — everything the SDK needs to sign and
   submit a transaction.
 
-- **`AddressKeyManager`** — derives platform address keys from your mnemonic
-  using BIP44 paths. These addresses hold credits on the L2 platform layer and
+- **`AddressKeyManager`** — derives Platform address keys from your mnemonic
+  using BIP44 paths. These addresses hold credits on the L2 Platform layer and
   are used for identity creation, top-ups, and credit transfers between
   addresses.
 

@@ -6,7 +6,7 @@
 
 ## Data Contract Overview
 
-Data contracts define the schema (structure) of data an application will store on Dash Platform. Contracts are described using [JSON Schema](https://json-schema.org/understanding-json-schema/) which allows the platform to validate the contract-related data submitted to it.
+Data contracts define the schema (structure) of data an application will store on Dash Platform. Contracts are described using [JSON Schema](https://json-schema.org/understanding-json-schema/) which allows Platform to validate the contract-related data submitted to it.
 
 The following sections provide details that developers need to construct valid contracts. All data contracts must define at least one [document](#data-contract-documents) or [token](#data-contract-tokens). A contract may define multiple documents and/or tokens.
 
@@ -18,7 +18,7 @@ The table below outlines the current fee structure for various data contract com
 
 | Fee Component                                          | Amount (DASH) | Description |
 |--------------------------------------------------------|-------------------|---------|
-| `base_contract_registration_fee`                       | 0.1  | Fixed fee for every data contract. Covers the baseline cost of anchoring a contract into platform state. |
+| `base_contract_registration_fee`                       | 0.1  | Fixed fee for every data contract. Covers the baseline cost of anchoring a contract into Platform state. |
 | `document_type_registration_fee`                       | 0.02 | Charged per [document type](./data-contract-document.md#contract-documents). Reflects indexing and storage schema overhead. |
 | `document_type_base_non_unique`<br>`_index_registration_fee` | 0.01 | Per non-unique [index](./data-contract-document.md#document-indices) in a document type. Supports query operations. |
 | `document_type_base_unique_index`<br>`_registration_fee`            | 0.01 | Per unique [index](./data-contract-document.md#document-indices). Enforces uniqueness and adds validation complexity. |
@@ -84,12 +84,12 @@ The data contract object consists of the following fields as defined in the Rust
 | [tokens](./data-contract-token.md) | object         | Varies    | (Optional \*) Token definitions (see [Contract Tokens](./data-contract-token.md) for details) |
 | keywords | array of strings | Varies | (Optional) Keywords associated with the contract to improve searchability. Maximum of 50 keywords. Each keyword must be 3-50 bytes, must not contain control or whitespace characters, and must be unique within the array. |
 | description | string | 3-100 bytes on create<br>3-100 characters on update | (Optional) Brief description of the contract. The length limit is measured in bytes at registration and in characters on update, so the two bounds differ for non-ASCII text. |
-| createdAt | unsigned integer | 64 bits | (Read-only) Timestamp in milliseconds when the contract was created. Set by platform. |
-| updatedAt | unsigned integer | 64 bits | (Read-only) Timestamp in milliseconds when the contract was last updated. Set by platform. |
-| createdAtBlockHeight | unsigned integer | 64 bits | (Read-only) Block height at contract creation. Set by platform. |
-| updatedAtBlockHeight | unsigned integer | 64 bits | (Read-only) Block height at last contract update. Set by platform. |
-| createdAtEpoch | unsigned integer | 16 bits | (Read-only) Epoch index at contract creation. Set by platform. |
-| updatedAtEpoch | unsigned integer | 16 bits | (Read-only) Epoch index at last contract update. Set by platform. |
+| createdAt | unsigned integer | 64 bits | (Read-only) Timestamp in milliseconds when the contract was created. Set by Platform. |
+| updatedAt | unsigned integer | 64 bits | (Read-only) Timestamp in milliseconds when the contract was last updated. Set by Platform. |
+| createdAtBlockHeight | unsigned integer | 64 bits | (Read-only) Block height at contract creation. Set by Platform. |
+| updatedAtBlockHeight | unsigned integer | 64 bits | (Read-only) Block height at last contract update. Set by Platform. |
+| createdAtEpoch | unsigned integer | 16 bits | (Read-only) Epoch index at contract creation. Set by Platform. |
+| updatedAtEpoch | unsigned integer | 16 bits | (Read-only) Epoch index at last contract update. Set by Platform. |
 
 \* The data contract object must define documents or tokens. It may include both documents and tokens.
 
@@ -3403,7 +3403,7 @@ There are four data contract-related state transitions: [data contract create](#
 
 ### Data Contract Create
 
-Data contracts are created on the platform by submitting the [data contract object](#data-contract-object) in a data contract create state transition consisting of:
+Data contracts are created on Platform by submitting the [data contract object](#data-contract-object) in a data contract create state transition consisting of:
 
 | Field           | Type           | Size | Description |
 | --------------- | -------------- | ---- | ----------- |
@@ -3459,7 +3459,7 @@ From protocol version 15, an update also cannot add, remove, or change a documen
 
 Existing tokens and groups cannot be removed or modified once the contract is registered.
 
-Data contracts are updated on the platform by submitting the modified [data contract  
+Data contracts are updated on Platform by submitting the modified [data contract  
 object](#data-contract-object) in a data contract update state transition consisting of:
 
 | Field           | Type           | Size | Description |

@@ -2,7 +2,7 @@
 
 ## Token Overview
 
-Dash Platform lets developers create and manage tokens (similar to ERC-20 style assets) without writing smart contracts. Tokens leverage [data contracts](./data-contract.md), [state transitions](./state-transition.md), and built-in access control (via data contract groups) to enable flexible token management. All token operations are completed by submitting them to the platform in a [batch state transition](./state-transition.md#batch).
+Dash Platform lets developers create and manage tokens (similar to ERC-20 style assets) without writing smart contracts. Tokens leverage [data contracts](./data-contract.md), [state transitions](./state-transition.md), and built-in access control (via data contract groups) to enable flexible token management. All token operations are completed by submitting them to Platform in a [batch state transition](./state-transition.md#batch).
 
 ## Token Constants and Limits
 
@@ -64,7 +64,7 @@ pub fn calculate_token_id(contract_id: &[u8; 32], token_pos: TokenContractPositi
 
 #### Token Transition Action
 
-The token transition actions [defined in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/document/batch_transition/batched_transition/token_transition_action_type.rs#L15-L69) indicate what operation platform should perform with the provided transition data.
+The token transition actions [defined in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/document/batch_transition/batched_transition/token_transition_action_type.rs#L15-L69) indicate what operation Platform should perform with the provided transition data.
 
 | Action | Name | Description |
 | :-: | - | - |
@@ -88,7 +88,7 @@ The token transition actions [defined in rs-dpp](https://github.com/dashpay/plat
 | 17 | [Shielded Transfer](#token-shielded-transfer-transition) | Transfer tokens within the token's shielded pool (added in 5.0.0) |
 
 :::{note}
-The numeric action codes above are for client-side reference ordering only. `TokenTransitionActionType` is not used by the platform backend consensus directly.
+The numeric action codes above are for client-side reference ordering only. `TokenTransitionActionType` is not used by the Platform backend consensus directly.
 
 The codes follow the order of `TokenTransitionActionType`. The wire (bincode) variant index of the batch [`TokenTransition` enum](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/document/batch_transition/batched_transition/token_transition.rs#L76-L130) matches for codes 0-11 but differs for codes 12-17, whose wire indexes are Unshield 12, Shielded Transfer 13, Mint To Pool 14, Burn From Pool 15, Claim To Pool 16, Direct Purchase To Pool 17.
 :::
@@ -218,7 +218,7 @@ Each token configuration update transition must comply with the [token config up
 
 The token set purchase price transition enables token purchases by setting the token price using a pricing schedule. This can be a single entry (for a fixed price) or multiple entries for tiered pricing. For example, a token might define a price of 100 credits each for a minimum of 1 token, and 90 credits each for a minimum of 10 tokens – allowing a discount for bulk purchases.
 
-Only an identity authorized by the token’s *change direct purchase pricing* rules can successfully execute this transition. On execution, platform will update the token’s current direct purchase price schedule. If direct pricing history is enabled, it will also record the change in the token’s history.
+Only an identity authorized by the token’s *change direct purchase pricing* rules can successfully execute this transition. On execution, Platform will update the token’s current direct purchase price schedule. If direct pricing history is enabled, it will also record the change in the token’s history.
 
 This transition extends the [base transition](#token-base-transition) to include the following additional fields:
 
@@ -256,9 +256,9 @@ Each token set purchase price transition must comply with the [token set purchas
 
 ### Token Purchase Transition
 
-The token purchase transition mints the requested number of tokens to the purchasing identity. Platform simultaneously deducts the corresponding purchase cost in credits from the buyer’s balance as part of the state transition. The credits are moved from the purchaser to the contract owner by the purchase transition itself; no separate credit transfer is needed. Purchases that would push the total supply above `maxSupply` are rejected. If direct purchase history is enabled for the token, platform will create a record of this sale in the token’s history.
+The token purchase transition mints the requested number of tokens to the purchasing identity. Platform simultaneously deducts the corresponding purchase cost in credits from the buyer’s balance as part of the state transition. The credits are moved from the purchaser to the contract owner by the purchase transition itself; no separate credit transfer is needed. Purchases that would push the total supply above `maxSupply` are rejected. If direct purchase history is enabled for the token, Platform will create a record of this sale in the token’s history.
 
-Attempts to purchase tokens when no price is set, when providing insufficient payment, or below the minimum amount will be rejected by platform consensus.
+Attempts to purchase tokens when no price is set, when providing insufficient payment, or below the minimum amount will be rejected by Platform consensus.
 
 This transition extends the [base transition](#token-base-transition) to include the following additional fields:
 
@@ -277,7 +277,7 @@ Protocol version 14 added these transitions.
 
 A token whose configuration sets [`hasShieldedPool`](data-contract-token.md#shielded-pool) has its own [shielded pool](shielded-pool.md) that holds that token instead of credits. Holders and issuers move tokens into, within, and out of the pool with the token transitions below. Like every token transition, they are submitted in a [batch](state-transition.md#batch) that the identity signs, and the identity pays the fee in credits, including a proof verification fee for each bundle. Tokens are never used to pay fees. To move pooled tokens without an identity, see the [token shielded pool state transitions](shielded-pool.md#token-shielded-transfer-with-shielded-fee).
 
-Each transition carries an Orchard bundle (`actions`, `anchor`, `proof`, `bindingSignature`) next to the [token base transition](#token-base-transition) fields. The bundle is bound to the transition through the [platform sighash](shielded-pool.md#platform-sighash), using the `extra_data` layout listed for each transition below (`||` is concatenation; amounts are u64 little-endian). Outputs-only bundles (Shield, Mint To Pool, Claim To Pool, Direct Purchase To Pool) have no spends, so their anchor is not checked against the pool. Their `extra_data` starts with a [kind tag](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/sighash.rs#L42-L55). Bundles that spend notes must use an anchor recorded for the token's pool.
+Each transition carries an Orchard bundle (`actions`, `anchor`, `proof`, `bindingSignature`) next to the [token base transition](#token-base-transition) fields. The bundle is bound to the transition through the [Platform sighash](shielded-pool.md#platform-sighash), using the `extra_data` layout listed for each transition below (`||` is concatenation; amounts are u64 little-endian). Outputs-only bundles (Shield, Mint To Pool, Claim To Pool, Direct Purchase To Pool) have no spends, so their anchor is not checked against the pool. Their `extra_data` starts with a [kind tag](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/sighash.rs#L42-L55). Bundles that spend notes must use an anchor recorded for the token's pool.
 
 The following rules apply to every token shielded pool transition:
 

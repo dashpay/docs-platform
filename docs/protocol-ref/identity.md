@@ -6,7 +6,7 @@
 
 ## Identity Overview
 
-Identities are a low-level construct that provide the foundation for user-facing functionality on the platform. An identity is a public key (or set of public keys) recorded on the platform chain that can be used to prove ownership of data. Please see the [Identity DIP](https://github.com/dashpay/dips/blob/master/dip-0011.md) for additional information.
+Identities are a low-level construct that provide the foundation for user-facing functionality on Platform. An identity is a public key (or set of public keys) recorded on the Platform chain that can be used to prove ownership of data. Please see the [Identity DIP](https://github.com/dashpay/dips/blob/master/dip-0011.md) for additional information.
 
 Identities consist of multiple objects that are described in the following sections and listed in this summary table:
 
@@ -213,7 +213,7 @@ The following state transitions create, fund, update, or transfer credits to or 
 
 ### Identity Create
 
-Identities are created on the platform by submitting the identity information in an identity create state transition.
+Identities are created on Platform by submitting the identity information in an identity create state transition.
 
 | Field           | Type           | Description |
 | --------------- | -------------- | ----------- |
@@ -246,7 +246,7 @@ See the [identity topup implementation in rs-dpp](https://github.com/dashpay/pla
 
 ### Identity Update
 
-Identities are updated on the platform by submitting the identity information in an identity update state transition. This state transition requires either a set of one or more new public keys to add to the identity or a list of existing keys to disable.
+Identities are updated on Platform by submitting the identity information in an identity update state transition. This state transition requires either a set of one or more new public keys to add to the identity or a list of existing keys to disable.
 
 | Field                | Type                 | Description |
 | -------------------- | -------------------- | ----------- |
@@ -300,7 +300,7 @@ See the [identity key limits update implementation in rs-dpp](https://github.com
 
 ### Identity Credit Transfer
 
-Identities can transfer credits on the platform by submitting an identity credit transfer state transition. This state transition requires specifying the sender identity, recipient identity, transfer amount, and a signature for verification.
+Identities can transfer credits on Platform by submitting an identity credit transfer state transition. This state transition requires specifying the sender identity, recipient identity, transfer amount, and a signature for verification.
 
 | Field                | Type           | Description |
 | -------------------- | -------------- | ----------- |

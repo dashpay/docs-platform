@@ -54,11 +54,11 @@ As with Tendermint, Tenderdash provides Byzantine Fault Tolerant (BFT) State Mac
 - If enough members have signed the same message, a valid recovered threshold signature can be created and propagated to the rest of the network.
 - Quorums are formed and rotated from time to time through distributed key generation (DKG) sessions.
 - DKG chooses pseudorandom nodes from the deterministic masternode list.
-- The resulting quorum is then committed to the core blockchain as a transaction.
+- The resulting quorum is then committed to the Core blockchain as a transaction.
 - The members of a quorum operate somewhat like validators but do so more efficiently due to the pre-existing BLS threshold signature.
 - BLS threshold signing results in more compact block headers since only a single BLS threshold signature is required instead of individual signatures from each validator. Notably, this means that any client can easily verify the block signatures using the deterministic masternode list.
-- The validators' signature is produced by an LLMQ, which is secured by the core blockchain’s Proof-of-Work (PoW).
-- Validators can attach signatures over additional data to their votes in the same consensus round. Dash Platform uses this to have the quorum collectively sign withdrawal transactions, so funds leaving Platform carry a signature the core chain can verify.
+- The validators' signature is produced by an LLMQ, which is secured by the Core blockchain’s Proof-of-Work (PoW).
+- Validators can attach signatures over additional data to their votes in the same consensus round. Dash Platform uses this to have the quorum collectively sign withdrawal transactions, so funds leaving Platform carry a signature the Core chain can verify.
 - While the chain waits for transactions, the proposer of the current round sends signed heartbeats to the other validators. If the heartbeats stop, the validators agree with a threshold signature to hand the round to the next proposer, so an offline proposer is replaced before new transactions arrive instead of delaying them.
 
 This allows Dash Platform to leverage the best of both worlds - the speed and finality of Tendermint and the security of PoW.
@@ -74,7 +74,7 @@ When a rotation is triggered, the validator set moves to the next quorum in the 
 Advantages to this dynamic rotation approach include:
 
 - The validator set is less predictable, which reduces the window for attacks like DoS.
-- The process balances the performance and security of platform chains like InstantSend and ChainLock quorum changes on the core chain.
+- The process balances the performance and security of platform chains like InstantSend and ChainLock quorum changes on the Core chain.
 
 ## How Does Tenderdash Differ From Tendermint?
 

@@ -185,13 +185,13 @@ most recent vote is the one that is counted.
 
 :::{dropdown} Is it necessary to have a DPNS name to use Platform apps?
 
-No, apps can interact with an identity whether or not it has a DPNS name registered. Someone may create an app that requires names, but it is not a platform requirement.
+No, apps can interact with an identity whether or not it has a DPNS name registered. Someone may create an app that requires names, but it is not a Platform requirement.
 :::
 
 :::{dropdown} What are identities and how are they related to usernames?
 
 Identities are separate from names and work behind the scenes to provide the foundation for various
-features. An identity consists primarily of one or more public keys recorded on the platform chain
+features. An identity consists primarily of one or more public keys recorded on the Platform chain
 that can be used to control a user’s profile and cryptographically sign their data. All interactions
 with Platform, like creating and updating documents, are done using an identity.
 

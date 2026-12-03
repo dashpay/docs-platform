@@ -14,7 +14,7 @@ Since all application data is submitted in the form of documents, data triggers 
 
 When document state transitions are received, DPP checks if there is a trigger associated with the document transition type and action. If there is, it then executes the trigger logic.
 
-**Note:** Successful execution of the trigger logic is necessary for the document to be accepted and applied to the platform state.
+**Note:** Successful execution of the trigger logic is necessary for the document to be accepted and applied to Platform state.
 
 ### Example
 
@@ -70,14 +70,14 @@ schema holds a new name's `records.identity` to its owner with a
 :::
 
 :::{note}
-Starting in protocol version 13, when a DPNS `domain` document is transferred or purchased platform rewrites the document's `records.identity` to the new owner's identity ID as part of applying the transition. Name resolution and `records.identity` queries therefore follow the ownership change. This rewrite is applied outside the data trigger system and is scoped to the DPNS `domain` document type.
+Starting in protocol version 13, when a DPNS `domain` document is transferred or purchased Platform rewrites the document's `records.identity` to the new owner's identity ID as part of applying the transition. Name resolution and `records.identity` queries therefore follow the ownership change. This rewrite is applied outside the data trigger system and is scoped to the DPNS `domain` document type.
 :::
 
 ### Other System Contract Triggers
 
 In addition to DPNS, the following system contracts have registered data triggers:
 
-**Dashpay**
+**DashPay**
 
 | Document         | Action   | Trigger Description                              |
 | ---------------- | -------- | ------------------------------------------------ |
@@ -91,9 +91,9 @@ Starting in protocol version 15, DashPay has no data triggers. The DashPay v3 da
 
 | Document      | Action    | Trigger Description                                         |
 | ------------- | --------- | ----------------------------------------------------------- |
-| `rewardShare` | `CREATE`  | Rejected unconditionally (masternodes manage reward shares via internal platform operations) |
-| `rewardShare` | `REPLACE` | Rejected unconditionally (masternodes manage reward shares via internal platform operations) |
-| `rewardShare` | `DELETE`  | Rejected unconditionally (masternodes manage reward shares via internal platform operations) |
+| `rewardShare` | `CREATE`  | Rejected unconditionally (masternodes manage reward shares via internal Platform operations) |
+| `rewardShare` | `REPLACE` | Rejected unconditionally (masternodes manage reward shares via internal Platform operations) |
+| `rewardShare` | `DELETE`  | Rejected unconditionally (masternodes manage reward shares via internal Platform operations) |
 
 **Withdrawals**
 

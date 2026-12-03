@@ -66,7 +66,7 @@ request(options, function (error, response, body) {
 });
 ```
 :::
-:::{tab-item} NodeJS
+:::{tab-item} Node.js
 ```javascript
 var XMLHttpRequest = require('xhr2');
 var data = '{"method":"getBestBlockHash","id":1,"jsonrpc":"2.0"}';

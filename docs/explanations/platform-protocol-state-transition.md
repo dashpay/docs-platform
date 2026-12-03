@@ -6,7 +6,7 @@
 
 ## Overview
 
-At any given point in time, the data stored by each application (and more broadly, the entire platform) is in a specific state. State transitions are the means for submitting data that creates, updates, or deletes platform data and results in a change to a new state.
+At any given point in time, the data stored by each application (and more broadly, the entire Platform) is in a specific state. State transitions are the means for submitting data that creates, updates, or deletes Platform data and results in a change to a new state.
 
 For example, Alice may have already added Bob and Carol as friends in [DashPay](../explanations/dashpay.md) while also having a pending friend request to Dan. If Dan declines the friend request, the state will transition to a new one where Alice and Bob remain in Alice’s friend list while Dan moves to the declined list.
 
@@ -22,11 +22,11 @@ For example, Alice may have already added Bob and Carol as friends in [DashPay](
 
 ## Implementation Overview
 
-To ensure the consistency and integrity of data stored on Layer 2, all data is governed by the [Dash Platform Protocol](../explanations/platform-protocol.md) (DPP) which describes serialization and validation rules. Since state transitions are the vehicle for delivering data to the platform, the implementation of state transitions resides in DPP alongside the validation logic.
+To ensure the consistency and integrity of data stored on Layer 2, all data is governed by the [Dash Platform Protocol](../explanations/platform-protocol.md) (DPP) which describes serialization and validation rules. Since state transitions are the vehicle for delivering data to Platform, the implementation of state transitions resides in DPP alongside the validation logic.
 
 ### Structure
 
-To support the various data types used on the platform and enable future updates, state transitions were designed to be flexible. Each state transition consists of a:
+To support the various data types used on Platform and enable future updates, state transitions were designed to be flexible. Each state transition consists of a:
 
 1. Header - version and payload type
 2. Payload - contents vary depending on payload type
@@ -78,9 +78,9 @@ Batch transitions (payload type `1`) carry either document or token actions:
 
 ### Application Usage
 
-State transitions are constructed by client-side libraries and then submitted to the platform via [DAPI](../explanations/dapi.md). Based on the validation rules described in [DPP](../explanations/platform-protocol.md) (and an application [data contract](../explanations/platform-protocol-data-contract.md) where relevant), Dash Platform first validates the state transition.
+State transitions are constructed by client-side libraries and then submitted to Platform via [DAPI](../explanations/dapi.md). Based on the validation rules described in [DPP](../explanations/platform-protocol.md) (and an application [data contract](../explanations/platform-protocol-data-contract.md) where relevant), Dash Platform first validates the state transition.
 
-Some state transitions (e.g. data contracts, identity) are validated solely by rules explicitly defined in DPP, while others (e.g. documents) are also subject to the rules defined by the relevant application’s data contract. Once the state transition has been validated, the platform stores the data and updates the platform state.
+Some state transitions (e.g. data contracts, identity) are validated solely by rules explicitly defined in DPP, while others (e.g. documents) are also subject to the rules defined by the relevant application’s data contract. Once the state transition has been validated, Platform stores the data and updates the Platform state.
 
 :::{note}
 For more detailed information, see the [Platform Protocol Reference - State Transition](../protocol-ref/state-transition.md) page.

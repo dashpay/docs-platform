@@ -40,7 +40,7 @@ Every shielded transition includes an Orchard bundle proving that a set of note 
 | Field | Type | Size | Description |
 | --- | --- | --- | --- |
 | actions | array | Varies | Orchard [actions](#actions) (spend-output pairs). Limited to [`max_shielded_transition_actions`](protocol-constants.md) per transition. In practice the effective limit is 6, since the Halo 2 proof grows with each action and the serialized transition must stay within the [maximum state transition size](protocol-constants.md). |
-| anchor | array of bytes | 32 bytes | Sinsemilla root of the note commitment tree at bundle creation time. Must match an [anchor](#anchors) the platform has previously recorded |
+| anchor | array of bytes | 32 bytes | Sinsemilla root of the note commitment tree at bundle creation time. Must match an [anchor](#anchors) Platform has previously recorded |
 | proof | array of bytes | Varies | Halo 2 zero-knowledge proof that the actions are valid |
 | bindingSignature | array of bytes | 64 bytes | RedPallas signature binding the bundle's actions to its net value balance |
 
@@ -69,19 +69,19 @@ See the [serialized action implementation in rs-dpp](https://github.com/dashpay/
 
 ### Anchors
 
-An **anchor** is the Sinsemilla root of the note commitment tree at the time the bundle was constructed. Each shielded transition specifies the anchor it was built against; the platform validates that the anchor was previously published. Clients fetch anchors using [`getShieldedAnchors`](../reference/dapi-endpoints-platform-endpoints.md#getshieldedanchors) or [`getMostRecentShieldedAnchor`](../reference/dapi-endpoints-platform-endpoints.md#getmostrecentshieldedanchor).
+An **anchor** is the Sinsemilla root of the note commitment tree at the time the bundle was constructed. Each shielded transition specifies the anchor it was built against; Platform validates that the anchor was previously published. Clients fetch anchors using [`getShieldedAnchors`](../reference/dapi-endpoints-platform-endpoints.md#getshieldedanchors) or [`getMostRecentShieldedAnchor`](../reference/dapi-endpoints-platform-endpoints.md#getmostrecentshieldedanchor).
 
 Anchors are not retained indefinitely. Nodes keep a rolling window governed by [`shielded_anchor_retention_blocks` and `shielded_anchor_pruning_interval`](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/drive_abci_versions/drive_abci_validation_versions/v10.rs#L486-L487), pruning anchors older than the retention window at each pruning boundary. A prover selecting an anchor must therefore choose one from the current window, not from arbitrary history.
 
 ### Platform Sighash
 
-Every Orchard bundle is signed over a platform sighash computed as:
+Every Orchard bundle is signed over a Platform sighash computed as:
 
 ```
 SHA-256(SIGHASH_DOMAIN || bundle_commitment || extra_data)
 ```
 
-`SIGHASH_DOMAIN` is the ASCII string [`DashPlatformSighash`](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/sighash.rs#L28-L29). The `extra_data` binds the bundle to the transition that carries it. For transitions with transparent fields it carries those fields, which prevents replay attacks where an attacker substitutes transparent fields while reusing a valid Orchard bundle. For outputs-only bundles, which have no spends and so are never checked against a pool's anchors, it carries a kind tag and whatever funds the bundle, so a third party cannot wrap a proved bundle in a transition of their own. See the [platform sighash implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/sighash.rs#L68-L96).
+`SIGHASH_DOMAIN` is the ASCII string [`DashPlatformSighash`](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/sighash.rs#L28-L29). The `extra_data` binds the bundle to the transition that carries it. For transitions with transparent fields it carries those fields, which prevents replay attacks where an attacker substitutes transparent fields while reusing a valid Orchard bundle. For outputs-only bundles, which have no spends and so are never checked against a pool's anchors, it carries a kind tag and whatever funds the bundle, so a third party cannot wrap a proved bundle in a transition of their own. See the [Platform sighash implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/sighash.rs#L68-L96).
 
 :::{versionchanged} 5.0.0
 Protocol version 14 binds the outputs-only bundles of Shield and Shield from Asset Lock to a kind tag and their funding source. Earlier protocol versions use empty `extra_data` for both. Shield from Identity, added in the same version, is bound from the start.
@@ -129,7 +129,7 @@ Move credits from one or more [Platform addresses](address-system.md#platform-ad
 | inputWitnesses | array | Varies | [Address witnesses](address-system.md#address-witness) for each input |
 
 :::{note}
-Maximum actions per transition: [`max_shielded_transition_actions`](protocol-constants.md). Address witness signatures are excluded from the signable bytes used by the platform sighash. From protocol version 14, the bundle is bound to the input addresses through the [platform sighash](#platform-sighash).
+Maximum actions per transition: [`max_shielded_transition_actions`](protocol-constants.md). Address witness signatures are excluded from the signable bytes used by the Platform sighash. From protocol version 14, the bundle is bound to the input addresses through the [Platform sighash](#platform-sighash).
 
 **Constraints:** Minimum inputs: 1. Maximum inputs: `max_address_inputs`. Minimum per input: 100,000 credits. One witness per input. `amount` must be greater than zero and at most `i64::MAX`, and the input sum must cover the amount plus the minimum shielded fee. The fee strategy must be non-empty, contain no duplicate steps, and have at most `max_address_fee_strategies` steps.
 :::
@@ -168,7 +168,7 @@ Move credits from the pool to a [Platform address](address-system.md#platform-ad
 | bindingSignature | array of bytes | 64 bytes | RedPallas binding signature |
 
 :::{note}
-The `outputAddress` is bound to the Orchard bundle through the [platform sighash](#platform-sighash) to prevent substitution attacks. Maximum actions per transition: [`max_shielded_transition_actions`](protocol-constants.md).
+The `outputAddress` is bound to the Orchard bundle through the [Platform sighash](#platform-sighash) to prevent substitution attacks. Maximum actions per transition: [`max_shielded_transition_actions`](protocol-constants.md).
 :::
 
 See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/shielded/unshield_transition/v0/mod.rs#L36-L53).
@@ -189,11 +189,11 @@ Move credits from a Dash Core (L1) asset-lock transaction directly into the shie
 | signature | array of bytes | 65 bytes | ECDSA signature over the signable bytes proving control of the asset-locked output |
 
 :::{note}
-`valueBalance` must be greater than zero and at most `i64::MAX`. The ECDSA signature is excluded from the signable bytes used by the platform sighash. From protocol version 14, the bundle is bound to the asset lock through the [platform sighash](#platform-sighash). Maximum actions per transition: [`max_shielded_transition_actions`](protocol-constants.md).
+`valueBalance` must be greater than zero and at most `i64::MAX`. The ECDSA signature is excluded from the signable bytes used by the Platform sighash. From protocol version 14, the bundle is bound to the asset lock through the [Platform sighash](#platform-sighash). Maximum actions per transition: [`max_shielded_transition_actions`](protocol-constants.md).
 :::
 
 :::{versionchanged} 5.0.0
-Protocol version 14 accepts only transition version 1 of Shield from Asset Lock, which has the same fields as version 0 but carries a bundle proved against the bound platform sighash. A version 0 transition is rejected when it is decoded, without a fee, and its asset lock remains unspent.
+Protocol version 14 accepts only transition version 1 of Shield from Asset Lock, which has the same fields as version 0 but carries a bundle proved against the bound Platform sighash. A version 0 transition is rejected when it is decoded, without a fee, and its asset lock remains unspent.
 :::
 
 See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/shielded/shield_from_asset_lock_transition/v1/mod.rs#L49-L74).
@@ -214,7 +214,7 @@ Move credits from the pool back to Dash Core (L1). The funds leave Platform enti
 | outputScript | array of bytes | Varies | Core script of the L1 address receiving the withdrawn funds |
 
 :::{note}
-Transparent fields (`coreFeePerByte`, `pooling`, `outputScript`) are bound to the Orchard bundle through the [platform sighash](#platform-sighash). Maximum actions per transition: [`max_shielded_transition_actions`](protocol-constants.md).
+Transparent fields (`coreFeePerByte`, `pooling`, `outputScript`) are bound to the Orchard bundle through the [Platform sighash](#platform-sighash). Maximum actions per transition: [`max_shielded_transition_actions`](protocol-constants.md).
 
 **Constraints:** Pooling must be `Never` (others not yet implemented). `coreFeePerByte` must be a non-zero Fibonacci number. Output script must be P2PKH or P2SH. Starting in protocol version 14, `coreFeePerByte` must be at most 6,765, and the Core transaction fee is deducted from the amount reserved for Core (`unshieldingAmount` minus the [shielded withdrawal fee](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/compute_minimum_shielded_fee/mod.rs#L56-L90)). The reserved amount must be at least the [min withdrawal amount](protocol-constants.md) plus the Core fee (190-byte asset unlock transaction × `coreFeePerByte` × 1,000 credits) and at most the [max withdrawal amount](protocol-constants.md) ([validation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/shielded/shielded_withdrawal_transition/v0/state_transition_validation/v1.rs#L24-L66)).
 :::
@@ -279,7 +279,7 @@ Move credits from an identity's balance directly into the shielded pool. The tra
 | signature | array of bytes | 65 or 96 bytes | Identity signature over the signable bytes: 65 bytes for ECDSA keys or 96 bytes for BLS keys |
 
 :::{note}
-`signature` and `signaturePublicKeyId` are the only fields excluded from the signable bytes. The Orchard bundle is bound to the funding identity through the [platform sighash](#platform-sighash), and the identity signature binds the transition to this identity and nonce. Maximum actions per transition: [`max_shielded_transition_actions`](protocol-constants.md).
+`signature` and `signaturePublicKeyId` are the only fields excluded from the signable bytes. The Orchard bundle is bound to the funding identity through the [Platform sighash](#platform-sighash), and the identity signature binds the transition to this identity and nonce. Maximum actions per transition: [`max_shielded_transition_actions`](protocol-constants.md).
 
 **Constraints:** `amount` must be greater than zero and at most `i64::MAX`. The identity balance must cover `amount` plus the minimum shielded fee for the action count plus a 20-byte balance write at the storage rate. At execution the identity pays the metered fee plus the shielded compute fee (proof verification and per-action processing). A bundle that fails verification charges the proof failure penalty and bumps the identity nonce.
 :::
@@ -304,7 +304,7 @@ Move credits from the shielded pool to an existing identity's balance. The spend
 | bindingSignature | array of bytes | 64 bytes | RedPallas binding signature |
 
 :::{note}
-`identityId` and `topUpAmount` are bound to the Orchard bundle through the [platform sighash](#platform-sighash), so the top-up cannot be redirected to another identity. Maximum actions per transition: [`max_shielded_transition_actions`](protocol-constants.md).
+`identityId` and `topUpAmount` are bound to the Orchard bundle through the [Platform sighash](#platform-sighash), so the top-up cannot be redirected to another identity. Maximum actions per transition: [`max_shielded_transition_actions`](protocol-constants.md).
 
 **Constraints:** `topUpAmount` must be greater than zero and at most `i64::MAX`, and the pool balance must cover it. The identity must exist; otherwise the transition fails with [`IdentityNotFoundError`](errors.md) (code 20000). The fee is the minimum shielded fee for the action count plus an 8-byte balance write at the storage rate.
 :::
@@ -335,7 +335,7 @@ Move tokens within a token's shielded pool without involving any identity. The t
 | creditAmount | unsigned integer | 64 bits | Credits leaving the credit pool (the fee bundle's value balance). This is the fee |
 
 :::{note}
-The token bundle and the fee bundle are each bound to this transition through the [platform sighash](#platform-sighash).
+The token bundle and the fee bundle are each bound to this transition through the [Platform sighash](#platform-sighash).
 
 **Constraints:** Both bundles must pass the stateless checks every shielded bundle passes: at most [`max_shielded_transition_actions`](protocol-constants.md) actions, correctly sized encrypted notes, a non-empty proof, and a non-zero anchor. `tokenId` must match the contract and position. `creditAmount` must be greater than zero and at most `i64::MAX`. `creditAmount` must equal the [fee for both bundles](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/compute_minimum_shielded_fee/mod.rs#L262-L270) exactly. The token must have a [shielded pool](data-contract-token.md#shielded-pool) and must not be paused. The fee bundle's anchor must be recorded for the credit pool, its nullifiers must be unspent, and the credit pool must hold `creditAmount`. Each transition is unique by the nullifiers of both bundles. The token bundle's anchor must be recorded for the token pool and its nullifiers must be unspent there.
 :::
@@ -368,7 +368,7 @@ Move tokens from a token's shielded pool into an identity's token balance withou
 | creditAmount | unsigned integer | 64 bits | Credits leaving the credit pool (the fee bundle's value balance). This is the fee |
 
 :::{note}
-`recipientId` and `amount` are bound to the token bundle through the [platform sighash](#platform-sighash), so the tokens cannot be redirected.
+`recipientId` and `amount` are bound to the token bundle through the [Platform sighash](#platform-sighash), so the tokens cannot be redirected.
 
 **Constraints:** Both bundles must pass the stateless checks every shielded bundle passes: at most [`max_shielded_transition_actions`](protocol-constants.md) actions, correctly sized encrypted notes, a non-empty proof, and a non-zero anchor. `tokenId` must match the contract and position. `creditAmount` must be greater than zero and at most `i64::MAX`. `amount` must be from 1 to 2^48 - 1. `creditAmount` must equal the [fee for both bundles](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/compute_minimum_shielded_fee/mod.rs#L272-L291) exactly, which includes the storage for a new token balance whether or not the recipient already holds the token. The token must have a [shielded pool](data-contract-token.md#shielded-pool) and must not be paused. The fee bundle's anchor must be recorded for the credit pool, its nullifiers must be unspent, and the credit pool must hold `creditAmount`. Each transition is unique by the nullifiers of both bundles. The recipient identity must exist. The token pool must hold at least the token's [`minimumPoolNotesForOutgoing`](data-contract-token.md#shielded-pool) notes. The token bundle's anchor must be recorded for the token pool, its nullifiers must be unspent there, and the pool must hold `amount`.
 :::
@@ -401,7 +401,7 @@ Buy tokens at the token's [direct purchase price](token.md#token-set-purchase-pr
 | creditAmount | unsigned integer | 64 bits | Credits leaving the credit pool (the fee bundle's value balance): `totalAgreedPrice` plus the fee |
 
 :::{note}
-`tokenCount` and `totalAgreedPrice` are bound to the token bundle through the [platform sighash](#platform-sighash).
+`tokenCount` and `totalAgreedPrice` are bound to the token bundle through the [Platform sighash](#platform-sighash).
 
 **Constraints:** Both bundles must pass the stateless checks every shielded bundle passes: at most [`max_shielded_transition_actions`](protocol-constants.md) actions, correctly sized encrypted notes, a non-empty proof, and a non-zero anchor. `tokenId` must match the contract and position. `creditAmount` must be greater than zero and at most `i64::MAX`. `tokenCount` must be from 1 to 2^48 - 1, and `totalAgreedPrice` must not exceed `creditAmount`. `creditAmount` minus `totalAgreedPrice` must equal the [fee for both bundles](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/compute_minimum_shielded_fee/mod.rs#L293-L307) exactly. The token must have a [shielded pool](data-contract-token.md#shielded-pool) and must not be paused. The fee bundle's anchor must be recorded for the credit pool, its nullifiers must be unspent, and the credit pool must hold `creditAmount`. Each transition is unique by the nullifiers of both bundles. The token must have a direct purchase price, and `totalAgreedPrice` must cover the price for `tokenCount` under the current pricing schedule. The total supply plus `tokenCount` must not exceed `maxSupply` (or `i64::MAX` when no maximum is set). The token bundle's dummy nullifiers must not already be recorded in the token pool. Because the price leaves the credit pool for the contract owner, the credit pool must hold at least [250 notes](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/drive_abci_versions/drive_abci_validation_versions/v10.rs#L485), the same threshold other transitions that move value out of the credit pool must meet.
 :::
@@ -428,7 +428,7 @@ Append entries to the store of a [private document type](data-contract-document.
 | bindingSignature | array of bytes | 64 bytes | RedPallas binding signature |
 
 :::{note}
-`dataContractId`, `documentTypeName`, and every entry are bound to the Orchard bundle through the [platform sighash](#platform-sighash), so the payment cannot be moved to other entries or another type.
+`dataContractId`, `documentTypeName`, and every entry are bound to the Orchard bundle through the [Platform sighash](#platform-sighash), so the payment cannot be moved to other entries or another type.
 
 **Constraints:** The transition must carry from 1 to [`max_private_document_entries_per_transition`](protocol-constants.md#document-type-limits) entries. Each entry must be non-empty, at most [`max_private_document_entry_size`](protocol-constants.md#document-type-limits) bytes, and the same size as the first entry, and no two entries may be identical. The whole transition must still fit within the [maximum state transition size](protocol-constants.md), so larger entries leave room for fewer of them. The bundle must pass the stateless checks every shielded bundle passes: at least one action and at most [`max_shielded_transition_actions`](protocol-constants.md) actions, correctly sized encrypted notes, a non-empty proof, and a non-zero anchor. `valueBalance` must be greater than zero, at most `i64::MAX`, and equal to the [fee](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/compute_minimum_shielded_fee/mod.rs#L323-L342) exactly. The credit pool must hold at least [250 notes](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/drive_abci_versions/drive_abci_validation_versions/v10.rs#L485), the bundle's anchor must be recorded, its nullifiers must be unspent, and the pool must hold `valueBalance`. The contract and document type must exist, the type must be private, and the entries must take the type's `entrySize`.
 
@@ -450,17 +450,17 @@ Every shielded transition includes:
 
 ### Platform sighash
 
-Unshield, Shielded Withdrawal, Identity Create From Shielded Pool, Identity Top Up From Shielded Pool, Private Document Create From Shielded Pool, and the token bundles of types 26-28 bind their transparent fields to the Orchard bundle through the [platform sighash](#platform-sighash) (non-empty `extra_sighash_data`). Any modification to those transparent fields invalidates the Orchard signatures, preventing replay attacks that substitute transparent fields while reusing a valid bundle. From protocol version 14, Shield, Shield from Asset Lock, and Shield from Identity bind a kind tag and their funding source (input addresses, asset lock, or identity), so a bundle cannot be moved into another transition. Their transparent side is still authorized by address witnesses (Shield), the asset-lock ECDSA signature (Shield from Asset Lock), or the identity signature (Shield from Identity) over the signable bytes. Shielded Transfer is the only transition with empty `extra_sighash_data`.
+Unshield, Shielded Withdrawal, Identity Create From Shielded Pool, Identity Top Up From Shielded Pool, Private Document Create From Shielded Pool, and the token bundles of types 26-28 bind their transparent fields to the Orchard bundle through the [Platform sighash](#platform-sighash) (non-empty `extra_sighash_data`). Any modification to those transparent fields invalidates the Orchard signatures, preventing replay attacks that substitute transparent fields while reusing a valid bundle. From protocol version 14, Shield, Shield from Asset Lock, and Shield from Identity bind a kind tag and their funding source (input addresses, asset lock, or identity), so a bundle cannot be moved into another transition. Their transparent side is still authorized by address witnesses (Shield), the asset-lock ECDSA signature (Shield from Asset Lock), or the identity signature (Shield from Identity) over the signable bytes. Shielded Transfer is the only transition with empty `extra_sighash_data`.
 
 ### Transparent signatures
 
 Several shielded transitions also carry transparent signatures over the transparent side of the transition:
 
-- **Shield** includes an array of [address witnesses](address-system.md#address-witness) (`inputWitnesses`) — one per address input. Each witness proves control of its corresponding Platform address. Address witness signatures are excluded from the bytes that feed the platform sighash (they sign the platform sighash output, not vice-versa).
-- **Shield from Asset Lock** includes a 65-byte ECDSA `signature` proving control of the L1 asset-locked output, in the same form used by [Identity Create](identity.md#identity-create). The signature is excluded from the bytes that feed the platform sighash.
+- **Shield** includes an array of [address witnesses](address-system.md#address-witness) (`inputWitnesses`) — one per address input. Each witness proves control of its corresponding Platform address. Address witness signatures are excluded from the bytes that feed the Platform sighash (they sign the Platform sighash output, not vice-versa).
+- **Shield from Asset Lock** includes a 65-byte ECDSA `signature` proving control of the L1 asset-locked output, in the same form used by [Identity Create](identity.md#identity-create). The signature is excluded from the bytes that feed the Platform sighash.
 - **Shield from Identity** includes an identity `signature` and `signaturePublicKeyId`, in the same form used by [identity credit transfer](identity.md#identity-credit-transfer). Both are excluded from the signable bytes; the signature covers the Orchard bundle together with the identity and nonce.
 
-Shielded Transfer, Unshield, Shielded Withdrawal, Identity Top Up From Shielded Pool, the token transitions of types 26-28, and Private Document Create From Shielded Pool have no transparent signatures; the Orchard bundle signatures plus the platform sighash provide full authorization.
+Shielded Transfer, Unshield, Shielded Withdrawal, Identity Top Up From Shielded Pool, the token transitions of types 26-28, and Private Document Create From Shielded Pool have no transparent signatures; the Orchard bundle signatures plus the Platform sighash provide full authorization.
 
 ## Querying shielded state
 
