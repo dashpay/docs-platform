@@ -79,7 +79,7 @@ Every Evo SDK call lives in its own file under `src/dash/`:
 
 A few supporting files glue the operations together:
 
-- `src/dash/withAuthedCard.ts` — shared mutation prelude used by transfer, setPrice, purchase, and burn. Fetches the document, bumps its revision, and resolves the auth signer.
+- `src/dash/withAuthedCard.ts` — shared mutation prelude used by transfer, `setPrice`, purchase, and burn. Fetches the document, bumps its revision, and resolves the auth signer.
 - `src/dash/dashMintToken.ts` — fixed-supply DashMint token constants, `tokenPaymentInfo`, token balance lookup, and minted-count calculation.
 - `src/dash/logger.ts` — shared `Logger` type so every operation can stream progress to the UI activity log.
 

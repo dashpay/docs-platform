@@ -39,10 +39,10 @@ Every shielded transition includes an Orchard bundle proving that a set of note 
 
 | Field | Type | Size | Description |
 | --- | --- | --- | --- |
-| actions | array | Varies | Orchard [actions](#actions) (spend-output pairs). Limited to [`max_shielded_transition_actions`](protocol-constants.md) per transition. In practice the effective limit is 6, since the Halo 2 proof grows with each action and the serialized transition must stay within the [maximum state transition size](protocol-constants.md). |
-| anchor | array of bytes | 32 bytes | Sinsemilla root of the note commitment tree at bundle creation time. Must match an [anchor](#anchors) Platform has previously recorded |
-| proof | array of bytes | Varies | Halo 2 zero-knowledge proof that the actions are valid |
-| bindingSignature | array of bytes | 64 bytes | RedPallas signature binding the bundle's actions to its net value balance |
+| `actions` | array | Varies | Orchard [actions](#actions) (spend-output pairs). Limited to [`max_shielded_transition_actions`](protocol-constants.md) per transition. In practice the effective limit is 6, since the Halo 2 proof grows with each action and the serialized transition must stay within the [maximum state transition size](protocol-constants.md). |
+| `anchor` | array of bytes | 32 bytes | Sinsemilla root of the note commitment tree at bundle creation time. Must match an [anchor](#anchors) Platform has previously recorded |
+| `proof` | array of bytes | Varies | Halo 2 zero-knowledge proof that the actions are valid |
+| `bindingSignature` | array of bytes | 64 bytes | RedPallas signature binding the bundle's actions to its net value balance |
 
 See the [Orchard bundle primitives in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/mod.rs).
 
@@ -54,12 +54,12 @@ Each action publishes:
 
 | Field | Type | Size | Description |
 | --- | --- | --- | --- |
-| nullifier | array of bytes | 32 bytes | Unique tag derived from the spent note. Used to prevent double-spending |
-| rk | array of bytes | 32 bytes | Randomized verification key for the action's spend authorization signature |
-| cmx | array of bytes | 32 bytes | Extracted note commitment for the new note |
-| encryptedNote | array of bytes | 216 bytes | Encrypted note payload — 32-byte ephemeral public key + 104-byte note ciphertext + 80-byte out-of-band ciphertext |
-| cvNet | array of bytes | 32 bytes | Net value commitment (Pedersen commitment to the action's value contribution) |
-| spendAuthSig | array of bytes | 64 bytes | Per-action spend authorization signature — see [Shielded Transition Signing](#shielded-transition-signing) |
+| `nullifier` | array of bytes | 32 bytes | Unique tag derived from the spent note. Used to prevent double-spending |
+| `rk` | array of bytes | 32 bytes | Randomized verification key for the action's spend authorization signature |
+| `cmx` | array of bytes | 32 bytes | Extracted note commitment for the new note |
+| `encryptedNote` | array of bytes | 216 bytes | Encrypted note payload — 32-byte ephemeral public key + 104-byte note ciphertext + 80-byte out-of-band ciphertext |
+| `cvNet` | array of bytes | 32 bytes | Net value commitment (Pedersen commitment to the action's value contribution) |
+| `spendAuthSig` | array of bytes | 64 bytes | Per-action spend authorization signature — see [Shielded Transition Signing](#shielded-transition-signing) |
 
 Each action permanently stores [344 bytes](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/drive_abci_versions/drive_abci_validation_versions/v9.rs#L438-L440) (312 bytes in the note commitment tree + 32 bytes in the nullifier tree). The [minimum shielded fee](protocol-constants.md#shielded-fees) charges a per-action storage allowance of `shielded_storage_bytes_per_action` bytes at the storage rate: 344 bytes through protocol version 13, and [550 bytes](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/drive_abci_versions/drive_abci_validation_versions/v10.rs#L511) from protocol version 14 to cover tree framing overhead.
 
@@ -118,15 +118,15 @@ Move credits from one or more [Platform addresses](address-system.md#platform-ad
 
 | Field | Type | Size | Description |
 | --- | --- | --- | --- |
-| inputs | map | Varies | Map of source [Platform addresses](address-system.md#platform-address) to (`AddressNonce`, max contribution in credits) pairs |
-| actions | array | Varies | Orchard [actions](#actions) (spend-output pairs). Shield brings value in from the transparent inputs, so its actions create new notes rather than consuming prior pool notes |
-| amount | unsigned integer | 64 bits | Credits entering the shielded pool |
-| anchor | array of bytes | 32 bytes | [Anchor](#anchors) |
-| proof | array of bytes | Varies | Halo 2 proof |
-| bindingSignature | array of bytes | 64 bytes | RedPallas binding signature |
-| feeStrategy | array | Varies | [Fee deduction strategy](address-system.md#fee-strategy) for address inputs |
-| userFeeIncrease | unsigned integer | 16 bits | Extra fee to prioritize processing if the mempool is full |
-| inputWitnesses | array | Varies | [Address witnesses](address-system.md#address-witness) for each input |
+| `inputs` | map | Varies | Map of source [Platform addresses](address-system.md#platform-address) to (`AddressNonce`, max contribution in credits) pairs |
+| `actions` | array | Varies | Orchard [actions](#actions) (spend-output pairs). Shield brings value in from the transparent inputs, so its actions create new notes rather than consuming prior pool notes |
+| `amount` | unsigned integer | 64 bits | Credits entering the shielded pool |
+| `anchor` | array of bytes | 32 bytes | [Anchor](#anchors) |
+| `proof` | array of bytes | Varies | Halo 2 proof |
+| `bindingSignature` | array of bytes | 64 bytes | RedPallas binding signature |
+| `feeStrategy` | array | Varies | [Fee deduction strategy](address-system.md#fee-strategy) for address inputs |
+| `userFeeIncrease` | unsigned integer | 16 bits | Extra fee to prioritize processing if the mempool is full |
+| `inputWitnesses` | array | Varies | [Address witnesses](address-system.md#address-witness) for each input |
 
 :::{note}
 Maximum actions per transition: [`max_shielded_transition_actions`](protocol-constants.md). Address witness signatures are excluded from the signable bytes used by the Platform sighash. From protocol version 14, the bundle is bound to the input addresses through the [Platform sighash](#platform-sighash).
@@ -142,11 +142,11 @@ Move credits within the pool between notes. There is no transparent surface — 
 
 | Field | Type | Size | Description |
 | --- | --- | --- | --- |
-| actions | array | Varies | Orchard [actions](#actions) |
-| valueBalance | unsigned integer | 64 bits | Net value balance — the fee amount extracted from the shielded pool for this transition |
-| anchor | array of bytes | 32 bytes | [Anchor](#anchors) |
-| proof | array of bytes | Varies | Halo 2 proof |
-| bindingSignature | array of bytes | 64 bytes | RedPallas binding signature |
+| `actions` | array | Varies | Orchard [actions](#actions) |
+| `valueBalance` | unsigned integer | 64 bits | Net value balance — the fee amount extracted from the shielded pool for this transition |
+| `anchor` | array of bytes | 32 bytes | [Anchor](#anchors) |
+| `proof` | array of bytes | Varies | Halo 2 proof |
+| `bindingSignature` | array of bytes | 64 bytes | RedPallas binding signature |
 
 :::{note}
 Maximum actions per transition: [`max_shielded_transition_actions`](protocol-constants.md).
@@ -160,12 +160,12 @@ Move credits from the pool to a [Platform address](address-system.md#platform-ad
 
 | Field | Type | Size | Description |
 | --- | --- | --- | --- |
-| outputAddress | object | Varies | Destination [Platform address](address-system.md#platform-address) |
-| actions | array | Varies | Orchard [actions](#actions) (spends consume shielded notes) |
-| unshieldingAmount | unsigned integer | 64 bits | Total credits leaving the pool (recipient amount + fee) |
-| anchor | array of bytes | 32 bytes | [Anchor](#anchors) |
-| proof | array of bytes | Varies | Halo 2 proof |
-| bindingSignature | array of bytes | 64 bytes | RedPallas binding signature |
+| `outputAddress` | object | Varies | Destination [Platform address](address-system.md#platform-address) |
+| `actions` | array | Varies | Orchard [actions](#actions) (spends consume shielded notes) |
+| `unshieldingAmount` | unsigned integer | 64 bits | Total credits leaving the pool (recipient amount + fee) |
+| `anchor` | array of bytes | 32 bytes | [Anchor](#anchors) |
+| `proof` | array of bytes | Varies | Halo 2 proof |
+| `bindingSignature` | array of bytes | 64 bytes | RedPallas binding signature |
 
 :::{note}
 The `outputAddress` is bound to the Orchard bundle through the [Platform sighash](#platform-sighash) to prevent substitution attacks. Maximum actions per transition: [`max_shielded_transition_actions`](protocol-constants.md).
@@ -179,14 +179,14 @@ Move credits from a Dash Core (L1) asset-lock transaction directly into the shie
 
 | Field | Type | Size | Description |
 | --- | --- | --- | --- |
-| assetLockProof | object | Varies | [Asset lock proof](identity.md#asset-lock) (InstantSend or ChainLock) authorizing the funds |
-| actions | array | Varies | Orchard [actions](#actions) |
-| valueBalance | unsigned integer | 64 bits | Credits entering the shielded pool from the asset lock |
-| anchor | array of bytes | 32 bytes | [Anchor](#anchors) |
-| proof | array of bytes | Varies | Halo 2 proof |
-| bindingSignature | array of bytes | 64 bytes | RedPallas binding signature |
-| surplusOutput | Platform address | Varies | (Optional) Platform address that receives the asset-lock surplus (`asset_lock_value − value_balance − fee`). When omitted, the surplus is added to the fee pools, capped at `shielded_implicit_fee_cap`. Bound to the ECDSA signature so it cannot be redirected |
-| signature | array of bytes | 65 bytes | ECDSA signature over the signable bytes proving control of the asset-locked output |
+| `assetLockProof` | object | Varies | [Asset lock proof](identity.md#asset-lock) (InstantSend or ChainLock) authorizing the funds |
+| `actions` | array | Varies | Orchard [actions](#actions) |
+| `valueBalance` | unsigned integer | 64 bits | Credits entering the shielded pool from the asset lock |
+| `anchor` | array of bytes | 32 bytes | [Anchor](#anchors) |
+| `proof` | array of bytes | Varies | Halo 2 proof |
+| `bindingSignature` | array of bytes | 64 bytes | RedPallas binding signature |
+| `surplusOutput` | Platform address | Varies | (Optional) Platform address that receives the asset-lock surplus (`asset_lock_value − value_balance − fee`). When omitted, the surplus is added to the fee pools, capped at `shielded_implicit_fee_cap`. Bound to the ECDSA signature so it cannot be redirected |
+| `signature` | array of bytes | 65 bytes | ECDSA signature over the signable bytes proving control of the asset-locked output |
 
 :::{note}
 `valueBalance` must be greater than zero and at most `i64::MAX`. The ECDSA signature is excluded from the signable bytes used by the Platform sighash. From protocol version 14, the bundle is bound to the asset lock through the [Platform sighash](#platform-sighash). Maximum actions per transition: [`max_shielded_transition_actions`](protocol-constants.md).
@@ -204,14 +204,14 @@ Move credits from the pool back to Dash Core (L1). The funds leave Platform enti
 
 | Field | Type | Size | Description |
 | --- | --- | --- | --- |
-| actions | array | Varies | Orchard [actions](#actions) (spends + change outputs) |
-| unshieldingAmount | unsigned integer | 64 bits | Total credits leaving the pool (recipient amount + fee) |
-| anchor | array of bytes | 32 bytes | [Anchor](#anchors) |
-| proof | array of bytes | Varies | Halo 2 proof |
-| bindingSignature | array of bytes | 64 bytes | RedPallas binding signature |
-| coreFeePerByte | unsigned integer | 32 bits | Core transaction fee rate for the L1 withdrawal transaction |
-| pooling | unsigned integer | 8 bits | Withdrawal pooling strategy (see [Identity Credit Withdrawal](identity.md#identity-credit-withdrawal)) |
-| outputScript | array of bytes | Varies | Core script of the L1 address receiving the withdrawn funds |
+| `actions` | array | Varies | Orchard [actions](#actions) (spends + change outputs) |
+| `unshieldingAmount` | unsigned integer | 64 bits | Total credits leaving the pool (recipient amount + fee) |
+| `anchor` | array of bytes | 32 bytes | [Anchor](#anchors) |
+| `proof` | array of bytes | Varies | Halo 2 proof |
+| `bindingSignature` | array of bytes | 64 bytes | RedPallas binding signature |
+| `coreFeePerByte` | unsigned integer | 32 bits | Core transaction fee rate for the L1 withdrawal transaction |
+| `pooling` | unsigned integer | 8 bits | Withdrawal pooling strategy (see [Identity Credit Withdrawal](identity.md#identity-credit-withdrawal)) |
+| `outputScript` | array of bytes | Varies | Core script of the L1 address receiving the withdrawn funds |
 
 :::{note}
 Transparent fields (`coreFeePerByte`, `pooling`, `outputScript`) are bound to the Orchard bundle through the [Platform sighash](#platform-sighash). Maximum actions per transition: [`max_shielded_transition_actions`](protocol-constants.md).
@@ -227,14 +227,14 @@ Create a new identity funded directly from the shielded pool. The spend nullifie
 
 | Field | Type | Size | Description |
 | --- | --- | --- | --- |
-| publicKeys | array | Varies | The public keys of the new identity (1..=`max_public_keys_in_creation`), carried exactly as in [Identity Create](identity.md#identity-create) |
-| denomination | unsigned integer | 64 bits | The fixed exit denomination (in credits) leaving the pool. Must equal the Orchard bundle's value balance exactly and be a member of the versioned denomination set |
-| actions | array | Varies | Orchard [actions](#actions) (spend-output pairs); the spend nullifiers fund the exit |
-| anchor | array of bytes | 32 bytes | [Anchor](#anchors) |
-| proof | array of bytes | Varies | Halo 2 proof |
-| bindingSignature | array of bytes | 64 bytes | RedPallas binding signature |
-| sendToAddressOnCreationFailure | Platform address | Varies | Fallback [Platform address](address-system.md#platform-address) credited (minus a penalty) if identity creation fails a stateful check. The spend is still final — the denomination leaves the pool regardless |
-| identityId | array of bytes | 32 bytes | The ID of the new identity, derived as `double_sha256` over the sorted spend nullifiers, then re-derived and checked at consensus |
+| `publicKeys` | array | Varies | The public keys of the new identity (1..=`max_public_keys_in_creation`), carried exactly as in [Identity Create](identity.md#identity-create) |
+| `denomination` | unsigned integer | 64 bits | The fixed exit denomination (in credits) leaving the pool. Must equal the Orchard bundle's value balance exactly and be a member of the versioned denomination set |
+| `actions` | array | Varies | Orchard [actions](#actions) (spend-output pairs); the spend nullifiers fund the exit |
+| `anchor` | array of bytes | 32 bytes | [Anchor](#anchors) |
+| `proof` | array of bytes | Varies | Halo 2 proof |
+| `bindingSignature` | array of bytes | 64 bytes | RedPallas binding signature |
+| `sendToAddressOnCreationFailure` | Platform address | Varies | Fallback [Platform address](address-system.md#platform-address) credited (minus a penalty) if identity creation fails a stateful check. The spend is still final — the denomination leaves the pool regardless |
+| `identityId` | array of bytes | 32 bytes | The ID of the new identity, derived as `double_sha256` over the sorted spend nullifiers, then re-derived and checked at consensus |
 
 :::{note}
 The new identity's ID is derived from the sorted set of spend nullifiers, making it unique and single-use. The public keys, `denomination`, `sendToAddressOnCreationFailure`, and `identityId` are committed into the Orchard bundle (via `extra_sighash_data`), so the bundle cannot be redirected to a different identity. Maximum actions per transition: [`max_shielded_transition_actions`](protocol-constants.md).
@@ -267,16 +267,16 @@ Move credits from an identity's balance directly into the shielded pool. The tra
 
 | Field | Type | Size | Description |
 | --- | --- | --- | --- |
-| identityId | array of bytes | 32 bytes | The [identity](identity.md#identity-id) whose balance funds the shield |
-| amount | unsigned integer | 64 bits | Credits leaving the identity balance and entering the pool (the absolute value of the bundle's value balance) |
-| actions | array | Varies | Orchard [actions](#actions). Spends are disabled; the actions create new notes |
-| anchor | array of bytes | 32 bytes | [Anchor](#anchors) |
-| proof | array of bytes | Varies | Halo 2 proof |
-| bindingSignature | array of bytes | 64 bytes | RedPallas binding signature |
-| nonce | unsigned integer | 64 bits | Identity nonce for this transition to prevent replay attacks |
-| userFeeIncrease | unsigned integer | 16 bits | Extra fee to prioritize processing if the mempool is full |
-| signaturePublicKeyId | unsigned integer | 32 bits | The `id` of the identity public key that signed the transition. Must be a CRITICAL key with the transfer purpose |
-| signature | array of bytes | 65 or 96 bytes | Identity signature over the signable bytes: 65 bytes for ECDSA keys or 96 bytes for BLS keys |
+| `identityId` | array of bytes | 32 bytes | The [identity](identity.md#identity-id) whose balance funds the shield |
+| `amount` | unsigned integer | 64 bits | Credits leaving the identity balance and entering the pool (the absolute value of the bundle's value balance) |
+| `actions` | array | Varies | Orchard [actions](#actions). Spends are disabled; the actions create new notes |
+| `anchor` | array of bytes | 32 bytes | [Anchor](#anchors) |
+| `proof` | array of bytes | Varies | Halo 2 proof |
+| `bindingSignature` | array of bytes | 64 bytes | RedPallas binding signature |
+| `nonce` | unsigned integer | 64 bits | Identity nonce for this transition to prevent replay attacks |
+| `userFeeIncrease` | unsigned integer | 16 bits | Extra fee to prioritize processing if the mempool is full |
+| `signaturePublicKeyId` | unsigned integer | 32 bits | The `id` of the identity public key that signed the transition. Must be a CRITICAL key with the transfer purpose |
+| `signature` | array of bytes | 65 or 96 bytes | Identity signature over the signable bytes: 65 bytes for ECDSA keys or 96 bytes for BLS keys |
 
 :::{note}
 `signature` and `signaturePublicKeyId` are the only fields excluded from the signable bytes. The Orchard bundle is bound to the funding identity through the [Platform sighash](#platform-sighash), and the identity signature binds the transition to this identity and nonce. Maximum actions per transition: [`max_shielded_transition_actions`](protocol-constants.md).
@@ -296,12 +296,12 @@ Move credits from the shielded pool to an existing identity's balance. The spend
 
 | Field | Type | Size | Description |
 | --- | --- | --- | --- |
-| identityId | array of bytes | 32 bytes | The existing [identity](identity.md#identity-id) whose balance receives the top-up |
-| actions | array | Varies | Orchard [actions](#actions) (spends consume shielded notes) |
-| topUpAmount | unsigned integer | 64 bits | Gross credits leaving the pool (the bundle's value balance). The identity is credited `topUpAmount` minus the fee |
-| anchor | array of bytes | 32 bytes | [Anchor](#anchors) |
-| proof | array of bytes | Varies | Halo 2 proof |
-| bindingSignature | array of bytes | 64 bytes | RedPallas binding signature |
+| `identityId` | array of bytes | 32 bytes | The existing [identity](identity.md#identity-id) whose balance receives the top-up |
+| `actions` | array | Varies | Orchard [actions](#actions) (spends consume shielded notes) |
+| `topUpAmount` | unsigned integer | 64 bits | Gross credits leaving the pool (the bundle's value balance). The identity is credited `topUpAmount` minus the fee |
+| `anchor` | array of bytes | 32 bytes | [Anchor](#anchors) |
+| `proof` | array of bytes | Varies | Halo 2 proof |
+| `bindingSignature` | array of bytes | 64 bytes | RedPallas binding signature |
 
 :::{note}
 `identityId` and `topUpAmount` are bound to the Orchard bundle through the [Platform sighash](#platform-sighash), so the top-up cannot be redirected to another identity. Maximum actions per transition: [`max_shielded_transition_actions`](protocol-constants.md).
@@ -321,18 +321,18 @@ Move tokens within a token's shielded pool without involving any identity. The t
 
 | Field | Type | Size | Description |
 | --- | --- | --- | --- |
-| dataContractId | array of bytes | 32 bytes | The [data contract](data-contract.md) that defines the token |
-| tokenContractPosition | unsigned integer | 16 bits | The token's position in the contract |
-| tokenId | array of bytes | 32 bytes | The [token ID](token.md#token-id). Must equal the ID derived from `dataContractId` and `tokenContractPosition` |
-| tokenActions | array | Varies | Orchard [actions](#actions) of the bundle in the token's shielded pool |
-| tokenAnchor | array of bytes | 32 bytes | [Anchor](#anchors) of the token pool's note commitment tree |
-| tokenProof | array of bytes | Varies | Halo 2 proof of the token bundle |
-| tokenBindingSignature | array of bytes | 64 bytes | RedPallas binding signature of the token bundle |
-| feeActions | array | Varies | Orchard [actions](#actions) of the spend bundle in the credit shielded pool that pays the fee |
-| feeAnchor | array of bytes | 32 bytes | [Anchor](#anchors) of the credit pool's note commitment tree |
-| feeProof | array of bytes | Varies | Halo 2 proof of the fee bundle |
-| feeBindingSignature | array of bytes | 64 bytes | RedPallas binding signature of the fee bundle |
-| creditAmount | unsigned integer | 64 bits | Credits leaving the credit pool (the fee bundle's value balance). This is the fee |
+| `dataContractId` | array of bytes | 32 bytes | The [data contract](data-contract.md) that defines the token |
+| `tokenContractPosition` | unsigned integer | 16 bits | The token's position in the contract |
+| `tokenId` | array of bytes | 32 bytes | The [token ID](token.md#token-id). Must equal the ID derived from `dataContractId` and `tokenContractPosition` |
+| `tokenActions` | array | Varies | Orchard [actions](#actions) of the bundle in the token's shielded pool |
+| `tokenAnchor` | array of bytes | 32 bytes | [Anchor](#anchors) of the token pool's note commitment tree |
+| `tokenProof` | array of bytes | Varies | Halo 2 proof of the token bundle |
+| `tokenBindingSignature` | array of bytes | 64 bytes | RedPallas binding signature of the token bundle |
+| `feeActions` | array | Varies | Orchard [actions](#actions) of the spend bundle in the credit shielded pool that pays the fee |
+| `feeAnchor` | array of bytes | 32 bytes | [Anchor](#anchors) of the credit pool's note commitment tree |
+| `feeProof` | array of bytes | Varies | Halo 2 proof of the fee bundle |
+| `feeBindingSignature` | array of bytes | 64 bytes | RedPallas binding signature of the fee bundle |
+| `creditAmount` | unsigned integer | 64 bits | Credits leaving the credit pool (the fee bundle's value balance). This is the fee |
 
 :::{note}
 The token bundle and the fee bundle are each bound to this transition through the [Platform sighash](#platform-sighash).
@@ -352,20 +352,20 @@ Move tokens from a token's shielded pool into an identity's token balance withou
 
 | Field | Type | Size | Description |
 | --- | --- | --- | --- |
-| dataContractId | array of bytes | 32 bytes | The [data contract](data-contract.md) that defines the token |
-| tokenContractPosition | unsigned integer | 16 bits | The token's position in the contract |
-| tokenId | array of bytes | 32 bytes | The [token ID](token.md#token-id). Must equal the ID derived from `dataContractId` and `tokenContractPosition` |
-| recipientId | array of bytes | 32 bytes | The [identity](identity.md#identity-id) whose token balance receives `amount` |
-| amount | unsigned integer | 64 bits | Tokens leaving the token pool (the token bundle's value balance) |
-| tokenActions | array | Varies | Orchard [actions](#actions) of the bundle in the token's shielded pool |
-| tokenAnchor | array of bytes | 32 bytes | [Anchor](#anchors) of the token pool's note commitment tree |
-| tokenProof | array of bytes | Varies | Halo 2 proof of the token bundle |
-| tokenBindingSignature | array of bytes | 64 bytes | RedPallas binding signature of the token bundle |
-| feeActions | array | Varies | Orchard [actions](#actions) of the spend bundle in the credit shielded pool that pays the fee |
-| feeAnchor | array of bytes | 32 bytes | [Anchor](#anchors) of the credit pool's note commitment tree |
-| feeProof | array of bytes | Varies | Halo 2 proof of the fee bundle |
-| feeBindingSignature | array of bytes | 64 bytes | RedPallas binding signature of the fee bundle |
-| creditAmount | unsigned integer | 64 bits | Credits leaving the credit pool (the fee bundle's value balance). This is the fee |
+| `dataContractId` | array of bytes | 32 bytes | The [data contract](data-contract.md) that defines the token |
+| `tokenContractPosition` | unsigned integer | 16 bits | The token's position in the contract |
+| `tokenId` | array of bytes | 32 bytes | The [token ID](token.md#token-id). Must equal the ID derived from `dataContractId` and `tokenContractPosition` |
+| `recipientId` | array of bytes | 32 bytes | The [identity](identity.md#identity-id) whose token balance receives `amount` |
+| `amount` | unsigned integer | 64 bits | Tokens leaving the token pool (the token bundle's value balance) |
+| `tokenActions` | array | Varies | Orchard [actions](#actions) of the bundle in the token's shielded pool |
+| `tokenAnchor` | array of bytes | 32 bytes | [Anchor](#anchors) of the token pool's note commitment tree |
+| `tokenProof` | array of bytes | Varies | Halo 2 proof of the token bundle |
+| `tokenBindingSignature` | array of bytes | 64 bytes | RedPallas binding signature of the token bundle |
+| `feeActions` | array | Varies | Orchard [actions](#actions) of the spend bundle in the credit shielded pool that pays the fee |
+| `feeAnchor` | array of bytes | 32 bytes | [Anchor](#anchors) of the credit pool's note commitment tree |
+| `feeProof` | array of bytes | Varies | Halo 2 proof of the fee bundle |
+| `feeBindingSignature` | array of bytes | 64 bytes | RedPallas binding signature of the fee bundle |
+| `creditAmount` | unsigned integer | 64 bits | Credits leaving the credit pool (the fee bundle's value balance). This is the fee |
 
 :::{note}
 `recipientId` and `amount` are bound to the token bundle through the [Platform sighash](#platform-sighash), so the tokens cannot be redirected.
@@ -385,20 +385,20 @@ Buy tokens at the token's [direct purchase price](token.md#token-set-purchase-pr
 
 | Field | Type | Size | Description |
 | --- | --- | --- | --- |
-| dataContractId | array of bytes | 32 bytes | The [data contract](data-contract.md) that defines the token |
-| tokenContractPosition | unsigned integer | 16 bits | The token's position in the contract |
-| tokenId | array of bytes | 32 bytes | The [token ID](token.md#token-id). Must equal the ID derived from `dataContractId` and `tokenContractPosition` |
-| tokenCount | unsigned integer | 64 bits | Tokens bought and minted into the token pool |
-| totalAgreedPrice | unsigned integer | 64 bits | Credits the buyer agrees to pay for `tokenCount`, paid to the contract owner |
-| tokenActions | array | Varies | Orchard [actions](#actions) of the bundle in the token's shielded pool |
-| tokenAnchor | array of bytes | 32 bytes | [Anchor](#anchors) of the token pool's note commitment tree |
-| tokenProof | array of bytes | Varies | Halo 2 proof of the token bundle |
-| tokenBindingSignature | array of bytes | 64 bytes | RedPallas binding signature of the token bundle |
-| feeActions | array | Varies | Orchard [actions](#actions) of the spend bundle in the credit shielded pool that pays the fee |
-| feeAnchor | array of bytes | 32 bytes | [Anchor](#anchors) of the credit pool's note commitment tree |
-| feeProof | array of bytes | Varies | Halo 2 proof of the fee bundle |
-| feeBindingSignature | array of bytes | 64 bytes | RedPallas binding signature of the fee bundle |
-| creditAmount | unsigned integer | 64 bits | Credits leaving the credit pool (the fee bundle's value balance): `totalAgreedPrice` plus the fee |
+| `dataContractId` | array of bytes | 32 bytes | The [data contract](data-contract.md) that defines the token |
+| `tokenContractPosition` | unsigned integer | 16 bits | The token's position in the contract |
+| `tokenId` | array of bytes | 32 bytes | The [token ID](token.md#token-id). Must equal the ID derived from `dataContractId` and `tokenContractPosition` |
+| `tokenCount` | unsigned integer | 64 bits | Tokens bought and minted into the token pool |
+| `totalAgreedPrice` | unsigned integer | 64 bits | Credits the buyer agrees to pay for `tokenCount`, paid to the contract owner |
+| `tokenActions` | array | Varies | Orchard [actions](#actions) of the bundle in the token's shielded pool |
+| `tokenAnchor` | array of bytes | 32 bytes | [Anchor](#anchors) of the token pool's note commitment tree |
+| `tokenProof` | array of bytes | Varies | Halo 2 proof of the token bundle |
+| `tokenBindingSignature` | array of bytes | 64 bytes | RedPallas binding signature of the token bundle |
+| `feeActions` | array | Varies | Orchard [actions](#actions) of the spend bundle in the credit shielded pool that pays the fee |
+| `feeAnchor` | array of bytes | 32 bytes | [Anchor](#anchors) of the credit pool's note commitment tree |
+| `feeProof` | array of bytes | Varies | Halo 2 proof of the fee bundle |
+| `feeBindingSignature` | array of bytes | 64 bytes | RedPallas binding signature of the fee bundle |
+| `creditAmount` | unsigned integer | 64 bits | Credits leaving the credit pool (the fee bundle's value balance): `totalAgreedPrice` plus the fee |
 
 :::{note}
 `tokenCount` and `totalAgreedPrice` are bound to the token bundle through the [Platform sighash](#platform-sighash).
@@ -418,14 +418,14 @@ Append entries to the store of a [private document type](data-contract-document.
 
 | Field | Type | Size | Description |
 | --- | --- | --- | --- |
-| dataContractId | array of bytes | 32 bytes | The [data contract](data-contract.md) that defines the private document type |
-| documentTypeName | string | Varies | The private document type the entries are appended to |
-| entries | array of byte arrays | Varies | The entries, appended in this order. Each must take exactly the type's `entrySize` |
-| actions | array | Varies | Orchard [actions](#actions) of the credit pool bundle that pays the fee |
-| valueBalance | unsigned integer | 64 bits | Credits leaving the credit pool (the bundle's value balance). This is the fee |
-| anchor | array of bytes | 32 bytes | [Anchor](#anchors) |
-| proof | array of bytes | Varies | Halo 2 proof |
-| bindingSignature | array of bytes | 64 bytes | RedPallas binding signature |
+| `dataContractId` | array of bytes | 32 bytes | The [data contract](data-contract.md) that defines the private document type |
+| `documentTypeName` | string | Varies | The private document type the entries are appended to |
+| `entries` | array of byte arrays | Varies | The entries, appended in this order. Each must take exactly the type's `entrySize` |
+| `actions` | array | Varies | Orchard [actions](#actions) of the credit pool bundle that pays the fee |
+| `valueBalance` | unsigned integer | 64 bits | Credits leaving the credit pool (the bundle's value balance). This is the fee |
+| `anchor` | array of bytes | 32 bytes | [Anchor](#anchors) |
+| `proof` | array of bytes | Varies | Halo 2 proof |
+| `bindingSignature` | array of bytes | 64 bytes | RedPallas binding signature |
 
 :::{note}
 `dataContractId`, `documentTypeName`, and every entry are bound to the Orchard bundle through the [Platform sighash](#platform-sighash), so the payment cannot be moved to other entries or another type.

@@ -32,8 +32,8 @@ Valid fields consist of the indices defined for the document being queried. For 
 
 | Index Field(s) | Index Type | Unique |
 | - | - | :-: |
-| [normalizedParentDomainName, normalizedLabel](https://github.com/dashpay/platform/blob/v5.1.1/packages/dpns-contract/schema/v3/dpns-contract-documents.json#L12-L33) | Compound | Yes |
-| [records.identity](https://github.com/dashpay/platform/blob/v5.1.1/packages/dpns-contract/schema/v3/dpns-contract-documents.json#L34-L42) | Single Field | No |
+| [`normalizedParentDomainName`, `normalizedLabel`](https://github.com/dashpay/platform/blob/v5.1.1/packages/dpns-contract/schema/v3/dpns-contract-documents.json#L12-L33) | Compound | Yes |
+| [`records.identity`](https://github.com/dashpay/platform/blob/v5.1.1/packages/dpns-contract/schema/v3/dpns-contract-documents.json#L34-L42) | Single Field | No |
 
 ```{eval-rst}
 ..
@@ -51,21 +51,21 @@ Valid fields consist of the indices defined for the document being queried. For 
 
 | Name | Description |
 | :-: | - |
-| == (or =) | Matches values that are equal to a specified value |
+| `==` (or `=`) | Matches values that are equal to a specified value |
 
 #### Range
 
 | Name | Description |
 | :-: | - |
-| < | Matches values that are less than a specified value |
-| <= | Matches values that are less than or equal to a specified value |
-| >= | Matches values that are greater than or equal to a specified value |
-| > | Matches values that are greater than a specified value |
-| in | Matches all document(s) where the value of the field equals any value in the specified array <br>The array must contain between 1 and 100 values, with no duplicates. Empty arrays, oversized arrays, and duplicate values are rejected with `InvalidInClause` |
-| Between | Matches values between two bounds (inclusive on both sides) — value must be a two-element array `[lower, upper]` with `lower < upper` |
-| BetweenExcludeBounds | Matches values strictly between two bounds (exclusive on both sides) |
-| BetweenExcludeLeft | Matches values between two bounds, excluding the lower bound |
-| BetweenExcludeRight | Matches values between two bounds, excluding the upper bound |
+| `<` | Matches values that are less than a specified value |
+| `<=` | Matches values that are less than or equal to a specified value |
+| `>=` | Matches values that are greater than or equal to a specified value |
+| `>` | Matches values that are greater than a specified value |
+| `in` | Matches all document(s) where the value of the field equals any value in the specified array <br>The array must contain between 1 and 100 values, with no duplicates. Empty arrays, oversized arrays, and duplicate values are rejected with `InvalidInClause` |
+| `Between` | Matches values between two bounds (inclusive on both sides) — value must be a two-element array `[lower, upper]` with `lower < upper` |
+| `BetweenExcludeBounds` | Matches values strictly between two bounds (exclusive on both sides) |
+| `BetweenExcludeLeft` | Matches values between two bounds, excluding the lower bound |
+| `BetweenExcludeRight` | Matches values between two bounds, excluding the upper bound |
 
 **Range operator constraints**
 
@@ -80,11 +80,11 @@ Valid fields consist of the indices defined for the document being queried. For 
 
 | Name | Description |
 | :-: | - |
-| startsWith | Selects documents where the value of a field begins with the specified characters. Must include an `orderBy` statement. |
-| inTimeRange | Selects documents falling in one window of a `timeRange` index grid. See [Time-range selection](#time-range-selection). Available on the v1 query surface only. |
-| inIntegerRange | **Added in 5.0.0.** Selects documents falling in one window of an `integerRange` index grid. See [Integer-range selection](#integer-range-selection). Available on the v1 query surface only. |
-| contains | **Added in 5.0.0.** Selects documents whose typed array holds the specified element. See [Typed array elements](#typed-array-elements). |
-| containsAny | **Added in 5.0.0.** Selects documents whose typed array holds any of the specified elements. See [Typed array elements](#typed-array-elements). |
+| `startsWith` | Selects documents where the value of a field begins with the specified characters. Must include an `orderBy` statement. |
+| `inTimeRange` | Selects documents falling in one window of a `timeRange` index grid. See [Time-range selection](#time-range-selection). Available on the v1 query surface only. |
+| `inIntegerRange` | **Added in 5.0.0.** Selects documents falling in one window of an `integerRange` index grid. See [Integer-range selection](#integer-range-selection). Available on the v1 query surface only. |
+| `contains` | **Added in 5.0.0.** Selects documents whose typed array holds the specified element. See [Typed array elements](#typed-array-elements). |
+| `containsAny` | **Added in 5.0.0.** Selects documents whose typed array holds any of the specified elements. See [Typed array elements](#typed-array-elements). |
 
 #### Time-range selection
 
@@ -262,7 +262,7 @@ Ascending queries that combined a cursor with a `<` or `<=` clause previously [b
 Protocol version 14 adds [ranked](#ranked-aggregate-queries) and [having-range](#having-range-queries) query modes, and relaxes the blanket rejection of `HAVING` and `OFFSET` accordingly.
 :::
 
-The [getDocuments](../reference/dapi-endpoints-platform-endpoints.md#getdocuments) v1 surface adds an aggregate-query mode. The same `where` / `orderBy` clauses described above still apply; an additional `select` projection (and optional `groupBy`) determines whether the request returns documents or aggregate values over the matched set.
+The [`getDocuments`](../reference/dapi-endpoints-platform-endpoints.md#getdocuments) v1 surface adds an aggregate-query mode. The same `where` / `orderBy` clauses described above still apply; an additional `select` projection (and optional `groupBy`) determines whether the request returns documents or aggregate values over the matched set.
 
 | `select` | Returns |
 | - | - |

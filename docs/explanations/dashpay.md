@@ -39,21 +39,21 @@ The DashPay contract enables an improved Dash wallet experience with features in
 
 The contract defines the `contactRequest`, `privateContactRequest`, `profile`, and `contactInfo` document types.
 
-* ContactRequest documents are the most important. They are used to establish relationships and
+* `contactRequest` documents are the most important. They are used to establish relationships and
 payment channels between Dash identities. A contact request can also carry an encrypted shielded
 payment address for the contact.
-* PrivateContactRequest documents serve the same purpose as contact requests, but are
+* `privateContactRequest` documents serve the same purpose as contact requests, but are
 [private documents](../explanations/platform-protocol-document.md#private-documents) paid for from
 the [shielded pool](../explanations/shielded-pool.md), so the chain does not reveal who sent them or
 who they are for.
-* Profile documents are used to store public facing information about Dash identities including
+* `profile` documents are used to store public facing information about Dash identities including
 avatars and display names. A profile can also publish optional public
 payment addresses (a Core chain address, a Platform address, and/or a shielded receiving
 address). Unlike contact-based payments, payments to the Core and Platform addresses are publicly
 linkable to the profile. Publishing a shielded address ties it to the profile, but shielded payments
 still hide the recipient on-chain. Platform checks its schema type and length; wallets must validate
 the shielded address before paying.
-* ContactInfo documents can be used to store private information about other Dash identities.
+* `contactInfo` documents can be used to store private information about other Dash identities.
 
 ### Establishing a contact
 

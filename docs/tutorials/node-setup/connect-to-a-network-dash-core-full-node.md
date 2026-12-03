@@ -20,7 +20,7 @@ addnode=seed-1.testnet.networks.dash.org:19999
 
 ## Starting Dash Core
 
-To start Dash Core and connect to Testnet, simply run dashd or dash-qt with the `conf` parameter set to the configuration file created above: `<path to binary> -conf=<path to configuration file>`
+To start Dash Core and connect to Testnet, simply run `dashd` or `dash-qt` with the `conf` parameter set to the configuration file created above: `<path to binary> -conf=<path to configuration file>`
 
 ```shell Start dashd on Testnet
 dashd -conf=/home/dash/.dashcore/dash-testnet.conf

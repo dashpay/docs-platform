@@ -31,7 +31,7 @@ Tendermint has been mainly designed to enable efficient verification and authent
 
 :::{note}
 
-- In classic Tendermint, block execution occurs after commit, so state proofs appear in the subsequent block. Tenderdash (used by Dash Platform) performs same-block execution, so the committed block's AppHash already commits to the post-execution state.
+- In classic Tendermint, block execution occurs after commit, so state proofs appear in the subsequent block. Tenderdash (used by Dash Platform) performs same-block execution, so the committed block's `AppHash` already commits to the post-execution state.
 - Information like the transaction results and the validator set is never directly included in the block - only their Merkle roots are.
 - Verification of a block requires a separate data structure to store this information. We call this the “State.”
 - Block verification also requires access to the previous block.

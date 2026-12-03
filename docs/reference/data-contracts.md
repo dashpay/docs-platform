@@ -323,7 +323,7 @@ The `indices` array consists of one or more objects that each contain:
   When defining an index with multiple properties, the ordering of properties is important. Refer to the [mongoDB documentation](https://docs.mongodb.com/manual/core/index-compound/#prefixes) for details. Dash uses [GroveDB](https://github.com/dashpay/grovedb), which works similarly but requires listing all the index's fields in query order by statements.
   :::
 * An optional `unique` element that determines if duplicate values are allowed for the document
-* An optional `nullSearchable` element that indicates whether the index allows searching for NULL values. If nullSearchable is false (default: true) and all properties of the index are null then no reference is added.
+* An optional `nullSearchable` element that indicates whether the index allows searching for NULL values. If `nullSearchable` is false (default: true) and all properties of the index are null then no reference is added.
 * An optional `contested` element that configures a masternode-voting contest over documents whose field values match a defined pattern (see [Contested indices](#contested-indices)). It is an object composed of `fieldMatches` (field and `regexPattern` conditions) and a `resolution` method.
 * Optional aggregate flags that let the index answer `COUNT` / `SUM` / `AVG` queries without walking every document (see [Aggregate index flags](#aggregate-index-flags)).
 * Optional ranked, time-range, `skipIfAbsent`, and `indexOnly` keywords added at protocol version 14 (see [Ranked index flags](#ranked-index-flags) and [indexOnly index keywords](#indexonly-index-keywords)).
@@ -385,10 +385,10 @@ The table below describes the properties used to configure a contested index:
 
 | Property Name | Type | Description |
 |-|-|-|
-| fieldMatches | array | Array containing conditions to check |
-| fieldMatches.field | string | Name of the field to check for matches |
-| fieldMatches.regexPattern | string | Regex used to check for matches |
-| resolution | integer | Method to resolve the contest:<br>`0` - masternode voting<br>`1` - masternode voting without a Lock choice (requires protocol version 14)<br>`2` - masternode voting among documents, where each document is a contender of its own (requires protocol version 15) |
+| `fieldMatches` | array | Array containing conditions to check |
+| `fieldMatches.field` | string | Name of the field to check for matches |
+| `fieldMatches.regexPattern` | string | Regex used to check for matches |
+| `resolution` | integer | Method to resolve the contest:<br>`0` - masternode voting<br>`1` - masternode voting without a Lock choice (requires protocol version 14)<br>`2` - masternode voting among documents, where each document is a contender of its own (requires protocol version 15) |
 
 From protocol version 15, a contested index must be decided and keyed by its own top-level properties, and a document type that keeps history cannot have one. See [Contested Indices](../protocol-ref/data-contract-document.md#contested-indices) for the registration rules.
 
@@ -415,12 +415,12 @@ An index can carry aggregate flags so the node answers `COUNT`, `SUM`, and `AVG`
 
 | Keyword | Type | Description |
 |-|-|-|
-| countable | string or boolean | Whether and how the index supports count fast paths - `notCountable`, `countable`, or `countableAllowingOffset`. Legacy booleans are accepted (`true` means `countable`). Adds storage cost for non-default values. |
-| rangeCountable | boolean | Makes range-count queries on the indexed property O(log n). Requires `countable`. |
-| summable | string | Names an integer document property whose values are aggregated into a sum at the index. The property must exist on the document type, be listed in `required`, and have a signed-or-unsigned integer type other than `u64` - values above `i64::MAX` cannot be represented in the sum tree. Every `summable` declaration on a document type must name the same property. |
-| rangeSummable | boolean | Makes range-sum queries on the indexed property O(log n). Requires `summable`. |
-| averageable | string | Shorthand for `countable: "countable"` plus `summable: "<property>"`, enabling average queries. If both `averageable` and `summable` are set they must name the same property. |
-| rangeAverageable | boolean | Shorthand for `rangeCountable: true` plus `rangeSummable: true`. Requires `averageable`. |
+| `countable` | string or boolean | Whether and how the index supports count fast paths - `notCountable`, `countable`, or `countableAllowingOffset`. Legacy booleans are accepted (`true` means `countable`). Adds storage cost for non-default values. |
+| `rangeCountable` | boolean | Makes range-count queries on the indexed property O(log n). Requires `countable`. |
+| `summable` | string | Names an integer document property whose values are aggregated into a sum at the index. The property must exist on the document type, be listed in `required`, and have a signed-or-unsigned integer type other than `u64` - values above `i64::MAX` cannot be represented in the sum tree. Every `summable` declaration on a document type must name the same property. |
+| `rangeSummable` | boolean | Makes range-sum queries on the indexed property O(log n). Requires `summable`. |
+| `averageable` | string | Shorthand for `countable: "countable"` plus `summable: "<property>"`, enabling average queries. If both `averageable` and `summable` are set they must name the same property. |
+| `rangeAverageable` | boolean | Shorthand for `rangeCountable: true` plus `rangeSummable: true`. Requires `averageable`. |
 
 From protocol version 15, unless a summed property declares both a `minimum` and a `maximum` within ±2^27, it must declare a `minimum` of at least 0, and the type must declare `documentsSummable` or `documentsAverageable` on that property. Types that allow no document creation are exempt from these two requirements. A type whose summed property is not declared within ±2^27 keeps its sums with 128-bit totals. A transient property cannot be summed. See [Aggregate Query Flags](../protocol-ref/data-contract-document.md#aggregate-query-flags).
 
@@ -434,19 +434,19 @@ Ranking axes let an index answer "top / bottom K groups by aggregate" queries wi
 
 | Keyword | Type | Description |
 |-|-|-|
-| rankedCountable | boolean or object | Adds the Count ranking axis. Requires `rangeCountable: true`. The level-addressed form, `{"at": "<property>"}` or `{"at": ["<property>", ...]}`, places rankings at the named properties' levels instead of the terminal one; it cannot combine with `rankedSummable` or `rankedAverageable` when a non-terminal level is named. |
-| rankedSummable | boolean | Adds the Sum ranking axis. Requires `rangeSummable: true`. |
-| rankedAverageable | boolean | Adds the Avg ranking axis. Requires `rangeAverageable: true`. |
+| `rankedCountable` | boolean or object | Adds the Count ranking axis. Requires `rangeCountable: true`. The level-addressed form, `{"at": "<property>"}` or `{"at": ["<property>", ...]}`, places rankings at the named properties' levels instead of the terminal one; it cannot combine with `rankedSummable` or `rankedAverageable` when a non-terminal level is named. |
+| `rankedSummable` | boolean | Adds the Sum ranking axis. Requires `rangeSummable: true`. |
+| `rankedAverageable` | boolean | Adds the Avg ranking axis. Requires `rangeAverageable: true`. |
 
 An index may also declare a `timeRange` transform, which buckets the first index property's timestamp into fixed-length, regularly spaced (possibly overlapping) windows:
 
 | Property | Type | Required | Description |
 |-|-|-|-|
-| on | string | Yes | The timestamp property to bucket. Must be the index's first property and name one of `$createdAt`, `$updatedAt`, or `$transferredAt`. |
-| range | integer | Yes | Window length in seconds. Must be an exact multiple of `step`. |
-| step | integer | Yes | Spacing between consecutive window starts, in seconds. When `range` is greater than `step` the windows overlap. |
-| phase | integer | No | Offset of the grid's origin, in seconds. Must be less than `step` and less than one year. Defaults to 0. |
-| ttl | integer | No | Entry lifetime in seconds, measured from the start of its window. Must be at least `range` and at most [604,800](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L215) (one week) at protocol version 14. Indices that bucket the same timestamp on the same grid must all declare the same `ttl` or all omit it. Expired windows cannot be queried. Omit it for entries that live forever. |
+| `on` | string | Yes | The timestamp property to bucket. Must be the index's first property and name one of `$createdAt`, `$updatedAt`, or `$transferredAt`. |
+| `range` | integer | Yes | Window length in seconds. Must be an exact multiple of `step`. |
+| `step` | integer | Yes | Spacing between consecutive window starts, in seconds. When `range` is greater than `step` the windows overlap. |
+| `phase` | integer | No | Offset of the grid's origin, in seconds. Must be less than `step` and less than one year. Defaults to 0. |
+| `ttl` | integer | No | Entry lifetime in seconds, measured from the start of its window. Must be at least `range` and at most [604,800](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L215) (one week) at protocol version 14. Indices that bucket the same timestamp on the same grid must all declare the same `ttl` or all omit it. Expired windows cannot be queried. Omit it for entries that live forever. |
 
 The stored key is each window's start as a millisecond timestamp. Several indices may bucket the same timestamp with different grids; each grid gets its own subtree. At most 24 windows may overlap a single timestamp at protocol version 14. A time-range index may be unique only when `range` equals `step` and `on` is `$createdAt`, and it cannot be contested. A single-property time-range index cannot be ranked, because its only level is the bucketed one, and a time-range index cannot declare `preallocated`. Query these windows with the [`inTimeRange` operator](../reference/query-syntax.md#time-range-selection).
 
@@ -466,9 +466,9 @@ Requires protocol version 14.
 
 | Keyword | Type | Description |
 |-|-|-|
-| skipIfAbsent | boolean or array | The skip set must hold every optional property of the index, and every optional property needs a skip index whose skip set is that property alone and that has no `timeRange`. This is the only way an `indexOnly` property may be optional. |
-| terminal | string or array | The property, or ordered list of up to 10 properties, whose values key each index entry - the analog of a document ID. Each component is `$ownerId` (the default) or a schema property an index could hold (no arrays or objects); every component but the last must be fixed width, and the whole key is at most 255 bytes. Must not repeat one of the index's properties. |
-| preallocated | boolean | When true, creating a referenced document also creates this index's trees for entries referencing it, paid by that document's creator, so every entry insert costs the same as the first. Every index property must be either the referring property of a same-contract `permanentDocument` or `moderatedDocument` reference or a referring value of that reference's `where`. |
+| `skipIfAbsent` | boolean or array | The skip set must hold every optional property of the index, and every optional property needs a skip index whose skip set is that property alone and that has no `timeRange`. This is the only way an `indexOnly` property may be optional. |
+| `terminal` | string or array | The property, or ordered list of up to 10 properties, whose values key each index entry - the analog of a document ID. Each component is `$ownerId` (the default) or a schema property an index could hold (no arrays or objects); every component but the last must be fixed width, and the whole key is at most 255 bytes. Must not repeat one of the index's properties. |
+| `preallocated` | boolean | When true, creating a referenced document also creates this index's trees for entries referencing it, paid by that document's creator, so every entry insert costs the same as the first. Every index property must be either the referring property of a same-contract `permanentDocument` or `moderatedDocument` reference or a referring value of that reference's `where`. |
 
 #### Index constraints
 

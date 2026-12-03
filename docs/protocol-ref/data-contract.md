@@ -75,21 +75,21 @@ The data contract object consists of the following fields as defined in the Rust
 | Property        | Type           | Size | Description |
 | --------------- | -------------- | ---- | ----------- |
 | [`id`](#data-contract-id)         | array of bytes | 32 bytes      | Contract ID generated from `ownerId` and identity nonce (content media type: `application/x.dash.dpp.identifier`) |
-| [version](#data-contract-version) | unsigned integer        | 32 bits      | The data contract version |
-| ownerId         | array of bytes | 32 bytes      | [Identity](../protocol-ref/identity.md) that registered the data contract defining the document (content media type: `application/x.dash.dpp.identifier`) |
-| [documents](./data-contract-document.md) | object         | Varies    | (Optional \*) Document definitions (see [Contract Documents](./data-contract-document.md) for details) |
-| [config](#data-contract-config) | DataContractConfig | Varies | (Optional) Internal configuration for the contract |
-| $defs           | object         | Varies       | (Optional) Definitions for `$ref` references used in the `documents` object (if present, must be a non-empty object with \<= 100 valid properties) |
-| [groups](#data-contract-groups) | Group | Varies | (Optional) Groups that allow for specific multiparty actions on the contract. |
-| [tokens](./data-contract-token.md) | object         | Varies    | (Optional \*) Token definitions (see [Contract Tokens](./data-contract-token.md) for details) |
-| keywords | array of strings | Varies | (Optional) Keywords associated with the contract to improve searchability. Maximum of 50 keywords. Each keyword must be 3-50 bytes, must not contain control or whitespace characters, and must be unique within the array. |
-| description | string | 3-100 bytes on create<br>3-100 characters on update | (Optional) Brief description of the contract. The length limit is measured in bytes at registration and in characters on update, so the two bounds differ for non-ASCII text. |
-| createdAt | unsigned integer | 64 bits | (Read-only) Timestamp in milliseconds when the contract was created. Set by Platform. |
-| updatedAt | unsigned integer | 64 bits | (Read-only) Timestamp in milliseconds when the contract was last updated. Set by Platform. |
-| createdAtBlockHeight | unsigned integer | 64 bits | (Read-only) Block height at contract creation. Set by Platform. |
-| updatedAtBlockHeight | unsigned integer | 64 bits | (Read-only) Block height at last contract update. Set by Platform. |
-| createdAtEpoch | unsigned integer | 16 bits | (Read-only) Epoch index at contract creation. Set by Platform. |
-| updatedAtEpoch | unsigned integer | 16 bits | (Read-only) Epoch index at last contract update. Set by Platform. |
+| [`version`](#data-contract-version) | unsigned integer        | 32 bits      | The data contract version |
+| `ownerId`         | array of bytes | 32 bytes      | [Identity](../protocol-ref/identity.md) that registered the data contract defining the document (content media type: `application/x.dash.dpp.identifier`) |
+| [`documents`](./data-contract-document.md) | object         | Varies    | (Optional \*) Document definitions (see [Contract Documents](./data-contract-document.md) for details) |
+| [`config`](#data-contract-config) | DataContractConfig | Varies | (Optional) Internal configuration for the contract |
+| `$defs`           | object         | Varies       | (Optional) Definitions for `$ref` references used in the `documents` object (if present, must be a non-empty object with \<= 100 valid properties) |
+| [`groups`](#data-contract-groups) | Group | Varies | (Optional) Groups that allow for specific multiparty actions on the contract. |
+| [`tokens`](./data-contract-token.md) | object         | Varies    | (Optional \*) Token definitions (see [Contract Tokens](./data-contract-token.md) for details) |
+| `keywords` | array of strings | Varies | (Optional) Keywords associated with the contract to improve searchability. Maximum of 50 keywords. Each keyword must be 3-50 bytes, must not contain control or whitespace characters, and must be unique within the array. |
+| `description` | string | 3-100 bytes on create<br>3-100 characters on update | (Optional) Brief description of the contract. The length limit is measured in bytes at registration and in characters on update, so the two bounds differ for non-ASCII text. |
+| `createdAt` | unsigned integer | 64 bits | (Read-only) Timestamp in milliseconds when the contract was created. Set by Platform. |
+| `updatedAt` | unsigned integer | 64 bits | (Read-only) Timestamp in milliseconds when the contract was last updated. Set by Platform. |
+| `createdAtBlockHeight` | unsigned integer | 64 bits | (Read-only) Block height at contract creation. Set by Platform. |
+| `updatedAtBlockHeight` | unsigned integer | 64 bits | (Read-only) Block height at last contract update. Set by Platform. |
+| `createdAtEpoch` | unsigned integer | 16 bits | (Read-only) Epoch index at contract creation. Set by Platform. |
+| `updatedAtEpoch` | unsigned integer | 16 bits | (Read-only) Epoch index at last contract update. Set by Platform. |
 
 \* The data contract object must define documents or tokens. It may include both documents and tokens.
 
@@ -3407,15 +3407,15 @@ Data contracts are created on Platform by submitting the [data contract object](
 
 | Field           | Type           | Size | Description |
 | --------------- | -------------- | ---- | ----------- |
-| $formatVersion  | unsigned integer | 16 bits | The state transition format version (`0`, or `1` from protocol version 14) |
-| type            | unsigned integer | 8 bits  | State transition type (`0` for data contract create)  |
-| dataContract    | [data contract object](#data-contract-object) | Varies | Object containing the data contract details |
-| identityNonce   | unsigned integer | 64 bits | Identity nonce for this transition to prevent replay attacks |
-| contractGroup   | object | Varies | (Optional, V1 only) **Added in 5.0.0.** Registers a new [contract group](#contract-groups) owned by the signer |
-| contractGroupMemberships | array | Varies | (Optional, V1 only) **Added in 5.0.0.** Adds the created contract, one of its document types, or one of its tokens to [contract groups](#contract-groups) |
-| userFeeIncrease | unsigned integer | 16 bits | Extra fee to prioritize processing if the mempool is full. Typically set to zero. |
-| signaturePublicKeyId | unsigned integer | 32 bits | The `id` of the [identity public key](../protocol-ref/identity.md#identity-publickeys) that signed the state transition (`=> 0`) |
-| signature            | array of bytes | 65 bytes | Signature of state transition data |
+| `$formatVersion`  | unsigned integer | 16 bits | The state transition format version (`0`, or `1` from protocol version 14) |
+| `type`            | unsigned integer | 8 bits  | State transition type (`0` for data contract create)  |
+| `dataContract`    | [data contract object](#data-contract-object) | Varies | Object containing the data contract details |
+| `identityNonce`   | unsigned integer | 64 bits | Identity nonce for this transition to prevent replay attacks |
+| `contractGroup`   | object | Varies | (Optional, V1 only) **Added in 5.0.0.** Registers a new [contract group](#contract-groups) owned by the signer |
+| `contractGroupMemberships` | array | Varies | (Optional, V1 only) **Added in 5.0.0.** Adds the created contract, one of its document types, or one of its tokens to [contract groups](#contract-groups) |
+| `userFeeIncrease` | unsigned integer | 16 bits | Extra fee to prioritize processing if the mempool is full. Typically set to zero. |
+| `signaturePublicKeyId` | unsigned integer | 32 bits | The `id` of the [identity public key](../protocol-ref/identity.md#identity-publickeys) that signed the state transition (`=> 0`) |
+| `signature`            | array of bytes | 65 bytes | Signature of state transition data |
 
 See the data contract create implementation in rs-dpp ([v0](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/contract/data_contract_create_transition/v0/mod.rs#L44-L56), [v1](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/contract/data_contract_create_transition/v1/mod.rs#L48-L64)) for more details. Version `1` is the default from protocol version 14 and is rejected under earlier protocol versions.
 
@@ -3464,13 +3464,13 @@ object](#data-contract-object) in a data contract update state transition consis
 
 | Field           | Type           | Size | Description |
 | --------------- | -------------- | ---- | ----------- |
-| $formatVersion  | unsigned integer | 16 bits | The state transition format version (currently `0`) |
-| type            | unsigned integer | 8 bits  | State transition type (`4` for data contract update)  |
-| dataContract    | [data contract object](#data-contract-object) | Varies | Object containing the updated data contract details<br>**Note:** the data contract's [`version` property](#data-contract-version) must be incremented with each update |
-| identityContractNonce | unsigned integer | 64 bits | Identity contract nonce for replay protection |
-| userFeeIncrease | unsigned integer | 16 bits | Extra fee to prioritize processing if the mempool is full. Typically set to zero. |
-| signaturePublicKeyId | unsigned integer | 32 bits | The `id` of the [identity public key](../protocol-ref/identity.md#identity-publickeys) that signed the state transition (`=> 0`) |
-| signature            | array of bytes | 65 bytes | Signature of state transition data |
+| `$formatVersion`  | unsigned integer | 16 bits | The state transition format version (currently `0`) |
+| `type`            | unsigned integer | 8 bits  | State transition type (`4` for data contract update)  |
+| `dataContract`    | [data contract object](#data-contract-object) | Varies | Object containing the updated data contract details<br>**Note:** the data contract's [`version` property](#data-contract-version) must be incremented with each update |
+| `identityContractNonce` | unsigned integer | 64 bits | Identity contract nonce for replay protection |
+| `userFeeIncrease` | unsigned integer | 16 bits | Extra fee to prioritize processing if the mempool is full. Typically set to zero. |
+| `signaturePublicKeyId` | unsigned integer | 32 bits | The `id` of the [identity public key](../protocol-ref/identity.md#identity-publickeys) that signed the state transition (`=> 0`) |
+| `signature`            | array of bytes | 65 bytes | Signature of state transition data |
 
 See the [data contract update implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/contract/data_contract_update_transition/v0/mod.rs#L39-L55) for more details.
 
@@ -3483,15 +3483,15 @@ The moderators of a [moderated contract](#contract-moderation) act on its users 
 
 | Field           | Type           | Size | Description |
 | --------------- | -------------- | ---- | ----------- |
-| $formatVersion  | unsigned integer | 16 bits | The state transition format version (currently `0`) |
-| type            | unsigned integer | 8 bits  | State transition type (`24` for contract user moderation) |
-| ownerId         | array of bytes | 32 bytes | [Identity](./identity.md) of the moderator submitting the transition |
-| dataContractId  | array of bytes | 32 bytes | ID of the moderated data contract |
-| identityContractNonce | unsigned integer | 64 bits | Identity contract nonce for replay protection |
-| action          | object | Varies | The moderation action, selected by its `$type` (see below) |
-| userFeeIncrease | unsigned integer | 16 bits | Extra fee to prioritize processing if the mempool is full. Typically set to zero. |
-| signaturePublicKeyId | unsigned integer | 32 bits | The `id` of the [identity public key](../protocol-ref/identity.md#identity-publickeys) that signed the state transition |
-| signature            | array of bytes | 65 bytes | Signature of state transition data |
+| `$formatVersion`  | unsigned integer | 16 bits | The state transition format version (currently `0`) |
+| `type`            | unsigned integer | 8 bits  | State transition type (`24` for contract user moderation) |
+| `ownerId`         | array of bytes | 32 bytes | [Identity](./identity.md) of the moderator submitting the transition |
+| `dataContractId`  | array of bytes | 32 bytes | ID of the moderated data contract |
+| `identityContractNonce` | unsigned integer | 64 bits | Identity contract nonce for replay protection |
+| `action`          | object | Varies | The moderation action, selected by its `$type` (see below) |
+| `userFeeIncrease` | unsigned integer | 16 bits | Extra fee to prioritize processing if the mempool is full. Typically set to zero. |
+| `signaturePublicKeyId` | unsigned integer | 32 bits | The `id` of the [identity public key](../protocol-ref/identity.md#identity-publickeys) that signed the state transition |
+| `signature`            | array of bytes | 65 bytes | Signature of state transition data |
 
 The `action` is one of the following ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/contract/contract_user_moderation_transition/v0/mod.rs#L31-L139)):
 
@@ -3553,15 +3553,15 @@ A contract's [fee pots](#contract-fee-pots) are paid out with a contract fee cla
 
 | Field           | Type           | Size | Description |
 | --------------- | -------------- | ---- | ----------- |
-| $formatVersion  | unsigned integer | 16 bits | The state transition format version (currently `0`) |
-| type            | unsigned integer | 8 bits  | State transition type (`25` for contract fee claim) |
-| ownerId         | array of bytes | 32 bytes | [Identity](./identity.md) submitting the claim |
-| dataContractId  | array of bytes | 32 bytes | ID of the data contract whose pot is paid out |
-| identityContractNonce | unsigned integer | 64 bits | Identity contract nonce for replay protection |
-| pot             | string | | The pot to pay out: `owner` or `moderators` |
-| userFeeIncrease | unsigned integer | 16 bits | Extra fee to prioritize processing if the mempool is full. Typically set to zero. |
-| signaturePublicKeyId | unsigned integer | 32 bits | The `id` of the [identity public key](../protocol-ref/identity.md#identity-publickeys) that signed the state transition |
-| signature            | array of bytes | 65 bytes | Signature of state transition data |
+| `$formatVersion`  | unsigned integer | 16 bits | The state transition format version (currently `0`) |
+| `type`            | unsigned integer | 8 bits  | State transition type (`25` for contract fee claim) |
+| `ownerId`         | array of bytes | 32 bytes | [Identity](./identity.md) submitting the claim |
+| `dataContractId`  | array of bytes | 32 bytes | ID of the data contract whose pot is paid out |
+| `identityContractNonce` | unsigned integer | 64 bits | Identity contract nonce for replay protection |
+| `pot`             | string | | The pot to pay out: `owner` or `moderators` |
+| `userFeeIncrease` | unsigned integer | 16 bits | Extra fee to prioritize processing if the mempool is full. Typically set to zero. |
+| `signaturePublicKeyId` | unsigned integer | 32 bits | The `id` of the [identity public key](../protocol-ref/identity.md#identity-publickeys) that signed the state transition |
+| `signature`            | array of bytes | 65 bytes | Signature of state transition data |
 
 The pot determines who may claim it and who is paid:
 

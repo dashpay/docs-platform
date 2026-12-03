@@ -40,9 +40,9 @@ The following fields are included in all token transitions:
 | Field | Type | Size | Description |
 | ----- | ---- | ---- | ----------- |
 | $identity-contract-nonce | unsigned integer | 64 bits | Identity contract nonce |
-| $tokenContractPosition | unsigned integer | 16 bits | Position of the token within the contract |
-| $dataContractId | array | 32 bytes | Data contract ID [generated](../protocol-ref/data-contract.md#data-contract-id) from the data contract's `ownerId` and `entropy` |
-| [$tokenId](#token-id) | array | 32 bytes | Token ID generated from the data contract ID and the token position |
+| `$tokenContractPosition` | unsigned integer | 16 bits | Position of the token within the contract |
+| `$dataContractId` | array | 32 bytes | Data contract ID [generated](../protocol-ref/data-contract.md#data-contract-id) from the data contract's `ownerId` and `entropy` |
+| [`$tokenId`](#token-id) | array | 32 bytes | Token ID generated from the data contract ID and the token position |
 | $groupContractPosition<br>$groupActionId<br>$groupActionIsProposer | unsigned integer<br>array<br>boolean | 16 bits<br>32 bytes<br>- | Optional group multi-party authentication info, flattened from [GroupStateTransitionInfo](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/group/mod.rs#L49-L57) so the three fields appear at the top level of the transition. All three are present together or absent together. Since protocol version 13, a transition confirming an existing group action must carry the same `$dataContractId` and `$tokenContractPosition` as the original proposal. |
 
 Each token transition must comply with the [token base transition defined in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/document/batch_transition/batched_transition/token_base_transition/v0/mod.rs#L45-L63).
@@ -103,8 +103,8 @@ The token burn transition extends the [base transition](#token-base-transition) 
 
 | Field | Type | Size | Description |
 | ----- | ---- | ---- | ----------- |
-| burnAmount | unsigned integer | 64 bits | Number of tokens to be burned |
-| publicNote | string | [<= 2048 bytes](#token-notes) | Optional public note |
+| `burnAmount` | unsigned integer | 64 bits | Number of tokens to be burned |
+| `publicNote` | string | [<= 2048 bytes](#token-notes) | Optional public note |
 
 Each token burn transition must comply with the [token burn transition defined in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/document/batch_transition/batched_transition/token_burn_transition/v0/mod.rs#L23-L33).
 
@@ -114,9 +114,9 @@ The token mint transition extends the [base transition](#token-base-transition) 
 
 | Field | Type | Size | Description |
 | ----- | ---- | ---- | ----------- |
-| issuedToIdentityId | array | 32 bytes | Optional identity ID receiving the minted tokens. If this is not set then we issue to the identity set in contract settings. |
-| amount | unsigned integer | 64 bits | Number of tokens to mint |
-| publicNote | string | [<= 2048 bytes](#token-notes) | Optional public note |
+| `issuedToIdentityId` | array | 32 bytes | Optional identity ID receiving the minted tokens. If this is not set then we issue to the identity set in contract settings. |
+| `amount` | unsigned integer | 64 bits | Number of tokens to mint |
+| `publicNote` | string | [<= 2048 bytes](#token-notes) | Optional public note |
 
 Each token mint transition must comply with the [token mint transition defined in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/document/batch_transition/batched_transition/token_mint_transition/v0/mod.rs#L25-L39).
 
@@ -126,11 +126,11 @@ The token transfer transition extends the [base transition](#token-base-transiti
 
 | Field | Type | Size | Description |
 | ----- | ---- | ---- | ----------- |
-| $amount | unsigned integer | 64 bits | Number of tokens to transfer. Note the `$` prefix, which is specific to the transfer transition - the mint transition uses a plain `amount` field |
-| recipientId | array | 32 bytes | Identity ID of the recipient |
-| publicNote | string | [<= 2048 bytes](#token-notes) | Optional public note |
-| sharedEncryptedNote | [SharedEncryptedNote object](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/tokens/mod.rs#L20) | [<= 2048 bytes](#token-notes) | Optional shared encrypted note |
-| privateEncryptedNote | [PrivateEncryptedNote object](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/tokens/mod.rs#L21-L25) | [<= 2048 bytes](#token-notes) | Optional private encrypted note |
+| `$amount` | unsigned integer | 64 bits | Number of tokens to transfer. Note the `$` prefix, which is specific to the transfer transition - the mint transition uses a plain `amount` field |
+| `recipientId` | array | 32 bytes | Identity ID of the recipient |
+| `publicNote` | string | [<= 2048 bytes](#token-notes) | Optional public note |
+| `sharedEncryptedNote` | [SharedEncryptedNote object](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/tokens/mod.rs#L20) | [<= 2048 bytes](#token-notes) | Optional shared encrypted note |
+| `privateEncryptedNote` | [PrivateEncryptedNote object](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/tokens/mod.rs#L21-L25) | [<= 2048 bytes](#token-notes) | Optional private encrypted note |
 
 :::{versionadded} 5.0.0
 A token whose configuration sets [`transferable: false`](data-contract-token.md#operational-controls) rejects every transfer transition. Such a token also cannot be a document [token cost](data-contract-document.md#token-costs) that pays the contract owner; it can only be burned. Contract registration rejects such a cost, and a payment to the contract owner is refused.
@@ -144,8 +144,8 @@ The token freeze transition extends the [base transition](#token-base-transition
 
 | Field | Type | Size | Description |
 | ----- | ---- | ---- | ----------- |
-| frozenIdentityId | array | 32 bytes | Identity ID of the account to be frozen |
-| publicNote | string | [<= 2048 bytes](#token-notes) | Optional public note |
+| `frozenIdentityId` | array | 32 bytes | Identity ID of the account to be frozen |
+| `publicNote` | string | [<= 2048 bytes](#token-notes) | Optional public note |
 
 Each token freeze transition must comply with the [token freeze transition defined in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/document/batch_transition/batched_transition/token_freeze_transition/v0/mod.rs#L22-L32).
 
@@ -155,8 +155,8 @@ The token unfreeze transition extends the [base transition](#token-base-transiti
 
 | Field | Type | Size | Description |
 | ----- | ---- | ---- | ----------- |
-| frozenIdentityId | array | 32 bytes | Identity ID of the account to be unfrozen |
-| publicNote | string | [<= 2048 bytes](#token-notes) | Optional public note |
+| `frozenIdentityId` | array | 32 bytes | Identity ID of the account to be unfrozen |
+| `publicNote` | string | [<= 2048 bytes](#token-notes) | Optional public note |
 
 Each token unfreeze transition must comply with the [token unfreeze transition defined in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/document/batch_transition/batched_transition/token_unfreeze_transition/v0/mod.rs#L22-L32).
 
@@ -166,8 +166,8 @@ The token destroy frozen funds transition extends the [base transition](#token-b
 
 | Field | Type | Size | Description |
 | ----- | ---- | ---- | ----------- |
-| frozenIdentityId | array | 32 bytes | Identity ID of the account whose frozen balance should be destroyed |
-| publicNote | string | [<= 2048 bytes](#token-notes) | Optional public note |
+| `frozenIdentityId` | array | 32 bytes | Identity ID of the account whose frozen balance should be destroyed |
+| `publicNote` | string | [<= 2048 bytes](#token-notes) | Optional public note |
 
 Each token destroy frozen funds transition must comply with the [token destroy frozen funds transition defined in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/document/batch_transition/batched_transition/token_destroy_frozen_funds_transition/v0/mod.rs#L20-L28).
 
@@ -177,8 +177,8 @@ The token claim transition extends the [base transition](#token-base-transition)
 
 | Field | Type | Size | Description |
 | ----- | ---- | ---- | ----------- |
-| distributionType | [TokenDistributionType enum](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/associated_token/token_distribution_key.rs#L33-L43) | Varies | Type of [token distribution](../explanations/tokens.md#distribution-rules) targeted (binary `0` = PreProgrammed, `1` = Perpetual, `2` = OncePerIdentity; JSON `"PreProgrammed"`, `"Perpetual"`, or `"OncePerIdentity"`) |
-| publicNote | string | [<= 2048 bytes](#token-notes) | Optional public note (only saved for historical contracts) |
+| `distributionType` | [TokenDistributionType enum](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/associated_token/token_distribution_key.rs#L33-L43) | Varies | Type of [token distribution](../explanations/tokens.md#distribution-rules) targeted (binary `0` = PreProgrammed, `1` = Perpetual, `2` = OncePerIdentity; JSON `"PreProgrammed"`, `"Perpetual"`, or `"OncePerIdentity"`) |
+| `publicNote` | string | [<= 2048 bytes](#token-notes) | Optional public note (only saved for historical contracts) |
 
 :::{versionadded} 5.0.0
 Protocol version 14 added the `OncePerIdentity` distribution type for tokens with a [once-per-identity distribution](data-contract-token.md#once-per-identity-distribution). Each identity can claim it once and receives the configured amount. A second claim by the same identity is rejected. Earlier protocol versions reject a `OncePerIdentity` claim.
@@ -192,8 +192,8 @@ The token emergency action transition extends the [base transition](#token-base-
 
 | Field | Type | Size | Description |
 | ----- | ---- | ---- | ----------- |
-| emergencyAction | [TokenEmergencyAction enum](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/tokens/emergency_action.rs#L20-L24) | Varies | The emergency action to be executed (binary `0` = Pause, `1` = Resume; JSON `"pause"` or `"resume"`) |
-| publicNote | string | [<= 2048 bytes](#token-notes) | Optional public note |
+| `emergencyAction` | [TokenEmergencyAction enum](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/tokens/emergency_action.rs#L20-L24) | Varies | The emergency action to be executed (binary `0` = Pause, `1` = Resume; JSON `"pause"` or `"resume"`) |
+| `publicNote` | string | [<= 2048 bytes](#token-notes) | Optional public note |
 
 Each token emergency action transition must comply with the [token emergency action transition defined in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/document/batch_transition/batched_transition/token_emergency_action_transition/v0/mod.rs#L19-L27).
 
@@ -203,8 +203,8 @@ The token config update transition extends the [base transition](#token-base-tra
 
 | Field | Type | Size | Description |
 | ----- | ---- | ---- | ----------- |
-| updateTokenConfigurationItem | [TokenConfigurationChangeItem object](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/associated_token/token_configuration_item.rs#L44-L83) | Varies | Updated token configuration item |
-| publicNote | string | [<= 2048 bytes](#token-notes) | Optional public note |
+| `updateTokenConfigurationItem` | [TokenConfigurationChangeItem object](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/associated_token/token_configuration_item.rs#L44-L83) | Varies | Updated token configuration item |
+| `publicNote` | string | [<= 2048 bytes](#token-notes) | Optional public note |
 
 :::{versionadded} 5.0.0
 `TokenConfigurationChangeItem` adds `MinimumPoolNotesForOutgoing`, `MinimumPoolNotesForOutgoingControlGroup`, and `MinimumPoolNotesForOutgoingAdminGroup`. They change a token's [`minimumPoolNotesForOutgoing`](data-contract-token.md#shielded-pool) and its change control rules, and apply only to a token that has a shielded pool. The new threshold may not exceed 250. `hasShieldedPool` and `transferable` cannot be changed.
@@ -224,8 +224,8 @@ This transition extends the [base transition](#token-base-transition) to include
 
 | Field | Type | Size | Description |
 | ----- | ---- | ---- | ----------- |
-| price | Optional [TokenPricingSchedule](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/tokens/token_pricing_schedule.rs#L41-L57) | Variable | (Optional) Set the fixed price or tiered price. Tiered pricing entries consists of a *minimum token amount* (unsigned 64-bit) and a *price in credits* (unsigned 64-bit) applicable for purchases of that size or greater. The smallest amount tier also defines the *minimum purchasable amount*. If the lowest tier has amount > 1, users cannot buy less than that amount in a single purchase.  If multiple tiers are provided, they should be ordered by ascending minimum amount.<br>**Note:** Setting price to null disables direct purchases for the token. |
-| publicNote | string | [<= 2048 bytes](#token-notes) | Optional public note |
+| `price` | Optional [TokenPricingSchedule](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/tokens/token_pricing_schedule.rs#L41-L57) | Variable | (Optional) Set the fixed price or tiered price. Tiered pricing entries consists of a *minimum token amount* (unsigned 64-bit) and a *price in credits* (unsigned 64-bit) applicable for purchases of that size or greater. The smallest amount tier also defines the *minimum purchasable amount*. If the lowest tier has amount > 1, users cannot buy less than that amount in a single purchase.  If multiple tiers are provided, they should be ordered by ascending minimum amount.<br>**Note:** Setting price to null disables direct purchases for the token. |
+| `publicNote` | string | [<= 2048 bytes](#token-notes) | Optional public note |
 
 The pricing schedule is tagged by a `$type` field naming the form. A single fixed price uses `singlePrice`:
 
@@ -264,8 +264,8 @@ This transition extends the [base transition](#token-base-transition) to include
 
 | Field | Type | Size | Description |
 | ----- | ---- | ---- | ----------- |
-| tokenCount       | unsigned integer | 64 bits | Number of tokens the user is purchasing. Must be at least the minimum purchase amount defined by the current pricing and cannot exceed any available supply limits. |
-| totalAgreedPrice | unsigned integer | 64 bits | Maximum total price (in credits) the purchaser agrees to pay. Must be at least the unit price (or tiered price) times `tokenCount` according to the current pricing schedule. |
+| `tokenCount`       | unsigned integer | 64 bits | Number of tokens the user is purchasing. Must be at least the minimum purchase amount defined by the current pricing and cannot exceed any available supply limits. |
+| `totalAgreedPrice` | unsigned integer | 64 bits | Maximum total price (in credits) the purchaser agrees to pay. Must be at least the unit price (or tiered price) times `tokenCount` according to the current pricing schedule. |
 
 Each token purchase transition must comply with the [token direct purchase transition defined in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/document/batch_transition/batched_transition/token_direct_purchase_transition/v0/mod.rs#L23-L34).
 
@@ -295,11 +295,11 @@ This transition extends the [base transition](#token-base-transition) to include
 
 | Field | Type | Size | Description |
 | ----- | ---- | ---- | ----------- |
-| amount | unsigned integer | 64 bits | Tokens leaving the owner's balance and entering the pool |
-| actions | array | Varies | Orchard [actions](shielded-pool.md#actions) of the bundle in the token's shielded pool |
-| anchor | array of bytes | 32 bytes | [Anchor](shielded-pool.md#anchors) of the token pool's note commitment tree |
-| proof | array of bytes | Varies | Halo 2 proof |
-| bindingSignature | array of bytes | 64 bytes | RedPallas binding signature |
+| `amount` | unsigned integer | 64 bits | Tokens leaving the owner's balance and entering the pool |
+| `actions` | array | Varies | Orchard [actions](shielded-pool.md#actions) of the bundle in the token's shielded pool |
+| `anchor` | array of bytes | 32 bytes | [Anchor](shielded-pool.md#anchors) of the token pool's note commitment tree |
+| `proof` | array of bytes | Varies | Halo 2 proof |
+| `bindingSignature` | array of bytes | 64 bytes | RedPallas binding signature |
 
 Sighash `extra_data`: [`0x80` || `tokenId` || `ownerId`](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/sighash.rs#L864-L876). `amount` must be from 1 to 2^48 - 1. The owner's token balance must cover `amount`.
 
@@ -313,12 +313,12 @@ This transition extends the [base transition](#token-base-transition) to include
 
 | Field | Type | Size | Description |
 | ----- | ---- | ---- | ----------- |
-| amount | unsigned integer | 64 bits | Tokens minted into the pool |
-| actions | array | Varies | Orchard [actions](shielded-pool.md#actions) of the bundle in the token's shielded pool |
-| anchor | array of bytes | 32 bytes | [Anchor](shielded-pool.md#anchors) of the token pool's note commitment tree |
-| proof | array of bytes | Varies | Halo 2 proof |
-| bindingSignature | array of bytes | 64 bytes | RedPallas binding signature |
-| publicNote | string | [<= 2048 bytes](#token-notes) | Optional public note. In a group action, only the proposer may set it |
+| `amount` | unsigned integer | 64 bits | Tokens minted into the pool |
+| `actions` | array | Varies | Orchard [actions](shielded-pool.md#actions) of the bundle in the token's shielded pool |
+| `anchor` | array of bytes | 32 bytes | [Anchor](shielded-pool.md#anchors) of the token pool's note commitment tree |
+| `proof` | array of bytes | Varies | Halo 2 proof |
+| `bindingSignature` | array of bytes | 64 bytes | RedPallas binding signature |
+| `publicNote` | string | [<= 2048 bytes](#token-notes) | Optional public note. In a group action, only the proposer may set it |
 
 Sighash `extra_data`: [`0x81` || `tokenId` || `minterId`](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/sighash.rs#L864-L876), where `minterId` is the batch owner, or the proposer of a group action. `amount` must be from 1 to 2^48 - 1. The identity (or group) must be authorized by the token's `manualMintingRules`. The token's `mintingAllowChoosingDestination` must be `true`, because the minter chooses the notes' recipients. The mint must not push the total supply above `maxSupply`.
 
@@ -332,12 +332,12 @@ This transition extends the [base transition](#token-base-transition) to include
 
 | Field | Type | Size | Description |
 | ----- | ---- | ---- | ----------- |
-| amount | unsigned integer | 64 bits | Tokens burned from the pool |
-| actions | array | Varies | Orchard [actions](shielded-pool.md#actions) of the bundle in the token's shielded pool |
-| anchor | array of bytes | 32 bytes | [Anchor](shielded-pool.md#anchors) of the token pool's note commitment tree |
-| proof | array of bytes | Varies | Halo 2 proof |
-| bindingSignature | array of bytes | 64 bytes | RedPallas binding signature |
-| publicNote | string | [<= 2048 bytes](#token-notes) | Optional public note. In a group action, only the proposer may set it |
+| `amount` | unsigned integer | 64 bits | Tokens burned from the pool |
+| `actions` | array | Varies | Orchard [actions](shielded-pool.md#actions) of the bundle in the token's shielded pool |
+| `anchor` | array of bytes | 32 bytes | [Anchor](shielded-pool.md#anchors) of the token pool's note commitment tree |
+| `proof` | array of bytes | Varies | Halo 2 proof |
+| `bindingSignature` | array of bytes | 64 bytes | RedPallas binding signature |
+| `publicNote` | string | [<= 2048 bytes](#token-notes) | Optional public note. In a group action, only the proposer may set it |
 
 Sighash `extra_data`: [`tokenId` || `burnerId` || `amount`](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/sighash.rs#L430-L441), where `burnerId` is the batch owner, or the proposer of a group action. `amount` must be from 1 to 2^48 - 1. The identity (or group) must be authorized by the token's `manualBurningRules`.
 
@@ -351,13 +351,13 @@ This transition extends the [base transition](#token-base-transition) to include
 
 | Field | Type | Size | Description |
 | ----- | ---- | ---- | ----------- |
-| distributionType | [TokenDistributionType enum](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/associated_token/token_distribution_key.rs#L33-L43) | Varies | Type of distribution claimed |
-| claimUpTo | unsigned integer | 64 bits | The cycle-aligned moment to claim up to. Required for a perpetual distribution ([`InvalidTokenClaimPropertyMismatch`](errors.md) when missing) and ignored for other distribution types |
-| actions | array | Varies | Orchard [actions](shielded-pool.md#actions) of the bundle in the token's shielded pool |
-| anchor | array of bytes | 32 bytes | [Anchor](shielded-pool.md#anchors) of the token pool's note commitment tree |
-| proof | array of bytes | Varies | Halo 2 proof |
-| bindingSignature | array of bytes | 64 bytes | RedPallas binding signature |
-| publicNote | string | [<= 2048 bytes](#token-notes) | Optional public note |
+| `distributionType` | [TokenDistributionType enum](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/associated_token/token_distribution_key.rs#L33-L43) | Varies | Type of distribution claimed |
+| `claimUpTo` | unsigned integer | 64 bits | The cycle-aligned moment to claim up to. Required for a perpetual distribution ([`InvalidTokenClaimPropertyMismatch`](errors.md) when missing) and ignored for other distribution types |
+| `actions` | array | Varies | Orchard [actions](shielded-pool.md#actions) of the bundle in the token's shielded pool |
+| `anchor` | array of bytes | 32 bytes | [Anchor](shielded-pool.md#anchors) of the token pool's note commitment tree |
+| `proof` | array of bytes | Varies | Halo 2 proof |
+| `bindingSignature` | array of bytes | 64 bytes | RedPallas binding signature |
+| `publicNote` | string | [<= 2048 bytes](#token-notes) | Optional public note |
 
 Sighash `extra_data`: [`0x82` || `tokenId` || `ownerId`](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/sighash.rs#L864-L876). The claim must not push the total supply above `maxSupply`.
 
@@ -371,12 +371,12 @@ This transition extends the [base transition](#token-base-transition) to include
 
 | Field | Type | Size | Description |
 | ----- | ---- | ---- | ----------- |
-| tokenCount | unsigned integer | 64 bits | Number of tokens purchased and minted into the pool |
-| totalAgreedPrice | unsigned integer | 64 bits | Maximum total price (in credits) the purchaser agrees to pay |
-| actions | array | Varies | Orchard [actions](shielded-pool.md#actions) of the bundle in the token's shielded pool |
-| anchor | array of bytes | 32 bytes | [Anchor](shielded-pool.md#anchors) of the token pool's note commitment tree |
-| proof | array of bytes | Varies | Halo 2 proof |
-| bindingSignature | array of bytes | 64 bytes | RedPallas binding signature |
+| `tokenCount` | unsigned integer | 64 bits | Number of tokens purchased and minted into the pool |
+| `totalAgreedPrice` | unsigned integer | 64 bits | Maximum total price (in credits) the purchaser agrees to pay |
+| `actions` | array | Varies | Orchard [actions](shielded-pool.md#actions) of the bundle in the token's shielded pool |
+| `anchor` | array of bytes | 32 bytes | [Anchor](shielded-pool.md#anchors) of the token pool's note commitment tree |
+| `proof` | array of bytes | Varies | Halo 2 proof |
+| `bindingSignature` | array of bytes | 64 bytes | RedPallas binding signature |
 
 Sighash `extra_data`: [`0x83` || `tokenId` || `ownerId`](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/sighash.rs#L864-L876). `tokenCount` must be from 1 to 2^48 - 1. The pricing schedule and maximum supply are checked as for a [token purchase](#token-purchase-transition).
 
@@ -390,12 +390,12 @@ This transition extends the [base transition](#token-base-transition) to include
 
 | Field | Type | Size | Description |
 | ----- | ---- | ---- | ----------- |
-| amount | unsigned integer | 64 bits | Tokens leaving the pool and credited to `recipientId` |
-| recipientId | array | 32 bytes | Identity ID whose token balance receives `amount` |
-| actions | array | Varies | Orchard [actions](shielded-pool.md#actions) of the bundle in the token's shielded pool |
-| anchor | array of bytes | 32 bytes | [Anchor](shielded-pool.md#anchors) of the token pool's note commitment tree |
-| proof | array of bytes | Varies | Halo 2 proof |
-| bindingSignature | array of bytes | 64 bytes | RedPallas binding signature |
+| `amount` | unsigned integer | 64 bits | Tokens leaving the pool and credited to `recipientId` |
+| `recipientId` | array | 32 bytes | Identity ID whose token balance receives `amount` |
+| `actions` | array | Varies | Orchard [actions](shielded-pool.md#actions) of the bundle in the token's shielded pool |
+| `anchor` | array of bytes | 32 bytes | [Anchor](shielded-pool.md#anchors) of the token pool's note commitment tree |
+| `proof` | array of bytes | Varies | Halo 2 proof |
+| `bindingSignature` | array of bytes | 64 bytes | RedPallas binding signature |
 
 Sighash `extra_data`: [`tokenId` || `ownerId` || `recipientId` || `amount`](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/sighash.rs#L388-L402). `amount` must be from 1 to 2^48 - 1. The recipient identity must exist, and the pool must hold `amount`.
 
@@ -409,10 +409,10 @@ This transition extends the [base transition](#token-base-transition) to include
 
 | Field | Type | Size | Description |
 | ----- | ---- | ---- | ----------- |
-| actions | array | Varies | Orchard [actions](shielded-pool.md#actions) of the bundle in the token's shielded pool |
-| anchor | array of bytes | 32 bytes | [Anchor](shielded-pool.md#anchors) of the token pool's note commitment tree |
-| proof | array of bytes | Varies | Halo 2 proof |
-| bindingSignature | array of bytes | 64 bytes | RedPallas binding signature |
+| `actions` | array | Varies | Orchard [actions](shielded-pool.md#actions) of the bundle in the token's shielded pool |
+| `anchor` | array of bytes | 32 bytes | [Anchor](shielded-pool.md#anchors) of the token pool's note commitment tree |
+| `proof` | array of bytes | Varies | Halo 2 proof |
+| `bindingSignature` | array of bytes | 64 bytes | RedPallas binding signature |
 
 Sighash `extra_data`: [`tokenId` || `ownerId`](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/sighash.rs#L755-L765).
 

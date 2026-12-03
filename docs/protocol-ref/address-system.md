@@ -97,12 +97,12 @@ Transfer credits from an existing identity to one or more Platform addresses.
 
 | Field                | Type             | Size     | Description                                                                                   |
 |----------------------|------------------|----------|-----------------------------------------------------------------------------------------------|
-| identityId           | array of bytes   | 32 bytes | An [Identity ID](identity.md#identity-id) for the identity sending credits                    |
-| recipientAddresses   | map              | Varies   | Map of destination [Platform addresses](#platform-address) to credit amounts                  |
-| nonce                | unsigned integer | 64 bits  | Identity nonce for this transition to prevent replay attacks                                  |
-| userFeeIncrease      | unsigned integer | 16 bits  | Extra fee to prioritize processing if the mempool is full                                     |
-| signaturePublicKeyId | unsigned integer | 32 bits  | The ID of the [public key](identity.md#identity-publickeys) used to sign the state transition |
-| signature            | array of bytes   | 65 bytes | Signature of state transition data                                                            |
+| `identityId`           | array of bytes   | 32 bytes | An [Identity ID](identity.md#identity-id) for the identity sending credits                    |
+| `recipientAddresses`   | map              | Varies   | Map of destination [Platform addresses](#platform-address) to credit amounts                  |
+| `nonce`                | unsigned integer | 64 bits  | Identity nonce for this transition to prevent replay attacks                                  |
+| `userFeeIncrease`      | unsigned integer | 16 bits  | Extra fee to prioritize processing if the mempool is full                                     |
+| `signaturePublicKeyId` | unsigned integer | 32 bits  | The ID of the [public key](identity.md#identity-publickeys) used to sign the state transition |
+| `signature`            | array of bytes   | 65 bytes | Signature of state transition data                                                            |
 
 :::{note}
 Minimum recipients: 1. Maximum recipients: `max_address_outputs`. Minimum per recipient: 500,000 credits. Fee: 500,000 credits base + 6,000,000 credits per recipient (example: 1 recipient = 6,500,000 credits minimum fee).
@@ -116,12 +116,12 @@ Create a new identity funded from Platform address balances.
 
 | Field           | Type             | Size    | Description                                                                      |
 |-----------------|------------------|---------|----------------------------------------------------------------------------------|
-| publicKeys      | array of keys    | Varies  | [Public key(s)](identity.md#identity-publickeys) for the new identity (1-6 keys) |
-| inputs          | map              | Varies  | Map of source [Platform addresses](#platform-address) to (nonce, credits) pairs  |
-| output          | tuple            | Varies  | (Optional) Change output as (Platform address, credits)                          |
-| feeStrategy     | array            | Varies  | [Fee deduction strategy](#fee-strategy)                                          |
-| userFeeIncrease | unsigned integer | 16 bits | Extra fee to prioritize processing if the mempool is full                        |
-| inputWitnesses  | array            | Varies  | [Address witnesses](#address-witness) for each input                             |
+| `publicKeys`      | array of keys    | Varies  | [Public key(s)](identity.md#identity-publickeys) for the new identity (1-6 keys) |
+| `inputs`          | map              | Varies  | Map of source [Platform addresses](#platform-address) to (nonce, credits) pairs  |
+| `output`          | tuple            | Varies  | (Optional) Change output as (Platform address, credits)                          |
+| `feeStrategy`     | array            | Varies  | [Fee deduction strategy](#fee-strategy)                                          |
+| `userFeeIncrease` | unsigned integer | 16 bits | Extra fee to prioritize processing if the mempool is full                        |
+| `inputWitnesses`  | array            | Varies  | [Address witnesses](#address-witness) for each input                             |
 
 :::{note}
 **Constraints:** Minimum inputs: 1. Maximum inputs: `max_address_inputs`. Maximum public keys: 6. Minimum per input: 100,000 credits. Minimum output: 500,000 credits. Minimum funding: input sum ≥ output sum + 200,000 credits.
@@ -137,12 +137,12 @@ Add credits to an existing identity from Platform address balances.
 
 | Field           | Type             | Size     | Description                                                                     |
 |-----------------|------------------|----------|---------------------------------------------------------------------------------|
-| identityId      | array of bytes   | 32 bytes | An [Identity ID](identity.md#identity-id) for the identity receiving the top-up |
-| inputs          | map              | Varies   | Map of source [Platform addresses](#platform-address) to (nonce, credits) pairs |
-| output          | tuple            | Varies   | (Optional) Change output as (Platform address, credits)                         |
-| feeStrategy     | array            | Varies   | [Fee deduction strategy](#fee-strategy)                                         |
-| userFeeIncrease | unsigned integer | 16 bits  | Extra fee to prioritize processing if the mempool is full                       |
-| inputWitnesses  | array            | Varies   | [Address witnesses](#address-witness) for each input                            |
+| `identityId`      | array of bytes   | 32 bytes | An [Identity ID](identity.md#identity-id) for the identity receiving the top-up |
+| `inputs`          | map              | Varies   | Map of source [Platform addresses](#platform-address) to (nonce, credits) pairs |
+| `output`          | tuple            | Varies   | (Optional) Change output as (Platform address, credits)                         |
+| `feeStrategy`     | array            | Varies   | [Fee deduction strategy](#fee-strategy)                                         |
+| `userFeeIncrease` | unsigned integer | 16 bits  | Extra fee to prioritize processing if the mempool is full                       |
+| `inputWitnesses`  | array            | Varies   | [Address witnesses](#address-witness) for each input                            |
 
 :::{note}
 **Constraints:** Minimum inputs: 1. Maximum inputs: `max_address_inputs`. Minimum per input: 100,000 credits. Minimum output: 500,000 credits. Minimum top-up: input sum ≥ output sum + 200,000 credits.
@@ -158,11 +158,11 @@ Transfer credits between Platform addresses.
 
 | Field           | Type             | Size    | Description                                                                     |
 |-----------------|------------------|---------|---------------------------------------------------------------------------------|
-| inputs          | map              | Varies  | Map of source [Platform addresses](#platform-address) to (nonce, credits) pairs |
-| outputs         | map              | Varies  | Map of destination [Platform addresses](#platform-address) to credit amounts    |
-| feeStrategy     | array            | Varies  | [Fee deduction strategy](#fee-strategy)                                         |
-| userFeeIncrease | unsigned integer | 16 bits | Extra fee to prioritize processing if the mempool is full                       |
-| inputWitnesses  | array            | Varies  | [Address witnesses](#address-witness) for each input                            |
+| `inputs`          | map              | Varies  | Map of source [Platform addresses](#platform-address) to (nonce, credits) pairs |
+| `outputs`         | map              | Varies  | Map of destination [Platform addresses](#platform-address) to credit amounts    |
+| `feeStrategy`     | array            | Varies  | [Fee deduction strategy](#fee-strategy)                                         |
+| `userFeeIncrease` | unsigned integer | 16 bits | Extra fee to prioritize processing if the mempool is full                       |
+| `inputWitnesses`  | array            | Varies  | [Address witnesses](#address-witness) for each input                            |
 
 :::{attention}
 Unlike other address transitions, fund transfers enforce strict balance preservation. The total input amount must exactly equal the total output amount (before fee deduction).
@@ -182,13 +182,13 @@ Fund Platform addresses from a Core chain asset lock special transaction.
 
 | Field           | Type             | Size     | Description                                                                          |
 |-----------------|------------------|----------|--------------------------------------------------------------------------------------|
-| assetLockProof  | object           | Varies   | [Asset lock proof](identity.md#asset-lock) proving locked funds (Instant or Chain)   |
-| inputs          | map              | Varies   | (Optional) Map of existing [Platform addresses](#platform-address) to combine        |
-| outputs         | map              | Varies   | Map of destination addresses to credits (one must be None for remainder)             |
-| feeStrategy     | array            | Varies   | [Fee deduction strategy](#fee-strategy)                                              |
-| userFeeIncrease | unsigned integer | 16 bits  | Extra fee to prioritize processing if the mempool is full                            |
-| signature       | array of bytes   | 65 bytes | Asset lock signature                                                                 |
-| inputWitnesses  | array            | Varies   | [Address witnesses](#address-witness) for any existing address inputs                |
+| `assetLockProof`  | object           | Varies   | [Asset lock proof](identity.md#asset-lock) proving locked funds (Instant or Chain)   |
+| `inputs`          | map              | Varies   | (Optional) Map of existing [Platform addresses](#platform-address) to combine        |
+| `outputs`         | map              | Varies   | Map of destination addresses to credits (one must be None for remainder)             |
+| `feeStrategy`     | array            | Varies   | [Fee deduction strategy](#fee-strategy)                                              |
+| `userFeeIncrease` | unsigned integer | 16 bits  | Extra fee to prioritize processing if the mempool is full                            |
+| `signature`       | array of bytes   | 65 bytes | Asset lock signature                                                                 |
+| `inputWitnesses`  | array            | Varies   | [Address witnesses](#address-witness) for any existing address inputs                |
 
 This transition uses **dual signing**: an asset lock signature proves ownership of locked funds, and address witnesses prove ownership of any existing address inputs (if combining funds).
 
@@ -210,14 +210,14 @@ Withdraw credits from Platform addresses back to the Core chain.
 
 | Field           | Type             | Size     | Description                                                                                                          |
 |-----------------|------------------|----------|----------------------------------------------------------------------------------------------------------------------|
-| inputs          | map              | Varies   | Map of source [Platform addresses](#platform-address) to (nonce, credits) pairs                                      |
-| output          | tuple            | Varies   | (Optional) Change output as (Platform address, credits)                                                              |
-| feeStrategy     | array            | Varies   | [Fee deduction strategy](#fee-strategy)                                                                              |
-| coreFeePerByte  | unsigned integer | 32 bits  | Core transaction fee per byte (must be a [Fibonacci number](https://en.wikipedia.org/wiki/Fibonacci_sequence) ≥ 1; at most 6,765 from protocol version 14) |
-| pooling         | unsigned integer | 8 bits   | Pooling mode: `0` = Never (required), `1` = IfAvailable, `2` = Standard                                              |
-| outputScript    | array of bytes   | Varies   | Core chain destination script (P2PKH or P2SH only)                                                                   |
-| userFeeIncrease | unsigned integer | 16 bits  | Extra fee to prioritize processing if the mempool is full                                                            |
-| inputWitnesses  | array            | Varies   | [Address witnesses](#address-witness) for each input                                                                 |
+| `inputs`          | map              | Varies   | Map of source [Platform addresses](#platform-address) to (nonce, credits) pairs                                      |
+| `output`          | tuple            | Varies   | (Optional) Change output as (Platform address, credits)                                                              |
+| `feeStrategy`     | array            | Varies   | [Fee deduction strategy](#fee-strategy)                                                                              |
+| `coreFeePerByte`  | unsigned integer | 32 bits  | Core transaction fee per byte (must be a [Fibonacci number](https://en.wikipedia.org/wiki/Fibonacci_sequence) ≥ 1; at most 6,765 from protocol version 14) |
+| `pooling`         | unsigned integer | 8 bits   | Pooling mode: `0` = Never (required), `1` = IfAvailable, `2` = Standard                                              |
+| `outputScript`    | array of bytes   | Varies   | Core chain destination script (P2PKH or P2SH only)                                                                   |
+| `userFeeIncrease` | unsigned integer | 16 bits  | Extra fee to prioritize processing if the mempool is full                                                            |
+| `inputWitnesses`  | array            | Varies   | [Address witnesses](#address-witness) for each input                                                                 |
 
 :::{note}
 **Constraints:** Minimum inputs: 1. Maximum inputs: `max_address_inputs`. Minimum per input: 100,000 credits. Minimum output: 500,000 credits. Pooling must be `Never` (others not yet implemented). Output script must be P2PKH or P2SH. The withdrawn amount (input sum minus the change output) must be greater than zero and within the [min and max withdrawal amount](protocol-constants.md) limits. Starting in protocol version 14, the Core transaction fee is deducted from the withdrawn amount, so the withdrawn amount must be at least the min withdrawal amount plus the Core fee (190-byte asset unlock transaction × `coreFeePerByte` × 1,000 credits).

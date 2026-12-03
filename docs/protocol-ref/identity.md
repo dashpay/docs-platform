@@ -13,9 +13,9 @@ Identities consist of multiple objects that are described in the following secti
 | Field           | Type           | Description                                 |
 | --------------- | -------------- | ------------------------------------------- |
 | [`id`](#identity-id) | array of bytes | The identity ID (32 bytes)  |
-| [publicKeys](#identity-publickeys) | array of keys  | Public key(s) associated with the identity |
-| [balance](#identity-balance) | unsigned integer (64-bit) | Credit balance associated with the identity |
-| revision        | integer        | Identity update revision                    |
+| [`publicKeys`](#identity-publickeys) | array of keys  | Public key(s) associated with the identity |
+| [`balance`](#identity-balance) | unsigned integer (64-bit) | Credit balance associated with the identity |
+| `revision`        | integer        | Identity update revision                    |
 
 See the [identity implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/identity/v0/mod.rs#L41-L47) for more details.
 
@@ -51,7 +51,7 @@ The identity `id` uses the Dash Platform specific `application/x.dash.dpp.identi
 
 See rs-dpp for examples of using [InstantSend](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/identity/state_transition/asset_lock_proof/instant/instant_asset_lock_proof.rs#L142) or [ChainLocks](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/identity/state_transition/asset_lock_proof/chain/chain_asset_lock_proof.rs#L47) to create the identity ID.
 
-### Identity publicKeys
+### Identity `publicKeys`
 
 The identity `publicKeys` array stores information regarding each public key associated with the identity. Multiple identities may use the same public key.
 
@@ -64,16 +64,16 @@ Each item in the `publicKeys` array consists of an object containing:
 | Field         | Type           | Description |
 | ------------- | -------------- | ----------- |
 | [`id`](#public-key-id) | integer        | The key ID (all public keys must be unique) |
-| [purpose](#public-key-purpose) | integer        | Public key purpose (`0` - Authentication, `1` - Encryption, `2` - Decryption, `3` - Transfer) |
-| [securityLevel](#public-key-securitylevel) | integer        | Public key security level (`0` - Master, `1` - Critical, `2` - High, `3` - Medium) |
-| contractBounds | object (optional) | Restricts this key to a single data contract (`$type`: `singleContract`), a document type of a data contract (`documentType`), or the members of a contract group (`contractGroup`, added in 5.0.0). From protocol version 14, a contract-bound authentication key can sign only [batch](./state-transition.md#batch) transitions ([rs-drive-abci](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-drive-abci/src/execution/validation/state_transition/common/validate_state_transition_identity_signed/v1/mod.rs#L66-L75)), a batch member outside the key's bounds is rejected, and binding a key to a contract group that does not exist is rejected. See the [contract bounds implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/identity/identity_public_key/contract_bounds/mod.rs#L51-L65). |
-| [type](#public-key-type) | integer        | Type of key (default: `0` - ECDSA) |
-| [readOnly](#public-key-readonly) | boolean        | Identity public key can’t be modified with `readOnly` set to `true`. This can’t be changed after adding a key. |
-| [data](#public-key-data)          | array of bytes | Public key (`0` - ECDSA: 33 bytes, `1` - BLS: 48 bytes, `2` - ECDSA Hash160: 20 bytes, `3` - [BIP13](https://github.com/bitcoin/bips/blob/master/bip-0013.mediawiki) Hash160: 20 bytes, `4` - EDDSA_25519_HASH160: 20 bytes) |
-| [disabledAt](#public-key-disabledat) | integer        | Timestamp indicating that the key was disabled at a specified time |
-| [totalBudget](#public-key-limits) | unsigned integer (64 bits) | (Optional) **Added in 5.0.0.** Total credits that state transitions signed with this key may take from the identity |
-| [expiresAt](#public-key-limits) | unsigned integer (64 bits) | (Optional) **Added in 5.0.0.** Block time (in milliseconds) from which the key can no longer sign |
-| signature     | array of bytes | Signature of the signable state transition adding the key (identity create, identity update, or identity create from addresses) by the private key for this public key. Must be empty for key types `2`, `3`, and `4`. |
+| [`purpose`](#public-key-purpose) | integer        | Public key purpose (`0` - Authentication, `1` - Encryption, `2` - Decryption, `3` - Transfer) |
+| [`securityLevel`](#public-key-securitylevel) | integer        | Public key security level (`0` - Master, `1` - Critical, `2` - High, `3` - Medium) |
+| `contractBounds` | object (optional) | Restricts this key to a single data contract (`$type`: `singleContract`), a document type of a data contract (`documentType`), or the members of a contract group (`contractGroup`, added in 5.0.0). From protocol version 14, a contract-bound authentication key can sign only [batch](./state-transition.md#batch) transitions ([rs-drive-abci](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-drive-abci/src/execution/validation/state_transition/common/validate_state_transition_identity_signed/v1/mod.rs#L66-L75)), a batch member outside the key's bounds is rejected, and binding a key to a contract group that does not exist is rejected. See the [contract bounds implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/identity/identity_public_key/contract_bounds/mod.rs#L51-L65). |
+| [`type`](#public-key-type) | integer        | Type of key (default: `0` - ECDSA) |
+| [`readOnly`](#public-key-readonly) | boolean        | Identity public key can’t be modified with `readOnly` set to `true`. This can’t be changed after adding a key. |
+| [`data`](#public-key-data)          | array of bytes | Public key (`0` - ECDSA: 33 bytes, `1` - BLS: 48 bytes, `2` - ECDSA Hash160: 20 bytes, `3` - [BIP13](https://github.com/bitcoin/bips/blob/master/bip-0013.mediawiki) Hash160: 20 bytes, `4` - EDDSA_25519_HASH160: 20 bytes) |
+| [`disabledAt`](#public-key-disabledat) | integer        | Timestamp indicating that the key was disabled at a specified time |
+| [`totalBudget`](#public-key-limits) | unsigned integer (64 bits) | (Optional) **Added in 5.0.0.** Total credits that state transitions signed with this key may take from the identity |
+| [`expiresAt`](#public-key-limits) | unsigned integer (64 bits) | (Optional) **Added in 5.0.0.** Block time (in milliseconds) from which the key can no longer sign |
+| `signature`     | array of bytes | Signature of the signable state transition adding the key (identity create, identity update, or identity create from addresses) by the private key for this public key. Must be empty for key types `2`, `3`, and `4`. |
 
 See the public key implementations in rs-dpp ([v0](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/identity/identity_public_key/v0/mod.rs#L43-L61), [v1](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/identity/identity_public_key/v1/mod.rs#L39-L58)) for more details.
 
@@ -148,7 +148,7 @@ Limits are allowed only on authentication keys ([purpose](#public-key-purpose) `
 
 A transition signed with a limited key is rejected once the block time reaches `expiresAt`, once the key's budget is spent, or when its spend does not fit in the key's remaining budget (metered processing fees may exceed it). Adding a key whose `expiresAt` the block time has already reached is rejected. Keys with limits, and keys bound to a contract group, are also rejected in [identity create from shielded pool](shielded-pool.md#identity-create-from-shielded-pool). A key's limits can only be loosened, using the [identity key limits update](#identity-key-limits-update) transition. Starting in protocol version 15, a key with limits cannot sign a [data contract create or update](data-contract.md) transition.
 
-### Identity balance
+### Identity `balance`
 
 Each identity has a balance of credits established by an [asset lock transaction](inv:user:std#ref-txs-assetlocktx) on the Core chain. This credit balance is used to pay the fees associated with state transitions.
 
@@ -217,13 +217,13 @@ Identities are created on Platform by submitting the identity information in an 
 
 | Field           | Type           | Description |
 | --------------- | -------------- | ----------- |
-| $formatVersion  | integer        | The state transition format version (currently `0`) |
-| type            | integer        | State transition type (`2` for identity create) |
-| publicKeys | array of [keys](#identity-publickeys) | Public key(s) associated with the identity |
-| assetLockProof  | [proof object](#asset-lock) | Asset lock proof object proving the [asset lock transaction](inv:user:std#ref-txs-assetlocktx) exists on the Core chain and is locked |
-| userFeeIncrease | integer        | Extra fee to prioritize processing if the mempool is full. Typically set to zero. |
-| signature       | array of bytes | Signature of state transition data by the single-use key from the asset lock (65 bytes) |
-| identityId      | array of bytes | An [identity ID](#identity-id) for the identity being created (32 bytes). Computed from the asset lock proof outpoint. Included in the serialized state transition but excluded from the signable bytes and from JSON. |
+| `$formatVersion`  | integer        | The state transition format version (currently `0`) |
+| `type`            | integer        | State transition type (`2` for identity create) |
+| `publicKeys` | array of [keys](#identity-publickeys) | Public key(s) associated with the identity |
+| `assetLockProof`  | [proof object](#asset-lock) | Asset lock proof object proving the [asset lock transaction](inv:user:std#ref-txs-assetlocktx) exists on the Core chain and is locked |
+| `userFeeIncrease` | integer        | Extra fee to prioritize processing if the mempool is full. Typically set to zero. |
+| `signature`       | array of bytes | Signature of state transition data by the single-use key from the asset lock (65 bytes) |
+| `identityId`      | array of bytes | An [identity ID](#identity-id) for the identity being created (32 bytes). Computed from the asset lock proof outpoint. Included in the serialized state transition but excluded from the signable bytes and from JSON. |
 
 Starting in protocol version 15, an identity create whose `identityId` does not match the one derived from the asset lock proof outpoint is rejected during basic structure validation, before the asset lock proof is verified. As before, no fee is charged for the rejected transition ([v15 notes](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/v15.rs#L580-L590)).
 
@@ -235,12 +235,12 @@ Identity credit balances are increased by submitting the top-up information in a
 
 | Field           | Type           | Description |
 | --------------- | -------------- | ----------- |
-| $formatVersion  | integer        | The state transition format version (currently `0`) |
-| type            | integer        | State transition type (`3` for identity top-up) |
-| assetLockProof  | [proof object](#asset-lock) | Asset lock proof object proving the layer 1 locking transaction exists and is locked  |
-| identityId      | array of bytes | An [identity ID](#identity-id) for the identity receiving the top-up (can be any identity) (32 bytes) |
-| userFeeIncrease | integer        | Extra fee to prioritize processing if the mempool is full. Typically set to zero. |
-| signature       | array of bytes | Signature of state transition data by the single-use key from the asset lock (65 bytes) |
+| `$formatVersion`  | integer        | The state transition format version (currently `0`) |
+| `type`            | integer        | State transition type (`3` for identity top-up) |
+| `assetLockProof`  | [proof object](#asset-lock) | Asset lock proof object proving the layer 1 locking transaction exists and is locked  |
+| `identityId`      | array of bytes | An [identity ID](#identity-id) for the identity receiving the top-up (can be any identity) (32 bytes) |
+| `userFeeIncrease` | integer        | Extra fee to prioritize processing if the mempool is full. Typically set to zero. |
+| `signature`       | array of bytes | Signature of state transition data by the single-use key from the asset lock (65 bytes) |
 
 See the [identity top-up implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/identity/identity_topup_transition/v0/mod.rs#L39-L46) for more details.
 
@@ -250,16 +250,16 @@ Identities are updated on Platform by submitting the identity information in an 
 
 | Field                | Type                 | Description |
 | -------------------- | -------------------- | ----------- |
-| $formatVersion       | integer              | The state transition format version (currently `0`) |
-| type                 | integer              | State transition type (`5` for identity update) |
-| identityId           | array of bytes       | The [identity ID](#identity-id) (32 bytes) |
-| revision             | integer              | Identity update revision |
-| nonce                | unsigned integer (64 bits) | Identity nonce for this transition to prevent replay attacks |
-| addPublicKeys        | array of public [keys](#identity-publickeys) | (Optional) Array of up to 6 new public keys to add to the identity. Required if adding keys. |
-| disablePublicKeys    | array of integers    | (Optional) Array of up to 10 existing identity public key ID(s) to disable for the identity. Required if disabling keys. |
-| userFeeIncrease | integer        | Extra fee to prioritize processing if the mempool is full. Typically set to zero. |
-| signaturePublicKeyId | integer              | The ID of public key used to sign the state transition |
-| signature            | array of bytes       | Signature of state transition data (65 bytes) |
+| `$formatVersion`       | integer              | The state transition format version (currently `0`) |
+| `type`                 | integer              | State transition type (`5` for identity update) |
+| `identityId`           | array of bytes       | The [identity ID](#identity-id) (32 bytes) |
+| `revision`             | integer              | Identity update revision |
+| `nonce`                | unsigned integer (64 bits) | Identity nonce for this transition to prevent replay attacks |
+| `addPublicKeys`        | array of public [keys](#identity-publickeys) | (Optional) Array of up to 6 new public keys to add to the identity. Required if adding keys. |
+| `disablePublicKeys`    | array of integers    | (Optional) Array of up to 10 existing identity public key ID(s) to disable for the identity. Required if disabling keys. |
+| `userFeeIncrease` | integer        | Extra fee to prioritize processing if the mempool is full. Typically set to zero. |
+| `signaturePublicKeyId` | integer              | The ID of public key used to sign the state transition |
+| `signature`            | array of bytes       | Signature of state transition data (65 bytes) |
 
 See the [identity update implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/identity/identity_update_transition/v0/mod.rs#L39-L68) for more details.
 
@@ -272,16 +272,16 @@ An identity raises the [limits](#public-key-limits) of one of its keys by submit
 
 | Field                | Type                 | Description |
 | -------------------- | -------------------- | ----------- |
-| $formatVersion       | integer              | The state transition format version (currently `0`) |
-| type                 | integer              | State transition type (`23` for identity key limits update) |
-| identityId           | array of bytes       | The [identity ID](#identity-id) (32 bytes) |
-| nonce                | unsigned integer (64 bits) | Identity nonce for this transition to prevent replay attacks |
-| keyId                | unsigned integer (32 bits) | The [ID](#public-key-id) of the key whose limits are raised |
-| totalBudget          | unsigned integer (64 bits) | (Optional) New total budget in credits. Must be greater than the key's current budget. The remaining budget grows by the same amount. Omit to leave the budget unchanged. |
-| expiresAt            | unsigned integer (64 bits) | (Optional) New expiry in block time milliseconds. Must be later than the key's current expiry. Omit to leave the expiry unchanged. |
-| userFeeIncrease      | integer              | Extra fee to prioritize processing if the mempool is full. Typically set to zero. |
-| signaturePublicKeyId | integer              | The ID of public key used to sign the state transition |
-| signature            | array of bytes       | Signature of state transition data (65 bytes) |
+| `$formatVersion`       | integer              | The state transition format version (currently `0`) |
+| `type`                 | integer              | State transition type (`23` for identity key limits update) |
+| `identityId`           | array of bytes       | The [identity ID](#identity-id) (32 bytes) |
+| `nonce`                | unsigned integer (64 bits) | Identity nonce for this transition to prevent replay attacks |
+| `keyId`                | unsigned integer (32 bits) | The [ID](#public-key-id) of the key whose limits are raised |
+| `totalBudget`          | unsigned integer (64 bits) | (Optional) New total budget in credits. Must be greater than the key's current budget. The remaining budget grows by the same amount. Omit to leave the budget unchanged. |
+| `expiresAt`            | unsigned integer (64 bits) | (Optional) New expiry in block time milliseconds. Must be later than the key's current expiry. Omit to leave the expiry unchanged. |
+| `userFeeIncrease`      | integer              | Extra fee to prioritize processing if the mempool is full. Typically set to zero. |
+| `signaturePublicKeyId` | integer              | The ID of public key used to sign the state transition |
+| `signature`            | array of bytes       | Signature of state transition data (65 bytes) |
 
 The transition must be signed by a master key or by a critical key that carries no limits of its own. Signing with a limited key is rejected.
 
@@ -304,15 +304,15 @@ Identities can transfer credits on Platform by submitting an identity credit tra
 
 | Field                | Type           | Description |
 | -------------------- | -------------- | ----------- |
-| $formatVersion       | integer        | The state transition format version (currently `0`) |
-| type                 | integer        | State transition type (`7` for identity credit transfer) |
-| identityId           | array of bytes | The [identity ID](#identity-id) of the sender (32 bytes) |
-| recipientId          | array of bytes | The [identity ID](#identity-id) of the recipient (32 bytes) |
-| amount               | integer        | The credit amount to transfer (minimum 100,000 credits) |
-| nonce                | unsigned integer (64 bits) | Identity nonce for this transition to prevent replay attacks |
-| userFeeIncrease      | integer        | Extra fee to prioritize processing if the mempool is full. Typically set to zero. |
-| signaturePublicKeyId | integer        | The ID of public key used to sign the state transition |
-| signature            | array of bytes | Signature of state transition data (65 bytes) |
+| `$formatVersion`       | integer        | The state transition format version (currently `0`) |
+| `type`                 | integer        | State transition type (`7` for identity credit transfer) |
+| `identityId`           | array of bytes | The [identity ID](#identity-id) of the sender (32 bytes) |
+| `recipientId`          | array of bytes | The [identity ID](#identity-id) of the recipient (32 bytes) |
+| `amount`               | integer        | The credit amount to transfer (minimum 100,000 credits) |
+| `nonce`                | unsigned integer (64 bits) | Identity nonce for this transition to prevent replay attacks |
+| `userFeeIncrease`      | integer        | Extra fee to prioritize processing if the mempool is full. Typically set to zero. |
+| `signaturePublicKeyId` | integer        | The ID of public key used to sign the state transition |
+| `signature`            | array of bytes | Signature of state transition data (65 bytes) |
 
 :::{note}
 The `recipientId` must differ from `identityId`; transfers to the sending identity are rejected.
@@ -326,17 +326,17 @@ Credits can be withdrawn from an identity to an external Core wallet using an id
 
 | Field                | Type           | Description |
 | -------------------- | -------------- | ----------- |
-| $formatVersion       | integer        | The state transition format version (currently `1`) |
-| type                 | integer        | State transition type (`6` for identity credit withdrawal) |
-| identityId           | array of bytes | An [identity ID](#identity-id) (32 bytes) |
-| amount               | integer        | The amount of credits to withdraw (64 bits) |
-| coreFeePerByte       | integer        | Fee per byte for the transaction on Core (32 bits) |
-| pooling              | integer        | Pooling mode for transaction batching |
-| outputScript         | array of bytes | (Optional) The output script for receiving the withdrawal (if not set, defaults to Core address) |
-| nonce                | unsigned integer (64 bits) | Identity nonce for this transition to prevent replay attacks |
-| userFeeIncrease      | integer        | Extra fee to prioritize processing if the mempool is full. Typically set to zero. |
-| signaturePublicKeyId | integer        | The ID of public key used to sign the state transition |
-| signature            | array of bytes | Signature of state transition data (65 bytes) |
+| `$formatVersion`       | integer        | The state transition format version (currently `1`) |
+| `type`                 | integer        | State transition type (`6` for identity credit withdrawal) |
+| `identityId`           | array of bytes | An [identity ID](#identity-id) (32 bytes) |
+| `amount`               | integer        | The amount of credits to withdraw (64 bits) |
+| `coreFeePerByte`       | integer        | Fee per byte for the transaction on Core (32 bits) |
+| `pooling`              | integer        | Pooling mode for transaction batching |
+| `outputScript`         | array of bytes | (Optional) The output script for receiving the withdrawal (if not set, defaults to Core address) |
+| `nonce`                | unsigned integer (64 bits) | Identity nonce for this transition to prevent replay attacks |
+| `userFeeIncrease`      | integer        | Extra fee to prioritize processing if the mempool is full. Typically set to zero. |
+| `signaturePublicKeyId` | integer        | The ID of public key used to sign the state transition |
+| `signature`            | array of bytes | Signature of state transition data (65 bytes) |
 
 :::{note}
 **Constraints:** `pooling` must be `0` (Never); `1` (IfAvailable) and `2` (Standard) are not yet implemented. `coreFeePerByte` must be a non-zero [Fibonacci number](https://en.wikipedia.org/wiki/Fibonacci_sequence), and at most [6,765](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L177) from protocol version 14. `outputScript`, when set, must be P2PKH or P2SH. `amount` must be within the [min and max withdrawal amount](protocol-constants.md) limits. Starting in protocol version 14, the Core transaction fee is deducted from `amount`, so `amount` must be at least the min withdrawal amount plus the Core fee (190-byte asset unlock transaction × `coreFeePerByte` × 1,000 credits; [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/withdrawal/mod.rs#L61-L111)).
@@ -356,10 +356,10 @@ The InstantSend asset lock proof is used for transactions that have received an 
 
 | Field       | Type           | Description |
 | ----------- | -------------- | ----------- |
-| $type       | string         | The asset lock proof type (`"instant"` for InstantSend locks) |
-| instantLock | array of bytes | The InstantSend lock ([`islock`](https://docs.dash.org/en/stable/docs/core/reference/p2p-network-instantsend-messages.html#islock)) |
-| transaction | array of bytes | The asset lock transaction |
-| outputIndex | integer        | Index of the transaction output to be used |
+| `$type`       | string         | The asset lock proof type (`"instant"` for InstantSend locks) |
+| `instantLock` | array of bytes | The InstantSend lock ([`islock`](https://docs.dash.org/en/stable/docs/core/reference/p2p-network-instantsend-messages.html#islock)) |
+| `transaction` | array of bytes | The asset lock transaction |
+| `outputIndex` | integer        | Index of the transaction output to be used |
 
 The asset lock transaction carried in an InstantSend proof may have at most [100 inputs](protocol-constants.md#identity-create-fees), which keeps the state transition that carries it small. See the [structure validation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/identity/state_transition/asset_lock_proof/instant/methods/validate_structure/v1/mod.rs#L16-L37).
 
@@ -369,9 +369,9 @@ The ChainLock asset lock proof is used for transactions that have not received a
 
 | Field                 | Type           | Description |
 | --------------------- | -------------- | ----------- |
-| $type                 | string         | The asset lock proof type (`"chain"` for ChainLocks) |
-| coreChainLockedHeight | integer        | Height of the ChainLocked Core block containing the transaction |
-| outPoint              | string         | The [outpoint](https://docs.dash.org/en/stable/docs/core/resources/glossary.html#outpoint) being used as the asset lock. JSON encodes it as `"<txid>:<vout>"`. The `platform_value` representation is an object containing `txid` as 32 bytes and `vout` as an unsigned 32-bit integer. |
+| `$type`                 | string         | The asset lock proof type (`"chain"` for ChainLocks) |
+| `coreChainLockedHeight` | integer        | Height of the ChainLocked Core block containing the transaction |
+| `outPoint`              | string         | The [outpoint](https://docs.dash.org/en/stable/docs/core/resources/glossary.html#outpoint) being used as the asset lock. JSON encodes it as `"<txid>:<vout>"`. The `platform_value` representation is an object containing `txid` as 32 bytes and `vout` as an unsigned 32-bit integer. |
 
 Starting in protocol version 15, the asset lock transaction input cap does not apply to ChainLock proofs, which reference the transaction by its outpoint and carry a Core height instead of the transaction itself. A ChainLock proof can therefore redeem an asset lock transaction with more than 100 inputs. Before protocol version 15, the cap also applied to the transaction of a ChainLock proof.
 

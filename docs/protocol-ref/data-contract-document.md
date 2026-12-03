@@ -417,7 +417,7 @@ The table below describes the properties used to configure a contested index:
 
 | Property Name | Type | Description |
 |-|-|-|
-| fieldMatches | array | (Optional) Array containing conditions to check. Without it, every document entered for the index values contends |
+| `fieldMatches` | array | (Optional) Array containing conditions to check. Without it, every document entered for the index values contends |
 | fieldMatches.field | string | Name of the field to check for matches (1-256 characters) |
 | fieldMatches.regexPattern | string | Regex used to check for matches (1-256 characters) |
 | resolution | integer | Method to resolve the contest:<br>`0` - masternode voting<br>`1` - masternode voting without a Lock choice **Added in 5.0.0.** The contest ends with a winner unless it is left open (see above), a tie goes to the earliest contender, and a contest that still has a single contender when the join window ends is awarded without a vote.<br>`2` - masternode voting among documents **Added in 5.1.0.** Each document entered for the index values is a contender of its own, so an identity may enter several. Votes name a document ID, and the result names the winning document. |

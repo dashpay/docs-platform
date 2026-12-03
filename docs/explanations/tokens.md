@@ -138,8 +138,8 @@ When creating a token, you define its configuration using the following paramete
 | [Shielded pool](#shielded-pool)          | **No** | False |
 | [Minimum pool notes for outgoing](#shielded-pool) | Yes | None |
 | [Main control group](#main-control-group)| Yes | None |
-| Main control group can be modified       | **No** | NoOne |
-| Marketplace rules                        | Yes | NotTradeable |
+| Main control group can be modified       | **No** | `NoOne` |
+| Marketplace rules                        | Yes | `NotTradeable` |
 | [Distribution rules](#distribution-rules)| Yes (pre-programmed schedule excluded) | None |
 
 #### Display conventions
@@ -216,11 +216,11 @@ following table summarizes the configurable rules and their default authorized p
 
 | Configuration Rule                    | Can be Changed? | Default Authorized Party |
 |:--------------------------------------|:----------------|:-------------------------|
-| Conventions change rules              | Yes             | NoOne                    |
-| Max supply change rules               | Yes             | NoOne                    |
-| Main control group can be modified    | No              | NoOne                    |
-| Marketplace trade mode change rules   | Yes             | NoOne                    |
-| Minimum pool notes for outgoing change rules | Yes      | NoOne                    |
+| Conventions change rules              | Yes             | `NoOne`                    |
+| Max supply change rules               | Yes             | `NoOne`                    |
+| Main control group can be modified    | No              | `NoOne`                    |
+| Marketplace trade mode change rules   | Yes             | `NoOne`                    |
+| Minimum pool notes for outgoing change rules | Yes      | `NoOne`                    |
 
 ###### Minting and burning
 
@@ -228,29 +228,29 @@ following table summarizes the configurable rules and their default authorized p
 |:--------------------------------------|:----------------|:-------------------------|
 | Manual minting rules                  | Yes             | Contract Owner           |
 | Manual burning rules                  | Yes             | Contract Owner           |
-| Minting: choosing destination rules   | Yes             | NoOne                    |
+| Minting: choosing destination rules   | Yes             | `NoOne`                    |
 
 ###### Freezing controls
 
 | Configuration Rule                    | Can be Changed? | Default Authorized Party |
 |:--------------------------------------|:----------------|:-------------------------|
-| Freeze rules                          | Yes             | NoOne                    |
-| Unfreeze rules                        | Yes             | NoOne                    |
-| Destroy frozen funds rules            | Yes             | NoOne                    |
+| Freeze rules                          | Yes             | `NoOne`                    |
+| Unfreeze rules                        | Yes             | `NoOne`                    |
+| Destroy frozen funds rules            | Yes             | `NoOne`                    |
 
 ###### Distribution
 
 | Configuration Rule                    | Can be Changed? | Default Authorized Party |
 |:--------------------------------------|:----------------|:-------------------------|
-| Perpetual distribution rules          | Yes             | NoOne                    |
-| New tokens destination identity rules | Yes             | NoOne                    |
-| Direct purchase pricing change rules  | Yes             | NoOne                    |
+| Perpetual distribution rules          | Yes             | `NoOne`                    |
+| New tokens destination identity rules | Yes             | `NoOne`                    |
+| Direct purchase pricing change rules  | Yes             | `NoOne`                    |
 
 ###### Emergency
 
 | Configuration Rule                    | Can be Changed? | Default Authorized Party |
 |:--------------------------------------|:----------------|:-------------------------|
-| Emergency action rules                | Yes             | NoOne                    |
+| Emergency action rules                | Yes             | `NoOne`                    |
 
 ##### Distribution rules
 

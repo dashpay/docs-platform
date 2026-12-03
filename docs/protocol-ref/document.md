@@ -22,12 +22,12 @@ The following fields are included in all document transitions. Note that `$actio
 
 | Field | Type | Size | Description|
 | ----- | ---- | ---- | ---------- |
-| [$id](#document-id) | array | 32 bytes | The [document ID](#document-id) |
-| $identityContractNonce | unsigned integer | 64 bits  | Identity contract nonce |
-| $type | string | 1-64 characters | Name of a document type found in the data contract associated with the `dataContractId`|
-| $dataContractId | array | 32 bytes | Data contract ID [generated](../protocol-ref/data-contract.md#data-contract-id) from the data contract's `ownerId` and `identity nonce` |
-| [$tokenPaymentInfo](#token-payment-info) | object | Varies | (Optional, V1+) Token-based fee payment information for this transition |
-| [$actionFeeAgreement](#action-fee-agreement) | object | Varies | (Optional, V2+) **Added in 5.0.0.** The [action fees](./data-contract-document.md#action-fees) the transition agrees to pay. Required when the document type charges a fee for the action. |
+| [`$id`](#document-id) | array | 32 bytes | The [document ID](#document-id) |
+| `$identityContractNonce` | unsigned integer | 64 bits  | Identity contract nonce |
+| `$type` | string | 1-64 characters | Name of a document type found in the data contract associated with the `dataContractId`|
+| `$dataContractId` | array | 32 bytes | Data contract ID [generated](../protocol-ref/data-contract.md#data-contract-id) from the data contract's `ownerId` and `identity nonce` |
+| [`$tokenPaymentInfo`](#token-payment-info) | object | Varies | (Optional, V1+) Token-based fee payment information for this transition |
+| [`$actionFeeAgreement`](#action-fee-agreement) | object | Varies | (Optional, V2+) **Added in 5.0.0.** The [action fees](./data-contract-document.md#action-fees) the transition agrees to pay. Required when the document type charges a fee for the action. |
 
 Each document transition must comply with the document base transition defined in rs-dpp ([v1](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/document/batch_transition/batched_transition/document_base_transition/v1/mod.rs#L40-L58), [v2](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/document/batch_transition/batched_transition/document_base_transition/v2/mod.rs#L30-L55)). Starting with protocol version 14, the v2 base transition is the default; it is not accepted under earlier protocol versions.
 
@@ -99,12 +99,12 @@ When a document type requires token payment (configured via [`tokenCost`](./data
 
 | Field | Type | Size | Description |
 | - | - | - | - |
-| paymentTokenContractId | array | 32 bytes | (Optional) Identifier of the contract containing the payment token. Defaults to the current contract if omitted. |
-| tokenContractPosition | unsigned integer | 16 bits | Position of the token within the contract to use for payment |
-| minimumTokenCost | unsigned integer | 64 bits | (Optional) Minimum acceptable token cost. Not typically set by clients. |
-| maximumTokenCost | unsigned integer | 64 bits | (Optional) Maximum token cost the client is willing to pay. Recommended when the contract allows prices to be changed, to protect against unexpected cost increases. |
-| gasFeesPaidBy | integer | 8 bits | Who the document owner asks to pay the gas fees for the operation:<br>`0` - Document owner (default)<br>`1` - Contract owner<br>`2` - Prefer contract owner (falls back to the document owner if the contract owner's balance is insufficient) |
-| shieldedPayment | object | Varies | (V1 only) **Added in 5.0.0.** Spend bundle that pays the token cost from the token's [shielded pool](./shielded-pool.md) instead of the document owner's token balance. The document owner still pays the credit fees. See the [V1 implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/tokens/token_payment_info/v1/mod.rs#L142-L157). |
+| `paymentTokenContractId` | array | 32 bytes | (Optional) Identifier of the contract containing the payment token. Defaults to the current contract if omitted. |
+| `tokenContractPosition` | unsigned integer | 16 bits | Position of the token within the contract to use for payment |
+| `minimumTokenCost` | unsigned integer | 64 bits | (Optional) Minimum acceptable token cost. Not typically set by clients. |
+| `maximumTokenCost` | unsigned integer | 64 bits | (Optional) Maximum token cost the client is willing to pay. Recommended when the contract allows prices to be changed, to protect against unexpected cost increases. |
+| `gasFeesPaidBy` | integer | 8 bits | Who the document owner asks to pay the gas fees for the operation:<br>`0` - Document owner (default)<br>`1` - Contract owner<br>`2` - Prefer contract owner (falls back to the document owner if the contract owner's balance is insufficient) |
+| `shieldedPayment` | object | Varies | (V1 only) **Added in 5.0.0.** Spend bundle that pays the token cost from the token's [shielded pool](./shielded-pool.md) instead of the document owner's token balance. The document owner still pays the credit fees. See the [V1 implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/tokens/token_payment_info/v1/mod.rs#L142-L157). |
 
 :::{versionchanged} 5.0.0
 Before protocol version 14, `gasFeesPaidBy` was carried but ignored and the signer always paid. From protocol version 14, the payer is resolved from the value the document type's [`tokenCost`](./data-contract-document.md#token-costs) offers and the value the transition requests ([`GasFeesPaidBy::resolve`](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/tokens/gas_fees_paid_by.rs#L51-L83)):
@@ -127,10 +127,10 @@ When a document type charges an [action fee](./data-contract-document.md#action-
 
 | Field | Type | Size | Description |
 | - | - | - | - |
-| $formatVersion | string | | Agreement format version (`"0"`) |
-| owner | unsigned integer | 64 bits | Owner part of the fee, in credits, exactly as the document type declares it (before any fee multiplier) |
-| moderators | unsigned integer | 64 bits | Moderators part of the fee, in credits, exactly as the document type declares it (before any fee multiplier). On an elected contract with a seated team, it may instead be the declared part reduced to the seated charter's `moderatorsShare` (rounded down). |
-| feeMultiplier | object | Varies | Required when the fee is priced with the fee multiplier, and omitted for fixed pricing:<br>`knownPermille` - Fee multiplier (permille) the signer priced the fee with<br>`increaseTolerancePercent` (16 bits) - How far, in percent, the multiplier of the executing epoch may exceed `knownPermille`. A lower multiplier is always accepted. |
+| `$formatVersion` | string | | Agreement format version (`"0"`) |
+| `owner` | unsigned integer | 64 bits | Owner part of the fee, in credits, exactly as the document type declares it (before any fee multiplier) |
+| `moderators` | unsigned integer | 64 bits | Moderators part of the fee, in credits, exactly as the document type declares it (before any fee multiplier). On an elected contract with a seated team, it may instead be the declared part reduced to the seated charter's `moderatorsShare` (rounded down). |
+| `feeMultiplier` | object | Varies | Required when the fee is priced with the fee multiplier, and omitted for fixed pricing:<br>`knownPermille` - Fee multiplier (permille) the signer priced the fee with<br>`increaseTolerancePercent` (16 bits) - How far, in percent, the multiplier of the executing epoch may exceed `knownPermille`. A lower multiplier is always accepted. |
 
 A transition for an action that charges a fee is rejected without an agreement, with an agreement to other amounts or pricing, when the epoch's fee multiplier exceeds the tolerance, or with a reduced moderators part that does not match the seated charter's share. An agreement on an action that charges no fee is ignored.
 
@@ -162,7 +162,7 @@ Document transition actions indicate what operation Platform should perform with
 | 4 | [Purchase](#document-purchase-transition) | Purchase the referenced document |
 | 5 | [Update price](#document-update-price-transition) | Update the price for the document |
 | 6 | IgnoreWhileBumpingRevision | Internal action type used to bypass revision bump |
-| 7 | [Index-only delete](#document-index-only-delete-transition) | Delete an [indexOnly](../reference/data-contracts.md#indexonly-document-types) document by its property values. Only valid for document types with `indexOnly` set (protocol version 14+). JSON `$action` value: `indexOnlyDelete`. |
+| 7 | [Index-only delete](#document-index-only-delete-transition) | Delete an [`indexOnly`](../reference/data-contracts.md#indexonly-document-types) document by its property values. Only valid for document types with `indexOnly` set (protocol version 14+). JSON `$action` value: `indexOnlyDelete`. |
 | 8 | [Erase](#document-erase-transition) | Remove the retained revisions of a deleted document whose type keeps history and allows erasure (protocol version 15+). JSON `$action` value: `erase`. |
 
 ### Document create transition
@@ -171,9 +171,9 @@ The document create transition extends the [base transition](#document-base-tran
 
 | Field | Type | Size | Description |
 | - | - | - | - |
-| $entropy | array | 32 bytes | Entropy used in creating the [document ID](#document-id). Generated as [shown here](#entropy-generation). |
-| data | object | Varies | Document data being submitted. |
-| $prefundedVotingBalance | array | 2 elements | (Optional) Contested index name and amount of credits for unique index conflict resolution voting (e.g., [premium DPNS name](../explanations/dpns.md#conflict-resolution)). Required when the document resolves to a contested index. Starting in protocol version 14:<br>- The named index must be the contested index resolved for the submitted document values, and the field is rejected when the document resolves to no contested index, except for the decision proposal rule below.<br>- The amount is the most the contender is willing to pay. The contender is charged the fund to join the contest, which doubles once the contest holds 250 contenders and again for every 50 more, and keeps the rest. A smaller amount is rejected, and the identity must hold the amount it states.<br>- A contest holds at most [1,000](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L202) contenders; the next one is rejected.<br>Before protocol version 14, the amount had to equal the contest's fund.<br>Starting in protocol version 15, a `proposal` create on the decision proposals system contract must state exactly the [decision proposal fund](./protocol-constants.md#voting) under the name `proposal`. The fund prefunds the votes on the yes/no poll the proposal opens. |
+| `$entropy` | array | 32 bytes | Entropy used in creating the [document ID](#document-id). Generated as [shown here](#entropy-generation). |
+| `data` | object | Varies | Document data being submitted. |
+| `$prefundedVotingBalance` | array | 2 elements | (Optional) Contested index name and amount of credits for unique index conflict resolution voting (e.g., [premium DPNS name](../explanations/dpns.md#conflict-resolution)). Required when the document resolves to a contested index. Starting in protocol version 14:<br>- The named index must be the contested index resolved for the submitted document values, and the field is rejected when the document resolves to no contested index, except for the decision proposal rule below.<br>- The amount is the most the contender is willing to pay. The contender is charged the fund to join the contest, which doubles once the contest holds 250 contenders and again for every 50 more, and keeps the rest. A smaller amount is rejected, and the identity must hold the amount it states.<br>- A contest holds at most [1,000](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L202) contenders; the next one is rejected.<br>Before protocol version 14, the amount had to equal the contest's fund.<br>Starting in protocol version 15, a `proposal` create on the decision proposals system contract must state exactly the [decision proposal fund](./protocol-constants.md#voting) under the name `proposal`. The fund prefunds the votes on the yes/no poll the proposal opens. |
 
 Each document create transition must comply with the structure defined in [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/document/batch_transition/batched_transition/document_create_transition/v0/mod.rs#L70-L104) (in addition to the [document base transition](#document-base-transition) that is required for all document transitions).
 
@@ -197,12 +197,12 @@ The following example document create transition and subsequent table demonstrat
 
 | Field | Required By |
 | - | - |
-| $dataContractId | Document [base transition](#document-base-transition) |
-| $id | Document [base transition](#document-base-transition) |
-| $type | Document [base transition](#document-base-transition) |
-| $identityContractNonce | Document [base transition](#document-base-transition) |
-| $entropy | Document [create transition](#document-create-transition) |
-| message | Data Contract (the `message` document defined in the referenced data contract -`5wpZAEWndYcTeuwZpkmSa8s49cHXU5q2DhdibesxFSu8`) |
+| `$dataContractId` | Document [base transition](#document-base-transition) |
+| `$id` | Document [base transition](#document-base-transition) |
+| `$type` | Document [base transition](#document-base-transition) |
+| `$identityContractNonce` | Document [base transition](#document-base-transition) |
+| `$entropy` | Document [create transition](#document-create-transition) |
+| `message` | Data Contract (the `message` document defined in the referenced data contract -`5wpZAEWndYcTeuwZpkmSa8s49cHXU5q2DhdibesxFSu8`) |
 
 ### Document replace transition
 
@@ -210,8 +210,8 @@ The document replace transition extends the [base transition](#document-base-tra
 
 | Field | Type | Size | Description |
 | - | - | - | - |
-| $revision | unsigned integer | 64 bits | Document revision (=> 1) |
-| data | object | Varies | Document data being updated |
+| `$revision` | unsigned integer | 64 bits | Document revision (=> 1) |
+| `data` | object | Varies | Document data being updated |
 
 Each document replace transition must comply with the structure defined in [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/document/batch_transition/batched_transition/document_replace_transition/v0/mod.rs#L40-L47) (in addition to the [document base transition](#document-base-transition) that is required for all document transitions).
 
@@ -235,12 +235,12 @@ The following example document replace transition and subsequent table demonstra
 
 | Field | Required By |
 | - | - |
-| $dataContractId | Document [base transition](#document-base-transition) |
-| $id | Document [base transition](#document-base-transition) |
-| $type | Document [base transition](#document-base-transition) |
-| $identityContractNonce | Document [base transition](#document-base-transition) |
-| $revision | Document revision |
-| message | Data Contract (the `message` document defined in the referenced data contract -`5wpZAEWndYcTeuwZpkmSa8s49cHXU5q2DhdibesxFSu8`) |
+| `$dataContractId` | Document [base transition](#document-base-transition) |
+| `$id` | Document [base transition](#document-base-transition) |
+| `$type` | Document [base transition](#document-base-transition) |
+| `$identityContractNonce` | Document [base transition](#document-base-transition) |
+| `$revision` | Document revision |
+| `message` | Data Contract (the `message` document defined in the referenced data contract -`5wpZAEWndYcTeuwZpkmSa8s49cHXU5q2DhdibesxFSu8`) |
 
 ### Document delete transition
 
@@ -277,8 +277,8 @@ The document transfer transition allows a document owner to transfer document ow
 
 | Field | Type | Size | Description |
 | - | - | - | - |
-| $revision | unsigned integer | 64 bits | Document revision (=> 1) |
-| recipientOwnerId | array of bytes | 32 bytes | Identifier of the recipient (new owner). See the [NFT page](../explanations/nft.md#transfer-and-trade) for more details. |
+| `$revision` | unsigned integer | 64 bits | Document revision (=> 1) |
+| `recipientOwnerId` | array of bytes | 32 bytes | Identifier of the recipient (new owner). See the [NFT page](../explanations/nft.md#transfer-and-trade) for more details. |
 
 Each document transfer transition must comply with the structure defined in [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/document/batch_transition/batched_transition/document_transfer_transition/v0/mod.rs#L34-L41) (in addition to the [document base transition](#document-base-transition) that is required for all document transitions).
 
@@ -288,8 +288,8 @@ The document purchase transition allows an identity to purchase a document previ
 
 | Field | Type | Size | Description |
 | - | - | - | - |
-| $revision | unsigned integer | 64 bits | Document revision (=> 1) |
-| price | unsigned integer | 64 bits | Number of credits being offered for the purchase. See the [NFT page](../explanations/nft.md#transfer-and-trade) for more details. |
+| `$revision` | unsigned integer | 64 bits | Document revision (=> 1) |
+| `price` | unsigned integer | 64 bits | Number of credits being offered for the purchase. See the [NFT page](../explanations/nft.md#transfer-and-trade) for more details. |
 
 Each document purchase transition must comply with the structure defined in [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/document/batch_transition/batched_transition/document_purchase_transition/v0/mod.rs#L24-L31) (in addition to the [document base transition](#document-base-transition) that is required for all document transitions).
 
@@ -299,8 +299,8 @@ The document update price transition allows a document owner to set or update th
 
 | Field | Type | Size | Description |
 | - | - | - | - |
-| $revision | unsigned integer | 64 bits | Document revision (=> 1) |
-| $price | unsigned integer | 64 bits | Updated price for the document. Can only be set by the current document owner. See the [NFT page](../explanations/nft.md#transfer-and-trade) for more details. |
+| `$revision` | unsigned integer | 64 bits | Document revision (=> 1) |
+| `$price` | unsigned integer | 64 bits | Updated price for the document. Can only be set by the current document owner. See the [NFT page](../explanations/nft.md#transfer-and-trade) for more details. |
 
 Each document update price transition must comply with the structure defined in [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/document/batch_transition/batched_transition/document_update_price_transition/v0/mod.rs#L28-L35) (in addition to the [document base transition](#document-base-transition) that is required for all document transitions).
 
@@ -309,7 +309,7 @@ Each document update price transition must comply with the structure defined in 
 :::{versionadded} 5.0.0
 :::
 
-The document index-only delete transition deletes a document of an [indexOnly](../reference/data-contracts.md#indexonly-document-types) document type. These documents have no stored row to look up by ID, so the transition carries the document's property values instead. Platform recomputes every index entry from those values and the signer's identity as owner, then removes the entries.
+The document index-only delete transition deletes a document of an [`indexOnly`](../reference/data-contracts.md#indexonly-document-types) document type. These documents have no stored row to look up by ID, so the transition carries the document's property values instead. Platform recomputes every index entry from those values and the signer's identity as owner, then removes the entries.
 
 In JSON, the document's property values are flattened into the transition object alongside the [document base transition](#document-base-transition) fields; there is no enclosing `data` property. Internally, rs-dpp collects the property values in a `data` map. The supplied values must match those used when the document was created.
 
@@ -335,24 +335,24 @@ The document object represents the data provided by Platform in response to a qu
 
 | Property | Type | Required | Description |
 | - | - | - | - |
-| $id | array | Yes | The [document ID](#document-id) (32 bytes)|
-| $type | string | Yes  | Document type defined in the referenced contract (1-64 characters). Supplied by the query context; not a stored field of the `DocumentV0` struct. |
-| $revision | unsigned integer (64 bits) | No | Document revision (=>1) if the document is mutable |
-| $dataContractId | array | Yes | Data contract ID [generated](../protocol-ref/data-contract.md#data-contract-id) from the data contract's `ownerId` and `identity nonce` (32 bytes). Supplied by the query context; not a stored field of the `DocumentV0` struct. |
-| $ownerId | array | Yes | [Identity](../protocol-ref/identity.md) of the user submitting the document (32 bytes) |
-| $createdAt | unsigned integer (64 bits) | No | Time (in milliseconds) at document creation, if required by the document type schema |
-| $updatedAt | unsigned integer (64 bits) | No | Last document update time in milliseconds, if required by the document type schema |
-|$transferredAt | unsigned integer (64 bits) | No | Last transferred time in milliseconds, if required by the document type schema |
+| `$id` | array | Yes | The [document ID](#document-id) (32 bytes)|
+| `$type` | string | Yes  | Document type defined in the referenced contract (1-64 characters). Supplied by the query context; not a stored field of the `DocumentV0` struct. |
+| `$revision` | unsigned integer (64 bits) | No | Document revision (=>1) if the document is mutable |
+| `$dataContractId` | array | Yes | Data contract ID [generated](../protocol-ref/data-contract.md#data-contract-id) from the data contract's `ownerId` and `identity nonce` (32 bytes). Supplied by the query context; not a stored field of the `DocumentV0` struct. |
+| `$ownerId` | array | Yes | [Identity](../protocol-ref/identity.md) of the user submitting the document (32 bytes) |
+| `$createdAt` | unsigned integer (64 bits) | No | Time (in milliseconds) at document creation, if required by the document type schema |
+| `$updatedAt` | unsigned integer (64 bits) | No | Last document update time in milliseconds, if required by the document type schema |
+|`$transferredAt` | unsigned integer (64 bits) | No | Last transferred time in milliseconds, if required by the document type schema |
 | $createdAt<br>BlockHeight | unsigned integer (64 bits) |  No | Block height at document creation, if required by the schema |
 | $updatedAt<br>BlockHeight | unsigned integer (64 bits) | No | Block height at the document's last update, if required by the schema |
 | $transferredAt<br>BlockHeight | unsigned integer (64 bits) | No | Block height when document was last transferred, if required by the schema |
 | $createdAt<br>CoreBlockHeight | unsigned integer (32 bits) | No | Core block height at document creation, if required by the schema |
 | $updatedAt<br>CoreBlockHeight | unsigned integer (32 bits) | No |Core block height at the document's last update, if required by the schema |
 | $transferredAt<br>CoreBlockHeight | unsigned integer (32 bits) | No |Core block height when document was last transferred, if required by the schema |
-| $creatorId | array | No | Identity of the document creator (32 bytes), if required by the document type schema |
-| $moderatedAt | unsigned integer (64 bits) | No | **Added in 5.0.0.** Time (in milliseconds) a moderator last wrote the properties the document type lists in [`moderatorAbilities.changeFields`](./data-contract-document.md#moderator-abilities). Absent until a moderator writes them. |
-| $moderatedBy | array | No | **Added in 5.0.0.** [Identity](../protocol-ref/identity.md) of the moderator that last wrote those properties (32 bytes). Set together with `$moderatedAt`. |
-| $contractVersion | unsigned integer (32 bits) | No | Data contract version the document's stored bytes conform to. Set by Platform on create and replace and kept on transfer and purchase. Present when the document type uses `requiredSince`; absent for documents stored before this field existed. |
+| `$creatorId` | array | No | Identity of the document creator (32 bytes), if required by the document type schema |
+| `$moderatedAt` | unsigned integer (64 bits) | No | **Added in 5.0.0.** Time (in milliseconds) a moderator last wrote the properties the document type lists in [`moderatorAbilities.changeFields`](./data-contract-document.md#moderator-abilities). Absent until a moderator writes them. |
+| `$moderatedBy` | array | No | **Added in 5.0.0.** [Identity](../protocol-ref/identity.md) of the moderator that last wrote those properties (32 bytes). Set together with `$moderatedAt`. |
+| `$contractVersion` | unsigned integer (32 bits) | No | Data contract version the document's stored bytes conform to. Set by Platform on create and replace and kept on transfer and purchase. Present when the document type uses `requiredSince`; absent for documents stored before this field existed. |
 
 ### Example document object
 

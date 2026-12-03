@@ -20,25 +20,25 @@ Dash Platform Protocol (DPP) defines a set of base fields that may appear on doc
 
 | Field Name | Description |
 | - | - |
-| $id | The document ID (32 bytes) |
-| $type | Document type defined in the referenced contract |
-| $revision | Document revision (=>1) |
-| $dataContractId | Data contract the document is associated with (32 bytes) |
-| $ownerId | [Identity](../explanations/identity.md) of the user submitting the document (32 bytes) |
-| $createdAt | Time (in milliseconds) the document was created |
-| $updatedAt | Time (in milliseconds) the document was last updated |
-| $transferredAt | Time (in milliseconds) the document was last transferred |
-| $createdAtBlockHeight | Platform block height when the document was created |
-| $updatedAtBlockHeight | Platform block height when the document was last updated |
-| $transferredAtBlockHeight | Platform block height when the document was last transferred |
-| $createdAtCoreBlockHeight | Core block height when the document was created |
-| $updatedAtCoreBlockHeight | Core block height when the document was last updated |
-| $transferredAtCoreBlockHeight | Core block height when the document was last transferred |
-| $price | Current listing price in credits |
-| $creatorId | [Identity](../explanations/identity.md) that originally created the document (32 bytes) |
-| $contractVersion | Version of the data contract the document was last written under |
-| $moderatedAt | Time (in milliseconds) a moderator last wrote the document's moderator-only fields |
-| $moderatedBy | [Identity](../explanations/identity.md) of the moderator that last wrote the document's moderator-only fields (32 bytes) |
+| `$id` | The document ID (32 bytes) |
+| `$type` | Document type defined in the referenced contract |
+| `$revision` | Document revision (=>1) |
+| `$dataContractId` | Data contract the document is associated with (32 bytes) |
+| `$ownerId` | [Identity](../explanations/identity.md) of the user submitting the document (32 bytes) |
+| `$createdAt` | Time (in milliseconds) the document was created |
+| `$updatedAt` | Time (in milliseconds) the document was last updated |
+| `$transferredAt` | Time (in milliseconds) the document was last transferred |
+| `$createdAtBlockHeight` | Platform block height when the document was created |
+| `$updatedAtBlockHeight` | Platform block height when the document was last updated |
+| `$transferredAtBlockHeight` | Platform block height when the document was last transferred |
+| `$createdAtCoreBlockHeight` | Core block height when the document was created |
+| `$updatedAtCoreBlockHeight` | Core block height when the document was last updated |
+| `$transferredAtCoreBlockHeight` | Core block height when the document was last transferred |
+| `$price` | Current listing price in credits |
+| `$creatorId` | [Identity](../explanations/identity.md) that originally created the document (32 bytes) |
+| `$contractVersion` | Version of the data contract the document was last written under |
+| `$moderatedAt` | Time (in milliseconds) a moderator last wrote the document's moderator-only fields |
+| `$moderatedBy` | [Identity](../explanations/identity.md) of the moderator that last wrote the document's moderator-only fields (32 bytes) |
 
 #### Field availability
 
@@ -58,19 +58,19 @@ Each application defines its own fields via document definitions in its data con
 
 | Document Type | Field Name | Data Type |
 | - | - | - |
-| preorder | ownerNameHash | array (32 bytes) |
-| preorder | nameHash | array (32 bytes) |
-| domain | label | string |
-| domain | normalizedLabel | string |
-| domain | parentDomainName | string |
-| domain | normalizedParentDomainName | string |
-| domain | preorderSalt | array (32 bytes), [transient](../reference/data-contracts.md#transient-properties). No longer used; kept so that older domain documents can still be read |
-| domain | records | object |
-| domain | records.identity | array (32 bytes) |
-| domain | subdomainRules | object |
-| domain | subdomainRules.allowSubdomains | boolean |
-| tombstone | normalizedLabel | string |
-| tombstone | normalizedParentDomainName | string |
+| `preorder` | `ownerNameHash` | array (32 bytes) |
+| `preorder` | `nameHash` | array (32 bytes) |
+| `domain` | `label` | string |
+| `domain` | `normalizedLabel` | string |
+| `domain` | `parentDomainName` | string |
+| `domain` | `normalizedParentDomainName` | string |
+| `domain` | `preorderSalt` | array (32 bytes), [transient](../reference/data-contracts.md#transient-properties). No longer used; kept so that older domain documents can still be read |
+| `domain` | `records` | object |
+| `domain` | `records.identity` | array (32 bytes) |
+| `domain` | `subdomainRules` | object |
+| `domain` | `subdomainRules.allowSubdomains` | boolean |
+| `tombstone` | `normalizedLabel` | string |
+| `tombstone` | `normalizedParentDomainName` | string |
 
 ### Example document
 
@@ -108,12 +108,12 @@ On a contract that declares [moderation](../explanations/platform-protocol-data-
 
 | Field Name | Description |
 | - | - |
-| type | State transition type (`1` for a Batch) |
-| ownerId | Identity submitting the batch |
-| transitions | Document and token transitions bundled in the batch (e.g. document `create`, `replace`, `delete`, `transfer`, `purchase`, `updatePrice`, `indexOnlyDelete`, and `erase`) |
-| userFeeIncrease | Optional amount the submitter adds to the fee to raise the priority of the batch and improve its chance of timely inclusion |
-| signaturePublicKeyId | The `id` of the identity public key that signed the state transition |
-| signature | Signature of state transition data |
+| `type` | State transition type (`1` for a Batch) |
+| `ownerId` | Identity submitting the batch |
+| `transitions` | Document and token transitions bundled in the batch (e.g. document `create`, `replace`, `delete`, `transfer`, `purchase`, `updatePrice`, `indexOnlyDelete`, and `erase`) |
+| `userFeeIncrease` | Optional amount the submitter adds to the fee to raise the priority of the batch and improve its chance of timely inclusion |
+| `signaturePublicKeyId` | The `id` of the identity public key that signed the state transition |
+| `signature` | Signature of state transition data |
 
 State transitions are versioned through their serialized enum representation rather than a top-level `protocolVersion` field.
 
@@ -132,8 +132,8 @@ The document create transition is used to create a new document on Dash Platform
 
 | Field | Type | Description|
 | - | - | - |
-| $entropy | array (32 bytes) | Entropy used in creating the document ID |
-| $prefundedVotingBalance | object | (Optional) Credits set aside to fund masternode voting when the document contests a unique index |
+| `$entropy` | array (32 bytes) | Entropy used in creating the document ID |
+| `$prefundedVotingBalance` | object | (Optional) Credits set aside to fund masternode voting when the document contests a unique index |
 
 The transition does not carry timestamp or block height fields. Platform assigns those from the block in which the transition is processed, and they appear on the resulting document only when the data contract sets them as required for the document type.
 
@@ -145,7 +145,7 @@ The document replace transition is used to update the data in an existing Dash P
 
 | Field | Type | Description|
 | - | - | - |
-| $revision | integer | Document revision (=> 1) |
+| `$revision` | integer | Document revision (=> 1) |
 
 If the data contract sets the updated at timestamp as required for the document type, Platform assigns the updated timestamp and block height from block info rather than accepting them from the caller.
 
@@ -178,8 +178,8 @@ The document transfer transition is used to transfer ownership of an existing do
 
 | Field | Type | Description |
 | - | - | - |
-| $revision | integer | Document revision (=> 1) |
-| recipientOwnerId | array (32 bytes) | The identity receiving ownership of the document |
+| `$revision` | integer | Document revision (=> 1) |
+| `recipientOwnerId` | array (32 bytes) | The identity receiving ownership of the document |
 
 Document transfers are only allowed for document types that are marked transferable in the data contract.
 
@@ -189,8 +189,8 @@ The document purchase transition is used to buy a document that the current owne
 
 | Field | Type | Description |
 | - | - | - |
-| $revision | integer | Document revision (=> 1) |
-| price | integer | Price (in credits) the buyer is paying, which must match the document's current listed price |
+| `$revision` | integer | Document revision (=> 1) |
+| `price` | integer | Price (in credits) the buyer is paying, which must match the document's current listed price |
 
 Document purchases are only allowed for document types whose trade mode permits sale.
 
@@ -200,8 +200,8 @@ The document update price transition is used by the current owner to list a docu
 
 | Field | Type | Description |
 | - | - | - |
-| $revision | integer | Document revision (=> 1) |
-| $price | integer | New price (in credits) at which the document is offered for sale |
+| `$revision` | integer | Document revision (=> 1) |
+| `$price` | integer | New price (in credits) at which the document is offered for sale |
 
 ## Private documents
 

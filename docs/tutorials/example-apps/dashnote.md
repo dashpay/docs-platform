@@ -19,7 +19,7 @@ Where [DashMint Lab](dashmint-lab.md) covers the NFT-shaped operations (mint, tr
 
 ## What this app does
 
-The app ships with a bundled note contract so the read path works on a fresh install without registering anything. After login, users can create notes (optional `title`, required `message`), edit them in place, and delete them. The editor reports field length in **UTF-8 bytes** rather than characters, because that's what Platform's `maxLength` constraint actually checks. A localStorage-backed cache paints the recent-notes list instantly on reload while a background query revalidates against the network.
+The app ships with a bundled note contract so the read path works on a fresh install without registering anything. After login, users can create notes (optional `title`, required `message`), edit them in place, and delete them. The editor reports field length in **UTF-8 bytes** rather than characters, because that's what Platform's `maxLength` constraint actually checks. A `localStorage`-backed cache paints the recent-notes list instantly on reload while a background query revalidates against the network.
 
 For background on data contracts and document state transitions, see [Submit documents](../contracts-and-documents/submit-documents.md), [Update documents](../contracts-and-documents/update-documents.md), and [Delete documents](../contracts-and-documents/delete-documents.md).
 
@@ -77,7 +77,7 @@ Three supporting files glue the operations together:
 
 - `src/dash/types.ts` — shared SDK types (`DashSdk`, `DashKeyManager`, query result shapes) wired through every dash helper.
 - `src/lib/logger.ts` — `Logger` function type plus `errorMessage(err)`. Plumbed through every dash call so progress streams to the activity log; `level: "success" | "error"` raises sonner toasts.
-- `src/lib/notesCache.ts` — localStorage-backed note list keyed by `identityId + contractId + network`. Powers optimistic paint on reload before background revalidation completes.
+- `src/lib/notesCache.ts` — `localStorage`-backed note list keyed by `identityId + contractId + network`. Powers optimistic paint on reload before background revalidation completes.
 
 `client.ts` and `keyManager.ts` are just re-exports:
 

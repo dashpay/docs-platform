@@ -6,7 +6,7 @@
 
 Platform state represents the current state of all the data stored on Platform. You can think about this as one large database, where each application has its own database (Application State) defined by the Data Contract associated with the application. Therefore, the Platform state can be thought of as a global view of all Dash Platform data, whereas the application state is a local view of one application's data.
 
-The Platform chain is processed by a state machine to reach consensus on how to build the state and what it should look like. Each committed block's header contains an AppHash that commits to the root of the state tree after the block's execution. By checking the AppHash stored in the block, a node can confirm that it has the correct state.
+The Platform chain is processed by a state machine to reach consensus on how to build the state and what it should look like. Each committed block's header contains an `AppHash` that commits to the root of the state tree after the block's execution. By checking the `AppHash` stored in the block, a node can confirm that it has the correct state.
 
 ```{eval-rst}
 .. figure:: ../../img/platform-state.svg
