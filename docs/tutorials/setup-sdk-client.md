@@ -781,29 +781,29 @@ the browser without copy-paste drift. Node tutorials import from
 
 **`setupDashClient-core.mjs` (browser-safe)** provides the substantive pieces:
 
-- **`createClient()`** — creates a connected SDK instance for a given network
+- **`createClient()`**: creates a connected SDK instance for a given network
   (testnet, mainnet, or local).
 
-- **`IdentityKeyManager`** — derives 5 standard identity keys from your mnemonic
+- **`IdentityKeyManager`**: derives 5 standard identity keys from your mnemonic
   using DIP-9 key paths. Each key serves a specific purpose (authentication,
   transfers, encryption). Call methods like `getAuth()` to get
   `{ identity, identityKey, signer }` — everything the SDK needs to sign and
   submit a transaction.
 
-- **`AddressKeyManager`** — derives Platform address keys from your mnemonic
+- **`AddressKeyManager`**: derives Platform address keys from your mnemonic
   using BIP44 paths. These addresses hold credits on the L2 Platform layer and
   are used for identity creation, top-ups, and credit transfers between
   addresses.
 
-- **`dip13KeyPath()`** / **`KEY_SPECS`** — the DIP-13 path helper and the
+- **`dip13KeyPath()`** / **`KEY_SPECS`**: the DIP-13 path helper and the
   5-entry spec table used to build identity public keys.
 
 **`setupDashClient.mjs` (Node wrapper)** adds the Node-only conveniences and
 re-exports everything from core:
 
-- **`clientConfig`** — your network and mnemonic, defined once. Set values
+- **`clientConfig`**: your network and mnemonic, defined once. Set values
   directly or use a `.env` file with `NETWORK` and `PLATFORM_MNEMONIC`.
 
-- **`setupDashClient()`** — the main entry point for most tutorials. Connects
+- **`setupDashClient()`**: the main entry point for most tutorials. Connects
   to the network and creates key managers from `clientConfig`, returning
   `{ sdk, keyManager, addressKeyManager }`.

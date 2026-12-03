@@ -124,9 +124,9 @@ Create a new identity funded from Platform address balances.
 | `inputWitnesses`  | array            | Varies  | [Address witnesses](#address-witness) for each input                             |
 
 :::{note}
-**Constraints:** Minimum inputs: 1. Maximum inputs: `max_address_inputs`. Maximum public keys: 6. Minimum per input: 100,000 credits. Minimum output: 500,000 credits. Minimum funding: input sum ≥ output sum + 200,000 credits.
+**Constraints**: Minimum inputs: 1. Maximum inputs: `max_address_inputs`. Maximum public keys: 6. Minimum per input: 100,000 credits. Minimum output: 500,000 credits. Minimum funding: input sum ≥ output sum + 200,000 credits.
 
-**Cost:** Base cost 2,000,000 + 6,500,000 per key + 500,000 per input + 6,000,000 for the change output (if present). Example: 2 keys, 1 input, no change output = 15,500,000 credits.
+**Cost**: Base cost 2,000,000 + 6,500,000 per key + 500,000 per input + 6,000,000 for the change output (if present). Example: 2 keys, 1 input, no change output = 15,500,000 credits.
 :::
 
 See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/identity/identity_create_from_addresses_transition/).
@@ -145,9 +145,9 @@ Add credits to an existing identity from Platform address balances.
 | `inputWitnesses`  | array            | Varies   | [Address witnesses](#address-witness) for each input                            |
 
 :::{note}
-**Constraints:** Minimum inputs: 1. Maximum inputs: `max_address_inputs`. Minimum per input: 100,000 credits. Minimum output: 500,000 credits. Minimum top-up: input sum ≥ output sum + 200,000 credits.
+**Constraints**: Minimum inputs: 1. Maximum inputs: `max_address_inputs`. Minimum per input: 100,000 credits. Minimum output: 500,000 credits. Minimum top-up: input sum ≥ output sum + 200,000 credits.
 
-**Fee:** Base top-up cost 500,000 credits + 500,000 per input + 6,000,000 for the change output (if present).
+**Fee**: Base top-up cost 500,000 credits + 500,000 per input + 6,000,000 for the change output (if present).
 :::
 
 See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/identity/identity_topup_from_addresses_transition/).
@@ -169,9 +169,9 @@ Unlike other address transitions, fund transfers enforce strict balance preserva
 :::
 
 :::{note}
-**Constraints:** Minimum inputs: 1. Maximum inputs: `max_address_inputs`. Minimum outputs: 1. Maximum outputs: `max_address_outputs`. Minimum per input: 100,000 credits. Minimum per output: 500,000 credits. No output can also be an input.
+**Constraints**: Minimum inputs: 1. Maximum inputs: `max_address_inputs`. Minimum outputs: 1. Maximum outputs: `max_address_outputs`. Minimum per input: 100,000 credits. Minimum per output: 500,000 credits. No output can also be an input.
 
-**Fee:** 500,000 credits per input + 6,000,000 credits per output.
+**Fee**: 500,000 credits per input + 6,000,000 credits per output.
 :::
 
 See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/address_funds/address_funds_transfer_transition/).
@@ -197,9 +197,9 @@ Exactly one output must have a `None` value. This remainder output receives what
 :::
 
 :::{note}
-**Constraints:** Minimum outputs: 1. Maximum inputs: `max_address_inputs`. Maximum outputs: `max_address_outputs`. Minimum per input: 100,000 credits. Minimum per explicit output: 500,000 credits. No output can also be an input.
+**Constraints**: Minimum outputs: 1. Maximum inputs: `max_address_inputs`. Maximum outputs: `max_address_outputs`. Minimum per input: 100,000 credits. Minimum per explicit output: 500,000 credits. No output can also be an input.
 
-**Fee:** 50,000,000 credits (asset lock base) + 500,000 per input + 6,000,000 per output (at least one output is counted). Example: 1 output, no inputs = 56,000,000 credits.
+**Fee**: 50,000,000 credits (asset lock base) + 500,000 per input + 6,000,000 per output (at least one output is counted). Example: 1 output, no inputs = 56,000,000 credits.
 :::
 
 See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/address_funds/address_funding_from_asset_lock_transition/).
@@ -220,9 +220,9 @@ Withdraw credits from Platform addresses back to the Core chain.
 | `inputWitnesses`  | array            | Varies   | [Address witnesses](#address-witness) for each input                                                                 |
 
 :::{note}
-**Constraints:** Minimum inputs: 1. Maximum inputs: `max_address_inputs`. Minimum per input: 100,000 credits. Minimum output: 500,000 credits. Pooling must be `Never` (others not yet implemented). Output script must be P2PKH or P2SH. The withdrawn amount (input sum minus the change output) must be greater than zero and within the [min and max withdrawal amount](protocol-constants.md) limits. Starting in protocol version 14, the Core transaction fee is deducted from the withdrawn amount, so the withdrawn amount must be at least the min withdrawal amount plus the Core fee (190-byte asset unlock transaction × `coreFeePerByte` × 1,000 credits).
+**Constraints**: Minimum inputs: 1. Maximum inputs: `max_address_inputs`. Minimum per input: 100,000 credits. Minimum output: 500,000 credits. Pooling must be `Never` (others not yet implemented). Output script must be P2PKH or P2SH. The withdrawn amount (input sum minus the change output) must be greater than zero and within the [min and max withdrawal amount](protocol-constants.md) limits. Starting in protocol version 14, the Core transaction fee is deducted from the withdrawn amount, so the withdrawn amount must be at least the min withdrawal amount plus the Core fee (190-byte asset unlock transaction × `coreFeePerByte` × 1,000 credits).
 
-**Fee:** 400,000,000 credits + 500,000 per input + 6,000,000 for the change output (if present). Withdrawal fees are significantly higher due to the complexity and finality of moving funds back to the Core chain.
+**Fee**: 400,000,000 credits + 500,000 per input + 6,000,000 for the change output (if present). Withdrawal fees are significantly higher due to the complexity and finality of moving funds back to the Core chain.
 :::
 
 See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/address_funds/address_credit_withdrawal_transition/).

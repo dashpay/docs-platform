@@ -174,7 +174,7 @@ The total cost to create an identity is:
 Total = identity_create_base_cost + asset_lock_base_cost + (number_of_keys × identity_key_in_creation_cost)
 ```
 
-**Examples:**
+**Examples**:
 
 - 1 key: 2,000,000 + 200,000,000 + 6,500,000 = **208,500,000 credits** (0.002085 Dash)
 - 2 keys: 2,000,000 + 200,000,000 + 13,000,000 = **215,000,000 credits** (0.00215 Dash)
@@ -339,7 +339,7 @@ Credits can be withdrawn from an identity to an external Core wallet using an id
 | `signature`            | array of bytes | Signature of state transition data (65 bytes) |
 
 :::{note}
-**Constraints:** `pooling` must be `0` (Never); `1` (IfAvailable) and `2` (Standard) are not yet implemented. `coreFeePerByte` must be a non-zero [Fibonacci number](https://en.wikipedia.org/wiki/Fibonacci_sequence), and at most [6,765](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L177) from protocol version 14. `outputScript`, when set, must be P2PKH or P2SH. `amount` must be within the [min and max withdrawal amount](protocol-constants.md) limits. Starting in protocol version 14, the Core transaction fee is deducted from `amount`, so `amount` must be at least the min withdrawal amount plus the Core fee (190-byte asset unlock transaction × `coreFeePerByte` × 1,000 credits; [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/withdrawal/mod.rs#L61-L111)).
+**Constraints**: `pooling` must be `0` (Never); `1` (IfAvailable) and `2` (Standard) are not yet implemented. `coreFeePerByte` must be a non-zero [Fibonacci number](https://en.wikipedia.org/wiki/Fibonacci_sequence), and at most [6,765](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L177) from protocol version 14. `outputScript`, when set, must be P2PKH or P2SH. `amount` must be within the [min and max withdrawal amount](protocol-constants.md) limits. Starting in protocol version 14, the Core transaction fee is deducted from `amount`, so `amount` must be at least the min withdrawal amount plus the Core fee (190-byte asset unlock transaction × `coreFeePerByte` × 1,000 credits; [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/withdrawal/mod.rs#L61-L111)).
 :::
 
 See the [identity credit withdrawal implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/identity/identity_credit_withdrawal_transition/v1/mod.rs#L31-L48) for more details.

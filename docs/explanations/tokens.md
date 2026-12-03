@@ -76,9 +76,9 @@ The initial token implementation includes all actions required to create, use, a
 #### Claim
 
 - Claim tokens that have been allocated to an identity by a [distribution rule](#distribution-rules) but not yet credited to its balance. Claim covers:
-  - **Perpetual distributions** - tokens continuously emitted on a block, time, or epoch schedule that recipients must pull in order to take ownership.
-  - **Pre-programmed distributions** - tokens scheduled for specific recipients at specific times that recipients must claim to receive.
-  - **Once-per-identity distributions** - a fixed amount that any identity may claim exactly once, for example for an airdrop.
+  - **Perpetual distributions**: tokens continuously emitted on a block, time, or epoch schedule that recipients must pull in order to take ownership.
+  - **Pre-programmed distributions**: tokens scheduled for specific recipients at specific times that recipients must claim to receive.
+  - **Once-per-identity distributions**: a fixed amount that any identity may claim exactly once, for example for an airdrop.
 - Each claim collects a bounded number of unclaimed perpetual distribution intervals (128 for variable-rate distribution functions), so recipients with a long backlog may need to claim more than once to collect everything owed.
 
 #### Emergency action
@@ -350,6 +350,6 @@ When enabled, the authorized party can set the token price using a state transit
 
 Token contracts already expose marketplace rules in their configuration, which declares a trade mode that governs how tokens may be traded on Platform. The only trade mode currently defined is:
 
-- **`NotTradeable`** - the token cannot be traded on Platform. This is the default and, at present, the only available value.
+- **`NotTradeable`**: the token cannot be traded on Platform. This is the default and, at present, the only available value.
 
 A dedicated marketplace trade mode is reserved for a future release. The protocol-level marketplace rules exist to support this, but the trade mode itself, along with broader client tooling and user-facing marketplace experiences, is expected to continue evolving in future releases.

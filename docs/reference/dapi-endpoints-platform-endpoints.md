@@ -4179,7 +4179,7 @@ Retrieves the signers for a specified group action within a contract, along with
 
 **Returns**: A list of group action signers or a cryptographic proof.
 
-**Parameters**
+**Parameters**:
 
 | Name                      | Type     | Required | Description |
 |---------------------------|---------|----------|-------------|

@@ -6,9 +6,9 @@
 
 Dash Platform is a decentralized network that requires its own consensus algorithm for decision-making and verifying state transitions. This consensus algorithm must fulfill the following three requirements:
 
-- **Fast write operations:** The Drive block time needs to be small since state transitions must be confirmed and applied to the state as quickly as possible.  
-- **Fast reads:** Each block should update the state so that the data and cryptographic proofs can be read directly from the database. However, this needs to be done fast, so a consensus algorithm with faster reads is needed.  
-- **Data consistency:** Nodes should always respond with the same data for a given block height to negate instances of blockchain reorgs.
+- **Fast write operations**: The Drive block time needs to be small since state transitions must be confirmed and applied to the state as quickly as possible.  
+- **Fast reads**: Each block should update the state so that the data and cryptographic proofs can be read directly from the database. However, this needs to be done fast, so a consensus algorithm with faster reads is needed.  
+- **Data consistency**: Nodes should always respond with the same data for a given block height to negate instances of blockchain reorgs.
 
 Tendermint was selected as the consensus solution that most closely aligned with the requirements and goals of Dash Platform.
 

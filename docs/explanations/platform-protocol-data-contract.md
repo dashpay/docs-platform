@@ -51,9 +51,9 @@ A data contract can declare moderation when it is registered. Moderation gives a
 
 A moderated contract can keep any of three lists of identities:
 
-* **Banlist** - a banned identity cannot submit document transitions for the contract until it is unbanned.
-* **Suspension list** - a suspended identity is barred in the same way until a block time set by the moderator.
-* **Warning list** - a warning records a reason without barring anything, giving the identity and its moderators a visible step short of a suspension.
+* **Banlist**: a banned identity cannot submit document transitions for the contract until it is unbanned.
+* **Suspension list**: a suspended identity is barred in the same way until a block time set by the moderator.
+* **Warning list**: a warning records a reason without barring anything, giving the identity and its moderators a visible step short of a suspension.
 
 A banned or suspended identity can still delete its own documents under the document type's normal deletion rules. If the document type defines a retracted form (`retractedWhen`), the identity can also replace a document with that form. Token transitions are not affected. Transferring a document to a barred identity, or buying one from a barred seller, is refused.
 
@@ -61,9 +61,9 @@ A contract's moderators are its owner alone, its owner together with up to 16 id
 
 Each document type also controls what moderators may do with its documents through its `moderatorAbilities`:
 
-* **Deletion** - moderators may delete documents of the type, optionally only within a window after each document's last modification. On a contract with an elected team, a type can also let the seated team delete documents past that window by jointly approving the deletion.
-* **Removal records** - by default, a moderator's deletion leaves a permanent removal record showing whose document it was, who removed it, when, and why, plus a hash of the document and any fields the type chooses to keep public. The author is not refunded the document's storage unless the type says otherwise. Within one week, a moderator who still has a copy of the deleted document can restore it exactly as it was, unless the seated team deleted it together.
-* **Moderator-only fields** - a type can list properties that only moderators write, such as the status of a report. Documents record the last such write in the `$moderatedAt` and `$moderatedBy` fields.
+* **Deletion**: moderators may delete documents of the type, optionally only within a window after each document's last modification. On a contract with an elected team, a type can also let the seated team delete documents past that window by jointly approving the deletion.
+* **Removal records**: by default, a moderator's deletion leaves a permanent removal record showing whose document it was, who removed it, when, and why, plus a hash of the document and any fields the type chooses to keep public. The author is not refunded the document's storage unless the type says otherwise. Within one week, a moderator who still has a copy of the deleted document can restore it exactly as it was, unless the seated team deleted it together.
+* **Moderator-only fields**: a type can list properties that only moderators write, such as the status of a report. Documents record the last such write in the `$moderatedAt` and `$moderatedBy` fields.
 
 These abilities are fixed when the document type is defined. Any document type, moderated or not, can also charge declared action fees, on top of normal processing fees, for actions on its documents. Each fee has an owner part that the contract owner claims and, on a moderated contract, a moderators part that the moderation team shares (see [`getContractFeePots`](../reference/dapi-endpoints-platform-endpoints.md#getcontractfeepots)). Moderation status, list entries, removal records, and the actions of an elected team can be queried and proven; see the [Contract Moderation endpoints](../reference/dapi-endpoints.md#contract-moderation).
 

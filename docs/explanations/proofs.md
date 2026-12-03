@@ -137,9 +137,9 @@ Beyond proving the existence and contents of individual documents, Dash Platform
 
 Three aggregate primitives are supported:
 
-- **Count** — number of documents matching the query.
-- **Sum** — sum of an integer field across matching documents.
-- **Average** — average of an integer field across matching documents.
+- **Count**: number of documents matching the query.
+- **Sum**: sum of an integer field across matching documents.
+- **Average**: average of an integer field across matching documents.
 
 Some aggregate queries can return either one total or grouped totals, depending on the query shape. Grouped results can also be [ranked](../reference/query-syntax.md#ranked-aggregate-queries) (returning only the top or bottom groups by their aggregate) or [filtered by value](../reference/query-syntax.md#having-range-queries) (returning only the groups whose aggregate falls within a range), and each of these results is provable in the same way.
 

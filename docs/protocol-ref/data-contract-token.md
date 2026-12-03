@@ -363,11 +363,11 @@ A wide variety of emission patterns are provided to cover most common scenarios.
 
 Emits a constant (fixed) number of tokens for every period.
 
-- **Formula:** `f(x) = n`
-- **Use Case:**
+- **Formula**: `f(x) = n`
+- **Use Case**:
   - When a predictable, unchanging reward is desired.
   - Simplicity and stable emissions.
-- **Example:** If `n = 5` tokens per block, then after 3 blocks the total emission is 15 tokens.
+- **Example**: If `n = 5` tokens per block, then after 3 blocks the total emission is 15 tokens.
 
 ##### Random
 
@@ -410,8 +410,8 @@ The Random distribution function is not supported in the current release. Contra
 
 Emits tokens that decrease in discrete steps at fixed intervals.
 
-- **Formula:** `f(x) = distribution_start_amount * (1 - (decrease_per_interval_numerator / decrease_per_interval_denominator))^((x - start_decreasing_offset) / step_count)`
-- **Description:** Reduces token emissions by a fixed percentage at regular intervals.
+- **Formula**: `f(x) = distribution_start_amount * (1 - (decrease_per_interval_numerator / decrease_per_interval_denominator))^((x - start_decreasing_offset) / step_count)`
+- **Description**: Reduces token emissions by a fixed percentage at regular intervals.
   - `step_count` (u32): number of periods between each step
   - `decrease_per_interval_numerator` (u16): reduction factor numerator
   - `decrease_per_interval_denominator` (u16): reduction factor denominator
@@ -420,8 +420,8 @@ Emits tokens that decrease in discrete steps at fixed intervals.
   - `max_interval_count` (optional u16): maximum number of decreasing intervals. **Defaults to 128 if not set.** After this many cycles, `trailing_distribution_interval_amount` is emitted per interval. When provided, it must be between 2 and 1024 inclusive.
   - `trailing_distribution_interval_amount` (TokenAmount): token emission after all decreasing intervals are exhausted
   - `min_value` (optional u64): minimum emission floor
-- **Use Case:** Reward systems with predictable decay—ideal for Bitcoin-style halvings or Dash-style gradual reductions
-- **Example:**
+- **Use Case**: Reward systems with predictable decay—ideal for Bitcoin-style halvings or Dash-style gradual reductions
+- **Example**:
   - Bitcoin: 50% reduction every 210,000 blocks  
   - Dash: ~7% reduction every 210,240 blocks
 
@@ -429,9 +429,9 @@ Emits tokens that decrease in discrete steps at fixed intervals.
 
 Emits tokens following a linear function that can increase or decrease over time with fractional precision.
 
-- **Formula:** `f(x) = (a * (x - s) / d) + b`
+- **Formula**: `f(x) = (a * (x - s) / d) + b`
 
-- **Description:** Supports both integer and fractional slopes via `a / d` ratio. Enables precise reward schedules without floating-point rounding errors.  
+- **Description**: Supports both integer and fractional slopes via `a / d` ratio. Enables precise reward schedules without floating-point rounding errors.  
   - Parameters
     - `a`: slope numerator (positive = increase, negative = decrease)
     - `d`: slope divisor (enables fractional precision)
@@ -443,9 +443,9 @@ Emits tokens following a linear function that can increase or decrease over time
     - If `a < 0`, emissions decrease linearly over time
     - If `a = 0`, emissions remain constant at `b`
 
-- **Use Case:** Predictable inflation or deflation, gradual reward scaling, clamped emission schedules
+- **Use Case**: Predictable inflation or deflation, gradual reward scaling, clamped emission schedules
 
-- **Example:**
+- **Example**:
   - Increasing Linear Emission: `f(x) = (1 * (x - 0) / 1) + 10`
   - Decreasing Linear Emission: `f(x) = (-2 * (x - 0) / 1) + 100`
   - Delayed Start: `f(x) = (5 * (x - 10) / 1) + 50`
@@ -455,10 +455,10 @@ Emits tokens following a linear function that can increase or decrease over time
 
 A polynomial function using fixed-point arithmetic for fractional or integer exponents.
 
-- **Formula:**  
+- **Formula**:  
   `f(x) = (a * (x - s + o)^(m / n)) / d + b`
 
-- **Description:**  
+- **Description**:  
   Emits tokens based on a polynomial curve, where the exponent is defined as a fraction (`m / n`). This enables a wide range of growth or decay behaviors—linear, quadratic, root-based, and more—using precise fixed-point logic.  
   Parameters:
   - `a`: coefficient scaling the curve (positive for growth, negative for decay)  
@@ -469,13 +469,13 @@ A polynomial function using fixed-point arithmetic for fractional or integer exp
   - `b`: amount added after the curve is computed
   - `min_value` / `max_value`: optional boundaries to clamp emissions
 
-- **Use Case:**  
-  - **Accelerating Growth:** Use `a > 0` and `m > 1` for quadratic/cubic growth  
-  - **Diminishing Emissions:** Use `a < 0` and fractional exponents for decaying curves  
-  - **Root-based Models:** Use `m = 1`, `n > 1` to slow down early growth  
-  - **Flexibility:** Fine-tune emission behavior with high control over shape
+- **Use Case**:  
+  - **Accelerating Growth**: Use `a > 0` and `m > 1` for quadratic/cubic growth  
+  - **Diminishing Emissions**: Use `a < 0` and fractional exponents for decaying curves  
+  - **Root-based Models**: Use `m = 1`, `n > 1` to slow down early growth  
+  - **Flexibility**: Fine-tune emission behavior with high control over shape
 
-- **Example:**
+- **Example**:
   - Increasing Polynomial Growth: `f(x) = (2 * (x - s + o)^2) / d + 10`
   - Decreasing Polynomial Decay: `f(x) = (5 * (x - s + o)^(-1)) / d + 10`
   - Inverted Growth → Decreasing Over Time: `f(x) = (-3 * (x - s + o)^2) / d + 50`
@@ -485,26 +485,26 @@ A polynomial function using fixed-point arithmetic for fractional or integer exp
 
 Emits tokens following an exponential function.
 
-- **Formula:** `f(x) = (a * e^(m * (x - s + o) / n)) / d + b`
-- **Description:** Exponential growth or decay depending on parameter signs
-- **Use Case:** Early contributor boosts or quick emission tapering
+- **Formula**: `f(x) = (a * e^(m * (x - s + o) / n)) / d + b`
+- **Description**: Exponential growth or decay depending on parameter signs
+- **Use Case**: Early contributor boosts or quick emission tapering
 
 ##### Logarithmic
 
 Logarithmic growth of token emissions.
 
-- **Formula:** `f(x) = (a * ln(m * (x - s + o) / n)) / d + b`
-- **Description:** Growth slows as `x` increases (uses natural log)
-- **Use Case:** Sustainable long-term emission tapering
+- **Formula**: `f(x) = (a * ln(m * (x - s + o) / n)) / d + b`
+- **Description**: Growth slows as `x` increases (uses natural log)
+- **Use Case**: Sustainable long-term emission tapering
 
 ##### Inverted logarithmic
 
 Emits tokens following an inverted logarithmic decay curve.
 
-- **Formula:**  
+- **Formula**:  
   `f(x) = (a * log(n / (m * (x - s + o)))) / d + b`
 
-- **Description:**  
+- **Description**:  
   Emits a high number of tokens initially, with emissions decreasing rapidly at first, then slowing over time. Useful when early adoption or front-loaded incentives are desired.  
   Parameters:
   - `a`: scaling factor for the log term
@@ -515,12 +515,12 @@ Emits tokens following an inverted logarithmic decay curve.
   - `b`: offset added after scaling
   - `min_value` / `max_value`: optional bounds to constrain emissions
 
-- **Use Case:**  
+- **Use Case**:  
   - **Gradual Decay of Rewards**: Prioritize early users with higher emissions that reduce over time  
   - **Resource Draining / Controlled Burn**: Designed for token models where supply tapers gradually  
   - **Airdrops & Grants**: Rewards diminish for late claimants, encouraging early participation
 
-- **Example:**
+- **Example**:
   - `f(x) = (1000 * log(5000 / (5 * (x - 1000)))) / 10 + 10`
   - Sample outputs:
 
@@ -539,9 +539,9 @@ Emits tokens following an inverted logarithmic decay curve.
 
 Emits tokens in fixed amounts for specific intervals.
 
-- **Description:** Emissions remain constant within each step
-- **Use Case:** Adjust rewards at specific milestones
-- **Example:** 100 tokens per block for first 1000 blocks, then 50 tokens thereafter
+- **Description**: Emissions remain constant within each step
+- **Use Case**: Adjust rewards at specific milestones
+- **Example**: 100 tokens per block for first 1000 blocks, then 50 tokens thereafter
 
 :::{note}
 Starting with protocol version 14 (Dash Platform 5.0.0), the logarithmic, inverted logarithmic, exponential, and polynomial functions are evaluated with a fixed portable math library so every node computes the same reward. A client that predicts rewards with its own platform's math library may differ from the consensus amount by one unit on boundary inputs.

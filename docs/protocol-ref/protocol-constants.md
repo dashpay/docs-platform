@@ -50,7 +50,7 @@ Credits are the unit of account for fees on Dash Platform. They are created from
 | `CREDITS_PER_DUFF` | 1,000 | Credits created per duff (satoshi) | [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/balances/credits.rs#L43) |
 | `MAX_CREDITS` | 9,223,372,036,854,775,807 | Maximum credit value (i64::MAX) | [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/balances/credits.rs#L41) |
 
-**Conversion:** 1 Dash = 100,000,000 duffs = 100,000,000,000 credits
+**Conversion**: 1 Dash = 100,000,000 duffs = 100,000,000,000 credits
 
 ## Protocol fees
 
