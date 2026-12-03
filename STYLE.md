@@ -6,6 +6,8 @@ This guide supplements the [Google developer documentation style guide](https://
 2. If this guide doesn't cover it, follow the Google guide.
 3. If neither covers it, match the existing conventions of the section you're editing.
 
+Existing pages don't all follow this guide yet. Apply it to the text you add or change, and leave the rest of the page as it is.
+
 The guide applies to the Markdown content under `docs/`. Build steps, page registration, and the release process are in [CLAUDE.md](CLAUDE.md) and [RELEASE.md](RELEASE.md).
 
 ## Dash terms and voice
@@ -18,7 +20,7 @@ Follow Google's guidance on [voice and tone](https://developers.google.com/style
 
 ### Word list
 
-The word list governs ordinary prose. Capitalize a term normally when it starts a sentence or heading. Lowercase terms stay lowercase elsewhere in sentence-case headings. Code identifiers, class names such as `Identity`, and official names keep their exact form.
+The word list governs ordinary prose. Capitalize a term normally when it starts a sentence or heading. Lowercase terms stay lowercase elsewhere in sentence-case headings. Code identifiers and official names keep their exact form.
 
 | Use | Don't use | Notes |
 | --- | --- | --- |
@@ -28,12 +30,6 @@ The word list governs ordinary prose. Capitalize a term normally when it starts 
 | Dash Core | Dash core | |
 | DashPay | Dashpay | |
 | DAPI, GroveDB, Tenderdash, gRPC, JSON-RPC | | |
-| data contract | Data Contract | |
-| identity | Identity | |
-| state transition | State Transition | |
-| masternode, evonode | Masternode, Evonode | |
-| testnet, mainnet, devnet | Testnet, Mainnet, Devnet | |
-| credits | Credits | |
 | top up (verb), top-up (noun or adjective) | topup | Code identifiers such as `topUpAmount` stay as they are. |
 | on-chain, off-chain | onchain, on chain | |
 | ID | id | Use `id` only where it's a field or code identifier. |
@@ -44,7 +40,7 @@ The word list governs ordinary prose. Capitalize a term normally when it starts 
 
 - **Tutorials** address the reader as "you" and write steps as commands. Don't narrate with "we". Code walkthroughs commonly use `## Prerequisites`, `## Code`, and `## What's happening`.
 - **Explanations** stay conceptual and describe how Platform works now. Don't use release or protocol version labels. Put edge cases, exact rules, and tie-breaks in reference or protocol-ref. When a feature is removed, stop mentioning it rather than noting its absence.
-- **Reference and protocol-ref** carry exact behavior, version history, and error details. They describe the system in the present tense rather than addressing the reader. Use the template in [docs/ai-prompt.md](docs/ai-prompt.md) as the starting point for new DAPI endpoint entries.
+- **Reference and protocol-ref** carry exact behavior, version history, and error details. They describe the system in the present tense rather than addressing the reader.
 
 ### Version annotations
 
@@ -62,7 +58,7 @@ Heading anchors are generated from the heading text, for example `## What's happ
 ### Markdown and MyST
 
 - Put each paragraph on one line. Don't hard-wrap.
-- Write admonitions with colon fences, such as `:::{note}`. Prefer `note`, `tip`, `attention`, and `seealso`, and use `attention` for warnings and deprecations. Don't fake an admonition with bold text such as `**Note:**`.
+- Write admonitions with colon fences, such as `:::{note}`. Prefer `note`, `tip`, `warning`, `attention`, and `seealso`. Use `warning` for warnings and `attention` for deprecations. Don't fake an admonition with bold text such as `**Note:**`.
 - Give every literal code block a language: `shell` (not `bash`), `javascript` (not `js`), `json`, or `text` for output, formulas, and plain-text diagrams. To title a code block, use `{code-block}` with `:caption:`, not words after the language.
 - For gRPCurl examples in the DAPI reference, label the tabs `gRPCurl` and `Response (gRPCurl)`.
 - Tutorial code blocks synced from the platform-tutorials repository are matched by their `:caption:`, `:sync:` option, or tab title. Don't change those without also updating [scripts/tutorial-sync/tutorial-code-map.yml](scripts/tutorial-sync/tutorial-code-map.yml).
@@ -75,7 +71,6 @@ Heading anchors are generated from the heading text, for example `## What's happ
 
 ### Links and labels
 
-- Link to other pages with relative `.md` paths, and to sections with `#anchor` links.
 - Point links to specific lines of source code in GitHub at a release tag, not `master`, and keep the `[value](url#Lnn)` markup. To check line anchors, follow the "Editing Guidelines" in [CLAUDE.md](CLAUDE.md).
 - Define page labels in an `eval-rst` block at the top of the page as `.. _section-slug:`, for example `.. _explanations-identity:`. The leading underscore is required. Without it, the line is an RST comment and defines no label.
 
@@ -86,4 +81,4 @@ Heading anchors are generated from the heading text, for example `## What's happ
 
 ## Changing this guide
 
-Propose changes by pull request. Add a rule when the same question or review comment comes up more than once. Remove rules that only repeat the Google guide.
+Propose changes to this guide by pull request.
