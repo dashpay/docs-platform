@@ -135,7 +135,7 @@ try {
 :::
 ::::
 
-:::{note}
+:::{seealso}
 Please refer to the [data contract reference page](../../reference/data-contracts.md) for more comprehensive details related to contracts and documents.
 :::
 

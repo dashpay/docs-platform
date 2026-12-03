@@ -213,6 +213,6 @@ Entries are not submitted in a Batch. They are added only by a state transition 
 
 Because Platform cannot check anything inside an entry, a private type cannot use features that depend on reading its documents. It cannot declare indices, keep history, allow transfers or trading, charge a token cost, or define rules or references, and no other document type can reference it. Whether a type is private, and the size of its entries, cannot be changed by a contract update. See [Private Document Types](../protocol-ref/data-contract-document.md#private-document-types) for details.
 
-:::{note}
+:::{seealso}
 For more detailed information, see the [Platform Protocol Reference - Document](../protocol-ref/document.md) page.
 :::

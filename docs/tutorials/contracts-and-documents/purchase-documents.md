@@ -114,6 +114,6 @@ See [Name transfers and sales](../../explanations/dpns.md#name-transfers-and-sal
 [NFT transfer and trade](../../explanations/nft.md#transfer-and-trade), and the
 [document purchase protocol reference](../../protocol-ref/document.md#document-purchase-transition).
 
-:::{tip}
+:::{seealso}
 See this in an example app: [DashMint Lab — Purchase a card](../example-apps/dashmint-lab.md#purchase-a-card).
 :::

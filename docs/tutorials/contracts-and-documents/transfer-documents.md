@@ -105,6 +105,6 @@ See [Name transfers and sales](../../explanations/dpns.md#name-transfers-and-sal
 [NFT transfer and trade](../../explanations/nft.md#transfer-and-trade), and the
 [document transfer protocol reference](../../protocol-ref/document.md#document-transfer-transition).
 
-:::{tip}
+:::{seealso}
 See this in an example app: [DashMint Lab — Transfer a card](../example-apps/dashmint-lab.md#transfer-a-card).
 :::

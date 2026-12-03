@@ -134,6 +134,6 @@ After connecting to the client, we derive the token ID from the contract ID and 
 
 The recipient defaults to a demo testnet identity so the script can run without extra setup. Set `RECIPIENT_ID` in the .env file to your own second identity when you want the recipient balance check to reflect an identity you control.
 
-:::{tip}
+:::{seealso}
 See this in an example app: [DashMint Lab — DashMint token flow](../example-apps/dashmint-lab.md#dashmint-token-flow) reads the signed-in identity's token balance to display remaining mint capacity.
 :::

@@ -39,7 +39,7 @@ To see the current code and implementation work, check the
 
 ## DPNS names
 
-:::{tip}
+:::{seealso}
 See the [Name Service (DPNS)](../explanations/dpns.md) page for additional information on the
 Dash Platform Name Service (DPNS).
 :::
@@ -202,7 +202,7 @@ multiple usernames.
 
 ## DashPay
 
-:::{tip}
+:::{seealso}
 See the [DashPay page](../explanations/dashpay.md) and the [DashPay
 DIP](https://github.com/dashpay/dips/blob/master/dip-0015.md) for additional information on DashPay.
 :::

@@ -164,7 +164,7 @@ Transfer credits between Platform addresses.
 | userFeeIncrease | unsigned integer | 16 bits | Extra fee to prioritize processing if the mempool is full                       |
 | inputWitnesses  | array            | Varies  | [Address witnesses](#address-witness) for each input                            |
 
-:::{important}
+:::{attention}
 Unlike other address transitions, fund transfers enforce strict balance preservation. The total input amount must exactly equal the total output amount (before fee deduction).
 :::
 
@@ -192,7 +192,7 @@ Fund Platform addresses from a Core chain asset lock special transaction.
 
 This transition uses **dual signing**: an asset lock signature proves ownership of locked funds, and address witnesses prove ownership of any existing address inputs (if combining funds).
 
-:::{important}
+:::{attention}
 Exactly one output must have a `None` value. This remainder output receives whatever funds remain after explicit outputs and fees are satisfied, ensuring full consumption of the asset lock.
 :::
 

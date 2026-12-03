@@ -15,7 +15,7 @@ Fees on Dash Platform are divided into two main categories:
 
 Storage fees cover the costs to store the various types of data throughout the network, while processing fees cover the computational costs incurred by the masternodes to process state transitions. For everyday use, processing fees are minuscule compared to storage fees. However, they are important in the prevention of attacks on the network, in which case they become prohibitively expensive.
 
-:::{tip}
+:::{seealso}
 For the implementation-level constants and limits currently used by Platform, see the
 [protocol constants reference](../protocol-ref/protocol-constants.md).
 :::
@@ -36,7 +36,7 @@ The current cost schedule is outlined in the table below:
 
 Processing fees vary by operation. The value shown is a representative base cost; the total processing fee for a state transition is the sum of the individual per-operation costs incurred while validating and applying it. See the [protocol constants reference](../protocol-ref/protocol-constants.md) for the full cost schedule.
 
-:::{note}
+:::{seealso}
 Refer to the [Identity explanation](../explanations/identity.md) section for information regarding how credits are created.
 :::
 

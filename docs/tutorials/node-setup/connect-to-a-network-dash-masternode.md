@@ -106,7 +106,7 @@ See [Connect to a Local Devnet](../connecting-to-testnet.md#connect-to-a-local-d
 
 ## Testnet Masternode Setup
 
-:::{important}
+:::{attention}
 Running a masternode requires familiarity with Dash Platform services. Improper configuration may impact testing so please exercise caution if running a masternode.
 :::
 

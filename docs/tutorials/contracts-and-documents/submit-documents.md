@@ -60,6 +60,6 @@ After we initialize the Client via `setupDashClient()`, we get the auth key sign
 
 The `sdk.documents.create()` method takes the document and signing credentials. Internally, it creates a [State Transition](../../explanations/platform-protocol-state-transition.md) containing the document, signs the state transition, and submits it to DAPI.
 
-:::{tip}
+:::{seealso}
 See this in an example app: [Dashnote — Create a note](../example-apps/dashnote.md#create-a-note) and [DashMint Lab — Mint a card](../example-apps/dashmint-lab.md#mint-a-card).
 :::

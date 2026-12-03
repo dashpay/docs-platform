@@ -13,7 +13,7 @@ Its core components, [Drive](../explanations/drive.md) and [DAPI](../explanation
 provide structured data storage, identity primitives, rich queries, and verifiable data access on
 top of the Dash network.
 
-:::{tip}
+:::{seealso}
 Dash Platform is developed in the open. For the current implementation details, package layout, and
 build instructions, see the [Dash Platform monorepo](https://github.com/dashpay/platform). For a
 broader architectural walkthrough of the Rust codebase, see the

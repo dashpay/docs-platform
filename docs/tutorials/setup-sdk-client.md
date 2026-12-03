@@ -16,7 +16,7 @@ href="https://github.com/dashpay/platform-tutorials/blob/main/setupDashClient.mj
 target="_blank">setupDashClient.mjs</a> — in the same directory. Later Node tutorials import from
 `setupDashClient.mjs`; browser apps can import from `setupDashClient-core.mjs` directly.
 
-:::{important}
+:::{attention}
 After saving, open `setupDashClient.mjs` (the wrapper) and set your mnemonic in
 the `clientConfig` section near the top of the file — either edit the value
 directly or create a `.env` file with `PLATFORM_MNEMONIC`. The core file has no

@@ -195,7 +195,7 @@ When creating a token, you define its configuration using the following paramete
 
 Token rules assign permissions for various token control and configuration actions. There are levels of authorization defined by rules: Admin and Control.
 
-:::{tip}
+:::{seealso}
 For more details, see [Change Rule Structure](../protocol-ref/data-contract-token.md#change-rule-structure) section in the protocol reference.
 :::
 
