@@ -148,6 +148,15 @@ DPNS names.
 The endpoints in this section allow clients to check the status of active contests, retrieve
 contestants, and obtain the outcome.
 
+:::{versionadded} 4.1.0
+Serialized index and cursor values are now bounded. A request to `getContestedResources`,
+`getContestedResourceVotersForIdentity`, or `getContestedResourceVoteState` is rejected with
+`InvalidArgument` if it supplies more values than the contested index has properties, if any single
+encoded value exceeds 4 KiB, if the combined encoded size of all index and cursor values in the
+request exceeds 4 KiB, if a value nests arrays or maps more than 64 levels deep, or if a value has
+trailing bytes after its encoding. Previously these values were decoded without bounds.
+:::
+
 :::{versionchanged} 5.1.0
 From protocol version 15, a contested index can declare [`resolution`
 `2`](../protocol-ref/data-contract-document.md#contested-indices), which the [decision
@@ -159,15 +168,6 @@ so a contender's `identifier`, a `TOWARDS_IDENTITY` vote choice's
 `contestant_id`, and
 [`wonByIdentityId`](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/voting/vote_info_storage/contested_document_vote_poll_winner_info/mod.rs#L21-L25)
 are document IDs rather than identity IDs. The enum and field names are unchanged.
-:::
-
-:::{versionadded} 4.1.0
-Serialized index and cursor values are now bounded. A request to `getContestedResources`,
-`getContestedResourceVotersForIdentity`, or `getContestedResourceVoteState` is rejected with
-`InvalidArgument` if it supplies more values than the contested index has properties, if any single
-encoded value exceeds 4 KiB, if the combined encoded size of all index and cursor values in the
-request exceeds 4 KiB, if a value nests arrays or maps more than 64 levels deep, or if a value has
-trailing bytes after its encoding. Previously these values were decoded without bounds.
 :::
 
 ### getContestedResources
@@ -4532,16 +4532,16 @@ DAPI throttles shielded state transitions (those carrying Orchard actions) from 
 | `prove`                 | Boolean | No       | Set to `true` to request a proof. The data requested will be encoded as part of the proof in the response. |
 | `request_user_balance`  | Boolean | No       | **Added in 5.0.0.** Set to `true` to receive, without a proof, the credit balance of the identity that owns the state transition after it executed. Ignored when `prove` is `true`. |
 
-:::{versionadded} 5.0.0
-When `request_user_balance` is `true` and `prove` is `false`, a successful result carries `success_with_owner_balance.owner_balance`: the owner identity's credit balance, read unproved from Drive's current state. If that state predates the block that executed the transition, the response carries only the metadata, with no result, so a caller can detect a lagging node by comparing `metadata.height` to the transition's block. Transitions without an owner identity (address-funded transitions and shielded transitions other than shield-from-identity), and a balance lookup that fails, return a plain success with no result, as before.
-
-From protocol version 14, the proof of an owned, fee-paying transition (document and token batches, contract creates and updates, identity updates, key limit updates, and contract moderation) carries the owner's balance itself, so a client requesting a proof does not need `request_user_balance`.
-:::
-
 :::{versionadded} 4.1.0
 A `state_transition_hash` of any length other than 32 bytes is now rejected with `INVALID_ARGUMENT`. Previously only an empty hash was rejected, so a truncated or differently derived hash was accepted and simply never matched, causing the call to wait until it timed out.
 
 A node also serves a bounded number of concurrent pending waits (1,024). Once saturated, further calls return `RESOURCE_EXHAUSTED`; clients should back off and retry, or connect to a different node.
+:::
+
+:::{versionadded} 5.0.0
+When `request_user_balance` is `true` and `prove` is `false`, a successful result carries `success_with_owner_balance.owner_balance`: the owner identity's credit balance, read unproved from Drive's current state. If that state predates the block that executed the transition, the response carries only the metadata, with no result, so a caller can detect a lagging node by comparing `metadata.height` to the transition's block. Transitions without an owner identity (address-funded transitions and shielded transitions other than shield-from-identity), and a balance lookup that fails, return a plain success with no result, as before.
+
+From protocol version 14, the proof of an owned, fee-paying transition (document and token batches, contract creates and updates, identity updates, key limit updates, and contract moderation) carries the owner's balance itself, so a client requesting a proof does not need `request_user_balance`.
 :::
 
 **Example Request**
