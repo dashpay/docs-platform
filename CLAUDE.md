@@ -77,6 +77,19 @@ The site uses a hierarchical structure with:
 - Uses pydata-sphinx-theme with custom CSS overrides
 - Interactive tutorial runners (`_static/js/interactive-tutorial.js`) import the Evo SDK from `_static/vendor/evo-sdk.js`, a gitignored bundle produced by `npm run build:sdk` (esbuild, pinned via `package-lock.json`). Read the Docs builds it in a `pre_build` job; locally `make html` rebuilds it automatically (run `make sdk-install` once first). To change the SDK version, update `package.json`/`package-lock.json` and rebuild.
 
+## Style guide
+
+Follow [STYLE.md](STYLE.md) for all content under `docs/`. It supplements the Google developer documentation style guide. These are the rules most often missed:
+
+- Use sentence case for headings at every level.
+- Call the JavaScript SDK "Evo SDK", never "Dash SDK".
+- Write "Dash Platform" at the first mention in a page, then "Platform".
+- In tutorials, address the reader as "you". Don't narrate with "we".
+- Don't put version labels in `docs/explanations/`. Keep explanations conceptual, and put edge cases in reference or protocol-ref.
+- Put stacked `versionadded`/`versionchanged` notes oldest first. Inline labels use `**Added in X.Y.Z.**`.
+- Don't pad table columns. Put each paragraph on one line.
+- Where STYLE.md is silent, match the conventions of the section you're editing.
+
 ## Editing Guidelines
 
 When updating documentation values that include GitHub source links:
