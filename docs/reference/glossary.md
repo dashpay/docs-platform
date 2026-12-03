@@ -80,7 +80,7 @@ The database schema a developer submits in order to start using Dash Platform as
 
 A client application that leverages Dash Platform services
 
-## Dash Platform Naming Service (DPNS)
+## Dash Platform Name Service (DPNS)
 
 A service used to register names on the Dash Platform. Can be extended to work in a DNS-like mode. Implemented as an application on top of the platform that leverages platform capabilities
 

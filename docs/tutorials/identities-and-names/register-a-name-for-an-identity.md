@@ -4,7 +4,7 @@
 
 # Register a name for an identity
 
-The purpose of this tutorial is to walk through the steps necessary to register a [Dash Platform Name Service (DPNS)](../../reference/glossary.md#dash-platform-naming-service-dpns) name.
+The purpose of this tutorial is to walk through the steps necessary to register a [Dash Platform Name Service (DPNS)](../../reference/glossary.md#dash-platform-name-service-dpns) name.
 
 ## Overview
 
