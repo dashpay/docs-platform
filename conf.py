@@ -43,6 +43,7 @@ exclude_patterns = [
     'README.md',
     'CLAUDE.md',
     'RELEASE.md',
+    'STYLE.md',
     '.devcontainer',
     '.codex',
     '.local',
