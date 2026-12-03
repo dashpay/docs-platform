@@ -25,9 +25,9 @@ Tendermint is a mostly asynchronous, pBFT-based consensus protocol. Here is a qu
 
 Tendermint has been mainly designed to enable efficient verification and authentication of the latest state of the blockchain. It does so by embedding cryptographic commitments for certain information in the block "header." This information includes:
 
-- Contents of the block.
-- The Validator set committing the block.
-- Various results returned by the application.
+- Contents of the block
+- The Validator set committing the block
+- Various results returned by the application
 
 :::{note}
 

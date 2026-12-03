@@ -69,12 +69,12 @@ Valid fields consist of the indices defined for the document being queried. For 
 
 **Range operator constraints**
 
-- A query can have only one effective range clause. Use `Between` or one of its variants to express both bounds, or supply two complementary range clauses on the same field; Platform normalizes the pair to the equivalent `Between*` form
-- A single `in` clause is only allowed for the last two indexed properties. This applies to ordinary document queries and grouped aggregates; [ranked](#ranked-aggregate-queries) and [having-range](#having-range-queries) queries instead pin each leading index property with one clause, at most one of which may be an `in` of 2 to 10 elements
-- **Added in 5.0.0.** From protocol version 14, a query returning `DOCUMENTS` may carry several `in` clauses when they sit on consecutive properties of one compound index, after any `==` clauses and with an optional range clause right after the last `in`. Each `in` property needs an `orderBy` entry, the product of the `in` array sizes may not exceed 100 (`InvalidInClause` otherwise), and `startAt` / `startAfter` cannot be combined with more than one `in`. Grouped aggregate queries still accept only one `in` clause, and protocol version 13 and earlier reject a second `in` clause with `MultipleInClauses`
-- Range operators apply to an indexed field that follows any `==` and `in` clauses in the index. A standalone range (with no preceding `==`/`in` clause) is valid when a matching index exists
-- Range operators are only allowed for the last two fields used in the where condition
-- Queries using range operators (including `in`, which is treated as a range) must also include an `orderBy` statement
+- A query can have only one effective range clause. Use `Between` or one of its variants to express both bounds, or supply two complementary range clauses on the same field; Platform normalizes the pair to the equivalent `Between*` form.
+- A single `in` clause is only allowed for the last two indexed properties. This applies to ordinary document queries and grouped aggregates; [ranked](#ranked-aggregate-queries) and [having-range](#having-range-queries) queries instead pin each leading index property with one clause, at most one of which may be an `in` of 2 to 10 elements.
+- **Added in 5.0.0.** From protocol version 14, a query returning `DOCUMENTS` may carry several `in` clauses when they sit on consecutive properties of one compound index, after any `==` clauses and with an optional range clause right after the last `in`. Each `in` property needs an `orderBy` entry, the product of the `in` array sizes may not exceed 100 (`InvalidInClause` otherwise), and `startAt` / `startAfter` cannot be combined with more than one `in`. Grouped aggregate queries still accept only one `in` clause, and protocol version 13 and earlier reject a second `in` clause with `MultipleInClauses`.
+- Range operators apply to an indexed field that follows any `==` and `in` clauses in the index. A standalone range (with no preceding `==`/`in` clause) is valid when a matching index exists.
+- Range operators are only allowed for the last two fields used in the where condition.
+- Queries using range operators (including `in`, which is treated as a range) must also include an `orderBy` statement.
 
 ### Evaluation operators
 

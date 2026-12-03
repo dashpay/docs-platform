@@ -43,9 +43,9 @@ On a contract that declares [moderation](../explanations/platform-protocol-data-
 
 To preserve the authenticity of NFTs, Dash Platform includes creation restriction options. This ensures that only authorized entities can create certain types of NFTs. For example, in the case of land ownership NFTs, a designated authority may be the only one that can issue tokens. Restriction options are:
 
-* **Owner Only**: Only the contract owner can create NFTs
-* **No Creation Allowed**: NFT creation is disabled for this contract
-* **No Restrictions**: Anyone can create NFTs for the contract
+* **Owner Only**: Only the contract owner can create NFTs.
+* **No Creation Allowed**: NFT creation is disabled for this contract.
+* **No Restrictions**: Anyone can create NFTs for the contract.
 
 ```{eval-rst}
 .. _explanations-nft-mutate:

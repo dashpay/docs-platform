@@ -3448,7 +3448,7 @@ of a data contract can be updated:
 - Adding a new group at a previously unused position
 - Changing the `keywords` array
 - Changing the `description`
-- Enabling `sizedIntegerTypes`. This is a one-way change; it cannot be disabled once enabled. From 5.0.0, it cannot be enabled if that would change the stored type of an existing integer property (see below), so it can only be enabled while every existing integer property would still be stored as a signed 64-bit integer
+- Enabling `sizedIntegerTypes`. This is a one-way change; it cannot be disabled once enabled. From 5.0.0, it cannot be enabled if that would change the stored type of an existing integer property (see below), so it can only be enabled while every existing integer property would still be stored as a signed 64-bit integer.
 - Changing `canBeDeleted` from `true` to `false` on a document type whose `documentsKeepHistory` is `true`, unless the type sets `canBeErased: true` (protocol version 15)
 - Adding properties to a document type's `immutable` list, or removing the condition from a conditional `immutable` entry **Added in 5.0.0.**
 - Changing the moderators of a contract that is not elected **Added in 5.0.0.** See [Moderation Config Updates](#moderation-config-updates) for what cannot change.

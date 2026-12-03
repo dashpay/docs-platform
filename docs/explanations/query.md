@@ -15,9 +15,9 @@ most recently committed block and do not include pending changes.
 
 This means:
 
-- Query results are consistent across nodes
-- Clients do not need to process blockchain history
-- Data retrieval is deterministic and efficient
+- Query results are consistent across nodes.
+- Clients do not need to process blockchain history.
+- Data retrieval is deterministic and efficient.
 
 :::{note}
 By default, queries return the *current finalized state* rather than the sequence of events that created it. Data contracts and document types configured to retain history are the exception: dedicated history queries return their successive revisions, and those responses support proofs like any other query. A document's history also reports whether the document has been deleted or is being erased.

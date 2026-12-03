@@ -439,9 +439,9 @@ Emits tokens following a linear function that can increase or decrease over time
     - `b` (`starting_amount`): starting emission amount
     - `min_value` / `max_value`: optional emission bounds
   - Behavior
-    - If `a > 0`, emissions increase linearly over time
-    - If `a < 0`, emissions decrease linearly over time
-    - If `a = 0`, emissions remain constant at `b`
+    - If `a > 0`, emissions increase linearly over time.
+    - If `a < 0`, emissions decrease linearly over time.
+    - If `a = 0`, emissions remain constant at `b`.
 
 - **Use Case**: Predictable inflation or deflation, gradual reward scaling, clamped emission schedules
 

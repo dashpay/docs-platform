@@ -287,12 +287,12 @@ The transition must be signed by a master key or by a critical key that carries 
 
 The transition is also rejected if:
 
-- `keyId` is not a key of the identity
-- Neither `totalBudget` nor `expiresAt` is set, or `totalBudget` is `0`
-- The key is disabled
+- `keyId` is not a key of the identity.
+- Neither `totalBudget` nor `expiresAt` is set, or `totalBudget` is `0`.
+- The key is disabled.
 - It sets a limit the key does not already have. A limit cannot be added to a key or removed from it.
-- A new value does not raise the current one
-- The key would still be expired after the update
+- A new value does not raise the current one.
+- The key would still be expired after the update.
 
 To give an application less, disable its key with an [identity update](#identity-update) and add a new one.
 

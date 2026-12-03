@@ -10,9 +10,9 @@ Proofs are a fundamental security feature of Dash Platform that enable trustless
 
 This is particularly important in a decentralized system where any single node could potentially return incorrect or malicious data. With proofs, clients can mathematically verify that:
 
-- The data exists (or doesn't exist) in the Platform state
-- The state was agreed upon by the network's validator quorum
-- No tampering occurred between the node and the client
+- The data exists (or doesn't exist) in the Platform state.
+- The state was agreed upon by the network's validator quorum.
+- No tampering occurred between the node and the client.
 
 Proofs enable light clients and mobile applications to interact securely with Dash Platform without running a full node or blindly trusting remote servers.
 
@@ -51,13 +51,13 @@ BLS threshold signatures are particularly efficient because regardless of how ma
 
 The complete verification process follows these steps:
 
-1. Client sends a request to [DAPI](../explanations/dapi.md) with `prove: true`
-2. DAPI retrieves the data and generates a proof from [Drive](../explanations/drive.md)
-3. Client receives the proof envelope (GroveDB proof plus consensus signature and block metadata) in place of the plain data
-4. Client verifies the GroveDB proof, extracting both the requested data and the root hash
-5. Client verifies the BLS signature against the root hash using the quorum's public key
-6. Client checks freshness on two independent axes: the signed response timestamp against its own local clock, and the block height the response is anchored to, rejecting responses whose height has fallen too far behind the most recent one seen and responses that omit this information entirely. The timestamp check matters because the height high-water mark is itself derived from responses, so height alone cannot detect a server replaying an old but internally consistent signed response
-7. If these verifications pass, the data is cryptographically confirmed
+1. Client sends a request to [DAPI](../explanations/dapi.md) with `prove: true`.
+2. DAPI retrieves the data and generates a proof from [Drive](../explanations/drive.md).
+3. Client receives the proof envelope (GroveDB proof plus consensus signature and block metadata) in place of the plain data.
+4. Client verifies the GroveDB proof, extracting both the requested data and the root hash.
+5. Client verifies the BLS signature against the root hash using the quorum's public key.
+6. Client checks freshness on two independent axes: the signed response timestamp against its own local clock, and the block height the response is anchored to, rejecting responses whose height has fallen too far behind the most recent one seen and responses that omit this information entirely. The timestamp check matters because the height high-water mark is itself derived from responses, so height alone cannot detect a server replaying an old but internally consistent signed response.
+7. If these verifications pass, the data is cryptographically confirmed.
 
 ## What can be proven
 
@@ -137,9 +137,9 @@ Beyond proving the existence and contents of individual documents, Dash Platform
 
 Three aggregate primitives are supported:
 
-- **Count**: number of documents matching the query.
-- **Sum**: sum of an integer field across matching documents.
-- **Average**: average of an integer field across matching documents.
+- **Count**: number of documents matching the query
+- **Sum**: sum of an integer field across matching documents
+- **Average**: average of an integer field across matching documents
 
 Some aggregate queries can return either one total or grouped totals, depending on the query shape. Grouped results can also be [ranked](../reference/query-syntax.md#ranked-aggregate-queries) (returning only the top or bottom groups by their aggregate) or [filtered by value](../reference/query-syntax.md#having-range-queries) (returning only the groups whose aggregate falls within a range), and each of these results is provable in the same way.
 
@@ -169,10 +169,10 @@ The Dash Platform SDKs handle proof verification automatically when proofs are r
 
 When a proof verifies successfully, the client has cryptographic assurance that:
 
-1. **Data integrity**: The data matches exactly what is stored in Platform state
-2. **Consensus agreement**: A valid validator quorum signed this state at a specific block height
-3. **Temporal accuracy**: The proof is tied to a specific block height and timestamp
-4. **Completeness**: For queries, all matching results are included (nothing omitted)
+1. **Data integrity**: The data matches exactly what is stored in Platform state.
+2. **Consensus agreement**: A valid validator quorum signed this state at a specific block height.
+3. **Temporal accuracy**: The proof is tied to a specific block height and timestamp.
+4. **Completeness**: For queries, all matching results are included (nothing omitted).
 
 Proof verification also detects proof-of-absence, confirming when requested data genuinely doesn't exist rather than being withheld by a malicious node.
 

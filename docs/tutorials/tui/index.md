@@ -71,10 +71,10 @@ If you select or create a strategy, you are taken to the following screen. Here 
 
 ![Strategy management screen](./img/TUI-13.png)
 
-- "Start identities" is the number of identities present at the start of your strategy - it is recommended to have a sufficient number of identities. See the end of the [strategy guide](https://www.dash.org/blog/strategy-tests-usage-guide/) for suggestions
-- "Start contract" is the number of contracts at the start of your strategy
-- "Identitiy inserts" is the number of identities inserted per block during the runtime of the strategy
-- "Operations" let you define the actions triggered during the runtime of the strategy
+- "Start identities" is the number of identities present at the start of your strategy - it is recommended to have a sufficient number of identities. See the end of the [strategy guide](https://www.dash.org/blog/strategy-tests-usage-guide/) for suggestions.
+- "Start contract" is the number of contracts at the start of your strategy.
+- "Identitiy inserts" is the number of identities inserted per block during the runtime of the strategy.
+- "Operations" let you define the actions triggered during the runtime of the strategy.
 
 ### Adding operations to a strategy
 
@@ -84,7 +84,7 @@ If you select "Operations", you will be presented with the following screen.
 
 Remember that when adding a number of operations to the strategy, it is the number of operation *per block*. If the strategy runs for 12 blocks, and 5 operations are defined in the strategy, it will total to 5 operations each block for 12 blocks = 60 operations.
 
-- "Add" lets you add specific documents, identity top-ups, key adds,... a specified number of time per block as shown in the [screenshot below](#add-strategy-operation)
+- "Add" lets you add specific documents, identity top-ups, key adds,... a specified number of time per block as shown in the [screenshot below](#add-strategy-operation).
 - "Register x documents to all contracts" will register x document each block to every contract that has been created in the strategy so far. Adding 3 documents to 4 contracts will result to 12 documents being added per block. This includes both "start contracts" and contracts added by the "add" option.
 
 #### Add strategy operation

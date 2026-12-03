@@ -315,14 +315,14 @@ Document indices may be defined if indexing on document fields is required. The 
 
 The `indices` array consists of one or more objects that each contain:
 
-* A unique `name` for the index
-* A `properties` array composed of a `<field name: sort order>` object for each document field that is part of the index
+* A unique `name` for the index.
+* A `properties` array composed of a `<field name: sort order>` object for each document field that is part of the index.
   
   :::{admonition} Compound indices
   :class: attention
   When defining an index with multiple properties, the ordering of properties is important. Refer to the [mongoDB documentation](https://docs.mongodb.com/manual/core/index-compound/#prefixes) for details. Dash uses [GroveDB](https://github.com/dashpay/grovedb), which works similarly but requires listing all the index's fields in query order by statements.
   :::
-* An optional `unique` element that determines if duplicate values are allowed for the document
+* An optional `unique` element that determines if duplicate values are allowed for the document.
 * An optional `nullSearchable` element that indicates whether the index allows searching for NULL values. If `nullSearchable` is false (default: true) and all properties of the index are null then no reference is added.
 * An optional `contested` element that configures a masternode-voting contest over documents whose field values match a defined pattern (see [Contested indices](#contested-indices)). It is an object composed of `fieldMatches` (field and `regexPattern` conditions) and a `resolution` method.
 * Optional aggregate flags that let the index answer `COUNT` / `SUM` / `AVG` queries without walking every document (see [Aggregate index flags](#aggregate-index-flags)).

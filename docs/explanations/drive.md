@@ -24,10 +24,10 @@ There are a number of components working together to facilitate Drive's overall 
 
 The process of adding or updating data in Drive consists of several steps to ensure data is validated, propagated, and stored properly. This description provides a simplified overview of the process:
 
-1. [State transitions](../explanations/platform-protocol-state-transition.md) are submitted to Platform via [DAPI](../explanations/dapi.md)
-2. DAPI relays state transitions to the Platform chain's consensus engine (Tenderdash), which asks the Platform state machine to validate them  and speculatively execute them when building or verifying a block proposal
-3. The block is propagated and voted on by validators
-4. Once the block is committed, each node finalizes it, persisting to Drive the state changes it computed while processing the proposal. Nodes catching up on the chain execute each block the same way before finalizing it
+1. [State transitions](../explanations/platform-protocol-state-transition.md) are submitted to Platform via [DAPI](../explanations/dapi.md).
+2. DAPI relays state transitions to the Platform chain's consensus engine (Tenderdash), which asks the Platform state machine to validate them  and speculatively execute them when building or verifying a block proposal.
+3. The block is propagated and voted on by validators.
+4. Once the block is committed, each node finalizes it, persisting to Drive the state changes it computed while processing the proposal. Nodes catching up on the chain execute each block the same way before finalizing it.
 
 ```{eval-rst}
 .. figure:: ../../img/drive.svg
