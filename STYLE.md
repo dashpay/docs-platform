@@ -25,6 +25,7 @@ The word list governs ordinary prose. Capitalize a term normally when it starts 
 | Use | Don't use | Notes |
 | --- | --- | --- |
 | Dash Platform, then Platform | Dash platform, the platform (for the product) | Write "Dash Platform" at the first mention in a page and "Platform" after that. Lowercase "platform" only for the generic word. |
+| Platform address, Platform addresses | platform address, Platform Address | The address type defined in DIP-17 and DIP-18. The full form is "Dash Platform address". |
 | Dash Platform Name Service (DPNS) | Dash Platform Naming Service | Spell it out at the first mention in a page. |
 | Evo SDK | Dash SDK, JS SDK | The name of the JavaScript SDK. Format the package name, `@dashevo/evo-sdk`, as code where the package itself is meant, such as install steps. |
 | Dash Core | Dash core | |
