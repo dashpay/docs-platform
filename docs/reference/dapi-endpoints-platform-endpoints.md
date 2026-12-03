@@ -4,7 +4,7 @@
 
 # Platform gRPC endpoints
 
-Please refer to the [gRPC Overview](../reference/dapi-endpoints-grpc-overview.md) for details regarding running the examples shown below.
+See the [gRPC Overview](../reference/dapi-endpoints-grpc-overview.md) for details regarding running the examples shown below.
 
 ## General behavior
 
@@ -81,7 +81,7 @@ applied by the server and cannot be raised by the caller:
 
 ### Data proofs and metadata
 
-Platform gRPC endpoints can provide [proofs](https://github.com/dashpay/platform/blob/v5.1.1/packages/dapi-grpc/protos/platform/v0/platform.proto#L188-L195) so the data returned for a request can be verified as being valid. When requesting proofs, the data requested will be encoded as part of the proof in the response. Proofs are supported in the [Evo SDK](https://github.com/dashpay/platform/tree/master/packages/js-evo-sdk) and via the low-level [dapi-grpc library](https://github.com/dashpay/platform/tree/master/packages/dapi-grpc).
+Platform gRPC endpoints can provide [proofs](https://github.com/dashpay/platform/blob/v5.1.1/packages/dapi-grpc/protos/platform/v0/platform.proto#L188-L195) so the data returned for a request can be verified as being valid. When requesting proofs, the data requested is encoded as part of the proof in the response. Proofs are supported in the [Evo SDK](https://github.com/dashpay/platform/tree/master/packages/js-evo-sdk) and via the low-level [dapi-grpc library](https://github.com/dashpay/platform/tree/master/packages/dapi-grpc).
 
 Some [additional metadata](https://github.com/dashpay/platform/blob/v5.1.1/packages/dapi-grpc/protos/platform/v0/platform.proto#L199-L206) is also provided with responses:
 
@@ -114,7 +114,7 @@ encoder](https://base64.guru/converter/encode/hex).
 The *voter* and *operator* identities use derived IDs instead: `SHA-256(protx_hash || voting_address)`
 for the voter identity and `SHA-256(protx_hash || operator_public_key)` for the operator identity
 ([source](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/identifier/mod.rs#L5-L31)).
-Encoding the protx hash alone will not produce a voter or operator identity ID.
+Encoding the protx hash alone does not produce a voter or operator identity ID.
 
 ```{eval-rst}
 .. _reference-dapi-endpoints-platform-grpc-protx-to-id:
@@ -827,7 +827,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 | Name    | Type    | Required | Description                                                                |
 | ------- | ------- | -------- | -------------------------------------------------------------------------- |
 | `id`    | Bytes   | Yes      | A data contract `id`                                                       |
-| `prove` | Boolean | No       | Set to `true` to receive a proof that contains the requested data contract. The data requested will be encoded as part of the proof in the response. |
+| `prove` | Boolean | No       | Set to `true` to receive a proof that contains the requested data contract. The data requested is encoded as part of the proof in the response. |
 
 **Example Request and Response**
 
@@ -1421,7 +1421,7 @@ A `limit` outside 1 to 10 is now rejected with `INVALID_ARGUMENT`, and a non-zer
 | `start_at_ms` | Integer | No | Request revisions starting at this timestamp |
 | `limit` | Integer  | No      | The maximum number of revisions to return, between 1 and 10. Omitting the field uses the maximum (10). An explicit `0` or a value above 10 is rejected with `INVALID_ARGUMENT` |
 | `offset` | Integer | No      | The offset of the first revision to return. A non-zero `offset` is rejected with `INVALID_ARGUMENT` when `prove` is `true` |
-| `prove` | Boolean  | No       | Set to `true` to receive a proof that contains the requested data contract. The data requested will be encoded as part of the proof in the response.|
+| `prove` | Boolean  | No       | Set to `true` to receive a proof that contains the requested data contract. The data requested is encoded as part of the proof in the response.|
 
 **Example Request and Response**
 
@@ -1808,7 +1808,7 @@ Returns one aggregate count, or per-group counts when `group_by` is set. Require
 - `group_by = []` → `counts.aggregate_count` (single integer).
 - `group_by = [...]` → `counts.entries[]` of `{ in_key?, key, count }`.
 
-`IN` values that match no documents are omitted from `counts.entries` rather than returned with `count: 0`. Diff your request's `IN` array against the returned `key` values to detect "queried but absent."
+`IN` values that match no documents are omitted from `counts.entries` rather than returned with `count: 0`. Comparing the request's `IN` array against the returned `key` values detects "queried but absent."
 
 **Example Request**
 
@@ -2102,7 +2102,7 @@ A request naming a private document type is rejected with `INVALID_ARGUMENT`. A 
 | `document_type_name` | String | Yes | A document type defined by the data contract |
 | `document_id` | Bytes | Yes | The `id` of the document whose history is requested |
 | `limit` | Integer | No | Maximum number of history entries to return, between 1 and 10. Omitting the field uses the maximum (10); an explicit `0` or a value above 10 is rejected with `INVALID_ARGUMENT`. |
-| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested document history. The data requested will be encoded as part of the proof in the response. |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested document history. The data requested is encoded as part of the proof in the response. |
 | ---------- | | | |
 | **Exactly one of the following is required:** | | | |
 | `start_at_ms` | Integer | No | Return entries from this time in milliseconds; the bound is inclusive. Must be below 2^63. |
@@ -2124,7 +2124,7 @@ Revision filters require the retained history to hold every revision from 1 to t
 | `limit` | Integer | No | Maximum number of history entries to return, between 1 and 10. Omitting the field uses the maximum (10); an explicit `0` or a value above 10 is rejected with `INVALID_ARGUMENT`. |
 | `offset` | Integer | No | Number of history entries to skip. Omitted and explicit `0` both start at the first entry. A non-zero `offset` is rejected with `INVALID_ARGUMENT` when `prove` is `true`. |
 | `start_at_ms` | Integer | No | Only return results *after* this time in milliseconds; the bound is exclusive. |
-| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested document history. The data requested will be encoded as part of the proof in the response.|
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested document history. The data requested is encoded as part of the proof in the response.|
 
 **Response Object (`v1`)**
 
@@ -2926,7 +2926,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 | Name    | Type    | Required | Description                                                           |
 | ------- | ------- | -------- | --------------------------------------------------------------------- |
 | `id`    | Bytes   | Yes      | An identity `id`<br>Note: masternode IDs are created uniquely as described in the [masternode identity IDs section](#masternode-identity-ids) |
-| `prove` | Boolean | No       | Set to `true` to receive a proof that contains the requested identity. The data requested will be encoded as part of the proof in the response.|
+| `prove` | Boolean | No       | Set to `true` to receive a proof that contains the requested identity. The data requested is encoded as part of the proof in the response.|
 
 **Example Request and Response**
 
@@ -4529,7 +4529,7 @@ DAPI throttles shielded state transitions (those carrying Orchard actions) from 
 | Name                    | Type    | Required | Description                      |
 | ----------------------- | ------- | -------- | -------------------------------- |
 | `state_transition_hash` | Bytes   | Yes      | Hash of the state transition. Must be exactly 32 bytes (the SHA-256 of the serialized state transition). |
-| `prove`                 | Boolean | No       | Set to `true` to request a proof. The data requested will be encoded as part of the proof in the response. |
+| `prove`                 | Boolean | No       | Set to `true` to request a proof. The data requested is encoded as part of the proof in the response. |
 | `request_user_balance`  | Boolean | No       | **Added in 5.0.0.** Set to `true` to receive, without a proof, the credit balance of the identity that owns the state transition after it executed. Ignored when `prove` is `true`. |
 
 :::{versionadded} 4.1.0
@@ -4936,7 +4936,7 @@ Retrieves the number of blocks proposed by the specified evonodes in a certain e
 
 | Name               | Type     | Required | Description |
 | ------------------ | -------- | -------- | ----------- |
-| `epoch`            | Integer  | No       | The epoch to query for. If not set, the current epoch will be used |
+| `epoch`            | Integer  | No       | The epoch to query for. If not set, the current epoch is used |
 | `ids`              | Array    | Yes    | An array of evonode IDs for which proposed blocks are retrieved. At most 100 IDs per call, each exactly 32 bytes<br>Note: masternode IDs are created uniquely as described in the [masternode identity IDs section](#masternode-identity-ids) |
 | `prove`            | Boolean  | No       | Set to `true` to receive a proof that contains the requested data |
 
@@ -5000,7 +5000,7 @@ Retrieves the number of blocks proposed by evonodes for a specified epoch.
 
 | Name               | Type     | Required | Description |
 | ------------------ | -------- | -------- | ----------- |
-| `epoch`            | Integer  | No       | The epoch to query for. If not set, the current epoch will be used |
+| `epoch`            | Integer  | No       | The epoch to query for. If not set, the current epoch is used |
 | `limit`            | Integer  | No       | Maximum number of evonodes proposed epoch blocks to return. See [Result limits and pagination](#result-limits-and-pagination) |
 | `start_after`      | Bytes    | No       | Retrieve results starting after this document. Mutually exclusive with `start_at` |
 | `start_at`         | Bytes    | No       | Retrieve results starting at this document. Mutually exclusive with `start_after` |

@@ -87,7 +87,7 @@ independently verified predecessor result makes this trust model slightly strong
 single-proof case. Protocol version 12 and below use the legacy single-proof format for this
 response.
 
-A verifier written for the single-proof model will fail to decode a protocol version 13 compacted
+A verifier written for the single-proof model fails to decode a protocol version 13 compacted
 proof, so clients implementing verification outside the provided SDKs must handle both formats and
 select by protocol version.
 :::
@@ -100,7 +100,7 @@ of the Platform surface. Neither takes a `prove` parameter; both always return p
 [`getAddressesTrunkState`](../reference/dapi-endpoints-platform-endpoints.md#getaddressestrunkstate)
 returns a standard `Proof` message plus response metadata. Because the proof is anchored to the
 returned checkpoint height rather than the chain tip, a verifier must resolve the signing quorum
-at that checkpoint height or signature verification will fail.
+at that checkpoint height or signature verification fails.
 
 [`getAddressesBranchState`](../reference/dapi-endpoints-platform-endpoints.md#getaddressesbranchstate)
 is the further exception: its response carries neither a `Proof` message nor a `metadata` block,

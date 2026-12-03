@@ -101,12 +101,12 @@ The `localizations` object contains language-specific display properties using [
 ```
 
 ::::{note}
-An English (`en`) localization entry is required. Tokens without an `en` key in the `localizations` map will fail protocol validation with a `MissingDefaultLocalizationError`.
+An English (`en`) localization entry is required. Tokens without an `en` key in the `localizations` map fail protocol validation with a `MissingDefaultLocalizationError`.
 ::::
 
 ### Decimal precision
 
-The `decimals` property specifies the number of decimal places for token amounts. This affects how token balances are displayed and calculated. If `decimals` is set to zero, token operations (e.g., mint, transfer) will only allow integer amounts.
+The `decimals` property specifies the number of decimal places for token amounts. This affects how token balances are displayed and calculated. If `decimals` is set to zero, token operations (e.g., mint, transfer) allow only integer amounts.
 
 ```json
 "conventions": {

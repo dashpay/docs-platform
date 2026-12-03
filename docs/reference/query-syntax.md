@@ -6,13 +6,13 @@
 
 ## Overview
 
-Generally queries will consist of a `where` clause plus optional [modifiers](#query-modifiers) controlling the specific subset of results returned.
+Generally queries consist of a `where` clause plus optional [modifiers](#query-modifiers) controlling the specific subset of results returned.
 
 From protocol version 15, document queries on a [private document type](../protocol-ref/data-contract-document.md#private-document-types) are rejected, because it holds encrypted entries rather than documents. Read its entries with [`getPrivateDocumentEntries`](../reference/dapi-endpoints-platform-endpoints.md#getprivatedocumententries) instead ([rs-drive](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-drive/src/query/mod.rs#L1859-L1876)).
 
 ## Where clause
 
-The Where clause is an optional array of conditions. If omitted or empty, all documents of the queried type are returned (subject to `limit`). For some operators, `value` will be an array. All fields referenced in a query's where clause must be defined in the same index. This includes system timestamp fields (e.g., `$createdAt`, `$updatedAt`, `$transferredAt`, and their block-height variants such as `$createdAtBlockHeight` and `$createdAtCoreBlockHeight`). See the following general syntax example:
+The Where clause is an optional array of conditions. If omitted or empty, all documents of the queried type are returned (subject to `limit`). For some operators, `value` is an array. All fields referenced in a query's where clause must be defined in the same index. This includes system timestamp fields (e.g., `$createdAt`, `$updatedAt`, `$transferredAt`, and their block-height variants such as `$createdAtBlockHeight` and `$createdAtCoreBlockHeight`). See the following general syntax example:
 
 :::{code-block} json
 :force:
@@ -226,7 +226,7 @@ Any other spelling is rejected.
 
 ## Query modifiers
 
-The query modifiers described here determine how query results will be sorted and what subset of data matching the query will be returned.
+The query modifiers described here determine how query results are sorted and what subset of data matching the query is returned.
 
 | Modifier | Effect | Example |
 | - | - | - |

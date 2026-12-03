@@ -114,7 +114,7 @@ The token mint transition extends the [base transition](#token-base-transition) 
 
 | Field | Type | Size | Description |
 | ----- | ---- | ---- | ----------- |
-| `issuedToIdentityId` | array | 32 bytes | Optional identity ID receiving the minted tokens. If this is not set then we issue to the identity set in contract settings. |
+| `issuedToIdentityId` | array | 32 bytes | Optional identity ID receiving the minted tokens. If this is unset, Platform issues the tokens to the identity set in the contract settings. |
 | `amount` | unsigned integer | 64 bits | Number of tokens to mint |
 | `publicNote` | string | [<= 2048 bytes](#token-notes) | Optional public note |
 
@@ -218,7 +218,7 @@ Each token configuration update transition must comply with the [token config up
 
 The token set purchase price transition enables token purchases by setting the token price using a pricing schedule. This can be a single entry (for a fixed price) or multiple entries for tiered pricing. For example, a token might define a price of 100 credits each for a minimum of 1 token, and 90 credits each for a minimum of 10 tokens – allowing a discount for bulk purchases.
 
-Only an identity authorized by the token’s *change direct purchase pricing* rules can successfully execute this transition. On execution, Platform will update the token’s current direct purchase price schedule. If direct pricing history is enabled, it will also record the change in the token’s history.
+Only an identity authorized by the token’s *change direct purchase pricing* rules can successfully execute this transition. On execution, Platform updates the token’s current direct purchase price schedule. If direct pricing history is enabled, Platform also records the change in the token’s history.
 
 This transition extends the [base transition](#token-base-transition) to include the following additional fields:
 
@@ -258,7 +258,7 @@ Each token set purchase price transition must comply with the [token set purchas
 
 The token purchase transition mints the requested number of tokens to the purchasing identity. Platform simultaneously deducts the corresponding purchase cost in credits from the buyer’s balance as part of the state transition. The credits are moved from the purchaser to the contract owner by the purchase transition itself; no separate credit transfer is needed. Purchases that would push the total supply above `maxSupply` are rejected. If direct purchase history is enabled for the token, Platform will create a record of this sale in the token’s history.
 
-Attempts to purchase tokens when no price is set, when providing insufficient payment, or below the minimum amount will be rejected by Platform consensus.
+Attempts to purchase tokens when no price is set, when providing insufficient payment, or below the minimum amount are rejected by Platform consensus.
 
 This transition extends the [base transition](#token-base-transition) to include the following additional fields:
 

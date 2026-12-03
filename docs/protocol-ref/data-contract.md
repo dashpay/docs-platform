@@ -6,7 +6,7 @@
 
 ## Data contract overview
 
-Data contracts define the schema (structure) of data an application will store on Dash Platform. Contracts are described using [JSON Schema](https://json-schema.org/understanding-json-schema/) which allows Platform to validate the contract-related data submitted to it.
+Data contracts define the schema (structure) of data an application stores on Dash Platform. Contracts are described using [JSON Schema](https://json-schema.org/understanding-json-schema/) which allows Platform to validate the contract-related data submitted to it.
 
 The following sections provide details that developers need to construct valid contracts. All data contracts must define at least one [document](#data-contract-documents) or [token](#data-contract-tokens). A contract may define multiple documents and/or tokens.
 

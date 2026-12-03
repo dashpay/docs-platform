@@ -58,7 +58,7 @@ Dash Platform based wallet supporting payments via usernames
 
 ## DashPay contact request
 
-A Platform document that defines a one way relationship between a sender and a recipient. It includes an encrypted extended public key which will allow the sender to pay the recipient using addresses that other users have no knowledge of. The sender creates and publishes this document. When two users have both sent contact requests to each other, then each is considered a fully established contact with the other.
+A Platform document that defines a one way relationship between a sender and a recipient. It includes an encrypted extended public key which allows the sender to pay the recipient using addresses that other users have no knowledge of. The sender creates and publishes this document. When two users have both sent contact requests to each other, then each is considered a fully established contact with the other.
 
 ## DashPay contact info
 
@@ -102,7 +102,7 @@ A development environment in which developers can obtain and spend Dash that has
 
 ## Direct settlement payment channel (DSPC)
 
-In DashPay, established contacts have address spaces to send and receive from each other. When these are present either in one way or bi-directional we will call this a direct settlement payment channel.
+In DashPay, established contacts have address spaces to send and receive from each other. When these are present either in one way or bi-directional this is called a direct settlement payment channel.
 
 ## Distributed key generation (DKG)
 

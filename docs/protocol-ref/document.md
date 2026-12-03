@@ -295,7 +295,7 @@ Each document purchase transition must comply with the structure defined in [rs-
 
 ### Document update price transition
 
-The document update price transition allows a document owner to set or update the minimum price they will accept in exchange for transferring document ownership to another party. This transition extends the [document base transition](#document-base-transition) to include the following additional fields:
+The document update price transition allows a document owner to set or update the minimum price they accept in exchange for transferring document ownership to another party. This transition extends the [document base transition](#document-base-transition) to include the following additional fields:
 
 | Field | Type | Size | Description |
 | - | - | - | - |

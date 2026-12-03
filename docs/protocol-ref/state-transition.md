@@ -93,7 +93,7 @@ More detailed information about the `transitions` array can be found in the [doc
 | Field           | Type           | Size | Description |
 | --------------- | -------------- | ---- | ----------- |
 | `proTxHash`       | array of bytes | 32 bytes | An identifier based on a masternode or evonode's [provider registration transaction](inv:user:std#ref-txs-proregtx) hash |
-| `voterIdentityId` | array of bytes | 32 bytes | The voter's [Identity ID](../protocol-ref/identity.md#identity-id). This will be a masternode identity based on the protx hash. |
+| `voterIdentityId` | array of bytes | 32 bytes | The voter's [Identity ID](../protocol-ref/identity.md#identity-id). This is a masternode identity based on the protx hash. |
 | `vote` | [Vote](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/voting/votes/mod.rs#L45-L50) | Varies | Vote information |
 | `nonce`           | unsigned integer | 64 bits | Identity nonce for this transition to prevent replay attacks |
 
@@ -159,7 +159,7 @@ requires at least a CRITICAL key (level `1`).
 | Batch (document/token), Masternode vote | CRITICAL, HIGH, or MEDIUM (`1`-`3`) |
 
 A batch that contains any token transition (including the [token shielded pool transitions](token.md#token-shielded-pool-transitions)) requires a [CRITICAL (`1`) key](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/document/batch_transition/methods/v0/mod.rs#L151-L156). An identity must therefore
-hold a MASTER key for identity updates and, for the other transitions it will sign, a key meeting
+hold a MASTER key for identity updates and, for the other transitions it signs, a key meeting
 that transition's minimum level.
 
 Starting in protocol version 15, a key that carries [key limits](identity.md#public-key-limits) (a budget or an expiry) cannot sign a data contract create or data contract update. See the [validation in rs-drive-abci](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-drive-abci/src/execution/validation/state_transition/common/validate_state_transition_identity_signed/v2/mod.rs#L37-L76).
