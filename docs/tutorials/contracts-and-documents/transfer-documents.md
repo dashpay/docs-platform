@@ -4,7 +4,7 @@
 
 # Transfer documents
 
-In this tutorial, we will transfer ownership of a document directly to another identity. The example
+In this tutorial, you transfer ownership of a document directly to another identity. The example
 uses the DPNS `domain` document behind a `.dash` name, but the same API works with any document type
 whose data contract enables transfers with `transferable: 1`.
 

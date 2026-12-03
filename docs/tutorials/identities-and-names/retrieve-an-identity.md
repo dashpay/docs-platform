@@ -4,7 +4,7 @@
 
 # Retrieve an identity
 
-In this tutorial we will retrieve the identity created in the [Register an Identity tutorial](../../tutorials/identities-and-names/register-an-identity.md).
+In this tutorial, you retrieve the identity created in the [Register an Identity tutorial](../../tutorials/identities-and-names/register-an-identity.md).
 
 ## Prerequisites
 

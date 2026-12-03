@@ -1,6 +1,6 @@
 # Setup SDK client
 
-In this tutorial we will show how to configure the client and key managers for use in the remaining
+This tutorial shows how to configure the client and key managers for use in the remaining
 tutorials.
 
 ## Prerequisites

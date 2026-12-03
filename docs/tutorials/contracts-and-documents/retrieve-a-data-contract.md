@@ -4,7 +4,7 @@
 
 # Retrieve a data contract
 
-In this tutorial we will retrieve the data contract created in the [Register a Data Contract tutorial](../../tutorials/contracts-and-documents/register-a-data-contract.md).
+In this tutorial, you retrieve the data contract created in the [Register a Data Contract tutorial](../../tutorials/contracts-and-documents/register-a-data-contract.md).
 
 ## Prerequisites
 

@@ -10,7 +10,7 @@ It is possible to update existing data contracts in certain backwards-compatible
 * Adding new optional properties to existing documents
 * Adding new indices only as part of new documents. Indices on existing documents cannot be added, removed, or changed.
 
-In this tutorial we will update an existing data contract.
+In this tutorial, you update an existing data contract.
 
 ## Prerequisites
 

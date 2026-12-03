@@ -4,7 +4,7 @@
 
 # Set a document price
 
-In this tutorial, we will list a document for direct purchase by setting its price. The example uses
+In this tutorial, you list a document for direct purchase by setting its price. The example uses
 a DPNS name, but pricing is available to any document type whose data contract enables direct
 purchases with `tradeMode: 1`.
 

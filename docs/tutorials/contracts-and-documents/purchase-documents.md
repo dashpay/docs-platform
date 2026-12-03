@@ -4,7 +4,7 @@
 
 # Purchase documents
 
-In this tutorial, we will purchase a document that its owner listed for sale. The example purchases
+In this tutorial, you purchase a document that its owner listed for sale. The example purchases
 the DPNS `domain` document behind a `.dash` name. The same API works with any document type whose
 data contract enables direct purchases with `tradeMode: 1`.
 
