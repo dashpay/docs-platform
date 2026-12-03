@@ -2,7 +2,7 @@
 .. _explanations-platform-chain:
 ```
 
-# Platform Chain
+# Platform chain
 
 ## Overview
 
@@ -24,6 +24,6 @@ In order to support Dash Platform's performance requirements, the Platform chain
 - Has a deterministic fee structure
 - Provides fast (~5 second target block spacing) and absolute block finality (no reorgs)
 
-### Blocks and Transitions
+### Blocks and transitions
 
 Similar to transactions on the Dash Core chain, state transitions are aggregated and put into blocks periodically on the Platform chain. Each block has a header that points back to the previous block, thus forming a chain of blocks that is shared among evonodes. Platform's pBFT consensus algorithm is responsible for ordering the state transitions into a block and then committing the block. As soon as a block is accepted by more than two-thirds of validators, it becomes final and cannot be changed. Thus, the Platform chain is not susceptible to blockchain reorganizations.

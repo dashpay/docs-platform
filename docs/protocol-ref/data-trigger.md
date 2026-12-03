@@ -2,9 +2,9 @@
 .. _protocol-ref-data-trigger:
 ```
 
-# Data Trigger
+# Data trigger
 
-## Data Trigger Overview
+## Data trigger overview
 
 Although [data contracts](../protocol-ref/data-contract.md) provide much needed constraints on the structure of the data being stored on Dash Platform, there are limits to what they can do. Certain system data contracts may require server-side validation logic to operate effectively. For example, [DPNS](../explanations/dpns.md) must enforce some rules to ensure names remain DNS compatible. Dash Platform Protocol (DPP) supports this application-specific custom logic using Data Triggers.
 
@@ -72,7 +72,7 @@ schema holds a new name's `records.identity` to its owner with a
 Starting in protocol version 13, when a DPNS `domain` document is transferred or purchased Platform rewrites the document's `records.identity` to the new owner's identity ID as part of applying the transition. Name resolution and `records.identity` queries therefore follow the ownership change. This rewrite is applied outside the data trigger system and is scoped to the DPNS `domain` document type.
 :::
 
-### Other System Contract Triggers
+### Other system contract triggers
 
 In addition to DPNS, the following system contracts have registered data triggers:
 

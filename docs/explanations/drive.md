@@ -10,7 +10,7 @@ Using the traditional, layer 1 blockchain for data storage is widely known to be
 
 ## Details
 
-### Drive Components
+### Drive components
 
 There are a number of components working together to facilitate Drive's overall functionality. These components are listed below along with a brief description of service they provide:
 
@@ -20,7 +20,7 @@ There are a number of components working together to facilitate Drive's overall 
 - Storage (persists the current state - identities, data contracts, documents, etc.)
 - GroveDB (authenticated hierarchical storage backend enabling cryptographic proofs returned via [DAPI](../explanations/dapi.md))
 
-### Data Update Process
+### Data update process
 
 The process of adding or updating data in Drive consists of several steps to ensure data is validated, propagated, and stored properly. This description provides a simplified overview of the process:
 

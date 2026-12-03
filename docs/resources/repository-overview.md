@@ -2,7 +2,7 @@
 .. _resources-repository-overview:
 ```
 
-# Repository Overview
+# Repository overview
 
 Dash Platform uses a [monorepo](https://en.wikipedia.org/wiki/Monorepo) structure containing most
 of the source code that powers the network, SDKs, and development tooling. The public source tree
@@ -28,7 +28,7 @@ layout can change over time, so treat the monorepo as the source of truth.
 
 The [Evo SDK site](https://evo-sdk.dash.org/) hosts developer-facing tooling for the Evo SDK: an interactive [playground](https://evo-sdk.dash.org/playground.html) that runs read-only queries in the browser against testnet, [SDK documentation](https://evo-sdk.dash.org/docs.html), and an AI reference.
 
-## Platform and Supporting Repositories
+## Platform and supporting repositories
 
 These run on the network and process data.
 
@@ -62,7 +62,7 @@ Built-in data contracts used by the network.
 | [wallet-utils-contract](https://github.com/dashpay/platform/tree/master/packages/wallet-utils-contract) | Wallet utilities such as encrypted transaction metadata |
 | [withdrawals-contract](https://github.com/dashpay/platform/tree/master/packages/withdrawals-contract) | Tracking of withdrawals from Platform to Dash Core |
 
-## Source Code Location
+## Source code location
 
 All source code produced by Dash Core Group is located in two GitHub organizations:
 

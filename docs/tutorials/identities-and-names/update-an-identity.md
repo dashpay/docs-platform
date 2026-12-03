@@ -122,7 +122,7 @@ try {
 :::
 ::::
 
-## What's Happening
+## What's happening
 
 ### Disabling keys
 

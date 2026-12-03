@@ -40,7 +40,7 @@ Processing fees vary by operation. The value shown is a representative base cost
 Refer to the [Identity explanation](../explanations/identity.md) section for information regarding how credits are created.
 :::
 
-## Fee Multiplier
+## Fee multiplier
 
 The *Fee Multiplier* provides a mechanism to balance the cost of fees against network hosting requirements as the Dash price fluctuates. It is recorded per epoch and reported alongside epoch accounting information. At the active fee version it is a reserved parameter: it is not applied when distributing collected fees from the credit pools.
 
@@ -54,7 +54,7 @@ Fee parameters, including the multiplier, are fixed by the active fee version. T
 An in-depth look at the Fee Multiplier can be found at **link**
 -->
 
-## Storage Refund
+## Storage refund
 
 In an attempt to minimize Dash Platform's storage requirements, users are incentivized to remove data that they no longer want to be stored in the Dash Platform state for a refund. Data storage fees are distributed to masternodes over the data's lifetime which is 50 years for permanent storage. Therefore, at any time before the data's fees are entirely distributed, there will be fees remaining which can be refunded to the user if they decide to delete the data. The refund prices the removed bytes at the storage rate that applied in the epoch that stored them, not the current rate.
 
@@ -62,7 +62,7 @@ Distribution is front-loaded rather than spread evenly across those 50 years, so
 
 Documents of a type that declares a [time to live](./platform-protocol-document.md#document-delete) (`ttl`) are the exception. They do not pay the permanent storage rate. Instead, each byte is priced by how long the document lives, and the document also prepays the cost of its automatic deletion. Because nothing is stored permanently, deleting such a document refunds nothing. See [Document TTL](../protocol-ref/protocol-constants.md#document-ttl) for the rates.
 
-## Minimum and Fixed Fees
+## Minimum and fixed fees
 
 In addition to the usage-based costs above, most identity- and address-funded transitions require a protocol-defined minimum balance before processing. This is a balance floor rather than a flat charge; the fee actually deducted is still the storage and processing total.
 
@@ -72,13 +72,13 @@ In addition to the usage-based costs above, most identity- and address-funded tr
 
 Some document actions carry a fixed charge on top of their storage and processing fees. Creating a document on a contested index, or creating a [decision proposal](../explanations/decision-proposals.md), sets aside a prefunded balance that pays for the masternode vote; whatever the votes do not use is released as processing fees when the vote ends. Creating a multiple-choice decision proposal pays a flat processing fee instead, since it opens no vote of its own.
 
-## User Fee Increase
+## User fee increase
 
 Platform supports a user fee increase that can be used to incentivize inclusion of a state
 transition in the next block, especially during periods of high traffic. This is expressed as an
 integer percentage increase applied to the processing fee.
 
-## Gas Paid by the Contract Owner
+## Gas paid by the contract owner
 
 A document action paid for with a [token](../explanations/tokens.md#token-based-fees) can have its storage and processing fees paid by the data contract owner instead of the identity submitting it. The document type's token cost declares whether the contract owner pays, and the submitter can decline or request this sponsorship within what the document type offers. If the contract owner's balance cannot cover the fees, the transition either falls back to the submitter's balance or is rejected without a charge, depending on what the submitter requested. Requesting sponsorship from a document type that does not offer it is rejected, and the submitter pays for the rejection. A transition that fails validation is never sponsored.
 

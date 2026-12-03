@@ -2,7 +2,7 @@
 .. _explanations-platform-consensus:
 ```
 
-# Platform Consensus
+# Platform consensus
 
 Dash Platform is a decentralized network that requires its own consensus algorithm for decision-making and verifying state transitions. This consensus algorithm must fulfill the following three requirements:
 
@@ -39,7 +39,7 @@ Tendermint has been mainly designed to enable efficient verification and authent
 Additional information about Tendermint is available in the <a href="https://docs.tendermint.com/master/spec/#overview" target="_blank">Tendermint Core spec</a>.
 :::
 
-### Tendermint Limitations
+### Tendermint limitations
 
 While Tendermint provided a great starting point, implementing the classic version of the algorithm would have required us to start from scratch. For example, Tendermint validators use [Ed25519](https://en.wikipedia.org/wiki/EdDSA#Ed25519) cryptographic keys to sign votes during the consensus process.
 
@@ -63,7 +63,7 @@ As with Tendermint, Tenderdash provides Byzantine Fault Tolerant (BFT) State Mac
 
 This allows Dash Platform to leverage the best of both worlds - the speed and finality of Tendermint and the security of PoW.
 
-### Dynamic Validator Set Rotation
+### Dynamic validator set rotation
 
 Rather than having a static validator set, Tenderdash periodically changes to a new set of validator nodes. These validator sets are a subset of masternodes that belong to the LLMQs.
 
@@ -76,7 +76,7 @@ Advantages to this dynamic rotation approach include:
 - The validator set is less predictable, which reduces the window for attacks like DoS.
 - The process balances the performance and security of platform chains like InstantSend and ChainLock quorum changes on the Core chain.
 
-## How Does Tenderdash Differ From Tendermint?
+## How does Tenderdash differ from Tendermint?
 
 Here are the differences between Tenderdash and Tendermint:
 

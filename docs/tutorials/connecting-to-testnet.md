@@ -73,7 +73,7 @@ try {
 
 Once this returns successfully, you're ready to begin developing! See the [Quickstart](../tutorials/introduction.md#quickstart) for recommended next steps. For details on SDK methods, please refer to the [SDK documentation](https://evo-sdk.dash.org/docs.html).
 
-## Connect to a Local Devnet
+## Connect to a local devnet
 
 The SDK supports connecting to a local development network managed by [dashmate](https://github.com/dashpay/platform/tree/master/packages/dashmate). The `local` factory methods expect a dashmate-managed environment with a quorum sidecar running at `127.0.0.1:22444`.
 
@@ -96,7 +96,7 @@ try {
 To connect to a remote devnet, use `EvoSDK.devnetTrusted('<devnet name>')`, which fetches the devnet's quorum information for proof verification, or `EvoSDK.devnet('<devnet name>', { addresses: [...] })` without proof verification. To target specific DAPI nodes on any network, use `EvoSDK.withAddresses(['https://<ip>:<port>'], '<network>')`.
 :::
 
-## Connect Directly to DAPI (Optional)
+## Connect directly to DAPI (optional)
 
 :::{attention}
 Normally, the Evo SDK or another library should be used to interact with DAPI. Connecting directly may be helpful for debugging in some cases, but generally is not required.

@@ -2,7 +2,7 @@
 .. _explanations-nft:
 ```
 
-# Non-Fungible Tokens (NFTs)
+# Non-fungible tokens (NFTs)
 
 ## Overview
 
@@ -16,7 +16,7 @@ Platform's flexible design also provides more built-in management abilities than
 .. _explanations-dash-nfts:
 ```
 
-## Dash NFT Features
+## Dash NFT features
 
 The following sections describe the features and options available for NFT creators using Dash Platform.
 
@@ -24,7 +24,7 @@ The following sections describe the features and options available for NFT creat
 .. _explanations-nft-transfer:
 ```
 
-### Transfer and Trade
+### Transfer and trade
 
 NFTs can be directly transferred or traded without the need for a marketplace, provided the contract author enabled those options on the document type. Trading is off by default.
 
@@ -39,7 +39,7 @@ On a contract that declares [moderation](../explanations/platform-protocol-data-
 .. _explanations-nft-create-restrict:
 ```
 
-### Creation Restrictions
+### Creation restrictions
 
 To preserve the authenticity of NFTs, Dash Platform includes creation restriction options. This ensures that only authorized entities can create certain types of NFTs. For example, in the case of land ownership NFTs, a designated authority may be the only one that can issue tokens. Restriction options are:
 
@@ -73,11 +73,11 @@ Whether an NFT can be deleted also affects how other documents can reference it.
 .. _explanations-nft-create:
 ```
 
-## NFT Creation
+## NFT creation
 
 Creating an NFT on Dash Platform consists of creating a data contract, registering it on the network, and then creating NFT documents based on the schema defined in the data contract.
 
-### Contract Setup
+### Contract setup
 
 Structurally, there is no difference between an NFT contract and a non-NFT contract. While an NFT contract may set options that other contracts are unlikely to use, there is no other difference.
 
@@ -93,7 +93,7 @@ NFTs are minted by creating new documents under the data contract. Each NFT is a
 .. _explanations-nft-trade:
 ```
 
-## NFT Trading
+## NFT trading
 
 The trading process for Dash Platform NFTs is designed to be user-friendly and efficient by enabling direct transactions between users without requiring trusted third parties.
 

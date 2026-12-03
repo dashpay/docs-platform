@@ -121,7 +121,7 @@ Version at 1772722751435: {
 Please refer to the [data contract reference page](../../reference/data-contracts.md) for more comprehensive details related to contracts and documents.
 :::
 
-## What's Happening
+## What's happening
 
 After we initialize the client, we request a contract's history. The contract ID defaults to a
 testnet tutorial contract but can be overridden via the `DATA_CONTRACT_ID` environment variable. The

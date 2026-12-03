@@ -2,7 +2,7 @@
 .. _reference-platform-proofs:
 ```
 
-# Platform Proofs
+# Platform proofs
 
 Platform proofs are an important part of Dash Platform's trust model. A proof is a self-contained
 cryptographic object that lets anyone verify a piece of Platform state is authentic and was

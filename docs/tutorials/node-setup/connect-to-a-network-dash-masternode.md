@@ -10,7 +10,7 @@ The purpose of this tutorial is to walk through the steps necessary to set up a 
 
 Please follow the steps in [the installation section](https://docs.dash.org/en/stable/docs/user/network/dashmate/index.html#installation) of dashmate documentation.
 
-## Local Network
+## Local network
 
 Dashmate can be used to create a local network on a single computer. This network contains multiple nodes to mimic conditions and features found in testnet/mainnet settings.
 
@@ -104,7 +104,7 @@ await sdk.connect();
 
 See [Connect to a Local Devnet](../connecting-to-testnet.md#connect-to-a-local-devnet) for more detail.
 
-## Testnet Masternode Setup
+## Testnet masternode setup
 
 :::{attention}
 Running a masternode requires familiarity with Dash Platform services. Improper configuration may impact testing so please exercise caution if running a masternode.
@@ -129,6 +129,6 @@ dashmate setup testnet
 dashmate start
 ```
 
-## Remote Development Network
+## Remote development network
 
 For development we recommend using either a local network created via dashmate as [described above](#local-network) or using Testnet. While configuring a remote development network is possible using the Dash network deployment tool, it is beyond the scope of this documentation. For details regarding this tool, please refer to the [GitHub repository](https://github.com/dashpay/dash-network-deploy).

@@ -101,7 +101,7 @@ Since some names may be popular, the DPNS name registration process includes a v
 resolve conflicts when multiple identities request the same name. Anyone can view the contested
 resources screen and vote status; however, voting can only be done by masternodes and evonodes.
 
-### DPNS Contested resources
+### DPNS contested resources
 
 The following sections describe how to [view](#viewing) and [vote](#voting) on contested resources.
 

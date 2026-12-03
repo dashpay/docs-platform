@@ -2,7 +2,7 @@
 .. _explanations-shielded-pool:
 ```
 
-# Shielded Pool
+# Shielded pool
 
 ## Overview
 

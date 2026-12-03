@@ -58,7 +58,7 @@ Looking for the current source tree or lower-level implementation details? See t
         +++
         :ref:`Click to begin <reference-dapi-endpoints>`
 
-    .. grid-item-card:: 🔍 Platform Protocol Reference
+    .. grid-item-card:: 🔍 Platform Protocol reference
         :margin: 2 2 auto auto
         :link-type: ref
         :link: protocol-ref-overview
@@ -157,7 +157,7 @@ reference/glossary
 ```{toctree}
 :maxdepth: 2
 :titlesonly:
-:caption: Platform Protocol Reference
+:caption: Platform Protocol reference
 :hidden:
 
 protocol-ref/overview

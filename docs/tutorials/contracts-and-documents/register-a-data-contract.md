@@ -613,7 +613,7 @@ try {
 Make a note of the returned data contract ID as it will be used in subsequent tutorials throughout the documentation.
 :::
 
-## What's Happening
+## What's happening
 
 After we initialize the client, we get the auth key signer from the key manager. We then define the document schemas for our contract (e.g. a `note` document).
 

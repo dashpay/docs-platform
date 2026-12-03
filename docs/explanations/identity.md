@@ -14,7 +14,7 @@ Identities are separate from names and can be thought of as a lower-level primit
 The [Identities Dash Improvement Proposal (DIP)](https://github.com/dashpay/dips/blob/master/dip-0011.md) provides more extensive background information and details.
 :::
 
-## Identity Management
+## Identity management
 
 In order to [create an identity](#identity-create-process), a user pays the network to store their public key(s) on the Platform chain. On the Core-chain path, this is done by locking Dash in an asset lock transaction and then submitting an identity create state transition that references a proof of that lock.
 
@@ -27,7 +27,7 @@ The processes below describe the Core-chain asset-lock path. For the layer 2 pat
 [Identity Top Up From Addresses](../protocol-ref/address-system.md#identity-top-up-from-addresses),
 and [Identity Create From Shielded Pool](../protocol-ref/shielded-pool.md#identity-create-from-shielded-pool).
 
-### Identity Create Process
+### Identity create process
 
 :::{note}
 On Testnet, a [test Dash faucet](https://faucet.testnet.networks.dash.org/) is available. It dispenses small amounts to enable all users to directly acquire the funds necessary to create an identity and username.
@@ -41,7 +41,7 @@ An identity create transition whose identity ID does not match the one derived f
 
 Application-layer flows where a third party funds an identity on behalf of another user are possible by having that third party create the asset lock transaction and share the resulting proof, but this is a client-side convention rather than a protocol-level invitation mechanism.
 
-### Identity Balance Top-up Process
+### Identity balance top-up process
 
 The identity balance top-up process works in a similar way to the initial identity creation funding. As with identity creation, a lock transaction is created on the layer 1 Core blockchain. This lock transaction is then referenced in the [identity top-up state transition](https://github.com/dashpay/dips/blob/master/dip-0011.md#identity-topup-transition) which increases the identity's balance by the designated amount.
 
@@ -59,13 +59,13 @@ A key's limits can be loosened later but never tightened. An identity key limits
 
 Data contracts can require a property to refer to an existing identity or to a specific identity key. See [property references](../reference/data-contracts.md#platform-specific-property-keywords) and the [identity protocol reference](../protocol-ref/identity.md#identity-publickeys) for details.
 
-### Identity Update Process
+### Identity update process
 
 Identity owners may find it necessary to update their identity keys periodically for security purposes. The [identity update state transition](https://github.com/dashpay/dips/blob/master/dip-0011.md#identity-update-transition) enables users to add new keys and disable existing ones.
 
 Identity updates only require the creation of a state transition that includes a list of keys being added and/or disabled. Platform retains disabled keys so that any existing data they signed can still be verified while preventing them from signing new data.
 
-### Masternode Identities
+### Masternode identities
 
 Several features, including voting and reward distribution, are dependent on masternodes reliably having identities. Thus, Dash Platform automatically creates identities for all masternodes using information from Core chain masternode registration transactions.
 

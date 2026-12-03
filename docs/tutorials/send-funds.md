@@ -54,6 +54,6 @@ try {
 }
 ```
 
-## What's Happening
+## What's happening
 
 After we initialize the Client via `setupDashClient()`, we get a signer from the `addressKeyManager`. We then call `sdk.addresses.transfer()` with `inputs` (the sender's address and amount to debit) and `outputs` (the recipient's address and amount to credit), along with the signer.

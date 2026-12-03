@@ -59,7 +59,7 @@ try {
 </div>
 ```
 
-## Example Data Contract
+## Example data contract
 
 The following example response shows a retrieved contract:
 
@@ -105,6 +105,6 @@ The following example response shows a retrieved contract:
 Please refer to the [data contract reference page](../../reference/data-contracts.md) for more comprehensive details related to contracts and documents.
 :::
 
-## What's Happening
+## What's happening
 
 After we initialize the client, we call `sdk.contracts.fetch()` with a contract ID. After the contract is retrieved, it is displayed on the console.

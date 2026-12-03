@@ -2,9 +2,9 @@
 .. _protocol-ref-data-contract:
 ```
 
-# Data Contract
+# Data contract
 
-## Data Contract Overview
+## Data contract overview
 
 Data contracts define the schema (structure) of data an application will store on Dash Platform. Contracts are described using [JSON Schema](https://json-schema.org/understanding-json-schema/) which allows Platform to validate the contract-related data submitted to it.
 
@@ -38,11 +38,11 @@ These fees are additive, but each index pays only one of the three index fees: t
 Total fee: 0.16 + 0.2 = 0.36 DASH
 ```
 
-### General Constraints
+### General constraints
 
 There are a variety of constraints currently defined for performance and security reasons. The following constraints are applicable to all aspects of data contracts.
 
-#### Data Size
+#### Data size
 
 | Parameter | Size |
 | - | - |
@@ -58,7 +58,7 @@ This is because the overall document and state transition containing it would be
 
 From protocol version 15, Platform stores each contract it creates or updates in a compiled form, with each document type's schema already parsed, so a stored contract keeps the meaning it was registered with. State transitions and unproved query responses still carry the contract's serialized form. The compiled form is larger than the serialized one and is charged for by the byte. Registration, a contract update, or a token configuration update that would make a contract's compiled form larger than the maximum is rejected. A contract stored before protocol version 15 is re-stored compiled on its next update or token configuration update, and the sender of that transition pays for the growth ([v15 notes](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/v15.rs#L252-L281)).
 
-#### Additional Properties
+#### Additional properties
 
 Although JSON Schema allows additional, undefined properties [by default](https://json-schema.org/understanding-json-schema/reference/object.html?#properties), they are not allowed in Dash Platform data contracts. Data contract validation will fail if they are not explicitly forbidden using the `additionalProperties` keyword anywhere `properties` are defined (including within document properties of type `object`).
 
@@ -68,7 +68,7 @@ Include the following at the same level as the `properties` keyword to ensure pr
 "additionalProperties": false
 ```
 
-## Data Contract Object
+## Data contract object
 
 The data contract object consists of the following fields as defined in the Rust reference client ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/v1/data_contract.rs#L77-L121)):
 
@@ -3078,7 +3078,7 @@ The full v3 schema is [defined in rs-dpp](https://github.com/dashpay/platform/bl
 `keywords` is a contract-level field (shown in the [data contract object table](#data-contract-object)), with a maximum of 50 enforced by Rust validation. It is not a document-type property.
 :::
 
-### Data Contract ID
+### Data contract ID
 
 The data contract `id` is a hash of the `ownerId` and `identity_nonce` as shown in the [rs-dpp implementation](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/generate_data_contract.rs).
 
@@ -3097,16 +3097,16 @@ pub fn generate_data_contract_id_v0(
 }
 ```
 
-### Data Contract version
+### Data contract version
 
 The data contract `version` is an integer representing the current version of the contract. This  
 property must be incremented if the contract is updated.
 
-### Data Contract documents
+### Data contract documents
 
 See the [data contract documents](./data-contract-document.md) page for details, including the [aggregate query flags](./data-contract-document.md#aggregate-query-flags) that opt document types into count/sum/average queries.
 
-### Data Contract config
+### Data contract config
 
 The data contract config defines configuration options for data contracts, controlling their lifecycle, mutability, history management, and encryption requirements. Data contracts support three categories of configuration options to provide flexibility in contract design. It is only necessary to include them in a data contract when non-default values are used. The default values for these configuration options are defined in the [Rust DPP implementation](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/config/fields.rs).
 
@@ -3124,7 +3124,7 @@ The data contract config defines configuration options for data contracts, contr
 | `documentsMutable`<br>`ContractDefault`       | `true`  | Sets the default mutability of documents within the contract, indicating if documents can be edited. |
 | `documentsCanBeDeleted`<br>`ContractDefault`  | `true`  | Sets the default behavior for whether documents within the contract can be deleted |
 
-#### Key Management
+#### Key management
 
 Dash Platform provides an advanced level of security and control by enabling the isolation of encryption and decryption keys on a contract-specific or document-specific basis. This granular approach to key management enables developers to configure their applications for whatever level of security they require.
 
@@ -3150,7 +3150,7 @@ The following example (from the [DashPay contract's `contactRequest` document](h
 
 See the data contract config implementation in rs-dpp ([v1](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/config/v1/mod.rs#L23-L50), [v2](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/config/v2/mod.rs#L22-L55)) for more details, and the [config update rules](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/config/methods/validate_update/v2/mod.rs) for what may change after registration. Starting with protocol version 14, new contracts use config format version `2`, which adds `moderation`.
 
-### Contract Moderation
+### Contract moderation
 
 :::{versionadded} 5.0.0
 :::
@@ -3195,7 +3195,7 @@ Ban, suspend, and warn actions require the matching list. A moderation declarati
 }
 ```
 
-#### Elected Moderation
+#### Elected moderation
 
 An `elected` declaration can only be made when the contract is created. It contains the following fields ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/config/moderation/elected.rs#L325-L385)):
 
@@ -3215,7 +3215,7 @@ Each ability must be backed by the contract: `ban`, `suspend`, and `warn` need t
 
 Once a team is seated, only its leader and active members moderate, each only with the abilities the declaration grants. A document action needs the ability on the document's type, and a ban, suspend, or warn action needs the ability on any moderated type. The interim moderators can no longer moderate.
 
-#### Moderation Config Updates
+#### Moderation config updates
 
 A [data contract update](#data-contract-update) is validated against the moderation rules as follows ([config update rules in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/config/methods/validate_update/v2/mod.rs#L18-L91)):
 
@@ -3226,22 +3226,22 @@ A [data contract update](#data-contract-update) is validated against the moderat
 
 These changes are rejected. The `moderatorAbilities` and [`actionFees`](./data-contract-document.md#action-fees) of an existing document type cannot be changed either.
 
-#### Contract Fee Pots
+#### Contract fee pots
 
 A document type's [action fees](./data-contract-document.md#action-fees) are split between two pots per contract. The owner pot is claimed by the contract owner, and the moderators pot is shared by the contract's moderation team (see [contract fee claim](#contract-fee-claim)). Both are paid out with the [contract fee claim](#contract-fee-claim) state transition, at most once per epoch each. A `moderators` fee part requires the contract to declare moderation. See the [fee pot implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/action_fees/mod.rs#L87-L151).
 
-### Data Contract groups
+### Data contract groups
 
 Groups can be used to distribute contract configuration and update authorization across multiple identities. They are particularly useful for contracts where multiple parties are involved in controlling or managing contract-specific features. Each group defines a set of member identities, the voting power of each member, and the required power threshold to authorize an action.
 
-#### Group Structure
+#### Group structure
 
 | Field | Type | Description |
 |-------|------|-------------|
 | `members` | Map\<Identifier, MemberPower\> | Map of identity IDs to their voting power |
 | `requiredPower` | GroupRequiredPower | Threshold power needed to authorize actions |
 
-#### Group Constants
+#### Group constants
 
 | Constant | Value | Description |
 |----------|-------|-------------|
@@ -3259,7 +3259,7 @@ Groups are also checked against these rules at contract registration:
   their combined power must reach `requiredPower`. This prevents a group where one
   member can act alone but all remaining members together cannot reach the threshold.
 
-#### Group Action Info
+#### Group action info
 
 When submitting a group-authorized action, the transition includes:
 
@@ -3269,7 +3269,7 @@ When submitting a group-authorized action, the transition includes:
 | `$groupActionId` | Identifier (32 bytes) | The action identifier |
 | `$groupActionIsProposer` | bool | Whether the signer is the action proposer |
 
-#### Use Cases
+#### Use cases
 
 - **Multi-party token control**: Require multiple administrators to approve minting or burning
 - **Governance**: Implement weighted voting for configuration changes
@@ -3296,7 +3296,7 @@ In this example, any two of the three members can authorize an action.
 
 See the [groups implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/group/v0/mod.rs#L40-L43) for more details.
 
-### Data Contract tokens
+### Data contract tokens
 
 :::{versionadded} 2.0.0
 :::
@@ -3397,11 +3397,11 @@ The decision proposals contract is a [system data contract](https://github.com/d
 
 See the [contract schema in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/decision-proposals-contract/schema/v1/decision-proposals-contract-documents.json).
 
-## Data Contract State Transition Details
+## Data contract state transition details
 
 There are four data contract-related state transitions: [data contract create](#data-contract-create), [data contract update](#data-contract-update), [contract user moderation](#contract-user-moderation), and [contract fee claim](#contract-fee-claim). Details are provided in this section.
 
-### Data Contract Create
+### Data contract create
 
 Data contracts are created on Platform by submitting the [data contract object](#data-contract-object) in a data contract create state transition consisting of:
 
@@ -3419,7 +3419,7 @@ Data contracts are created on Platform by submitting the [data contract object](
 
 See the data contract create implementation in rs-dpp ([v0](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/contract/data_contract_create_transition/v0/mod.rs#L44-L56), [v1](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/contract/data_contract_create_transition/v1/mod.rs#L48-L64)) for more details. Version `1` is the default from protocol version 14 and is rejected under earlier protocol versions.
 
-#### Contract Groups
+#### Contract groups
 
 :::{versionadded} 5.0.0
 :::
@@ -3436,7 +3436,7 @@ The `contractGroup` object ([rs-dpp](https://github.com/dashpay/platform/blob/v5
 
 Each entry of `contractGroupMemberships` ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/contract_group/mod.rs#L121-L153)) names a `contractGroupId` and a `member`: the whole created contract (`contract`), one of its document types (`documentType`), or one of its tokens by position (`token`). A transition may declare at most [16](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L179) memberships. The signer must be the owner or an admin of each group it joins, or the group must be the one the same transition registers.
 
-### Data Contract Update
+### Data contract update
 
 Existing data contracts can be updated in certain backwards-compatible ways. The following aspects
 of a data contract can be updated:
@@ -3474,7 +3474,7 @@ object](#data-contract-object) in a data contract update state transition consis
 
 See the [data contract update implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/contract/data_contract_update_transition/v0/mod.rs#L39-L55) for more details.
 
-### Contract User Moderation
+### Contract user moderation
 
 :::{versionadded} 5.0.0
 :::
@@ -3530,7 +3530,7 @@ Key validation rules:
 
 Every rejection in state validation still consumes the signer's identity contract nonce. See the [contract user moderation implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/contract/contract_user_moderation_transition/v0/mod.rs#L465-L487) for more details.
 
-#### Document Removal Records
+#### Document removal records
 
 A moderator's document deletion leaves a removal record under the contract, unless the document type sets `deleteKeepsRecord` to `false`. Records are not deleted; if a restored document is deleted by a moderator again, a new record replaces the old one ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/config/moderation/document_removal.rs#L33-L73)):
 
@@ -3544,7 +3544,7 @@ A moderator's document deletion leaves a removal record under the contract, unle
 | `restoration` | (Optional) `moderatorId` and `restoredAt` of the restore, once the document is restored |
 | `keptFields` | (Optional) Serialized values of the properties the type lists in `moderatorAbilities.deleteKeepsFields` |
 
-### Contract Fee Claim
+### Contract fee claim
 
 :::{versionadded} 5.0.0
 :::
@@ -3570,7 +3570,7 @@ The pot determines who may claim it and who is paid:
 
 Each pot can be paid out at most once per epoch. A claim by an identity that may not claim the pot is rejected, and so is a claim of an empty pot or one whose shares round down to zero. See the [contract fee claim implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/contract/contract_fee_claim_transition/v0/mod.rs#L33-L55) for more details.
 
-### Data Contract State Transition Signing
+### Data contract state transition signing
 
 Data contract create and update state transitions must be signed by a private key associated with the contract owner's identity. From protocol version 15, the signing key cannot carry a [`totalBudget` or `expiresAt` limit](./identity.md#public-key-limits) ([rs-drive-abci](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-drive-abci/src/execution/validation/state_transition/common/validate_state_transition_identity_signed/v2/mod.rs#L27-L36)). Contract user moderation and contract fee claim transitions are signed by the moderator or claimant. See the [state transition signing](./state-transition.md#state-transition-signing) page for full signing details.
 

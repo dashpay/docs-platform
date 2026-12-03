@@ -2,9 +2,9 @@
 .. _protocol-ref-state-transition:
 ```
 
-# State Transition
+# State transition
 
-## State Transition Overview
+## State transition overview
 
  State transitions are the means for submitting data that creates, updates, or deletes Platform data and results in a change to a new state. Each one must contain:
 
@@ -19,7 +19,7 @@ State transition fees are paid via the credits established when an identity is c
 
 State transitions are limited to a maximum size of [20 KiB / 20,480 bytes](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L163).
 
-### Common Fields
+### Common fields
 
 The list of common fields used by multiple state transitions is defined in [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/common_fields.rs). State transitions draw from the following common fields:
 
@@ -42,7 +42,7 @@ Additionally, the identity-signed state transitions (types 0, 1, 4-9, 21, and 23
 | --------------- | -------------- | ---- |----------- |
 | signaturePublicKeyId | unsigned integer | 32 bits | The `id` of the [identity public key](../protocol-ref/identity.md#identity-publickeys) that signed the state transition (`=> 0`) |
 
-## State Transition Types
+## State transition types
 
 Dash Platform Protocol defines the following [state transition types](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transition_types.rs#L22-L54). Most are documented in detail on the protocol reference page for the feature they operate on. Batch and Masternode Vote do not have a dedicated feature page; their formats are documented inline below.
 
@@ -88,7 +88,7 @@ Dash Platform Protocol defines the following [state transition types](https://gi
 
 More detailed information about the `transitions` array can be found in the [document section](../protocol-ref/document.md). See the implementation in [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/document/batch_transition/v1/mod.rs#L30-L38).
 
-### Masternode Vote
+### Masternode vote
 
 | Field           | Type           | Size | Description |
 | --------------- | -------------- | ---- | ----------- |
@@ -104,7 +104,7 @@ The `vote` is one of the following kinds:
 
 See the implementation in [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/identity/masternode_vote_transition/v0/mod.rs#L43-L53).
 
-## State Transition Signing
+## State transition signing
 
 State transitions must be cryptographically signed to prove that an authorized party submitted them.
 There are three ways to sign state transitions, with the difference being the source of the private
@@ -128,7 +128,7 @@ Starting in protocol version 15, an ECDSA signature that is checked by recoverin
 Address-based state transitions (types 9-14) were introduced in Protocol Version 11. For detailed information on these transitions, see [Address-Based State Transitions](address-system.md).
 :::
 
-### Signing with Asset Lock
+### Signing with asset lock
 
 The identity create and top-up state transition signatures are unique in that they must be signed by
 the private key used in the Core chain asset lock transaction funding the identity. The signing
@@ -142,7 +142,7 @@ process consists of the following steps:
 5. **For _identity create_ only, sign any public keys** as described in the [signing public keys](#signing-public-keys) section.
 6. **Finalize the state transition** by re-encoding it with Bincode, including all previously excluded fields such as `signature`.
 
-### Signing with Identity
+### Signing with identity
 
 Most state transitions must be signed by a private key associated with the identity creating the
 state transition. Each transition requires a key of a minimum [security
@@ -174,7 +174,7 @@ The process to sign state transitions using an identity consists of the followin
 5. **For _identity update_ only, sign any added public keys** as described in the [signing public keys](#signing-public-keys) section.
 6. **Finalize the state transition** by re-encoding it with Bincode, including all previously excluded fields such as `signature`.
 
-### Signing with Address Witness
+### Signing with address witness
 
 Address-based state transitions (types 10-12, 14) use address witnesses to prove ownership of Platform addresses. Unlike identity-signed transitions, these do not require an existing identity. Instead, each input address requires a corresponding witness containing cryptographic proof of address ownership.
 
@@ -204,13 +204,13 @@ Public keys can be added to an identity by the identity create or identity updat
    - Use the private key that derived the public key to sign the hash.
    - Store the result in the public key's `signature` field.
 
-### Signing Shielded Transitions
+### Signing shielded transitions
 
 With one exception, shielded transitions are not signed by an identity public key or an address private key at the transition level and do not include `signature` or `signaturePublicKeyId` fields. The exception is Shield from identity, which is signed by the funding identity like an identity credit transfer; only its `signature` and `signaturePublicKeyId` are excluded from the signable bytes. Authorization is carried instead by Orchard primitives attached to each action and to the bundle as a whole. Shield additionally carries [address witnesses](#signing-with-address-witness) over its address inputs, and Shield from asset lock additionally carries an [asset-lock ECDSA signature](#signing-with-asset-lock). Both `input_witnesses` (on Shield) and `signature` (on Shield from asset lock) are omitted from the bytes that feed the Platform sighash. The token shielded pool transitions (types 26-28) carry no transparent signature at all: each is authorized only by the Orchard signatures of its two bundles.
 
 See [Shielded Transition Signing](shielded-pool.md#shielded-transition-signing) for the full signing model.
 
-### Non-signable Fields
+### Non-signable fields
 
 This table shows the fields that must be excluded when creating state transition signatures. All transitions exclude the signature field. Some transitions contain other fields that must be excluded also. Click the state transition name to see the rs-dpp implementation for additional context.
 

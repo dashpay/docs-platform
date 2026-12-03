@@ -28,23 +28,23 @@ broader architectural walkthrough of the Rust codebase, see the
     </div>
 ```
 
-## Key Advantages
+## Key advantages
 
-### Decentralized Cloud Storage
+### Decentralized cloud storage
 
 Store structured application data on the Dash network with consensus-backed integrity and
 availability.
 
-### Reduced Data Silos
+### Reduced data silos
 
 Because application data is stored across the Dash masternode network, it can be shared and queried
 without relying on a single hosted backend.
 
-### Client Libraries
+### Client libraries
 
 Write code and integrate with Dash Platform using the languages that matter to your business. Don't worry about understanding blockchain infrastructure: a growing number of client libraries abstract away the complexity typically associated with working on blockchain-based networks.
 
-### Instant Data Confirmation
+### Instant data confirmation
 
 Unlike many blockchain-based networks, Platform is designed for fast finality and proof-based data
 verification, making it practical for light clients and user-facing applications.
@@ -57,9 +57,9 @@ verification, making it practical for light clients and user-facing applications
    :alt: Developer community image
 ```
 
-## Key Components
+## Key components
 
-### DAPI - A decentralized API
+### DAPI - a decentralized API
 
 DAPI is a _decentralized_ HTTP API exposing [gRPC](https://grpc.io/) and [JSON-RPC](https://www.jsonrpc.org/) endpoints. Developers send and retrieve Dash Platform application data over the gRPC endpoints, while the JSON-RPC endpoints expose some Dash Core blockchain information.
 
@@ -74,7 +74,7 @@ The source for these components is available on GitHub:
 
 - Platform monorepo: <https://github.com/dashpay/platform>
 
-### Drive - Decentralized Storage
+### Drive - decentralized storage
 
 Drive is Dash Platform's storage component, allowing for consensus-based verification and validation of user-created data. In order for this to occur, developers create a [data contract](../explanations/platform-protocol-data-contract.md). This data contract describes the data structures that comprise an application, similar to creating a schema for a document-oriented database like MongoDB.
 

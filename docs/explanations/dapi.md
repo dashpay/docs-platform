@@ -29,7 +29,7 @@ See the [Query Capabilities page](./query.md) for more detailed information rega
 retrieval.
 :::
 
-## Endpoint Overview
+## Endpoint overview
 
 DAPI currently provides 2 types of endpoints: [JSON-RPC](https://www.jsonrpc.org/) and [gRPC](https://grpc.io/docs/guides/).
 

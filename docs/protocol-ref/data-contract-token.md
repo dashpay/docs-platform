@@ -1,6 +1,6 @@
-# Contract Tokens
+# Contract tokens
 
-## Contract Token Overview
+## Contract token overview
 
 The `tokens` object defines each type of token in the data contract. At a minimum, a token must define [conventions](#token-conventions). All other fields have sensible defaults. Each token must be assigned a unique [position](#assigning-position) within the contract and follow the [token constraints](#token-constraints).
 
@@ -42,7 +42,7 @@ Tokens may also define [distribution rules](#token-distribution-rules), [history
 | [Distribution Rules](#token-distribution-rules) | Rules for token distribution, minting destinations, and pricing |
 | [History Tracking](#token-history-tracking) | Configuration for recording token operations in Platform history |
 
-### Token Creation Fees
+### Token creation fees
 
 Token creation incurs specific fees based on which token features are used:
 
@@ -54,7 +54,7 @@ Token creation incurs specific fees based on which token features are used:
 | Once-per-identity distribution | [0.1](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/data_contract_registration/v3.rs#L8) | **Added in 5.0.0.** Fee for enabling a [once-per-identity distribution](#once-per-identity-distribution) |
 | Search keyword fee | [0.1](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/data_contract_registration/v2.rs#L15) | Per keyword fee for including search keywords |
 
-## Assigning Position
+## Assigning position
 
 Each token in the `tokens` object must be assigned a unique `position` value, with ordering starting at zero and incrementing with each token. The position is used as the key in the tokens object and indicates which token to perform operations on when a contract contains multiple tokens.
 
@@ -68,7 +68,7 @@ Each token in the `tokens` object must be assigned a unique `position` value, wi
 }
 ```
 
-## Token Conventions
+## Token conventions
 
 The `conventions` object defines the display and formatting properties of a token. It includes localization settings, decimal precision, and naming conventions that determine how the token is presented to users.
 
@@ -104,7 +104,7 @@ The `localizations` object contains language-specific display properties using [
 An English (`en`) localization entry is required. Tokens without an `en` key in the `localizations` map will fail protocol validation with a `MissingDefaultLocalizationError`.
 ::::
 
-### Decimal Precision
+### Decimal precision
 
 The `decimals` property specifies the number of decimal places for token amounts. This affects how token balances are displayed and calculated. If `decimals` is set to zero, token operations (e.g., mint, transfer) will only allow integer amounts.
 
@@ -116,7 +116,7 @@ The `decimals` property specifies the number of decimal places for token amounts
 }
 ```
 
-## Token Configuration
+## Token configuration
 
 Token configuration controls behavioral aspects of token operations, including supply management, operational controls, and security features.
 
@@ -126,7 +126,7 @@ Token configuration controls behavioral aspects of token operations, including s
 |----------|------|-------------|
 | `description` | string | Optional text describing the token's purpose or behavior |
 
-### Supply Management
+### Supply management
 
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
@@ -137,7 +137,7 @@ Token configuration controls behavioral aspects of token operations, including s
 From protocol version 14, a token added to an existing contract by a [contract update](data-contract.md#data-contract-update) is set up like a token registered with the contract: its `baseSupply` is minted to the token's `newTokensDestinationIdentity` (or to the contract owner when none is set), and the storage for its distributions and shielded pool is created. Earlier versions did neither, and nothing is minted retroactively for a token added under an earlier version. See the [contract update in rs-drive](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-drive/src/drive/contract/update/update_contract/v2/mod.rs#L245-L337).
 :::
 
-### Operational Controls
+### Operational controls
 
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
@@ -145,7 +145,7 @@ From protocol version 14, a token added to an existing contract by a [contract u
 | `allowTransferToFrozenBalance` | boolean | true | Whether minting and transfers to frozen balances are permitted |
 | `transferable` | boolean | true | **Added in 5.0.0.** Whether holders may transfer the token to another identity. When `false`, every [token transfer](token.md#token-transfer-transition) is rejected, only document types in the token's own contract may charge it as a [token cost](data-contract-document.md#token-costs), and only by burning it, and the token cannot have a [shielded pool](#shielded-pool). Minting, claims, direct purchases, burns, and freezes work as configured. Fixed when the token is created. Requires token configuration format version `1` |
 
-### Control Group Management
+### Control group management
 
 | Property | Type | Description |
 |----------|------|-------------|
@@ -165,7 +165,7 @@ From protocol version 14, a token added to an existing contract by a [contract u
 }
 ```
 
-### Shielded Pool
+### Shielded pool
 
 :::{versionadded} 5.0.0
 Protocol version 14 added token configuration format version `1` (`"$formatVersion": "1"`), which carries the shielded pool settings and `transferable`. Earlier protocol versions reject format version `1`.
@@ -209,11 +209,11 @@ The `minimumPoolNotesForOutgoing` threshold items can only be applied to a token
 
 The example shows only the version 1 fields. They appear at the same level as the other token configuration properties.
 
-## Token Change Control Rules
+## Token change control rules
 
 Change control rules define authorization requirements for modifying various aspects of a token after deployment. These rules specify who can make changes and under what conditions.
 
-### Authorized Parties
+### Authorized parties
 
 Rules can authorize no one, specific identities, or multiparty groups. The complete set of options [defined by DPP](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/change_control_rules/authorized_action_takers.rs#L28-L35) is:
 
@@ -233,7 +233,7 @@ Starting in protocol version 13, group-valued authorized parties must resolve wh
 At action time, a group action authorized by `MainGroup` succeeds only when the group submitting it is at the same contract position as the token's configured `mainControlGroup`. An unset `mainControlGroup` authorizes no group, and the action is rejected with `UnauthorizedTokenActionError`.
 :::
 
-### Change Rule Structure
+### Change rule structure
 
 Each rule consists of the following parameters [defined in DPP](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/change_control_rules/v0/mod.rs) that control its behavior:
 
@@ -258,7 +258,7 @@ Each rule consists of the following parameters [defined in DPP](https://github.c
 }
 ```
 
-### Available Change Rules
+### Available change rules
 
 Tokens support the following change control rules:
 
@@ -292,11 +292,11 @@ Tokens support the following change control rules:
 }
 ```
 
-## Token Distribution Rules
+## Token distribution rules
 
 Distribution rules govern how tokens are created, allocated, and priced within Platform. These rules provide flexible mechanisms for token distribution and marketplace integration.
 
-### Distribution Properties
+### Distribution properties
 
 | Property | Type | Description |
 |----------|------|-------------|
@@ -310,7 +310,7 @@ Distribution rules govern how tokens are created, allocated, and priced within P
 | `changeDirectPurchasePricingRules` | object | Change control rules for direct purchase pricing |
 | `oncePerIdentityDistribution` | object | **Added in 5.0.0.** A fixed amount every identity may claim once. See [Once-Per-Identity Distribution](#once-per-identity-distribution) |
 
-### Perpetual Distribution
+### Perpetual distribution
 
 Perpetual distribution enables ongoing token allocation. The following configuration distributes 100 tokens to the contract owner every 60 minutes (3600000 ms):
 
@@ -329,7 +329,7 @@ Perpetual distribution enables ongoing token allocation. The following configura
 }
 ```
 
-#### Distribution Types
+#### Distribution types
 
 The `distributionType` field accepts one of three schedule types:
 
@@ -343,7 +343,7 @@ Each type wraps an `interval` (the period length) and a `function` (the emission
 
 The `interval` has a network specific minimum, checked when the contract is registered or updated. Block based intervals must be at least 100 blocks on mainnet (5 on testnet, 2 on devnet, 1 on regtest). Time based intervals must be at least 3,600,000 ms (1 hour) on mainnet (600,000 ms on testnet, 60,000 ms on devnet and regtest) and must be a multiple of 60,000 ms. Epoch based intervals must be [at least 1 epoch](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/associated_token/token_perpetual_distribution/reward_distribution_type/validation/v1/mod.rs#L72-L83) starting with protocol version 14 (Dash Platform 5.0.0); a zero interval is rejected. Earlier protocol versions have no epoch interval minimum.
 
-#### Perpetual Distribution Options
+#### Perpetual distribution options
 
 A wide variety of emission patterns are provided to cover most common scenarios. The following table summarizes the options and links to further details.
 
@@ -359,7 +359,7 @@ A wide variety of emission patterns are provided to cover most common scenarios.
 | [Inverted Logarithmic](#inverted-logarithmic) | `invertedLogarithmic` | Slows emission over time |
 | [Stepwise](#stepwise) | `stepwise` | Emits constant values within predefined steps |
 
-##### Fixed Amount
+##### Fixed amount
 
 Emits a constant (fixed) number of tokens for every period.
 
@@ -406,7 +406,7 @@ The Random distribution function is not supported in the current release. Contra
   - Each period, the function emits a **random number of tokens** between `min = 10` and `max = 100`.
   - Over time, the **average reward trends toward the midpoint** `(min + max) / 2`.
 
-##### Step Decreasing Amount
+##### Step decreasing amount
 
 Emits tokens that decrease in discrete steps at fixed intervals.
 
@@ -497,7 +497,7 @@ Logarithmic growth of token emissions.
 - **Description:** Growth slows as `x` increases (uses natural log)
 - **Use Case:** Sustainable long-term emission tapering
 
-##### Inverted Logarithmic
+##### Inverted logarithmic
 
 Emits tokens following an inverted logarithmic decay curve.
 
@@ -547,7 +547,7 @@ Emits tokens in fixed amounts for specific intervals.
 Starting with protocol version 14 (Dash Platform 5.0.0), the logarithmic, inverted logarithmic, exponential, and polynomial functions are evaluated with a fixed portable math library so every node computes the same reward. A client that predicts rewards with its own platform's math library may differ from the consensus amount by one unit on boundary inputs.
 :::
 
-### Pre-Programmed Distribution
+### Pre-programmed distribution
 
 Pre-programmed distribution allows scheduling specific token allocations at predetermined times. The following configuration distributes 3 sets of tokens to the same identity at the defined timestamps:
 
@@ -572,7 +572,7 @@ Pre-programmed distribution allows scheduling specific token allocations at pred
 From protocol version 14, a release whose amounts sum to more than `i64::MAX` is rejected. The check runs on contract create and, for tokens that a contract update adds, on contract update. See the [validation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/associated_token/token_pre_programmed_distribution/methods/validate_amounts/v0/mod.rs#L10-L31).
 :::
 
-### Once-Per-Identity Distribution
+### Once-per-identity distribution
 
 :::{versionadded} 5.0.0
 Protocol version 14 added the once-per-identity distribution.
@@ -597,7 +597,7 @@ The `distributionRules` object must use format version `1` to carry `oncePerIden
 
 Adding a once-per-identity distribution incurs the [once-per-identity distribution fee](#token-creation-fees). See the [distribution rules version 1 in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/associated_token/token_distribution_rules/v1/mod.rs#L27-L48).
 
-### Direct Purchase Pricing
+### Direct purchase pricing
 
 Direct purchase pricing enables tokens to be [purchased directly using Platform](../explanations/tokens.md#direct-purchase):
 
@@ -612,13 +612,13 @@ Direct purchase pricing enables tokens to be [purchased directly using Platform]
 }
 ```
 
-## Token History Tracking
+## Token history tracking
 
 Token history tracking controls which operations are recorded in Platform's historical records. This provides audit trails and transparency for token operations.
 
 The properties below are token-level and are nested under the token's `keepsHistory` object. Document types have a separate set of [document history flags](./data-contract-document.md#document-history-flags) set at the document type root, including a distinct `keepsTransferHistory` flag that defaults to false and records into the document history system contract.
 
-### History Properties
+### History properties
 
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
@@ -643,11 +643,11 @@ The properties below are token-level and are nested under the token's `keepsHist
 }
 ```
 
-## Token Marketplace Rules
+## Token marketplace rules
 
 Marketplace rules define whether a token can be traded on a Platform marketplace. Token trading is not yet active, so `NotTradeable` is currently the only trade mode Platform accepts.
 
-### Trade Modes
+### Trade modes
 
 | Mode | Description |
 |------|-------------|
@@ -670,7 +670,7 @@ Marketplace rules define whether a token can be traded on a Platform marketplace
 }
 ```
 
-## Token Distribution Function Parameters
+## Token distribution function parameters
 
 The distribution functions use the following parameters defined across various implementations:
 
@@ -696,7 +696,7 @@ Parameter sign types vary by function: `a` is unsigned (u64) for `Exponential` b
 The **Default** column shows typical values rather than code-enforced defaults. In the underlying structs, `a`, `b`, `d`, `m`, `n`, and `o` are required fields with no default — they must be supplied for the functions that use them. Only the start offset (`s`) and the emission bounds (`min_value`, `max_value`) are optional; the start offset defaults to contract registration.
 :::
 
-### Parameter Bounds
+### Parameter bounds
 
 Contract registration validates each function's parameters. Where a bound applies, the largest allowed value is 281,474,976,710,655 (2^48 - 1); this caps the emitted amounts, the start offset (`s`), the offset `o` (as an absolute value), `max_value`, and the constant term `b` for the exponential, logarithmic, and inverted logarithmic functions. Divisors (`d`, `n`, `decrease_per_interval_denominator`, `step_count`) may not be zero, and `min_value` may not exceed `max_value`.
 
@@ -711,7 +711,7 @@ Contract registration validates each function's parameters. Where a bound applie
 | `logarithmic` | `a` from -32766 to 32767, not 0; `m` from 1 to 2^48 - 1; `(x - s + o)` must be greater than 0 at the start |
 | `invertedLogarithmic` | `a` from -32766 to 32767, not 0; `m` greater than 0; `n` greater than 0; `(x - s + o)` must be greater than 0 at the start |
 
-### Distribution Recipients
+### Distribution recipients
 
 | Recipient | JSON value | Description |
 | - | - | - |
@@ -723,11 +723,11 @@ Contract registration validates each function's parameters. Where a bound applie
 For all protocol constants, see [Protocol Constants](protocol-constants.md).
 :::
 
-## Token Constraints
+## Token constraints
 
 For performance and security reasons, tokens have the following constraints:
 
-### General Constraints
+### General constraints
 
 The keyword and description limits below apply to the data contract that holds the tokens, not to each token.
 
@@ -739,7 +739,7 @@ The keyword and description limits below apply to the data contract that holds t
 | Maximum note length | [2048 bytes](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/tokens/mod.rs#L19) |
 | Maximum number of tokens per contract | Only limited by [maximum contract size](./data-contract.md#data-size) |
 
-### Convention Constraints
+### Convention constraints
 
 | Parameter | Value |
 |-----------|-------|
@@ -749,13 +749,13 @@ The keyword and description limits below apply to the data contract that holds t
 | Decimal places | [0 to 16](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/associated_token/token_configuration_convention/methods/validate_localizations/v0/mod.rs#L31-L36) |
 | Maximum localization entries | Only limited by [maximum contract size](./data-contract.md#data-size) |
 
-### Supply Constraints
+### Supply constraints
 
 | Parameter | Value |
 |-----------|-------|
 | Maximum token amount | [i64::MAX (2^63 - 1 = 9,223,372,036,854,775,807)](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/errors/consensus/basic/data_contract/invalid_token_base_supply_error.rs#L24-L28) |
 
-## Example Syntax
+## Example syntax
 
 This example shows the complete structure of a token definition with all major configuration options:
 

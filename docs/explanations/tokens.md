@@ -8,7 +8,7 @@
 
 Dash Platform lets developers create and manage tokens (similar to ERC-20 style assets) without writing smart contracts. Tokens leverage data contracts, state transitions, and built-in access control (via data contract groups) to enable flexible token management.
 
-## Token Features
+## Token features
 
 Dash Platform’s token functionality provides a straightforward, account-based approach to creating and managing tokens that is much simpler than writing custom smart contracts. Features include:
 
@@ -62,13 +62,13 @@ The initial token implementation includes all actions required to create, use, a
 - Destroys a specified amount of tokens from the sender’s balance
 - Can be restricted (i.e., not everyone can burn tokens unless configured)
 
-#### Freeze and Thaw
+#### Freeze and thaw
 
 - Freeze prevents an identity from transferring tokens. This is typically used by regulated tokens (e.g., stablecoins)
 - Unfreeze (thaw) removes the restriction and enables transfers for the previously frozen identity
 - Not available for tokens with a [shielded pool](#shielded-pool)
 
-#### Destroy Frozen
+#### Destroy frozen
 
 - Destroy tokens from a frozen identity’s balance (e.g., blacklisting stolen tokens in stablecoin systems).
 - Not available for tokens with a [shielded pool](#shielded-pool)
@@ -81,11 +81,11 @@ The initial token implementation includes all actions required to create, use, a
   - **Once-per-identity distributions** - a fixed amount that any identity may claim exactly once, for example for an airdrop.
 - Each claim collects a bounded number of unclaimed perpetual distribution intervals (128 for variable-rate distribution functions), so recipients with a long backlog may need to claim more than once to collect everything owed.
 
-#### Emergency Action
+#### Emergency action
 
 - Globally pause or unpause an entire token. While paused, no transfers can occur.
 
-#### Configuration Updates
+#### Configuration updates
 
 Update token configuration parameters, including:
 
@@ -98,7 +98,7 @@ Update token configuration parameters, including:
 
 A configuration update can point the token at a different [group](#groups), but it cannot change any group's members or their powers. Existing groups are immutable once the data contract is registered, although a data contract update can add groups at new positions.
 
-#### Set Purchase Price
+#### Set purchase price
 
 - Sets or updates the price for direct token purchases.
   - Can be a single entry (for a fixed price) or multiple entries for tiered pricing.
@@ -110,7 +110,7 @@ A configuration update can point the token at a different [group](#groups), but 
 - Purchases tokens at the predefined price in exchange for Platform credits
 - Records changes to the token history if direct purchase history is enabled
 
-#### Shielded Pool Actions
+#### Shielded pool actions
 
 A token with a [shielded pool](#shielded-pool) supports additional actions that move tokens into, within, or out of its pool:
 
@@ -142,13 +142,13 @@ When creating a token, you define its configuration using the following paramete
 | Marketplace rules                        | Yes | NotTradeable |
 | [Distribution rules](#distribution-rules)| Yes (pre-programmed schedule excluded) | None |
 
-#### Display Conventions
+#### Display conventions
 
 - The token name in multiple languages, how to capitalize it, singular vs. plural form, etc.
 - An English (`en`) localization is required and serves as the fallback for languages the token does not define. Singular and plural names must be 3-25 characters.
 - How many decimal places the token uses (limited to 16)
 
-#### Token Supply
+#### Token supply
 
 - Initial supply at launch (base supply)
 - Maximum supply
@@ -160,17 +160,17 @@ When creating a token, you define its configuration using the following paramete
 - Whether or not to store an on-chain log of token actions. History is configured per action category (for example transfers, minting, burning, and freezing) rather than as a single switch, so a token can record some categories and not others.
 - Some categories are always recorded regardless of configuration: configuration updates, destroying frozen funds, emergency actions, and distribution.
 
-#### Initial State
+#### Initial state
 
 - Whether the token starts out paused (no transfers allowed) upon creation
 
-#### Change Control Rules
+#### Change control rules
 
 - Who (or what group) can change specific parameters later
 - Whether the authority to change these parameters can be transferred or locked to "no one"
 - Example: "Only group #1 can update the max supply.” See the [Rules section](#rules) for details.
 
-#### Allow Transfer to Frozen Balance
+#### Allow transfer to frozen balance
 
 - Allow transferring and minting of tokens to frozen identity token balances
 
@@ -180,14 +180,14 @@ When creating a token, you define its configuration using the following paramete
 - A document type can charge a non-transferable token only by burning it. Since only a contract's own token can be burned as a [token-based fee](#token-based-fees), document types in other contracts cannot charge it at all.
 - A non-transferable token cannot have a [shielded pool](#shielded-pool).
 
-#### Shielded Pool
+#### Shielded pool
 
 - A token can have its own shielded pool that lets holders keep and move balances privately. See [Shielded pool actions](#shielded-pool-actions) and the [Shielded Pool](./shielded-pool.md#token-shielded-pools) explanation.
 - The pool can only be enabled when the token is created. It cannot be added to or removed from an existing token.
 - Notes in the pool belong to no identity's balance, so they cannot be frozen. A token with a pool must therefore permanently disable freezing: its freeze, unfreeze, and destroy frozen funds rules must authorize no one. Pausing the token still applies to the pool.
 - The token can require the pool to hold a minimum number of notes (at most 250) before tokens may leave it. No minimum is required by default. The minimum can be changed later only if the token's change rules authorize someone to change it.
 
-#### Main Control Group
+#### Main control group
 
 - A group that can be referenced in other fields to control multiple aspects of the token with the same group.
 
@@ -207,12 +207,12 @@ Admin level rule settings are used to manage who has permission to perform actio
 
 Control level rule settings define who can perform token actions. This includes actions like [mint](#mint) or [burn](#burn), as well as [token distribution](#distribution-rules).
 
-##### Action Rules
+##### Action rules
 
 Token action rules can be configured to control access to many [token actions](#actions). The
 following table summarizes the configurable rules and their default authorized parties:
 
-###### General Controls
+###### General controls
 
 | Configuration Rule                    | Can be Changed? | Default Authorized Party |
 |:--------------------------------------|:----------------|:-------------------------|
@@ -222,7 +222,7 @@ following table summarizes the configurable rules and their default authorized p
 | Marketplace trade mode change rules   | Yes             | NoOne                    |
 | Minimum pool notes for outgoing change rules | Yes      | NoOne                    |
 
-###### Minting and Burning
+###### Minting and burning
 
 | Configuration Rule                    | Can be Changed? | Default Authorized Party |
 |:--------------------------------------|:----------------|:-------------------------|
@@ -230,7 +230,7 @@ following table summarizes the configurable rules and their default authorized p
 | Manual burning rules                  | Yes             | Contract Owner           |
 | Minting: choosing destination rules   | Yes             | NoOne                    |
 
-###### Freezing Controls
+###### Freezing controls
 
 | Configuration Rule                    | Can be Changed? | Default Authorized Party |
 |:--------------------------------------|:----------------|:-------------------------|
@@ -252,7 +252,7 @@ following table summarizes the configurable rules and their default authorized p
 |:--------------------------------------|:----------------|:-------------------------|
 | Emergency action rules                | Yes             | NoOne                    |
 
-##### Distribution Rules
+##### Distribution rules
 
 Tokens have distribution rules to define how new tokens are introduced over time. The
 distribution options are summarized below:
@@ -301,7 +301,7 @@ In this group, Member A and Member C have a combined power of 11 and can perform
 
 When a group burns tokens, the tokens come from the balance of the member who proposed the burn. Members who only sign the action contribute their power; their own balances are not affected.
 
-### Token-Based Fees
+### Token-based fees
 
 Dash Platform allows developers to charge token fees for document-related actions (e.g., creating or transferring a document). This provides a way to monetize app usage or implement economic incentives using tokens. These fees are configured per document type in the data contract, and each document action (create, replace, delete, transfer, set price, purchase) can carry its own cost. Different document types in the same contract can therefore charge different amounts, or nothing at all.
 
@@ -322,7 +322,7 @@ Alongside the amount and its effect, each cost in the contract specifies who pay
 
 A token payment must also respect the token's own configuration. A paused token cannot be burned or transferred to pay for document actions. A [non-transferable](#transferability) token can only be burned. A payment to a contract owner whose token account is frozen is rejected unless the token [allows transfers to frozen balances](#allow-transfer-to-frozen-balance). If the token has a [shielded pool](#shielded-pool), the cost can instead be paid from the pool, leaving the payer's token balance untouched.
 
-## Token Creation
+## Token creation
 
 Creating a token on Dash Platform consists of creating a data contract, registering it on the network, and then creating tokens based on the schema defined in the data contract.
 
@@ -330,15 +330,15 @@ When a contract that declares a token is registered, Platform automatically mint
 
 A token can also be added to a contract that is already registered, by updating the contract to declare a token at a previously unused position. Platform sets up the added token as it does at registration: it mints the token's base supply to the contract owner (or to the destination configured for new tokens) and creates the storage for its distributions. Token positions that already exist cannot be altered, and their configuration cannot be modified by a contract update. All post-registration changes to an existing token must use the [token config update](#configuration-updates) action.
 
-### Contract Setup
+### Contract setup
 
 Structurally, there is no difference between contracts incorporating tokens and non-token contracts. While token contracts have a large set of token-specific options, there is no other difference.
 
 Once the data contract design is completed, the contract can be registered on the network in preparation for token minting and use. See the [contract registration tutorial](../tutorials/contracts-and-documents/register-a-data-contract.md) for examples of how to register a contract. For step-by-step examples covering token contract registration, minting, burning, transferring, and querying token information, see the [token tutorials](../tutorials/tokens.md).
 
-## Token Trading
+## Token trading
 
-### Direct Purchase
+### Direct purchase
 
 Tokens can be configured to enable direct purchase by users. This allows the contract owner (or other authorized party) to sell the token directly to users at a fixed price or according to a tiered pricing schedule.
 

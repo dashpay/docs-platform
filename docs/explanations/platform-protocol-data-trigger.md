@@ -2,7 +2,7 @@
 .. _explanations-data-trigger:
 ```
 
-# Data Trigger
+# Data trigger
 
 This page is intended to provide a brief description of how data triggers work in Dash Platform.
 

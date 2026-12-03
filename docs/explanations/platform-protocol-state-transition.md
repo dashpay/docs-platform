@@ -2,7 +2,7 @@
 .. _explanations-state-transition:
 ```
 
-# State Transition
+# State transition
 
 ## Overview
 
@@ -20,7 +20,7 @@ For example, Alice may have already added Bob and Carol as friends in [DashPay](
    State Transition Example
 ```
 
-## Implementation Overview
+## Implementation overview
 
 To ensure the consistency and integrity of data stored on Layer 2, all data is governed by the [Dash Platform Protocol](../explanations/platform-protocol.md) (DPP) which describes serialization and validation rules. Since state transitions are the vehicle for delivering data to Platform, the implementation of state transitions resides in DPP alongside the validation logic.
 
@@ -76,7 +76,7 @@ Batch transitions (payload type `1`) carry either document or token actions:
 - **Document actions** — create, replace, delete, transfer, purchase, update price, index-only delete for index-only document types, and erase for document types that allow erasing a deleted document's history. See [Document](../explanations/platform-protocol-document.md) for details.
 - **Token actions** — mint, burn, transfer, freeze/unfreeze, claim, direct purchase, and set price, along with administrative actions. Tokens with a shielded pool also support [shielded pool actions](../explanations/tokens.md#shielded-pool-actions). See [Tokens](../explanations/tokens.md) for details.
 
-### Application Usage
+### Application usage
 
 State transitions are constructed by client-side libraries and then submitted to Platform via [DAPI](../explanations/dapi.md). Based on the validation rules described in [DPP](../explanations/platform-protocol.md) (and an application [data contract](../explanations/platform-protocol-data-contract.md) where relevant), Dash Platform first validates the state transition.
 

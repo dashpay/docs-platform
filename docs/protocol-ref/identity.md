@@ -4,7 +4,7 @@
 
 # Identity
 
-## Identity Overview
+## Identity overview
 
 Identities are a low-level construct that provide the foundation for user-facing functionality on Platform. An identity is a public key (or set of public keys) recorded on the Platform chain that can be used to prove ownership of data. Please see the [Identity DIP](https://github.com/dashpay/dips/blob/master/dip-0011.md) for additional information.
 
@@ -77,11 +77,11 @@ Each item in the `publicKeys` array consists of an object containing:
 
 See the public key implementations in rs-dpp ([v0](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/identity/identity_public_key/v0/mod.rs#L43-L61), [v1](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/identity/identity_public_key/v1/mod.rs#L39-L58)) for more details.
 
-#### Public Key `id`
+#### Public key `id`
 
 Each public key in an identity's `publicKeys` array must be assigned a unique index number (`id`).
 
-#### Public Key `type`
+#### Public key `type`
 
 The `type` field indicates the algorithm used to derive the key. Available key types [defined in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/identity/identity_public_key/key_type.rs#L46-L53) include:
 
@@ -93,11 +93,11 @@ The `type` field indicates the algorithm used to derive the key. Available key t
 | `3`  | 20           | [BIP13](https://github.com/bitcoin/bips/blob/master/bip-0013.mediawiki) pay-to-script-hash public key |
 | `4`  | 20           | EDDSA 25519 Hash160 |
 
-#### Public Key `data`
+#### Public key `data`
 
 The `data` field contains the compressed public key.
 
-#### Public Key `purpose`
+#### Public key `purpose`
 
 The `purpose` field describes which operations are supported by the key. Please refer to [DIP11 - Identities](https://github.com/dashpay/dips/blob/master/dip-0011.md#keys) for additional information regarding this. Keys for some purposes must meet certain the security level criteria [defined by rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/identity/public_key_in_creation/methods/validate_identity_public_keys_structure/v0/mod.rs#L22-L37) as detailed below:
 
@@ -117,7 +117,7 @@ be created or updated manually:
 | `5`  | Voting         | High                   |
 | `6`  | Owner          | Critical               |
 
-#### Public Key `securityLevel`
+#### Public key `securityLevel`
 
 The `securityLevel` field indicates how securely the key should be stored by clients. Please refer to [DIP11 - Identities](https://github.com/dashpay/dips/blob/master/dip-0011.md#keys) for additional information regarding this.
 
@@ -128,16 +128,16 @@ The `securityLevel` field indicates how securely the key should be stored by cli
 |   2   | High        | Should be available as long as the user has authenticated at least once during a session. Typically used to sign state transitions, but cannot be used for identity update transitions. |
 |   3   | Medium      | Should not require user authentication but must require access to the client device |
 
-#### Public Key `readOnly`
+#### Public key `readOnly`
 
 The `readOnly` field indicates that the public key can't be modified if it is set to `true`. The
 value of this field cannot be changed after adding the key.
 
-#### Public Key `disabledAt`
+#### Public key `disabledAt`
 
 The `disabledAt` field indicates that the key has been disabled. Its value equals the timestamp when the key was disabled.
 
-#### Public Key Limits
+#### Public key limits
 
 :::{versionadded} 5.0.0
 :::
@@ -152,7 +152,7 @@ A transition signed with a limited key is rejected once the block time reaches `
 
 Each identity has a balance of credits established by an [asset lock transaction](inv:user:std#ref-txs-assetlocktx) on the Core chain. This credit balance is used to pay the fees associated with state transitions.
 
-## Identity Constants and Limits
+## Identity constants and limits
 
 The following constants and limits apply to identities:
 
@@ -166,7 +166,7 @@ The following constants and limits apply to identities:
 | `identity_key_in_creation_cost` | 6,500,000 credits | Fee per key during creation |
 | `identity_topup_base_cost` | 500,000 credits | Base fee for identity top-up. The minimum top-up fee is this plus the asset lock requirement (50,000,000 credits), so 50,500,000 credits. |
 
-### Identity Creation Cost Calculation
+### Identity creation cost calculation
 
 The total cost to create an identity is:
 
@@ -180,7 +180,7 @@ Total = identity_create_base_cost + asset_lock_base_cost + (number_of_keys × id
 - 2 keys: 2,000,000 + 200,000,000 + 13,000,000 = **215,000,000 credits** (0.00215 Dash)
 - 6 keys: 2,000,000 + 200,000,000 + 39,000,000 = **241,000,000 credits** (0.00241 Dash)
 
-### Minimum Funding Requirements
+### Minimum funding requirements
 
 | Operation | Required Balance (credits) | Required Balance (Dash) |
 |-----------|---------------------------|------------------------|
@@ -192,7 +192,7 @@ Total = identity_create_base_cost + asset_lock_base_cost + (number_of_keys × id
 For all protocol constants, see [Protocol Constants](protocol-constants.md).
 :::
 
-## Identity State Transition Details
+## Identity state transition details
 
 The following state transitions create, fund, update, or transfer credits to or from identities. Some are documented on this page, along with the relevant [asset-lock](#asset-lock) and [signing](#identity-state-transition-signing) mechanisms; the others are documented with the feature they belong to.
 
@@ -211,7 +211,7 @@ The following state transitions create, fund, update, or transfer credits to or 
 | 22 | [Identity Top-Up from Shielded Pool](shielded-pool.md#identity-top-up-from-shielded-pool) | ≥ 14 |
 | 23 | [Identity Key Limits Update](#identity-key-limits-update) | ≥ 14 |
 
-### Identity Create
+### Identity create
 
 Identities are created on Platform by submitting the identity information in an identity create state transition.
 
@@ -244,7 +244,7 @@ Identity credit balances are increased by submitting the top-up information in a
 
 See the [identity top-up implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/identity/identity_topup_transition/v0/mod.rs#L39-L46) for more details.
 
-### Identity Update
+### Identity update
 
 Identities are updated on Platform by submitting the identity information in an identity update state transition. This state transition requires either a set of one or more new public keys to add to the identity or a list of existing keys to disable.
 
@@ -263,7 +263,7 @@ Identities are updated on Platform by submitting the identity information in an 
 
 See the [identity update implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/identity/identity_update_transition/v0/mod.rs#L39-L68) for more details.
 
-### Identity Key Limits Update
+### Identity key limits update
 
 :::{versionadded} 5.0.0
 :::
@@ -298,7 +298,7 @@ To give an application less, disable its key with an [identity update](#identity
 
 See the [identity key limits update implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/identity/identity_key_limits_update_transition/v0/mod.rs#L32-L67) and the [state validation in rs-drive-abci](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-drive-abci/src/execution/validation/state_transition/state_transitions/identity_key_limits_update/state/v0/mod.rs#L113-L175) for more details.
 
-### Identity Credit Transfer
+### Identity credit transfer
 
 Identities can transfer credits on Platform by submitting an identity credit transfer state transition. This state transition requires specifying the sender identity, recipient identity, transfer amount, and a signature for verification.
 
@@ -320,7 +320,7 @@ The `recipientId` must differ from `identityId`; transfers to the sending identi
 
 See the [identity credit transfer implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/identity/identity_credit_transfer_transition/v0/mod.rs#L42-L53) for more details.
 
-### Identity Credit Withdrawal
+### Identity credit withdrawal
 
 Credits can be withdrawn from an identity to an external Core wallet using an identity credit withdrawal state transition. This transition allows specifying the withdrawal amount, output script, and signing details.
 
@@ -344,13 +344,13 @@ Credits can be withdrawn from an identity to an external Core wallet using an id
 
 See the [identity credit withdrawal implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/identity/identity_credit_withdrawal_transition/v1/mod.rs#L31-L48) for more details.
 
-### Asset Lock
+### Asset lock
 
 The [identity create](#identity-create) and [identity top-up](#identity-top-up) state transitions both include an asset lock proof object. This object references the Core chain [asset lock transaction](inv:user:std#ref-txs-assetlocktx) and includes proof that the transaction is locked.
 
 Currently there are two types of asset lock proofs [defined by rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/identity/state_transition/asset_lock_proof/mod.rs#L46-L49): InstantSend and ChainLock. Transactions almost always receive InstantSend locks, so the InstantSend asset lock proof is the predominate type. See rs-dpp for examples of using [InstantSend](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/identity/state_transition/asset_lock_proof/instant/instant_asset_lock_proof.rs) or [ChainLocks](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/identity/state_transition/asset_lock_proof/chain/chain_asset_lock_proof.rs) as the asset lock proof.
 
-#### InstantSend Asset Lock Proof
+#### InstantSend asset lock proof
 
 The InstantSend asset lock proof is used for transactions that have received an InstantSend lock. Asset locks using an InstantSend lock as proof must comply with this structure established in [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/identity/state_transition/asset_lock_proof/instant/instant_asset_lock_proof.rs#L38-L45).
 
@@ -363,7 +363,7 @@ The InstantSend asset lock proof is used for transactions that have received an 
 
 The asset lock transaction carried in an InstantSend proof may have at most [100 inputs](protocol-constants.md#identity-create-fees), which keeps the state transition that carries it small. See the [structure validation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/identity/state_transition/asset_lock_proof/instant/methods/validate_structure/v1/mod.rs#L16-L37).
 
-#### ChainLock Asset Lock Proof
+#### ChainLock asset lock proof
 
 The ChainLock asset lock proof is used for transactions that have not received an InstantSend lock, but have been included in a block that has received a ChainLock. Asset locks using a ChainLock as proof must comply with this structure established in [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/identity/state_transition/asset_lock_proof/chain/chain_asset_lock_proof.rs#L24-L29).
 
@@ -375,7 +375,7 @@ The ChainLock asset lock proof is used for transactions that have not received a
 
 Starting in protocol version 15, the asset lock transaction input cap does not apply to ChainLock proofs, which reference the transaction by its outpoint and carry a Core height instead of the transaction itself. A ChainLock proof can therefore redeem an asset lock transaction with more than 100 inputs. Before protocol version 15, the cap also applied to the transaction of a ChainLock proof.
 
-### Identity State Transition Signing
+### Identity state transition signing
 
 :::{note}
 The identity create and top-up state transition signatures are unique in that they must be signed by the private key used in the layer 1 locking transaction. All other state transitions will be signed by a private key of the identity submitting them.

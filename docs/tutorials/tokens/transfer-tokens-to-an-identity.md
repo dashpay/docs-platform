@@ -83,7 +83,7 @@ try {
 }
 ```
 
-## What's Happening
+## What's happening
 
 After connecting to the client, we get the transfer key signer with `keyManager.getTransfer()`. Token transfers can be signed with the identity's transfer key; an authentication key is also accepted.
 

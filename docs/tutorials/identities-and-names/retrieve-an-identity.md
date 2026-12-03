@@ -75,7 +75,7 @@ try {
 </div>
 ```
 
-## Example Identity
+## Example identity
 
 The following example response shows a retrieved identity:
 
@@ -145,6 +145,6 @@ The following example response shows a retrieved identity:
 }
 ```
 
-## What's Happening
+## What's happening
 
 After we initialize the client, we request an identity. The `sdk.identities.fetch` method takes a single argument: an identity ID. After the identity is retrieved, it is displayed on the console.

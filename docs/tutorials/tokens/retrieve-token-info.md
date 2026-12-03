@@ -123,7 +123,7 @@ try {
 </div>
 ```
 
-## What's Happening
+## What's happening
 
 After connecting to the client, we derive the token ID from the contract ID and token position with `sdk.tokens.calculateId()`. We then query several pieces of information:
 

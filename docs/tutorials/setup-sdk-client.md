@@ -1,4 +1,4 @@
-# Setup SDK Client
+# Setup SDK client
 
 In this tutorial we will show how to configure the client and key managers for use in the remaining
 tutorials.
@@ -772,7 +772,7 @@ export {
 };
 ```
 
-## What's Happening
+## What's happening
 
 The setup is split across two files so the same code can run under Node and in
 the browser without copy-paste drift. Node tutorials import from

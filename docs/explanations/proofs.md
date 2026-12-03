@@ -16,11 +16,11 @@ This is particularly important in a decentralized system where any single node c
 
 Proofs enable light clients and mobile applications to interact securely with Dash Platform without running a full node or blindly trusting remote servers.
 
-## How Proofs Work
+## How proofs work
 
 Dash Platform uses a two-layer proof architecture that combines Merkle proofs from the storage layer with consensus signatures from the validator network.
 
-### GroveDB Merkle Proofs
+### GroveDB Merkle proofs
 
 The first layer of verification uses [GroveDB](https://github.com/dashpay/grovedb), Dash Platform's authenticated data structure. GroveDB organizes all Platform data in a tree structure where each piece of data contributes to a cryptographic hash that rolls up to a single root hash.
 
@@ -31,7 +31,7 @@ When a client requests data with a proof, GroveDB returns:
 
 This allows clients to independently calculate what the root hash should be and verify it matches. Any modification to the data would produce a different root hash, making tampering detectable.
 
-### Tenderdash Consensus Signatures
+### Tenderdash consensus signatures
 
 The second layer connects the GroveDB root hash to the network's consensus. Dash Platform uses [Tenderdash](../explanations/platform-consensus.md), a Byzantine fault-tolerant consensus protocol, where validator quorums sign each block.
 
@@ -47,7 +47,7 @@ Clients verify that the root hash from the GroveDB proof matches what the quorum
 BLS threshold signatures are particularly efficient because regardless of how many validators participated, the final signature is always the same compact size. This keeps proofs small even as the validator set scales.
 :::
 
-### Verification Flow
+### Verification flow
 
 The complete verification process follows these steps:
 
@@ -59,7 +59,7 @@ The complete verification process follows these steps:
 6. Client checks freshness on two independent axes: the signed response timestamp against its own local clock, and the block height the response is anchored to, rejecting responses whose height has fallen too far behind the most recent one seen and responses that omit this information entirely. The timestamp check matters because the height high-water mark is itself derived from responses, so height alone cannot detect a server replaying an old but internally consistent signed response
 7. If these verifications pass, the data is cryptographically confirmed
 
-## What Can Be Proven
+## What can be proven
 
 Dash Platform supports proofs for all core data types:
 
@@ -131,7 +131,7 @@ Dash Platform supports proofs for all core data types:
 - Contested resource voting state
 - [Decision proposal](../explanations/decision-proposals.md) yes/no voting state and a masternode's vote on it
 
-## Aggregate Proofs
+## Aggregate proofs
 
 Beyond proving the existence and contents of individual documents, Dash Platform can produce verifiable answers to aggregate queries — questions about a *set* of documents, answered with one or more aggregate values instead of a list. This avoids streaming and verifying every matching document just to learn how many there are or what they sum to.
 
@@ -147,15 +147,15 @@ Aggregate queries use the same two-layer verification as any other proof (GroveD
 
 For the exact request and response shapes, see the [DAPI Platform endpoints reference](../reference/dapi-endpoints-platform-endpoints.md).
 
-## Composed Proofs
+## Composed proofs
 
 Multiple related reads can be answered with a single merged proof. A [chained query](../reference/query-syntax.md#chained-queries) uses the results of one query to select documents returned by another, while a [composite query](../reference/query-syntax.md#composite-queries) returns a page together with related documents, counts, or independent sibling results.
 
 All result sets are proven against the same quorum-signed state root. For dependent reads, the client reconstructs the derived query from the proven source results and verifies that the complete response matches the requested composition. This enables applications to verify multi-step reads in one round trip instead of requesting and joining separately proven results.
 
-## Requesting and Verifying Proofs
+## Requesting and verifying proofs
 
-### DAPI Integration
+### DAPI integration
 
 The Decentralized API (DAPI) provides the interface for requesting proofs. When making queries, clients can set the `prove` parameter to receive a cryptographic proof in place of the unverified data; the data itself is recovered from the proof during verification.
 
@@ -165,7 +165,7 @@ Without proofs, clients must trust that the DAPI node is returning accurate data
 The Dash Platform SDKs handle proof verification automatically when proofs are requested. Developers using the SDK don't need to implement verification logic manually.
 :::
 
-### What Verification Confirms
+### What verification confirms
 
 When a proof verifies successfully, the client has cryptographic assurance that:
 
@@ -176,11 +176,11 @@ When a proof verifies successfully, the client has cryptographic assurance that:
 
 Proof verification also detects proof-of-absence, confirming when requested data genuinely doesn't exist rather than being withheld by a malicious node.
 
-## Asset Lock Proofs
+## Asset lock proofs
 
 Asset lock proofs are a special category used when bringing Dash onto Platform. They prove that Dash has been locked on the Core blockchain (layer 1) to establish credits on Dash Platform (layer 2). The credits can fund an [identity](../explanations/identity.md), a [Platform address](../protocol-ref/address-system.md), or the [shielded pool](../explanations/shielded-pool.md).
 
-### Instant Asset Lock Proof
+### Instant asset lock proof
 
 Uses Dash's InstantSend feature to prove funds are locked immediately:
 
@@ -190,7 +190,7 @@ Uses Dash's InstantSend feature to prove funds are locked immediately:
 
 This is the preferred method as it allows near-instant identity creation.
 
-### Chain Asset Lock Proof
+### Chain asset lock proof
 
 Uses ChainLocks to prove funds are locked at a specific Core blockchain height:
 
@@ -204,7 +204,7 @@ This method is used when InstantSend confirmation is not available.
 Asset lock proofs are verified by the network during identity creation and top-up, Platform address funding, and shielding directly from an asset lock. The locked funds cannot be spent on the Core chain once used to create Platform credits.
 :::
 
-## Related Topics
+## Related topics
 
 - [Platform Consensus](../explanations/platform-consensus.md) - How Tenderdash and validator quorums work
 - [Identity](../explanations/identity.md) - Identity creation using asset lock proofs

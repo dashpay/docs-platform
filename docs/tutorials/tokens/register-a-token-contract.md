@@ -172,7 +172,7 @@ TOKEN_CONTRACT_ID=<contract-id-from-token-register-output>
 ```
 :::
 
-## What's Happening
+## What's happening
 
 After initializing the client, we get the auth key signer from the key manager. We then register a data contract that carries a token at position 0. The token starts with a base supply of 100 (minted to the owner) and a maximum supply of 1,000. Token amounts are always `bigint` values, which is why they are written with the `n` suffix (for example, `100n`).
 

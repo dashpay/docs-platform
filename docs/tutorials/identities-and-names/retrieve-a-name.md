@@ -196,7 +196,7 @@ Tutorial-Test-000000-backup.dash (ID: 98bruK9TdJki5xP8BYpmNXqdH9ZHzBD9phwDRzhaJs
 :::
 ::::
 
-## What's Happening
+## What's happening
 
 After we initialize the Client, we request a name. The [code examples](#code) demonstrate the three ways to request a name:
 

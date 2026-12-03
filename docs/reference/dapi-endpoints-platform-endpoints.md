@@ -2,11 +2,11 @@
 .. _reference-dapi-endpoints-platform-grpc:
 ```
 
-# Platform gRPC Endpoints
+# Platform gRPC endpoints
 
 Please refer to the [gRPC Overview](../reference/dapi-endpoints-grpc-overview.md) for details regarding running the examples shown below.
 
-## General Behavior
+## General behavior
 
 ### Versioning
 
@@ -79,7 +79,7 @@ applied by the server and cannot be raised by the caller:
 | [`getRecentCompactedAddressBalanceChanges`](#getrecentcompactedaddressbalancechanges) | 25 entries |
 | [`getBlocks`](#getblocks) | About 4 MB, applied to every block after the first. The first available block is always returned, so a response can hold fewer blocks than requested |
 
-### Data Proofs and Metadata
+### Data proofs and metadata
 
 Platform gRPC endpoints can provide [proofs](https://github.com/dashpay/platform/blob/v5.1.1/packages/dapi-grpc/protos/platform/v0/platform.proto#L188-L195) so the data returned for a request can be verified as being valid. When requesting proofs, the data requested will be encoded as part of the proof in the response. Proofs are supported in the [Evo SDK](https://github.com/dashpay/platform/tree/master/packages/js-evo-sdk) and via the low-level [dapi-grpc library](https://github.com/dashpay/platform/tree/master/packages/dapi-grpc).
 
@@ -135,7 +135,7 @@ console.log(`Masternode owner identity id (base64): ${base64Protx}`);
 //  Masternode owner identity id (base64): jspLy7OhJKsoOv1C2tO9sgd7OAlll4ig8dr/zlufAB8=
 :::
 
-## Contested Resource Endpoints
+## Contested resource endpoints
 
 Contested resources are a special class of Dash Platform documents that require deterministic
 conflict resolution when multiple identities request the same logical resource (e.g., a DPNS name),
@@ -630,7 +630,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 :::
 ::::
 
-## Yes/No Vote Poll Endpoints
+## Yes/no vote poll endpoints
 
 :::{versionadded} 5.1.0
 Requires protocol version 15. Earlier protocol versions reject these requests with `INVALID_ARGUMENT`.
@@ -817,7 +817,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 :::
 ::::
 
-## Data Contract Endpoints
+## Data contract endpoints
 
 ### getDataContract
 
@@ -1572,7 +1572,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 :::
 ::::
 
-## Document Endpoints
+## Document endpoints
 
 ### getDocuments
 
@@ -2341,7 +2341,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 :::
 ::::
 
-## Contract Moderation Endpoints
+## Contract moderation endpoints
 
 :::{versionadded} 5.0.0
 :::
@@ -2916,7 +2916,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 :::
 ::::
 
-## Identity Endpoints
+## Identity endpoints
 
 ### getIdentity
 
@@ -3399,7 +3399,7 @@ Request validation is stricter, and invalid requests are rejected with `INVALID_
 - `search_key` without a proof requires a `limit` and rejects a non-zero `offset`.
 :::
 
-#### Request Types
+#### Request types
 
 **All keys**
 
@@ -3437,7 +3437,7 @@ To search for identity keys, use the `search_key` request type. The options for 
 }
 ```
 
-#### Example Request and Response
+#### Example request and response
 
 ::::{tab-set}
 :::{tab-item} gRPCurl (All keys)
@@ -3791,7 +3791,7 @@ On proved requests, an empty `identities_ids` array is now rejected with `INVALI
 | `purposes`           | Array of [KeyPurpose](#key-purposes) | No | Array of purposes for which keys are requested. Required when `prove` is `true`; an empty array is then rejected with `INVALID_ARGUMENT` |
 | `prove`              | Boolean                 | No       | Set to `true` to receive a proof that contains the requested identity keys |
 
-#### Key Purposes
+#### Key purposes
 
 **Key Purposes** define the intent of usage for each key. Here are the available purposes:
 
@@ -3801,7 +3801,7 @@ On proved requests, an empty `identities_ids` array is now rejected with `INVALI
 - `TRANSFER` - Keys used for transferring assets.
 - `VOTING` - Keys used for voting mechanisms.
 
-#### Example Request and Response
+#### Example request and response
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -3846,7 +3846,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 :::
 ::::
 
-## Security Group Endpoints
+## Security group endpoints
 
 :::{versionadded} 2.0.0
 :::
@@ -4067,7 +4067,7 @@ Retrieves a list of actions performed by a specific group within a contract.
 | `group_actions.group_actions[]`<br>`.event.event_type.contract_event`<br>`.update.updated_contract` | Bytes | Updated contract data |
 | `metadata` | Object  | Metadata about the blockchain state. See [metadata details](#data-proofs-and-metadata) for complete information |
 
-#### Token Event Fields
+#### Token event fields
 
 | Token Event Type | Field Name | Type | Description |
 |-----------------|------------|------|-------------|
@@ -4241,7 +4241,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 :::
 ::::
 
-## Contract Group Endpoints
+## Contract group endpoints
 
 :::{versionadded} 5.0.0
 :::
@@ -4483,7 +4483,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 :::
 ::::
 
-## State Transition Endpoints
+## State transition endpoints
 
 ### broadcastStateTransition
 
@@ -4679,7 +4679,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 :::
 ::::
 
-## Block Endpoints
+## Block endpoints
 
 :::{versionadded} 5.1.0
 :::
@@ -4841,7 +4841,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 :::
 ::::
 
-## System Info Endpoints
+## System info endpoints
 
 ### getCurrentQuorumsInfo
 
@@ -5683,7 +5683,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 :::
 ::::
 
-## Token Endpoints
+## Token endpoints
 
 :::{versionadded} 2.0.0
 :::
@@ -6369,7 +6369,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 :::
 ::::
 
-## Address System Endpoints
+## Address system endpoints
 
 :::{versionadded} 3.0.0
 :::
@@ -6745,7 +6745,7 @@ block height, so a client can apply only those above its own sync height). Note 
 differ from the `setBalance` and `addToBalance` fields used by
 [`getRecentAddressBalanceChanges`](#getrecentaddressbalancechanges).
 
-## Shielded Transaction Endpoints
+## Shielded transaction endpoints
 
 :::{versionadded} 4.0.0
 :::
@@ -7120,11 +7120,11 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 A nullifier's `is_spent` field is omitted from the response when `false` (proto3 default), so an entry without `is_spent` indicates the nullifier has not been spent.
 
-## Deprecated Endpoints
+## Deprecated endpoints
 
 There are no recently deprecated endpoints. For older endpoints, see the [previous version of this documentation](https://docs.dash.org/projects/platform/en/5.0.0/docs/reference/dapi-endpoints-platform-endpoints.html).
 
-## Code Reference
+## Code reference
 
 Implementation details related to the information on this page can be found in:
 

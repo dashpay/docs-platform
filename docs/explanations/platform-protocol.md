@@ -8,7 +8,7 @@
 
 To ensure the consistency and integrity of data stored on Layer 2, all data is governed by the Dash Platform Protocol (DPP). Dash Platform Protocol describes serialization and validation rules for Platform's core data structures: identities, data contracts (including tokens, groups, and keywords), documents, and state transitions. It also governs the [Platform address system](../protocol-ref/address-system.md) and the [shielded pool](../explanations/shielded-pool.md), which together account for a substantial share of the available state transition types. Each of these structures are briefly described below.
 
-## Structure Descriptions
+## Structure descriptions
 
 ### Identity
 
@@ -16,7 +16,7 @@ An identity is the actor that owns data and authorizes changes on Platform. It h
 
 For additional detail, see the [Identity](../explanations/identity.md) explanation.
 
-### Data Contract
+### Data contract
 
 A data contract is a database schema that a developer needs to register with Platform in order to start using any decentralized storage functionality. Data contracts are described using the JSON Schema language and must follow some basic rules as described in the Platform protocol repository.
 
@@ -32,7 +32,7 @@ A document is an atomic entity used by Platform to store user-submitted data. It
 
 For additional detail, see the [Document](../explanations/platform-protocol-document.md) explanation.
 
-### State Transition
+### State transition
 
 A state transition represents a change made by a user to the application and Platform states. It consists of:
 

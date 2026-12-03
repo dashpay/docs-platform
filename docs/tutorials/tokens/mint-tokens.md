@@ -61,7 +61,7 @@ try {
 }
 ```
 
-## What's Happening
+## What's happening
 
 After connecting to the client, we get the auth key signer with `keyManager.getAuth()`. We then call `sdk.tokens.mint()` with the contract ID, token position, amount, and signing credentials to issue 10 new tokens to our identity. Token amounts are `bigint` values, which is why `10n` is written with the `n` suffix.
 

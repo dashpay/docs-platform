@@ -2,7 +2,7 @@
 .. _explanations-decision-proposals:
 ```
 
-# Decision Proposals
+# Decision proposals
 
 ## Overview
 

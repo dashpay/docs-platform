@@ -2,7 +2,7 @@
 .. _protocol-ref-address-transitions:
 ```
 
-# Platform Address System
+# Platform address system
 
 ## Overview
 
@@ -21,9 +21,9 @@ The address-based state transition types are:
 | 13 | [Address Funding from Asset Lock](#address-funding-from-asset-lock) | Fund Platform addresses from asset lock |
 | 14 | [Address Credit Withdrawal](#address-credit-withdrawal) | Withdraw from Platform addresses to Core |
 
-## Common Components
+## Common components
 
-### Platform Address
+### Platform address
 
 Platform addresses are derived from standard Bitcoin/Dash address formats and encoded as bech32m strings per [DIP-0018](https://github.com/dashpay/dips/blob/master/dip-0018.md). The human-readable part (HRP) is `dash` on mainnet and `tdash` on testnet, devnet, and regtest. The 21-byte payload is `type_byte || Hash160(compressed_pubkey)`, where `Hash160 = RIPEMD160(SHA256(x))`. The checksum is bech32m ([BIP-350](https://github.com/bitcoin/bips/blob/master/bip-0350.mediawiki)).
 
@@ -38,7 +38,7 @@ A `PlatformAddress` has two distinct byte encodings depending on context. The ty
 
 See the [Platform address implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/address_funds/platform_address.rs).
 
-### Address Witness
+### Address witness
 
 Witnesses provide cryptographic proof of address ownership. Each input in an address-based transition requires a corresponding witness at the same position in the `inputWitnesses` array.
 
@@ -66,7 +66,7 @@ The `$type` discriminator and camelCase `redeemScript` field name apply to the J
 
 See the [witness implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/address_funds/witness.rs).
 
-### Fee Strategy
+### Fee strategy
 
 The fee strategy specifies how transaction fees are deducted from inputs or outputs.
 
@@ -81,7 +81,7 @@ Fee strategy cannot be empty. Maximum steps: 4 (`max_address_fee_strategies`). N
 
 See the [fee strategy implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/address_funds/fee_strategy/mod.rs).
 
-### Common Type Aliases
+### Common type aliases
 
 | Type              | Definition       | Size    | Description                                      |
 |-------------------|------------------|---------|--------------------------------------------------|
@@ -89,9 +89,9 @@ See the [fee strategy implementation in rs-dpp](https://github.com/dashpay/platf
 | `Credits`         | unsigned integer | 64 bits | Platform credit unit                             |
 | `UserFeeIncrease` | unsigned integer | 16 bits | User-specified fee multiplier                    |
 
-## Platform Address State Transition Details
+## Platform address state transition details
 
-### Identity Credit Transfer to Addresses
+### Identity credit transfer to addresses
 
 Transfer credits from an existing identity to one or more Platform addresses.
 
@@ -110,7 +110,7 @@ Minimum recipients: 1. Maximum recipients: `max_address_outputs`. Minimum per re
 
 See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/identity/identity_credit_transfer_to_addresses_transition/).
 
-### Identity Create from Addresses
+### Identity create from addresses
 
 Create a new identity funded from Platform address balances.
 
@@ -131,7 +131,7 @@ Create a new identity funded from Platform address balances.
 
 See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/identity/identity_create_from_addresses_transition/).
 
-### Identity Top-Up from Addresses
+### Identity top-up from addresses
 
 Add credits to an existing identity from Platform address balances.
 
@@ -152,7 +152,7 @@ Add credits to an existing identity from Platform address balances.
 
 See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/identity/identity_topup_from_addresses_transition/).
 
-### Address Funds Transfer
+### Address funds transfer
 
 Transfer credits between Platform addresses.
 
@@ -176,7 +176,7 @@ Unlike other address transitions, fund transfers enforce strict balance preserva
 
 See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/address_funds/address_funds_transfer_transition/).
 
-### Address Funding from Asset Lock
+### Address funding from asset lock
 
 Fund Platform addresses from a Core chain asset lock special transaction.
 
@@ -204,7 +204,7 @@ Exactly one output must have a `None` value. This remainder output receives what
 
 See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/address_funds/address_funding_from_asset_lock_transition/).
 
-### Address Credit Withdrawal
+### Address credit withdrawal
 
 Withdraw credits from Platform addresses back to the Core chain.
 
@@ -227,7 +227,7 @@ Withdraw credits from Platform addresses back to the Core chain.
 
 See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/address_funds/address_credit_withdrawal_transition/).
 
-### Address State Transition Signing
+### Address state transition signing
 
 Address-based state transitions use different signing methods depending on the type. See the [state transition signing](./state-transition.md#state-transition-signing) page for full signing details.
 
@@ -237,7 +237,7 @@ Address-based state transitions use different signing methods depending on the t
 | Address-witness-signed      | Types 10, 11, 12, 14 | Address owner(s)                           |
 | Dual (Asset lock + Address) | Type 13              | Asset lock owner + optional address owners |
 
-### Other Sources of Address Balance Changes
+### Other sources of address balance changes
 
 Platform address balances do not change only through the address transitions above. [Shielded pool](shielded-pool.md) activity can also credit an address:
 
@@ -249,7 +249,7 @@ Since protocol version 13, these shielded-origin credits, along with the balance
 
 The recent per-block set is served by the [`getRecentAddressBalanceChanges`](../reference/dapi-endpoints-platform-endpoints.md#getrecentaddressbalancechanges) and [`getRecentCompactedAddressBalanceChanges`](../reference/dapi-endpoints-platform-endpoints.md#getrecentcompactedaddressbalancechanges) endpoints.
 
-## Related Constants
+## Related constants
 
 For complete constants reference, see [Protocol Constants](protocol-constants.md).
 

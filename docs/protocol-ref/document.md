@@ -4,7 +4,7 @@
 
 # Document
 
-## Document Overview
+## Document overview
 
 Once a [data contract](./data-contract.md) has been created, data can be stored by submitting documents that comply with the document structure specified in the contract. Each document consists of one or more fields and the indices necessary to support querying. Documents are [created](#document-create-transition), [replaced](#document-replace-transition), [deleted](#document-delete-transition), [transferred](#document-transfer-transition), [purchased](#document-purchase-transition), or have their [price updated](#document-update-price-transition) by submitting them to Platform in a [batch state transition](./state-transition.md#batch). `indexOnly` documents can also be [deleted by their index values](#document-index-only-delete-transition), and the retained history of a deleted document can be [erased](#document-erase-transition).
 
@@ -12,11 +12,11 @@ On a [moderated contract](./data-contract.md#contract-moderation), the contract'
 
 Starting in protocol version 15, a batch rejects every document transition on a [private document type](./data-contract-document.md#private-document-types). Entries of a private type are appended with the [Private Document Create From Shielded Pool](./shielded-pool.md#private-document-create-from-shielded-pool) state transition instead.
 
-## Document State Transition Details
+## Document state transition details
 
 All document transitions include the [document base transition fields](#document-base-transition). Some document transitions (e.g., [document create](#document-create-transition)) require additional fields to provide their functionality.
 
-### Document Base Transition
+### Document base transition
 
 The following fields are included in all document transitions. Note that `$action` is present in the JSON wire format as a type discriminator (see [Document Transition Action](#document-transition-action)) but is not a stored field in the base transition structure — it is derived from the transition variant type.
 
@@ -93,7 +93,7 @@ pub fn generate_document_id_v0(
 }
 ```
 
-#### Token Payment Info
+#### Token payment info
 
 When a document type requires token payment (configured via [`tokenCost`](./data-contract-document.md#token-costs) in the data contract), the `$tokenPaymentInfo` object specifies which token to use and the cost limits the client is willing to accept. The object is defined in [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/tokens/token_payment_info/v0/mod.rs#L34-L55).
 
@@ -118,7 +118,7 @@ A request the offer does not allow is rejected, and so is a batch that names two
 
 A document type's `tokenCost` entry may set `optional: true`. A transition for that action may then omit `$tokenPaymentInfo`, pay no tokens, and pay the gas itself in credits.
 
-#### Action Fee Agreement
+#### Action fee agreement
 
 :::{versionadded} 5.0.0
 :::
@@ -134,7 +134,7 @@ When a document type charges an [action fee](./data-contract-document.md#action-
 
 A transition for an action that charges a fee is rejected without an agreement, with an agreement to other amounts or pricing, when the epoch's fee multiplier exceeds the tolerance, or with a reduced moderators part that does not match the seated charter's share. An agreement on an action that charges no fee is ignored.
 
-#### Entropy Generation
+#### Entropy generation
 
 Dash Platform uses the following entropy generator found in [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/util/entropy_generator.rs#L9-L14):
 
@@ -149,7 +149,7 @@ fn generate(&self) -> anyhow::Result<[u8; 32]> {
 }
 ```
 
-#### Document Transition Action
+#### Document transition action
 
 Document transition actions indicate what operation Platform should perform with the provided transition data. Documents provide CRUD functionality, ownership transfer, and NFT features as [defined in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/document/batch_transition/batched_transition/document_transition_action_type.rs#L6-L16). The Action column is the enum index. In the JSON form, `$action` carries the camelCase name instead: `create`, `replace`, `delete`, `transfer`, `purchase`, `updatePrice`, `indexOnlyDelete`, or `erase`.
 
@@ -165,7 +165,7 @@ Document transition actions indicate what operation Platform should perform with
 | 7 | [Index-only delete](#document-index-only-delete-transition) | Delete an [indexOnly](../reference/data-contracts.md#indexonly-document-types) document by its property values. Only valid for document types with `indexOnly` set (protocol version 14+). JSON `$action` value: `indexOnlyDelete`. |
 | 8 | [Erase](#document-erase-transition) | Remove the retained revisions of a deleted document whose type keeps history and allows erasure (protocol version 15+). JSON `$action` value: `erase`. |
 
-### Document Create Transition
+### Document create transition
 
 The document create transition extends the [base transition](#document-base-transition) to include the following additional fields:
 
@@ -204,7 +204,7 @@ The following example document create transition and subsequent table demonstrat
 | $entropy | Document [create transition](#document-create-transition) |
 | message | Data Contract (the `message` document defined in the referenced data contract -`5wpZAEWndYcTeuwZpkmSa8s49cHXU5q2DhdibesxFSu8`) |
 
-### Document Replace Transition
+### Document replace transition
 
 The document replace transition extends the [base transition](#document-base-transition) to include the following additional fields:
 
@@ -242,7 +242,7 @@ The following example document replace transition and subsequent table demonstra
 | $revision | Document revision |
 | message | Data Contract (the `message` document defined in the referenced data contract -`5wpZAEWndYcTeuwZpkmSa8s49cHXU5q2DhdibesxFSu8`) |
 
-### Document Delete Transition
+### Document delete transition
 
 The document delete transition only requires the fields found in the [base document transition](#document-base-transition). See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/document/batch_transition/batched_transition/document_delete_transition/v0/mod.rs#L24-L27) for details.
 
@@ -250,7 +250,7 @@ The owner can delete a document only if its document type sets [`canBeDeleted`](
 
 Starting in protocol version 15, a document of a type that keeps history (`documentsKeepHistory`) can be deleted when the type sets `canBeDeleted` to `true`, unless the type has a contested index. The delete removes the document and its index entries from ordinary reads but keeps its revisions and a lifecycle record. If the type also sets `canBeErased`, the retained revisions can later be removed with the [erase transition](#document-erase-transition). See the [validation in rs-drive-abci](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-drive-abci/src/execution/validation/state_transition/state_transitions/batch/action_validation/document/document_delete_transition_action/advanced_structure_v2/mod.rs#L24-L83).
 
-### Document Erase Transition
+### Document erase transition
 
 :::{versionadded} 5.1.0
 :::
@@ -264,14 +264,14 @@ The document erase transition removes the retained revisions of a document that 
 
 See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/document/batch_transition/batched_transition/document_erase_transition/v0/mod.rs#L29-L32) and the [state validation in rs-drive-abci](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-drive-abci/src/execution/validation/state_transition/state_transitions/batch/action_validation/document/document_erase_transition_action/state_v0/mod.rs#L50-L142).
 
-### Expired Documents
+### Expired documents
 
 :::{versionadded} 5.0.0
 :::
 
 A document of a type with a [`ttl`](./data-contract-document.md#document-removal) expires once block time reaches its `$createdAt` plus the `ttl`. From then on, replace, transfer, purchase, and update price transitions on it, and a moderator's restore or field change, are rejected, even before Platform has removed it ([rs-drive-abci](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-drive-abci/src/execution/validation/state_transition/common/validate_document_not_expired.rs#L31-L43)). Its owner may still delete it if the document type allows deletion.
 
-### Document Transfer Transition
+### Document transfer transition
 
 The document transfer transition allows a document owner to transfer document ownership directly to another identity without making it available for purchase. This transition extends the [base transition](#document-base-transition) to include the following additional fields:
 
@@ -282,7 +282,7 @@ The document transfer transition allows a document owner to transfer document ow
 
 Each document transfer transition must comply with the structure defined in [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/document/batch_transition/batched_transition/document_transfer_transition/v0/mod.rs#L34-L41) (in addition to the [document base transition](#document-base-transition) that is required for all document transitions).
 
-### Document Purchase Transition
+### Document purchase transition
 
 The document purchase transition allows an identity to purchase a document previously made available for sale by the current document owner. This transition extends the [document base transition](#document-base-transition) to include the following additional fields:
 
@@ -293,7 +293,7 @@ The document purchase transition allows an identity to purchase a document previ
 
 Each document purchase transition must comply with the structure defined in [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/document/batch_transition/batched_transition/document_purchase_transition/v0/mod.rs#L24-L31) (in addition to the [document base transition](#document-base-transition) that is required for all document transitions).
 
-### Document Update Price Transition
+### Document update price transition
 
 The document update price transition allows a document owner to set or update the minimum price they will accept in exchange for transferring document ownership to another party. This transition extends the [document base transition](#document-base-transition) to include the following additional fields:
 
@@ -304,7 +304,7 @@ The document update price transition allows a document owner to set or update th
 
 Each document update price transition must comply with the structure defined in [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/document/batch_transition/batched_transition/document_update_price_transition/v0/mod.rs#L28-L35) (in addition to the [document base transition](#document-base-transition) that is required for all document transitions).
 
-### Document Index-Only Delete Transition
+### Document index-only delete transition
 
 :::{versionadded} 5.0.0
 :::
@@ -329,7 +329,7 @@ The transition has no `$revision` or `$entropy` field. It is rejected for docume
 
 Each document index-only delete transition must comply with the structure defined in [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/document/batch_transition/batched_transition/document_index_only_delete_transition/v0/mod.rs#L37-L45) (in addition to the [document base transition](#document-base-transition) that is required for all document transitions).
 
-## Document Object
+## Document object
 
 The document object represents the data provided by Platform in response to a query. Responses consist of an array of these objects containing the following fields as defined in the Rust reference client ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/document/v0/mod.rs#L37-L137)):
 
@@ -354,7 +354,7 @@ The document object represents the data provided by Platform in response to a qu
 | $moderatedBy | array | No | **Added in 5.0.0.** [Identity](../protocol-ref/identity.md) of the moderator that last wrote those properties (32 bytes). Set together with `$moderatedAt`. |
 | $contractVersion | unsigned integer (32 bits) | No | Data contract version the document's stored bytes conform to. Set by Platform on create and replace and kept on transfer and purchase. Present when the document type uses `requiredSince`; absent for documents stored before this field existed. |
 
-### Example Document Object
+### Example document object
 
 ```json
 {

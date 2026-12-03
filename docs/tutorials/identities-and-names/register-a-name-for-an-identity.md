@@ -56,6 +56,6 @@ try {
 }
 ```
 
-## What's Happening
+## What's happening
 
 After initializing the client, we get the auth key signer using `keyManager.getAuth()`. We then call `sdk.dpns.registerName()` with the label (name without the `.dash` suffix), the identity, and the signing credentials. The SDK submits a DPNS domain document to the network. We wait for the result and output it to the console.

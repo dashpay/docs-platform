@@ -187,7 +187,7 @@ Run tests with the following command:
 yarn test
 ```
 
-## Developer Utilities
+## Developer utilities
 
 ### Get Core RPC password
 

@@ -2,7 +2,7 @@
 .. _explanations-data-contract:
 ```
 
-# Data Contract
+# Data contract
 
 ## Overview
 
@@ -39,13 +39,13 @@ Each document type's schema also determines how applications can query and relat
 
 For a practical example, see the [DashPay contract](#example-contract).
 
-### Contract Groups
+### Contract groups
 
 Contract groups organize contracts, document types, and tokens into an identity-owned collection. They can scope [authentication keys](../explanations/identity.md#keys) to those members. These are separate from [token groups](../explanations/tokens.md#groups), whose member identities jointly authorize token actions.
 
 When registering a contract, the creation transition can also register a contract group, optionally with admins, and declare memberships for the new contract, its document types, or its tokens in groups the creating identity owns or administers.
 
-### Contract Moderation
+### Contract moderation
 
 A data contract can declare moderation when it is registered. Moderation gives an application a consensus-enforced way to keep abusive identities out and to take down content, rather than relying on client-side blocklists that bind only the clients that keep them.
 
@@ -105,7 +105,7 @@ Optional contract revision history storage allows contracts to retain a record o
 For more detailed information, see the [Platform Protocol Reference - Data Contract](../protocol-ref/data-contract.md) page.
 :::
 
-## Example Contract
+## Example contract
 
 The [DashPay contract](https://github.com/dashpay/platform/blob/v5.1.1/packages/dashpay-contract/schema/v3/dashpay.schema.json) is included below for reference. It defines `profile`, `contactInfo`, `contactRequest`, and `privateContactRequest` documents. Each of these documents then defines the properties and indices they require:
 

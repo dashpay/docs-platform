@@ -14,7 +14,7 @@ Documents are defined in an application's [Data Contract](../explanations/platfo
 
 Most document types store each document as a JSON body with the base fields described below. A data contract can instead declare a document type as index-only: its documents are never stored as a body and exist only as entries in the type's indices, with reads reconstructed from those entries. In exchange, index-only documents are immutable, cannot be transferred or traded, keep no history, and have no revision. See the [data contract explanation](../explanations/platform-protocol-data-contract.md#structure) and [indexOnly document types](../reference/data-contracts.md#indexonly-document-types) in the data contract reference.
 
-### Base Fields
+### Base fields
 
 Dash Platform Protocol (DPP) defines a set of base fields that may appear on documents. For the [reference implementation](https://github.com/dashpay/platform/tree/master/packages/rs-dpp), the base fields shown below are defined in the [document base fields](https://github.com/dashpay/platform/blob/master/packages/rs-dpp/src/document/fields.rs).
 
@@ -52,7 +52,7 @@ Timestamp and block height fields are present only when included in the document
 
 `$type` and `$dataContractId` identify the document rather than being stored with its data. Platform supplies them when the document is fetched.
 
-### Data Contract Fields
+### Data contract fields
 
 Each application defines its own fields via document definitions in its data contract. Details of the [DPNS data contract documents](https://github.com/dashpay/platform/blob/v5.1.1/packages/dpns-contract/schema/v3/dpns-contract-documents.json) are described below as an example. This contract defines the `preorder`, `domain`, and `tombstone` document types and provides the functionality described in the [Name Service explanation](../explanations/dpns.md).
 
@@ -72,7 +72,7 @@ Each application defines its own fields via document definitions in its data con
 | tombstone | normalizedLabel | string |
 | tombstone | normalizedParentDomainName | string |
 
-### Example Document
+### Example document
 
 The following example shows the structure of a DPNS `domain` document as output from `JSON.stringify()`. Note the `$` prefix indicating the base fields.
 
@@ -100,7 +100,7 @@ The following example shows the structure of a DPNS `domain` document as output 
 }
 ```
 
-## Document Submission
+## Document submission
 
 Once a document has been created, it must be encapsulated in a Batch state transition to be sent to Platform. Batch state transitions (type `1`) bundle document and/or token transitions submitted together by the same identity. Although the format allows one or more transitions, Platform currently accepts exactly one transition per batch. For additional details, see the [State Transition](../explanations/platform-protocol-state-transition.md) explanation.
 
@@ -117,7 +117,7 @@ On a contract that declares [moderation](../explanations/platform-protocol-data-
 
 State transitions are versioned through their serialized enum representation rather than a top-level `protocolVersion` field.
 
-### Document Transition Base
+### Document transition base
 
 Every document transition in a batch shares a common base, regardless of the action it performs. The base identifies which document the transition targets - the document ID, its type, and the data contract that defines it - and adds two further elements:
 
@@ -126,7 +126,7 @@ Every document transition in a batch shares a common base, regardless of the act
 
 The sections below describe the fields each action adds on top of this shared base.
 
-### Document Create
+### Document create
 
 The document create transition is used to create a new document on Dash Platform. The document create transition extends the [transition base](#document-transition-base) to include the following additional fields:
 
@@ -139,7 +139,7 @@ The transition does not carry timestamp or block height fields. Platform assigns
 
 Creating a document on a contested unique index requires setting aside a prefunded voting balance. Those credits fund the masternode vote that decides which of the competing identities receives the resource. This is the mechanism behind contested DPNS names - see the [Name Service explanation](../explanations/dpns.md) for how it applies to username registration. A contested index can instead make each document its own contender, so that one identity can enter several and masternodes vote for a document. [Multiple-choice decision proposals](../explanations/decision-proposals.md#multiple-choice-proposals) use this.
 
-### Document Replace
+### Document replace
 
 The document replace transition is used to update the data in an existing Dash Platform document. The document replace transition extends the [transition base](#document-transition-base) to include the following additional fields:
 
@@ -149,7 +149,7 @@ The document replace transition is used to update the data in an existing Dash P
 
 If the data contract sets the updated at timestamp as required for the document type, Platform assigns the updated timestamp and block height from block info rather than accepting them from the caller.
 
-### Document Delete
+### Document delete
 
 The document delete transition is used to delete an existing Dash Platform document. It only requires the fields found in the [transition base](#document-transition-base).
 
@@ -172,7 +172,7 @@ A document type that keeps revision history can also allow deletion. Deleting su
 
 If the document type also declares that its documents can be erased, the owner of a deleted document can purge its retained history with an erase transition (`erase`). Erasing removes the revisions in bounded chunks, newest first, so a long history takes several erase transitions. Once the owner has submitted the first chunk, any identity can submit the remaining ones. Each removed revision credits the remaining refundable part of its storage fee to the identity that paid for that storage. The final chunk removes the last revisions along with the record of the document's deletion. Events recorded separately in the [document history system contract](../protocol-ref/data-contract.md#document-history-system-contract), such as transfers, are not erased. See [Document Erase Transition](../protocol-ref/document.md#document-erase-transition) for details.
 
-### Document Transfer
+### Document transfer
 
 The document transfer transition is used to transfer ownership of an existing document to another identity. It extends the [transition base](#document-transition-base) with the recipient identifier:
 
@@ -183,7 +183,7 @@ The document transfer transition is used to transfer ownership of an existing do
 
 Document transfers are only allowed for document types that are marked transferable in the data contract.
 
-### Document Purchase
+### Document purchase
 
 The document purchase transition is used to buy a document that the current owner has listed for sale. It extends the [transition base](#document-transition-base) with the agreed price:
 
@@ -194,7 +194,7 @@ The document purchase transition is used to buy a document that the current owne
 
 Document purchases are only allowed for document types whose trade mode permits sale.
 
-### Document Update Price
+### Document update price
 
 The document update price transition is used by the current owner to list a document for sale (or change its listed price). It extends the [transition base](#document-transition-base) with the new price:
 
@@ -203,7 +203,7 @@ The document update price transition is used by the current owner to list a docu
 | $revision | integer | Document revision (=> 1) |
 | $price | integer | New price (in credits) at which the document is offered for sale |
 
-## Private Documents
+## Private documents
 
 A data contract can declare a document type private. The documents of a private type are fixed-size encrypted entries, and Platform never reads what is inside them. The type's properties describe only the plaintext, so that clients know how to decode an entry once they decrypt it. A typical use is a message that only its recipient should be able to see, such as a [DashPay private contact request](../explanations/dashpay.md#details).
 

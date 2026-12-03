@@ -55,7 +55,7 @@ still hide the recipient on-chain. Platform checks its schema type and length; w
 the shielded address before paying.
 * ContactInfo documents can be used to store private information about other Dash identities.
 
-### Establishing a Contact
+### Establishing a contact
 
 1. Bob installs wallet software that supports DashPay.
 2. Bob [registers an identity](../tutorials/identities-and-names/register-an-identity.md) and then

@@ -2,17 +2,17 @@
 .. _reference-dapi-endpoints-grpc-overview:
 ```
 
-# gRPC Overview
+# gRPC overview
 
 The gRPC endpoints provide access to information from Dash Platform as well as streaming of events related to blocks and transactions/transitions.
 
 ## Connecting to gRPC
 
-### Auto-generated Clients
+### Auto-generated clients
 
 Clients for a number of languages are built automatically from the protocol definitions and are available in the `packages/dapi-grpc/clients` folder of the [platform](https://github.com/dashpay/platform/) repository. The protocol definitions are available in the [`packages/dapi-grpc/protos` folder](https://github.com/dashpay/platform/tree/master/packages/dapi-grpc/protos). Pull requests are welcome to add support for additional languages that are not currently being built.
 
-### Command Line Examples
+### Command line examples
 
 Some examples shown in the endpoint details pages use a command-line tool named [gRPCurl](https://github.com/fullstorydev/grpcurl) that allows interacting with gRPC servers in a similar way as `curl` does for the [JSON-RPCs](../reference/dapi-endpoints-json-rpc-endpoints.md). Additional information may be found in the [gRPC documentation](https://grpc.io/docs/guides/).
 

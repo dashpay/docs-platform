@@ -2,7 +2,7 @@
 .. _reference-dapi-endpoints:
 ```
 
-# DAPI Endpoints
+# DAPI endpoints
 
 ## Overview
 
@@ -11,13 +11,13 @@
 endpoints expose some layer 1 information while the gRPC endpoints support layer 2 as well as
 streaming of events related to blocks and transactions/transitions.
 
-## Platform Endpoints
+## Platform endpoints
 
 In addition to providing the requested data, the following endpoints can also provide proofs that
 the data returned is valid and complete. The endpoints are versioned so updates can be made to them
 without introducing issues for endpoint consumers.
 
-### Contested Resources
+### Contested resources
 
 | Endpoint | Description |
 | -------- | ----------- |
@@ -27,7 +27,7 @@ without introducing issues for endpoint consumers.
 | [`getContestedResourceVoteState`](../reference/dapi-endpoints-platform-endpoints.md#getcontestedresourcevotestate) | *Added in Dash Platform v1.0.0*<br>Retrieves the state of a vote for a specific contested resource. |
 | [`getVotePollsByEndDate`](../reference/dapi-endpoints-platform-endpoints.md#getvotepollsbyenddate) | **Updated in Dash Platform v5.1.0**<br>Retrieves vote polls that will end within a specified date range. From protocol version 15, results can include yes/no vote polls as well as contested resource vote polls. |
 
-### Yes/No Vote Polls
+### Yes/no vote polls
 
 :::{versionadded} 5.1.0
 :::
@@ -39,7 +39,7 @@ Yes/no vote polls, introduced in protocol version 15, put a question to the mast
 | [`getYesNoVotePollState`](../reference/dapi-endpoints-platform-endpoints.md#getyesnovotepollstate) | Returns the state of a yes/no vote poll: whether it is open or finished, its result and tallies, and the rule that decides it. |
 | [`getMasternodeYesNoVote`](../reference/dapi-endpoints-platform-endpoints.md#getmasternodeyesnovote) | Returns how a masternode voted on a yes/no vote poll and how many times it has voted on it. |
 
-### Data Contracts and Documents
+### Data contracts and documents
 
 | Endpoint | Description |
 | -------- | ----------- |
@@ -53,7 +53,7 @@ Yes/no vote polls, introduced in protocol version 15, put a question to the mast
 | [`getDocumentHistory`](../reference/dapi-endpoints-platform-endpoints.md#getdocumenthistory) | **Updated in Dash Platform v5.1.0**<br>Returns the revision history for a single document on a contract that keeps document history. From protocol version 15, only the `v1` request is served: it pages by time, revision, or cursor and reports the document's lifecycle state. |
 | [`getPrivateDocumentEntries`](../reference/dapi-endpoints-platform-endpoints.md#getprivatedocumententries) | **Added in Dash Platform v5.1.0**<br>Returns a page of the encrypted entries of a private document type, in the order they were appended. |
 
-### Contract Moderation
+### Contract moderation
 
 :::{versionadded} 5.0.0
 :::
@@ -85,7 +85,7 @@ Contract moderation, introduced in protocol version 14, lets a data contract kee
 | [`getIdentitiesBalances`](../reference/dapi-endpoints-platform-endpoints.md#getidentitiesbalances) | **Updated in Dash Platform v5.0.0**<br>Retrieves the balances for a list of identities. Rejects an empty ID list when a proof is requested. |
 | [`getIdentitiesContractKeys`](../reference/dapi-endpoints-platform-endpoints.md#getidentitiescontractkeys) | **Updated in Dash Platform v5.0.0**<br>Returns keys associated to a specific contract for multiple Identities. Rejects an empty ID list when a proof is requested. |
 
-### Security Groups
+### Security groups
 
 :::{versionadded} 2.0.0
 :::
@@ -99,7 +99,7 @@ Security groups provide a way to distribute token configuration and update autho
 | [`getGroupActions`](../reference/dapi-endpoints-platform-endpoints.md#getgroupactions) | **Updated in Dash Platform v5.0.0**<br>Retrieves a list of actions performed by a specific group within a contract. Adds the `mint_to_pool` and `burn_from_pool` token events. |
 | [`getGroupActionSigners`](../reference/dapi-endpoints-platform-endpoints.md#getgroupactionsigners) | Retrieves the signers for a specified group action within a contract, along with their assigned power. |
 
-### Contract Groups
+### Contract groups
 
 :::{versionadded} 5.0.0
 :::
@@ -112,7 +112,7 @@ From protocol version 14, contract groups organize data contracts, document type
 | [`getContractGroupMembers`](../reference/dapi-endpoints-platform-endpoints.md#getcontractgroupmembers) | Retrieves one page of a contract group's members of a single kind: member contracts, member document types, or member tokens. |
 | [`getContractGroupsForContract`](../reference/dapi-endpoints-platform-endpoints.md#getcontractgroupsforcontract) | Retrieves the contract groups a data contract belongs to, whether as a whole contract, through its document types, or through its tokens. |
 
-### State Transitions
+### State transitions
 
 | Endpoint | Description |
 | -------- | ----------- |
@@ -120,7 +120,7 @@ From protocol version 14, contract groups organize data contracts, document type
 | [`waitForStateTransitionResult`](../reference/dapi-endpoints-platform-endpoints.md#waitforstatetransitionresult) | **Updated in Dash Platform v5.0.0**<br>Responds with the state transition hash and either a proof that the state transition was confirmed in a block, the owner's credit balance (if requested without a proof), or an error |
 | [`getRecentStateTransitionStatus`](../reference/dapi-endpoints-platform-endpoints.md#getrecentstatetransitionstatus) | **Added in Dash Platform v5.1.0**<br>Reports what the answering node knows of a state transition, without waiting: committed in a block, pending in its mempool, or unknown to it. The answer is unproved and can differ between nodes. |
 
-### Platform Blocks
+### Platform blocks
 
 :::{versionadded} 5.1.0
 :::
@@ -132,7 +132,7 @@ These endpoints read Platform chain blocks from the node's Tenderdash rather tha
 | [`getBlocks`](../reference/dapi-endpoints-platform-endpoints.md#getblocks) | Returns up to 10 consecutive Platform chain blocks with their state transitions and execution results. Intended for looking blocks up, not for syncing the chain. |
 | [`getOwnerTransactionsInBlock`](../reference/dapi-endpoints-platform-endpoints.md#getownertransactionsinblock) | Returns the state transitions of one owner identity in the block at a given height, with their execution results. A proof shows that each returned transition is in the block, but not that the list is complete. |
 
-### System Info
+### System info
 
 | Endpoint | Description |
 | -------- | ----------- |
@@ -166,7 +166,7 @@ These endpoints read Platform chain blocks from the node's Tenderdash rather tha
 | [`getTokenStatuses`](../reference/dapi-endpoints-platform-endpoints.md#gettokenstatuses) | Retrieves the statuses of specified tokens. |
 | [`getTokenTotalSupply`](../reference/dapi-endpoints-platform-endpoints.md#gettokentotalsupply) | Retrieves the total supply of a specified token, including aggregated user accounts and system-held amounts. |
 
-### Address System
+### Address system
 
 :::{versionadded} 3.0.0
 :::
@@ -180,7 +180,7 @@ These endpoints read Platform chain blocks from the node's Tenderdash rather tha
 | [`getRecentAddressBalanceChanges`](../reference/dapi-endpoints-platform-endpoints.md#getrecentaddressbalancechanges) | Returns recent address balance changes starting from a specified block height. |
 | [`getRecentCompactedAddressBalanceChanges`](../reference/dapi-endpoints-platform-endpoints.md#getrecentcompactedaddressbalancechanges) | Returns compacted address balance changes from a specified block height. |
 
-### Shielded Transactions
+### Shielded transactions
 
 :::{attention}
 Shielded Transaction endpoints are defined in the protocol but are not yet available on public nodes.
@@ -208,11 +208,11 @@ Shielded Transaction endpoints are defined in the protocol but are not yet avail
   [/block]
 ```
 
-## Core Endpoints
+## Core endpoints
 
 The following endpoints provide information about the Core chain.
 
-### JSON-RPC Endpoints
+### JSON-RPC endpoints
 
 These endpoints historically expose Core information; `getStatus` is the exception and returns
 Platform status.
@@ -224,7 +224,7 @@ Platform status.
 | [`getStatus`](../reference/dapi-endpoints-json-rpc-endpoints.md#getstatus) | Returns Platform status information |
 | [`sendRawTransaction`](../reference/dapi-endpoints-json-rpc-endpoints.md#sendrawtransaction) | **Updated in Dash Platform v5.0.0**<br>Submits a raw transaction to the network. Supports Dash Core v24 transactions. |
 
-### gRPC Endpoints
+### gRPC endpoints
 
 | Endpoint | Description |
 | -------- | ----------- |

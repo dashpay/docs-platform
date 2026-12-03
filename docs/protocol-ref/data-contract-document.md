@@ -1,6 +1,6 @@
-# Contract Documents
+# Contract documents
 
-## Contract Document Overview
+## Contract document overview
 
 The `documents` object defines each type of document in the data contract. At a minimum, a document must consist of 1 or more properties. The `additionalProperties` properties keyword must be included as described in the [constraints](./data-contract.md#additional-properties) section and each property must be [assigned a position](#assigning-position).
 
@@ -33,19 +33,19 @@ Documents may also define [indices](#document-indices), a list of [required](#re
 | [Properties](#document-properties) | Definitions and constraints for each field within a document  |
 | [Indices](#document-indices)       | Definitions for indexing document fields to support efficient querying |
 
-## Document Properties
+## Document properties
 
 The `properties` object defines each field that a document will use. Each field consists of an object that, at a minimum, must define its data `type` (`string`, `number`, `integer`, `boolean`, `array`, `object`).
 
 Fields may also apply a variety of optional JSON Schema constraints related to the format, range, length, etc. of the data. A full explanation of JSON Schema capabilities is beyond the scope of this document. For more information regarding its data types and the constraints that can be applied, please refer to the [JSON Schema reference](https://json-schema.org/understanding-json-schema/reference/index.html) documentation.
 
-### Assigning Position
+### Assigning position
 
 Each top-level property of a document type must be assigned a unique `position` value, with ordering starting at zero and incrementing with each property ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/class_methods/try_from_schema/common/mod.rs#L1015-L1029)). This structure supports backward compatibility in data contracts by [ensuring consistent ordering](https://github.com/dashpay/platform/pull/1594) for serialization and deserialization processes.
 
 A document type's own properties are stored in `position` order. The members of a nested object are stored in the order the object's `properties` lists them (the order of the entries in the submitted schema), at every protocol version. From protocol version 15, every object a contract gains, at registration or in an update that adds it (including objects in `$defs`), must list its members at consecutive integer positions in that order, so the two orders agree. A nested object may start at any position; the DPNS `records` object, for example, starts at 1. An object a contract already has keeps its members' order and positions, and a contract update may only add members after them, at the next free positions, starting one above the highest stored position ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/schema/member_position_order.rs#L1-L14)).
 
-### Object Properties
+### Object properties
 
 The `object` type cannot be an empty object but must have one or more defined properties. For example, the `body` property shown below is an object containing a single string property (`objectProperty`):
 
@@ -75,7 +75,7 @@ const contractDocuments = {
 };
 ```
 
-### Required Properties
+### Required properties
 
 Each document may have some fields that are required for the document to be valid and other fields that are optional. Required fields are defined via the `required` array, which consists of a list of the field names from the document that must be present. Exclude the `required` object for documents without required properties.
 
@@ -122,7 +122,7 @@ From protocol version 15, the members of nested objects follow the same rules as
 }
 ```
 
-### Transient Properties
+### Transient properties
 
 Each document may have transient fields that require validation but do not need to be stored by the system once validated. Transient fields are defined in the `transient` array. Only include the `transient` object for documents with at least one transient property.
 
@@ -138,7 +138,7 @@ The following example (from the [DPNS contract's `domain` document](https://gith
     ]
 ```
 
-### Property References
+### Property references
 
 :::{versionadded} 5.0.0
 :::
@@ -240,7 +240,7 @@ The following example, simplified from the decision proposals contract's [`multi
 }
 ```
 
-### Additional Property Keywords
+### Additional property keywords
 
 :::{versionadded} 5.0.0
 :::
@@ -256,7 +256,7 @@ The v3 meta-schema adds the following property keywords:
 
 See the [meta-schema](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L1255-L1298) for the full rules of `distinctFrom`, `maxBytes`, and `generatedFrom`, and its [`encryptedFor` definition](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L737-L769).
 
-### Property Constraints
+### Property constraints
 
 There are a variety of constraints currently defined for performance and security reasons.
 
@@ -268,11 +268,11 @@ There are a variety of constraints currently defined for performance and securit
 | Maximum property name length | [64](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L660) |
 | Property name characters     | Alphanumeric (`A-Z`, `a-z`, `0-9`)<br>Underscore (`_`)<br>Hyphen (`-`) is refused from protocol version 14 (5.0.0) |
 
-## Document Indices
+## Document indices
 
 Document indices may be defined if indexing on document fields is required. The `indices` array should only be included for documents with at least one index.
 
-### Required Index Fields
+### Required index fields
 
 Each object in the `indices` array requires two fields:
 
@@ -281,12 +281,12 @@ Each object in the `indices` array requires two fields:
 | `name` | A unique name for the index. |
 | `properties` | An ordered array containing one `<field name: sort order>` object for each indexed document field. Only `asc` is currently supported. |
 
-:::{admonition} Compound Indices
+:::{admonition} Compound indices
 :class: attention
 When defining an index with multiple properties, the ordering of properties is important. Refer to the [mongoDB documentation](https://docs.mongodb.com/manual/core/index-compound/#prefixes) for details. Dash uses [GroveDB](https://github.com/dashpay/grovedb), which works similarly but requires listing all the index's fields in query order by statements.
 :::
 
-### Optional Index Fields
+### Optional index fields
 
 In addition to `name` and `properties`, an index may contain the following optional fields:
 
@@ -373,7 +373,7 @@ The following example (excerpt from the [DPNS contract's `preorder` document](ht
 ]
 ```
 
-#### Time-Range Indices
+#### Time-range indices
 
 :::{versionadded} 5.0.0
 Protocol version 14 added time-range indices.
@@ -395,7 +395,7 @@ Bytes written under a `ttl` index are charged as processing at the [TTL ephemera
 
 A time-range index may be `unique` only when `range` equals `step` and `on` is `$createdAt`. It cannot be `contested`, set `nullSearchable` to `false`, or be combined with `preallocated`. A single-property time-range index cannot be ranked.
 
-#### Index-Only Options
+#### Index-only options
 
 The following options apply to document types with [`indexOnly: true`](#document-configuration). `terminal` and `preallocated` are available only on those types, while `skipIfAbsent` has additional rules on them:
 
@@ -405,7 +405,7 @@ The following options apply to document types with [`indexOnly: true`](#document
 | `terminal` | The property, or ordered list of up to 10 properties, whose values key each index entry. Each component is `$ownerId` (the default) or a schema property an index could hold (no arrays or objects); every component but the last must be fixed width, and the whole key is at most 255 bytes. It must not repeat an index property. An index with no properties is keyed by its terminal alone. |
 | `preallocated` | Creates the index trees for entries referencing a document when that document is created, paid by that document's creator. Every index property must be either the referring property of a same-contract `permanentDocument` or `moderatedDocument` reference or a referring value of that reference's `where`. It cannot be combined with `timeRange`. |
 
-#### Contested Indices
+#### Contested indices
 
 Contested unique indices provide a way for multiple identities to compete for ownership when a new document field matches a predefined pattern. This system enables fair distribution of valuable documents, such as [premium DPNS names](../explanations/dpns.md#conflict-resolution), through community-driven decision-making.
 
@@ -448,7 +448,7 @@ This example (from the [DPNS contract's `domain` document](https://github.com/da
 }
 ```
 
-### Index Constraints
+### Index constraints
 
 For performance and security reasons, indices have the following constraints. These constraints are subject to change over time.
 
@@ -472,7 +472,7 @@ For performance and security reasons, indices have the following constraints. Th
 For all protocol constants, see [Protocol Constants](protocol-constants.md).
 :::
 
-## Document Configuration
+## Document configuration
 
 Documents support the following configuration options to provide flexibility in contract design. Only include configuration options in a data contract when using non-default values.
 
@@ -509,7 +509,7 @@ Documents support the following configuration options to provide flexibility in 
 From protocol version 15, a document type with `documentsKeepHistory: true` may allow deletion (`canBeDeleted: true`, which is also the default unless the contract config changes it) and may set [`canBeErased`](#document-removal). Deleting such a document keeps its retained revisions. Under protocol version 14, a keep-history type could not allow deletion, so it had to set `canBeDeleted: false` unless the contract's `documentsCanBeDeletedContractDefault` was already `false` ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/class_methods/try_from_schema/v3/mod.rs#L777-L794)).
 :::
 
-### Token Costs
+### Token costs
 
 The `tokenCost` option allows document types to require token payment for operations. When configured, users must pay a specified amount of tokens to perform each operation type. Each operation cost is defined as a [documentActionTokenCost](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L1980-L2027) object with the following properties:
 
@@ -533,7 +533,7 @@ The following operation types can each have an independent cost configuration:
 | `update_price` | Updating a document's purchase price |
 | `purchase` | Purchasing a document |
 
-### Document Removal
+### Document removal
 
 :::{versionadded} 5.0.0
 :::
@@ -564,7 +564,7 @@ How a type's documents can be removed also determines how other documents may [r
 | `moderatedDocument` | Documents are removed only by a moderator, always leaving a removal record: `canBeDeleted: false`, no `ttl`, and `moderatorAbilities.delete` with `deleteKeepsRecord` not `false`. The reference resolves to the document or to its removal record. |
 | `deletableDocument` | Any other type. The reference is checked again on every replace of the referring document, so one whose target was deleted must be repointed or cleared. |
 
-### Moderator Abilities
+### Moderator abilities
 
 :::{versionadded} 5.0.0
 :::
@@ -583,7 +583,7 @@ On a contract that declares [moderation](./data-contract.md#contract-moderation)
 
 On a contract that declares moderation, a document type may also declare [`retractedWhen`](#document-configuration) to let barred owners retract their documents.
 
-### Action Fees
+### Action fees
 
 :::{versionadded} 5.0.0
 :::
@@ -679,7 +679,7 @@ The following example (from the [DPNS contract's `domain` document](https://gith
 }
 ```
 
-## Aggregate Query Flags
+## Aggregate query flags
 
 :::{versionadded} 4.0.0
 :::
@@ -725,7 +725,7 @@ These flags were introduced in the v1 document meta-schema and carry forward unc
 
 See the [`getDocuments` reference](../reference/dapi-endpoints-platform-endpoints.md#getdocuments) for the request/response shapes that consume these flags.
 
-## Document History Flags
+## Document history flags
 
 :::{versionadded} 4.1.0
 :::
@@ -742,7 +742,7 @@ Like the [aggregate query flags](#aggregate-query-flags), these cannot be change
 
 The flags are read only when the contract validates against the v2 or later document meta-schema (protocol version 13 or later). Under earlier meta-schema versions they are treated as false. The current v3 meta-schema is defined [in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json).
 
-## Private Document Types
+## Private document types
 
 :::{versionadded} 5.1.0
 :::
@@ -782,7 +782,7 @@ Other rules apply to private types:
 
 `entrySize` cannot change after registration, so size it to hold the largest payload the type's properties allow, in the standard private document envelope that adds [299 bytes](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/private_document.rs#L113-L127) to the payload. Consensus does not check this, but the Rust SDK refuses to register a private type whose `entrySize` is too small ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/private_document.rs#L178-L198)).
 
-## Keyword Constraints
+## Keyword constraints
 
 There are a variety of keyword constraints currently defined for performance and security reasons. The
 following constraints apply to document definitions. Unless otherwise noted, these
@@ -804,7 +804,7 @@ schema](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/m
 | `patternProperties`         | Restricted - cannot be used for data contracts |
 | `pattern`                   | Patterns are compiled with the Rust [`regex`](https://docs.rs/regex/latest/regex/) crate, whose semantics match [RE2](https://github.com/google/re2/wiki/Syntax) (no backtracking, lookaround, or backreferences). From protocol version 15, a contract holds at most [32](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L143) patterns, counting each contested index `regexPattern` and counting a pattern in `$defs` once for each document type. Together they take at most [4 KiB](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L146), each takes at most [256](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L145) bytes, a case-insensitive pattern's character classes may fold at most [4096](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L147) code points, and each must compile within [128 KiB](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L144). Contracts breaking a bound, or holding a pattern that uses unsupported constructs, are rejected |
 
-## Example Syntax
+## Example syntax
 
 This example syntax shows the structure of a documents object that defines two documents, an index, and a required field.
 
@@ -857,7 +857,7 @@ This example syntax shows the structure of a documents object that defines two d
 }
 :::
 
-## Document Schema
+## Document schema
 
 See full document schema details in the rs-dpp document meta schema. Protocol version 13 (Dash Platform 4.1) validates against the [v2 meta-schema](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v2/document-meta.json). Protocol version 14 (Dash Platform 5.0.0) validates against the [v3 meta-schema](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json). See the [document type meta-schema](./data-contract.md#document-type-meta-schema) section for the keywords it adds.
 

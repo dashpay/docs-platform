@@ -2,13 +2,13 @@
 .. _explanations-query:
 ```
 
-# Query Capabilities
+# Query capabilities
 
 Dash Platform allows applications to retrieve data in a structured and deterministic manner. Clients
 query the latest committed state of identities, data contracts, documents, and other Platform data
 similar to traditional databases while retaining decentralized trust benefits.
 
-## Querying the State
+## Querying the state
 
 Queries operate on the finalized data stored within Platform’s state tree. Responses reflect the
 most recently committed block and do not include pending changes.
@@ -23,13 +23,13 @@ This means:
 By default, queries return the *current finalized state* rather than the sequence of events that created it. Data contracts and document types configured to retain history are the exception: dedicated history queries return their successive revisions, and those responses support proofs like any other query. A document's history also reports whether the document has been deleted or is being erased.
 :::
 
-## Deterministic Results
+## Deterministic results
 
 All queries produce deterministic results. The same query executed on two honest and up-to-date
 Platform nodes will always produce the same result. This ensures consistent application behavior
 regardless of which node provides the response.
 
-## Data Proofs
+## Data proofs
 
 Queries can return locally verifiable cryptographic proofs, allowing clients to verify response
 accuracy without trusting the responding node.
@@ -47,7 +47,7 @@ Proofs are especially valuable for:
 - Browser-based and serverless environments
 - Trust-minimized applications
 
-## Indexed Queries
+## Indexed queries
 
 Dash Platform requires queries to use indexes defined in the data contract for the relevant document
 type. If a field is not indexed, it cannot be used for filtering or sorting.
@@ -67,7 +67,7 @@ Benefits of indexed querying include:
 - Predictable performance
 - Consistent execution across nodes
 
-## Aggregate Queries
+## Aggregate queries
 
 Beyond returning whole documents, Dash Platform can compute a value over the set of documents a query
 matches - how many there are, their total, or their average - and return that instead of the documents
@@ -78,7 +78,7 @@ being queried, which means this is another decision to make during contract desi
 [query syntax reference](../reference/query-syntax.md#aggregate-queries) for the supported aggregates
 and how to request them.
 
-## Ranked, Windowed, and Composed Queries
+## Ranked, windowed, and composed queries
 
 Platform can answer several further kinds of question in a single verifiable round trip:
 
@@ -93,11 +93,11 @@ Platform can answer several further kinds of question in a single verifiable rou
   [composite queries](../reference/query-syntax.md#composite-queries) return a page of documents together
   with related documents or counts derived from that page.
 
-## Invalid Queries
+## Invalid queries
 
 A query that the request itself makes invalid, such as one with a limit of zero or a where clause that breaks the query rules, is answered with the gRPC `INVALID_ARGUMENT` status. The same status is returned for a query that relies on a feature not yet active at the network's current protocol version. Every node at that height would give the same answer, so clients should treat these errors as final rather than retrying the query on another node.
 
-## Contract Design Considerations
+## Contract design considerations
 
 An application's expected queries shape its data contract. Fields used for filtering and sorting need
 suitable indexes, while capabilities such as aggregation, ranking, time-range selection, and composed

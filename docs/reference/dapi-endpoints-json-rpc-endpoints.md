@@ -2,13 +2,13 @@
 .. _reference-dapi-endpoints-core-jsonrpc:
 ```
 
-# JSON-RPC Endpoints
+# JSON-RPC endpoints
 
 ## Overview
 
 The endpoints described on this page provide access to information from the Core chain (layer 1).
 
-### Required Parameters
+### Required parameters
 
 All valid JSON-RPC requests require the inclusion the parameters listed in the following table.
 
@@ -23,14 +23,14 @@ The shape `params` accepts varies by endpoint: [`getBlockHash`](#getblockhash) t
 
 Additional information may be found in the [JSON-RPC 2.0 specification](https://www.jsonrpc.org/specification#request_object).
 
-## Endpoint Details
+## Endpoint details
 
 ### getBestBlockHash
 
 **Returns**: the block hash of the chaintip  
 **Parameters**: none
 
-#### Example Request and Response
+#### Example request and response
 
 ::::{tab-set}
 :::{tab-item} Curl
@@ -148,7 +148,7 @@ puts response.read_body
 | -------- | ------- | -------- | ------------ |
 | `height` | Integer | Yes      | Block height |
 
-#### Example Request and Response
+#### Example request and response
 
 ::::{tab-set}
 :::{tab-item} Curl
@@ -233,7 +233,7 @@ the same response object.
 
 **Parameters**: none
 
-#### Example Request and Response
+#### Example request and response
 
 ::::{tab-set}
 :::{tab-item} Curl
@@ -274,7 +274,7 @@ Positional parameters have no names on the wire; the names below are for referen
 
 The transaction is validated before broadcast: it must be non-empty, must not exceed the standard transaction weight limit as a raw byte count on the wire, and must not exceed that same weight limit once parsed. All three are reported as `-32602` over JSON-RPC; the [gRPC equivalent](../reference/dapi-endpoints-core-grpc-endpoints.md#broadcasttransaction) returns `RESOURCE_EXHAUSTED` for the wire-size check and `INVALID_ARGUMENT` for the other two.
 
-#### Example Request and Response
+#### Example request and response
 
 ::::{tab-set}
 :::{tab-item} Curl
@@ -293,11 +293,11 @@ curl -k --request POST \
 :::
 ::::
 
-## Deprecated Endpoints
+## Deprecated endpoints
 
 There are no recently deprecated endpoints. For older endpoints, see the [previous version of this documentation](https://docs.dash.org/projects/platform/en/5.0.0/docs/reference/dapi-endpoints-json-rpc-endpoints.html).
 
-## Code Reference
+## Code reference
 
 Implementation details related to the information on this page can be found in:
 

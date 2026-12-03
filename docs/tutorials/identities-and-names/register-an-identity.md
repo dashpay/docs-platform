@@ -2,7 +2,7 @@
 .. _tutorials-register-identity:
 ```
 
-# Register an Identity
+# Register an identity
 
 The purpose of this tutorial is to walk through the steps necessary to register an identity.
 
@@ -62,7 +62,7 @@ try {
 Make a note of the returned identity ID as it will be used in subsequent tutorials throughout the documentation.
 :::
 
-## What's Happening
+## What's happening
 
 We call `setupDashClient({ requireIdentity: false })` since we're creating a new identity rather than loading an existing one. This connects to the network and derives keys from the mnemonic, returning `sdk`, `keyManager`, and `addressKeyManager`.
 

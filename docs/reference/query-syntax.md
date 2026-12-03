@@ -2,7 +2,7 @@
 .. _reference-query-syntax:
 ```
 
-# Query Syntax
+# Query syntax
 
 ## Overview
 
@@ -10,7 +10,7 @@ Generally queries will consist of a `where` clause plus optional [modifiers](#qu
 
 From protocol version 15, document queries on a [private document type](../protocol-ref/data-contract-document.md#private-document-types) are rejected, because it holds encrypted entries rather than documents. Read its entries with [`getPrivateDocumentEntries`](../reference/dapi-endpoints-platform-endpoints.md#getprivatedocumententries) instead ([rs-drive](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-drive/src/query/mod.rs#L1859-L1876)).
 
-## Where Clause
+## Where clause
 
 The Where clause is an optional array of conditions. If omitted or empty, all documents of the queried type are returned (subject to `limit`). For some operators, `value` will be an array. All fields referenced in a query's where clause must be defined in the same index. This includes system timestamp fields (e.g., `$createdAt`, `$updatedAt`, `$transferredAt`, and their block-height variants such as `$createdAtBlockHeight` and `$createdAtCoreBlockHeight`). See the following general syntax example:
 
@@ -45,7 +45,7 @@ Valid fields consist of the indices defined for the document being queried. For 
   [/block]
 ```
 
-### Comparison Operators
+### Comparison operators
 
 #### Equal
 
@@ -76,7 +76,7 @@ Valid fields consist of the indices defined for the document being queried. For 
 - Range operators are only allowed for the last two fields used in the where condition
 - Queries using range operators (including `in`, which is treated as a range) must also include an `orderBy` statement
 
-### Evaluation Operators
+### Evaluation operators
 
 | Name | Description |
 | :-: | - |
@@ -152,7 +152,7 @@ Operator names are matched against a fixed set of aliases:
 
 Any other spelling is rejected.
 
-### Operator Examples
+### Operator examples
 
 :::::{tab-set}
 ::::{tab-item} Range
@@ -224,7 +224,7 @@ Any other spelling is rejected.
 ::::
 :::::
 
-## Query Modifiers
+## Query modifiers
 
 The query modifiers described here determine how query results will be sorted and what subset of data matching the query will be returned.
 
@@ -253,7 +253,7 @@ When a `startAt` / `startAfter` cursor is combined with a range operator (`>`, `
 Ascending queries that combined a cursor with a `<` or `<=` clause previously [built their range backwards](https://github.com/dashpay/platform/blob/v4.1.0/packages/rs-drive/src/query/conditions.rs#L944-L990), returning incorrect or empty results. Paginating a bounded range now returns the expected results, so a query written against the earlier behavior may return different results after upgrading.
 :::
 
-## Aggregate Queries
+## Aggregate queries
 
 :::{versionadded} 4.0.0
 :::

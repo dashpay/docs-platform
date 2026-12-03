@@ -2,11 +2,11 @@
 .. _reference-dapi-endpoints-core-grpc:
 ```
 
-# Core gRPC Endpoints
+# Core gRPC endpoints
 
 Please refer to the [gRPC Overview](../reference/dapi-endpoints-grpc-overview.md) for details regarding running the examples shown below, encoding/decoding the request/response data, and clients available for several languages.
 
-## Endpoint Details
+## Endpoint details
 
 ### broadcastTransaction
 
@@ -27,7 +27,7 @@ DAPI decodes Dash Core v24 blocks and transactions, including version 3 provider
 Two size checks were added. Raw transaction bytes exceeding the standard transaction weight limit are rejected with `RESOURCE_EXHAUSTED` before parsing, and a transaction whose computed weight exceeds that limit once parsed is rejected with `INVALID_ARGUMENT`. An empty or malformed transaction is also rejected with `INVALID_ARGUMENT`.
 :::
 
-#### Example Request and Response
+#### Example request and response
 
 ::::{tab-set}
 :::{tab-item} JavaScript (dapi-client)
@@ -90,7 +90,7 @@ corePromiseClient.client.broadcastTransaction({ transaction: tx.toBuffer() })
 
 **Parameters**: None
 
-#### Example Request and Response
+#### Example request and response
 
 ::::{tab-set}
 :::{tab-item} JavaScript (dapi-client)
@@ -170,7 +170,7 @@ grpcurl -proto protos/core/v0/core.proto \
 
 One of `hash` or `height` must be provided; the request carries them as a `oneof`, so supplying both is not possible on the wire. Omitting both, or sending a blank `hash`, returns `INVALID_ARGUMENT`. A `height` above the chain tip also returns `INVALID_ARGUMENT`, passing through Core's own message, while a correctly formatted but unknown `hash` returns `NOT_FOUND` ("Block not found").
 
-#### Example Request and Response
+#### Example request and response
 
 ::::{tab-set}
 :::{tab-item} JavaScript (dapi-client)
@@ -266,7 +266,7 @@ Note: The gRPCurl response `block` data is Base64 encoded
 
 The response `status` is one of `NOT_STARTED`, `SYNCING`, `READY`, or `ERROR`, derived from Core: `ERROR` when Core reports any warning, `READY` when verification progress reaches at least 0.9999, and `SYNCING` otherwise. `NOT_STARTED` is defined on the wire but is not currently emitted, and `status` falls back to `ERROR` if the Core query itself fails. `chain.is_synced` is simply `status == READY`.
 
-#### Example Request and Response
+#### Example request and response
 
 ::::{tab-set}
 :::{tab-item} JavaScript (dapi-client)
@@ -400,7 +400,7 @@ Note: The gRPCurl response `bestBlockHash` and `chainWork` data is Base64 encode
 
 The response `status` is one of `UNKNOWN`, `WAITING_FOR_PROTX`, `POSE_BANNED`, `REMOVED`, `OPERATOR_KEY_CHANGED`, `PROTX_IP_CHANGED`, `READY`, or `ERROR`. Note two caveats: `pose_penalty` returns `0` both when there is no penalty and when the lookup fails, and `sync_progress` here is quantized to `0`, `1/3`, `2/3`, or `1`, unlike the continuous [`getBlockchainStatus`](#getblockchainstatus) `sync_progress`.
 
-#### Example Request and Response
+#### Example request and response
 
 ::::{tab-set}
 :::{tab-item} JavaScript (dapi-client)
@@ -490,7 +490,7 @@ Note: The gRPCurl response `proTxHash` data is Base64 encoded.
 
 An empty or whitespace-only `id` returns `INVALID_ARGUMENT` ("id is not specified"). An unknown transaction returns `NOT_FOUND` ("Transaction not found").
 
-#### Example Request and Response
+#### Example request and response
 
 ::::{tab-set}
 :::{tab-item} JavaScript (dapi-client)
@@ -669,7 +669,7 @@ message and then streams masternode list updates with every new block.
 A node accepts at most 64 concurrent streams on this endpoint. A subscribe attempt beyond that returns `RESOURCE_EXHAUSTED` — back off and retry, or connect to a different node.
 :::
 
-#### Example Request and Response
+#### Example request and response
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -895,11 +895,11 @@ Note: The gRPCurl response `transactions` and `rawMerkleBlock` data is Base64 en
   Response shape: { "fee": <double> }
 ```
 
-## Deprecated Endpoints
+## Deprecated endpoints
 
 There are no recently deprecated endpoints. For older endpoints, see the [previous version of this documentation](https://docs.dash.org/projects/platform/en/5.0.0/docs/reference/dapi-endpoints-core-grpc-endpoints.html).
 
-## Code Reference
+## Code reference
 
 Implementation details related to the information on this page can be found in:
 

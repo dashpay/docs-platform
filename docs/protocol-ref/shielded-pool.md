@@ -2,7 +2,7 @@
 .. _protocol-ref-shielded-pool:
 ```
 
-# Shielded Pool
+# Shielded pool
 
 ## Overview
 
@@ -31,9 +31,9 @@ All transitions share a common Orchard bundle (anchor, actions, proof, binding s
 
 Types 15-22 and 29 operate on the credit shielded pool. From protocol version 14, a token whose configuration sets [`hasShieldedPool`](data-contract-token.md#shielded-pool) also has its own shielded pool of that token, laid out like the credit pool. Types 26-28 carry two bundles: one in the token's pool and one in the credit pool that pays the fee, so no identity signs or pays. Identity-signed token pool operations are [batch token transitions](token.md#token-shielded-pool-transitions) instead. For the conceptual overview, see [Token Shielded Pools](../explanations/shielded-pool.md#token-shielded-pools).
 
-## Common Components
+## Common components
 
-### Orchard Bundle
+### Orchard bundle
 
 Every shielded transition includes an Orchard bundle proving that a set of note spends and outputs is internally consistent. The bundle consists of:
 
@@ -73,7 +73,7 @@ An **anchor** is the Sinsemilla root of the note commitment tree at the time the
 
 Anchors are not retained indefinitely. Nodes keep a rolling window governed by [`shielded_anchor_retention_blocks` and `shielded_anchor_pruning_interval`](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/drive_abci_versions/drive_abci_validation_versions/v10.rs#L486-L487), pruning anchors older than the retention window at each pruning boundary. A prover selecting an anchor must therefore choose one from the current window, not from arbitrary history.
 
-### Platform Sighash
+### Platform sighash
 
 Every Orchard bundle is signed over a Platform sighash computed as:
 
@@ -110,7 +110,7 @@ Protocol version 15 uses the following `extra_data` layouts (`||` is concatenati
 
 The credit pool fee bundle of types 26-28 binds [the transition type (u8) \|\| `tokenId` \|\| the SHA-256 digest of the token bundle's serialized actions](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/sighash.rs#L673-L685), so a fee bundle can only pay for the exact token bundle it was built with. From protocol version 15, the token bundle in turn binds `feeBundleCommitment`, the [Orchard bundle commitment of the fee bundle](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/sighash.rs#L687-L702). The commitment covers the fee bundle's actions without their signatures, its flags, value balance, and anchor, but not its proof or signatures. A builder therefore takes the commitment from the fee bundle before proving it, signs the token bundle, and then signs the fee bundle. The layouts of the batch token pool transitions are listed under [Token Shielded Pool Transitions](token.md#token-shielded-pool-transitions). A document [token cost](data-contract-document.md#token-costs) paid from a token's pool ([`$tokenPaymentInfo.shieldedPayment`](document.md#token-payment-info)) binds its spend bundle to [`tokenId` \|\| `ownerId` \|\| `dataContractId` \|\| `documentId` \|\| `amount` (u64)](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/sighash.rs#L471-L488).
 
-## Shielded State Transition Details
+## Shielded state transition details
 
 ### Shield
 
@@ -136,7 +136,7 @@ Maximum actions per transition: [`max_shielded_transition_actions`](protocol-con
 
 See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/shielded/shield_transition/v0/mod.rs#L41-L71).
 
-### Shielded Transfer
+### Shielded transfer
 
 Move credits within the pool between notes. There is no transparent surface — to an outside observer, only the Orchard bundle is visible.
 
@@ -173,7 +173,7 @@ The `outputAddress` is bound to the Orchard bundle through the [Platform sighash
 
 See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/shielded/unshield_transition/v0/mod.rs#L36-L53).
 
-### Shield from Asset Lock
+### Shield from asset lock
 
 Move credits from a Dash Core (L1) asset-lock transaction directly into the shielded pool, without first funding a Platform address.
 
@@ -198,7 +198,7 @@ Protocol version 14 accepts only transition version 1 of Shield from Asset Lock,
 
 See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/shielded/shield_from_asset_lock_transition/v1/mod.rs#L49-L74).
 
-### Shielded Withdrawal
+### Shielded withdrawal
 
 Move credits from the pool back to Dash Core (L1). The funds leave Platform entirely rather than landing in a Platform address.
 
@@ -221,7 +221,7 @@ Transparent fields (`coreFeePerByte`, `pooling`, `outputScript`) are bound to th
 
 See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/shielded/shielded_withdrawal_transition/v0/mod.rs#L37-L62).
 
-### Identity Create From Shielded Pool
+### Identity create from shielded pool
 
 Create a new identity funded directly from the shielded pool. The spend nullifiers fund a fixed exit denomination; any change re-enters the pool as an ordinary output note. The new identity carries the same public keys as an ordinary [Identity Create](identity.md#identity-create).
 
@@ -257,7 +257,7 @@ Protocol version 13 added 0.03 and 0.25 DASH and retired 0.3 DASH. Protocol vers
 
 See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/shielded/identity_create_from_shielded_pool_transition/v0/mod.rs#L31-L68).
 
-### Shield from Identity
+### Shield from identity
 
 :::{versionadded} 5.0.0
 Protocol version 14 added this transition.
@@ -286,7 +286,7 @@ Move credits from an identity's balance directly into the shielded pool. The tra
 
 See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/shielded/shield_from_identity_transition/v0/mod.rs#L48-L73).
 
-### Identity Top-Up From Shielded Pool
+### Identity top-up from shielded pool
 
 :::{versionadded} 5.0.0
 Protocol version 14 added this transition.
@@ -311,7 +311,7 @@ Move credits from the shielded pool to an existing identity's balance. The spend
 
 See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/shielded/identity_top_up_from_shielded_pool_transition/v0/mod.rs#L41-L58).
 
-### Token Shielded Transfer With Shielded Fee
+### Token shielded transfer with shielded fee
 
 :::{versionadded} 5.0.0
 Protocol version 14 added this transition.
@@ -342,7 +342,7 @@ The token bundle and the fee bundle are each bound to this transition through th
 
 See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/shielded/token_shielded_transfer_with_shielded_fee_transition/v0/mod.rs#L46-L79) and the [state validation in rs-drive-abci](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-drive-abci/src/execution/validation/state_transition/state_transitions/token_shielded_transfer_with_shielded_fee/transform_into_action/v0/mod.rs#L30-L79).
 
-### Token Unshield With Shielded Fee
+### Token unshield with shielded fee
 
 :::{versionadded} 5.0.0
 Protocol version 14 added this transition.
@@ -375,7 +375,7 @@ Move tokens from a token's shielded pool into an identity's token balance withou
 
 See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/shielded/token_unshield_with_shielded_fee_transition/v0/mod.rs#L48-L85) and the [state validation in rs-drive-abci](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-drive-abci/src/execution/validation/state_transition/state_transitions/token_unshield_with_shielded_fee/transform_into_action/v0/mod.rs#L34-L112).
 
-### Token Purchase From Shielded Pool
+### Token purchase from shielded pool
 
 :::{versionadded} 5.0.0
 Protocol version 14 added this transition.
@@ -408,7 +408,7 @@ Buy tokens at the token's [direct purchase price](token.md#token-set-purchase-pr
 
 See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/shielded/token_purchase_from_shielded_pool_transition/v0/mod.rs#L48-L85) and the [state validation in rs-drive-abci](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-drive-abci/src/execution/validation/state_transition/state_transitions/token_purchase_from_shielded_pool/transform_into_action/v0/mod.rs#L39-L174).
 
-### Private Document Create From Shielded Pool
+### Private document create from shielded pool
 
 :::{versionadded} 5.1.0
 Protocol version 15 added this transition.
@@ -437,7 +437,7 @@ Append entries to the store of a [private document type](data-contract-document.
 
 See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/shielded/private_document_create_from_shielded_pool_transition/v0/mod.rs#L45-L67) and the [state validation in rs-drive-abci](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-drive-abci/src/execution/validation/state_transition/state_transitions/private_document_create_from_shielded_pool/transform_into_action/v0/mod.rs#L43-L176).
 
-## Shielded Transition Signing
+## Shielded transition signing
 
 With one exception, shielded transitions are not signed by an identity public key, and the identity-signed `signature` and `signaturePublicKeyId` fields listed in the [common fields](state-transition.md#common-fields) do not appear on them. The exception is [Shield from Identity](#shield-from-identity), which the funding identity signs with a CRITICAL transfer key. Authorization is instead carried by cryptographic primitives attached to the Orchard bundle and, where applicable, to the transparent side of the transition. This includes the asset-lock ECDSA `signature` carried by [Shield from Asset Lock](#shield-from-asset-lock) described below.
 

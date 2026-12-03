@@ -2,9 +2,9 @@
 .. _protocol-ref-errors:
 ```
 
-# Consensus Errors
+# Consensus errors
 
-## Platform Error Codes
+## Platform error codes
 
 Dash Platform Protocol implements a comprehensive set of consensus error codes. Refer to the tables below for a list of the codes as specified in [codes.rs](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/errors/consensus/codes.rs) of the consensus source code.
 
@@ -17,7 +17,7 @@ Platform error codes are organized into four categories. Each category may be fu
 | [Fee](#fee-errors)             | 30000 - 30999 | Errors encountered while validating an identity's balance is sufficient to pay fees |
 | [State](#state-errors)         | 40000 - 41349 | Errors encountered while validating state transitions against Platform state |
 
-## Basic Errors
+## Basic errors
 
 Basic errors occupy the codes ranging from 10000 to 11149. This range is divided into several categories for clarity.
 
@@ -46,7 +46,7 @@ Code range:  10100-10199
 | 10102 | InvalidIdentifierError        |         |
 | 10103 | ValueError                    |         |
 
-### Data Contract
+### Data contract
 
 Code range:  10200-10349
 
@@ -264,7 +264,7 @@ Code range:  10500-10599
 | 10538 | IdentityPublicKeyLimitsNotAllowedInShieldedIdentityCreationError |         |
 | 10539 | IdentityKeyLimitsUpdateEmptyError                             |         |
 
-### State Transition
+### State transition
 
 Code range:  10600-10699
 
@@ -320,7 +320,7 @@ Code range: 10800-10899
 | 10828 | InvalidTokenDistributionEpochIntervalTooShortError | Token distribution validation |
 | 10829 | InvalidTokenOncePerIdentityDistributionAmountError | Token distribution validation |
 
-### Contract Moderation
+### Contract moderation
 
 Code range: 10900-10949
 
@@ -333,7 +333,7 @@ Code range: 10900-10949
 | 10904 | InvalidContractModerationReasonDocumentsError |         |
 | 10905 | InvalidContractModerationDocumentFieldsError  |         |
 
-### Moderation Team
+### Moderation team
 
 Code range: 11000-11099
 
@@ -342,7 +342,7 @@ Code range: 11000-11099
 | 11000 | ModerationCharterMalformedFieldError           |         |
 | 11001 | ModerationCharterRewardSplitNotOneHundredError |         |
 
-### Decision Proposal
+### Decision proposal
 
 Code range: 11100-11149
 
@@ -351,7 +351,7 @@ Code range: 11100-11149
 | 11100 | DecisionProposalFundMismatchError  |         |
 | 11101 | InvalidDecisionProposalRuleError   |         |
 
-## Signature Errors
+## Signature errors
 
 | Code  | Error Description                           | Comment        |
 | :---: | ------------------------------------------- | -------------- |
@@ -375,15 +375,15 @@ Code range: 11100-11149
 | 20017 | PublicKeyWithLimitsCannotUpdateKeyLimitsError |                |
 | 20018 | PublicKeyWithLimitsCannotSignDataContractTransitionError |       |
 
-## Fee Errors
+## Fee errors
 
 | Code  | Error Description       | Comment                                            |
 | :---: | ----------------------- | -------------------------------------------------- |
 | 30000 | BalanceIsNotEnoughError | Current credits balance is insufficient to pay fee |
 
-## State Errors
+## State errors
 
-### Data Contract State
+### Data contract state
 
 Code range:  40000-40099
 
@@ -400,7 +400,7 @@ Code range:  40000-40099
 | 40008 | DataContractNotFoundError                        |         |
 | 40009 | InvalidTokenPositionStateError                   |         |
 
-### Document State
+### Document state
 
 Code range:  40100-40199
 
@@ -462,7 +462,7 @@ Code range:  40100-40199
 | 40153 | ReferencedDocumentTypeRequirementNotMetError           |         |
 | 40154 | DocumentSumOverflowError                               |         |
 
-### Token State
+### Token state
 
 Code range: 40700-40799
 
@@ -496,7 +496,7 @@ Code range: 40700-40799
 | 40725 | TokenShieldedPaymentNotRequiredError                   |         |
 | 40726 | TokenNotTransferableError                              |         |
 
-### Identity State
+### Identity state
 
 Code range:  40200-40299
 
@@ -525,7 +525,7 @@ Code range:  40200-40299
 | 40221 | IdentityPublicKeyLimitNotRaisedError                       |         |
 | 40222 | GasSponsorInsufficientBalanceError                         |         |
 
-### Voting State
+### Voting state
 
 Code range:  40300-40399
 
@@ -541,7 +541,7 @@ Code range:  40300-40399
 | 40307 | VoteChoiceNotAllowedForVotePollError    |         |
 | 40308 | YesNoVotePollNotAvailableForVotingError |         |
 
-### Prefunded Specialized Balances State
+### Prefunded specialized balances state
 
 Code range: 40400-40499
 
@@ -550,7 +550,7 @@ Code range: 40400-40499
 | 40400 | PrefundedSpecializedBalanceInsufficientError |         |
 | 40401 | PrefundedSpecializedBalanceNotFoundError     |         |
 
-### Data Trigger State
+### Data trigger state
 
 Code range: 40500-40599
 
@@ -560,7 +560,7 @@ Code range: 40500-40599
 | 40501 | DataTriggerExecutionError     |         |
 | 40502 | DataTriggerInvalidResultError |         |
 
-### Address State
+### Address state
 
 Code range: 40600-40699
 
@@ -571,7 +571,7 @@ Code range: 40600-40699
 | 40602 | AddressesNotEnoughFundsError    |         |
 | 40603 | AddressInvalidNonceError        |         |
 
-### Group State
+### Group state
 
 Code range: 40800-40899
 
@@ -583,7 +583,7 @@ Code range: 40800-40899
 | 40803 | GroupActionAlreadySignedByIdentityError |         |
 | 40804 | ModificationOfGroupActionMainParametersNotPermittedError |         |
 
-### Shielded State
+### Shielded state
 
 Code range: 40900-40999
 
@@ -595,7 +595,7 @@ Code range: 40900-40999
 | 40903 | InsufficientPoolNotesError      |         |
 | 40904 | InsufficientShieldedFeeError    |         |
 
-### Contract Group State
+### Contract group state
 
 Code range: 41000-41099
 
@@ -606,7 +606,7 @@ Code range: 41000-41099
 | 41002 | IdentityNotContractGroupOwnerOrAdminError |         |
 | 41003 | ContractGroupAdminNotFoundError           |         |
 
-### Contract Moderation State
+### Contract moderation state
 
 Code range: 41100-41199
 
@@ -638,7 +638,7 @@ Code range: 41100-41199
 | 41123 | DocumentFieldNotChangeableByModeratorsError |         |
 | 41124 | DocumentModeratorFieldNotWritableError      |         |
 
-### Contract Moderation Team State
+### Contract moderation team state
 
 Code range: 41200-41299
 
@@ -658,7 +658,7 @@ Code range: 41200-41299
 | 41211 | ContractTeamActionDocumentChangedError           |         |
 | 41212 | ContractTeamMemberAddedAfterDocumentError        |         |
 
-### Decision Proposal State
+### Decision proposal state
 
 Code range: 41300-41349
 

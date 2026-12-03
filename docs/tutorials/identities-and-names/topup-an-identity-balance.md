@@ -51,7 +51,7 @@ try {
 }
 ```
 
-## What's Happening
+## What's happening
 
 After connecting to the client, we get the address signer from the address key manager and fetch the identity to top up using its ID from the key manager.
 

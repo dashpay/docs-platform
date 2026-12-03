@@ -2,7 +2,7 @@
 .. _reference-data-contracts:
 ```
 
-# Data Contracts
+# Data contracts
 
 ## Overview
 
@@ -26,7 +26,7 @@ Data contracts define the schema (structure) of data an application will store o
 
 The following sections provide details that developers need to configure and construct valid contracts. All data contracts must define at least one [document](#documents) or token, each conforming to the [general data contract constraints](#general-constraints). Additionally, several contract-level [configuration parameters](#contract-configuration) can be set to modify the mutability, retention, and security behavior of the contract and its documents.
 
-## Contract Configuration
+## Contract configuration
 
 Data contracts support three categories of configuration options to provide flexibility in contract design. It is only necessary to include them in a data contract when non-default values are used. The default values for these configuration options are defined in the [Rust DPP implementation](https://github.com/dashpay/platform/blob/master/packages/rs-dpp/src/data_contract/config/fields.rs).
 
@@ -53,7 +53,7 @@ Data contracts may also define the following top-level fields:
 | `keywords`     | array of strings | (Optional) Keywords associated with the contract to improve searchability via the `search` system contract. Maximum of 50 unique keywords. |
 | `description`  | string | (Optional) Brief human-readable description of the contract (3-100 characters). Also added to the `search` system contract. |
 
-## Key Management
+## Key management
 
 Dash Platform provides an advanced level of security and control by enabling the isolation of encryption and decryption keys on a contract-specific or document-specific basis. This granular approach to key management enables developers to configure their applications for whatever level of security they require.
 
@@ -97,7 +97,7 @@ The following example shows a minimal `documents` object defining a single docum
 }
 ```
 
-### Document Configuration
+### Document configuration
 
 Documents support the following configuration options to provide flexibility in contract design. It is only necessary to include them in a data contract when non-default values are used.
 
@@ -201,7 +201,7 @@ Declaring `indexOnly: true` carries co-requirements:
 
 `indexOnly` types are the inner half of a [chained query](../reference/query-syntax.md#chained-queries).
 
-### Document Properties
+### Document properties
 
 The `properties` object defines each field that a document will use. Each field consists of an object that, at a minimum, must define its data `type` (`string`, `number`, `integer`, `boolean`, `array`, `object`) and a [`position`](#assigning-property-position).
 
@@ -225,7 +225,7 @@ Other property keywords - `maxBytes`, `generatedFrom` (which from protocol versi
 
 Document types can also declare Platform-specific keywords at the type level: `private` ([Private Document Types](../protocol-ref/data-contract-document.md#private-document-types)), `ownerRefersTo` and `creatorRefersTo` ([Property References](../protocol-ref/data-contract-document.md#property-references)), `propertyConstraints`, `immutable`, `retractedWhen`, and `entryPayload` ([Document Configuration](../protocol-ref/data-contract-document.md#document-configuration)), `deleteConstraints`, `ttl`, and `canBeErased` ([Document Removal](../protocol-ref/data-contract-document.md#document-removal)), `moderatorAbilities` ([Moderator Abilities](../protocol-ref/data-contract-document.md#moderator-abilities)), and `actionFees` ([Action Fees](../protocol-ref/data-contract-document.md#action-fees)).
 
-#### Property Constraints
+#### Property constraints
 
 There are a variety of constraints currently defined for performance and security reasons.
 
@@ -271,7 +271,7 @@ const contractDocuments = {
 };
 ```
 
-#### Required Properties
+#### Required properties
 
 Each document may have some fields that are required for the document to be valid and other optional fields. Required fields are defined via the `required` array, which contains a list of the field names that must be present in the document. The `required` object should only be included for documents with at least one required property.
 
@@ -291,7 +291,7 @@ The following example (excerpt from the [DPNS contract's `domain` document](http
 ],
 ```
 
-#### Transient Properties
+#### Transient properties
 
 Each document may have transient fields that require validation but do not need to be stored by the system once validated. Transient fields are defined in the `transient` array. The `transient` object should only be included for documents with at least one transient property.
 
@@ -309,7 +309,7 @@ The following example (from the [DPNS contract's `domain` document](https://gith
     ]
 ```
 
-### Document Indices
+### Document indices
 
 Document indices may be defined if indexing on document fields is required. The `indices` object should only be included for documents with at least one index.
 
@@ -318,7 +318,7 @@ The `indices` array consists of one or more objects that each contain:
 * A unique `name` for the index
 * A `properties` array composed of a `<field name: sort order>` object for each document field that is part of the index
   
-  :::{admonition} Compound Indices
+  :::{admonition} Compound indices
   :class: attention
   When defining an index with multiple properties, the ordering of properties is important. Refer to the [mongoDB documentation](https://docs.mongodb.com/manual/core/index-compound/#prefixes) for details. Dash uses [GroveDB](https://github.com/dashpay/grovedb), which works similarly but requires listing all the index's fields in query order by statements.
   :::
@@ -470,7 +470,7 @@ Requires protocol version 14.
 | terminal | string or array | The property, or ordered list of up to 10 properties, whose values key each index entry - the analog of a document ID. Each component is `$ownerId` (the default) or a schema property an index could hold (no arrays or objects); every component but the last must be fixed width, and the whole key is at most 255 bytes. Must not repeat one of the index's properties. |
 | preallocated | boolean | When true, creating a referenced document also creates this index's trees for entries referencing it, paid by that document's creator, so every entry insert costs the same as the first. Every index property must be either the referring property of a same-contract `permanentDocument` or `moderatedDocument` reference or a referring value of that reference's `where`. |
 
-#### Index Constraints
+#### Index constraints
 
 For performance and security reasons, indices have the following constraints. These constraints are subject to change over time.
 
@@ -501,7 +501,7 @@ The following example (excerpt from the [DPNS contract's `preorder` document](ht
 ],
 ```
 
-### Full Document Syntax
+### Full document syntax
 
 This example syntax shows the structure of a document object including the most commonly used optional properties.
 
@@ -581,7 +581,7 @@ It is not exhaustive. The [aggregate index flags](#aggregate-index-flags), and t
 :::
 ::::
 
-## General Constraints
+## General constraints
 
 There are a variety of constraints currently defined for performance and security reasons. The following constraints are applicable to all aspects of data contracts. Unless otherwise noted, these constraints are defined in Platform's JSON Schema rules (e.g. [rs-dpp document meta schema](https://github.com/dashpay/platform/blob/master/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json)).
 
@@ -602,7 +602,7 @@ There are a variety of constraints currently defined for performance and securit
 | `patternProperties`   | Restricted - cannot be used for data contracts |
 | `pattern`             | Accept only [RE2](https://github.com/google/re2/wiki/Syntax) compatible regular expressions (defined in DPP logic). From protocol version 15, a contract holds at most 32 patterns of at most 256 bytes each and 4 KiB together, each compiling within 128 KiB. See [Keyword Constraints](../protocol-ref/data-contract-document.md#keyword-constraints) |
 
-### Data Size
+### Data size
 
 **Note:** These constraints are defined in the Dash Platform Protocol logic (not in JSON Schema).
 
@@ -610,7 +610,7 @@ A state transition is limited to a maximum size of [20 KiB](https://github.com/d
 
 An individual document field value is limited to [5 KiB](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L137) (`max_field_value_size`).
 
-### Additional Properties
+### Additional properties
 
 Although JSON Schema allows additional, undefined properties [by default](https://json-schema.org/understanding-json-schema/reference/object.html?#properties), they are not allowed in Dash Platform data contracts. Data contract validation will fail if they are not explicitly forbidden using the `additionalProperties` keyword anywhere `properties` are defined (including within document properties of type `object`).
 
