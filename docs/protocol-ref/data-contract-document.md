@@ -27,11 +27,11 @@ The following example shows a minimal `documents` object defining a single docum
 
 Documents may also define [indices](#document-indices), a list of [required](#required-properties) or [transient](#transient-properties) properties, and a custom [configuration](#document-configuration). Refer to this table for a brief description of the major document sections:
 
-| Feature    | Description                                   |
-|------------|-----------------------------------------------|
-| [Configuration](#document-configuration) | Document-level settings affecting behavior such as mutability, deletion, and transferability  |
-| [Properties](#document-properties) | Definitions and constraints for each field within a document  |
-| [Indices](#document-indices)       | Definitions for indexing document fields to support efficient querying |
+| Feature | Description |
+| --- | --- |
+| [Configuration](#document-configuration) | Document-level settings affecting behavior such as mutability, deletion, and transferability |
+| [Properties](#document-properties) | Definitions and constraints for each field within a document |
+| [Indices](#document-indices) | Definitions for indexing document fields to support efficient querying |
 
 ## Document properties
 
@@ -148,7 +148,7 @@ An identifier property (`type: array`, `byteArray: true`, `contentMediaType: app
 The `type` field selects the target:
 
 | `type` | Target |
-|--------|--------|
+| --- | --- |
 | `identity` | An existing identity |
 | `contract` | An existing data contract |
 | `token` | An existing token |
@@ -160,7 +160,7 @@ The `type` field selects the target:
 See [Document Removal](#document-removal) for which document types each document reference type accepts. The other fields of a declaration are:
 
 | Field | Applies to | Description |
-|-------|------------|-------------|
+| --- | --- | --- |
 | `contractId` | Document references | Contract holding the referenced document type, as a base58 string or 32-byte array. Defaults to the declaring contract. |
 | `documentType` | Document references (required) | Name of the referenced document type (1-64 characters) |
 | `findBy` | `permanentDocument`, `deletableDocument` | Finds the referenced document through a unique index when the property's value is not its `$id`. Maps every property of one unique index of the referenced type to its source: `"."` (the value carrying the reference), `"$ownerId"`, a property path of the referring document, or a function (`sys.hash.sha256d`) for commit-and-reveal schemes. |
@@ -192,7 +192,7 @@ Since the target is not known at registration, Platform checks it when a documen
 `documentTypeRequirements` (optional) describes what the named document type must declare ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/class_methods/try_from_schema/dynamic_reference.rs#L257-L300)):
 
 | Field | Description |
-|-------|-------------|
+| --- | --- |
 | `properties` | (Required) Named slots, from 1 to [4](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L157), each a top-level property the named type must have. A slot holds `name` (`"$any"`, a property name, or `"$self.<string property>"` to use the name the document holds), `type` (`string`, `identifier`, `integer`, `boolean`, or `array`, which requires `byteArray: true`), and optionally `maxBytes`, `distinctFrom` (other slots that a different property must fill), and `when`. |
 | `require` | (Optional) The slots that must be filled: a slot name, or `anyOf` or `allOf` over slot names. Default: every slot. |
 | `when` | (Optional) A condition judged once for the named type as a whole |
@@ -248,7 +248,7 @@ The following example, simplified from the decision proposals contract's [`multi
 The v3 meta-schema adds the following property keywords:
 
 | Keyword | Applies to | Description |
-|---------|------------|-------------|
+| --- | --- | --- |
 | `distinctFrom` | Identifier properties, or the items of a typed array of identifiers | Another identifier property of the same document (a dotted path for a nested one), or `"$ownerId"`, whose value this one must differ from. Checked on create and replace; an equal pair is rejected. The rule passes when the named property is absent. With `"$ownerId"`, a transfer to or purchase by the identity the property names is rejected too. |
 | `maxBytes` | String properties, or the items of a typed array of strings | Maximum UTF-8 size of the value in bytes, from 1 to 65535 and no lower than `minLength`. `maxLength` counts characters, which can take up to four bytes each. A longer value is rejected. |
 | `encryptedFor` | Byte array properties that are not identifiers | How the ciphertext was produced, so clients can read the recipe from the contract: `recipient` (an identifier property holding the recipient identity, or `"$ownerId"`), `recipientKey` and `senderKey` (integer properties holding the identity key IDs), and `scheme` (`ecdh-secp256k1-aes256-cbc`). All four are required, and the named properties must exist with those types and not be transient. Consensus checks this shape and, from protocol version 14, that a document's value is at least 32 bytes and a multiple of 16 bytes (an IV followed by whole AES blocks), not whether the value decrypts. |
@@ -261,12 +261,12 @@ See the [meta-schema](https://github.com/dashpay/platform/blob/v5.1.1/packages/r
 There are a variety of constraints currently defined for performance and security reasons.
 
 | Description | Value |
-| ----------- | ----- |
+| --- | --- |
 | Minimum number of properties | [1](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L662) |
 | Maximum number of properties | [100](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L663) |
 | Minimum property name length | [1](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L660) |
 | Maximum property name length | [64](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L660) |
-| Property name characters     | Alphanumeric (`A-Z`, `a-z`, `0-9`)<br>Underscore (`_`)<br>Hyphen (`-`) is refused from protocol version 14 (5.0.0) |
+| Property name characters | Alphanumeric (`A-Z`, `a-z`, `0-9`)<br>Underscore (`_`)<br>Hyphen (`-`) is refused from protocol version 14 (5.0.0) |
 
 ## Document indices
 
@@ -453,7 +453,7 @@ This example (from the [DPNS contract's `domain` document](https://github.com/da
 For performance and security reasons, indices have the following constraints. These constraints are subject to change over time.
 
 | Description | Value |
-| ----------- | ----- |
+| --- | --- |
 | Minimum/maximum length of index `name` | [1](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L2067) / [32](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L2068) |
 | Maximum number of indices | [10](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L2456) |
 | Maximum number of unique indices | [10](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/dpp_versions/dpp_validation_versions/v3.rs#L29) |
@@ -477,18 +477,18 @@ For all protocol constants, see [Protocol Constants](protocol-constants.md).
 Documents support the following configuration options to provide flexibility in contract design. Only include configuration options in a data contract when using non-default values.
 
 | Document option | Type | Description |
-|-----------------|------|-------------|
-| `documentsKeepHistory`               | boolean  | If true, documents keep a history of all changes. Default: false. |
-| `documentsMutable`                   | boolean  | If true, documents are mutable. Default: true. |
+| --- | --- | --- |
+| `documentsKeepHistory` | boolean | If true, documents keep a history of all changes. Default: false. |
+| `documentsMutable` | boolean | If true, documents are mutable. Default: true. |
 | [`canBeDeleted`](#document-removal) | boolean or string | Whether a document's owner can delete it:<br>`true` - The owner can delete it<br>`false` - The owner cannot delete it<br>`"onlyWhenConsumed"` - **Added in 5.0.0.** The owner cannot delete it directly, but a create that [consumes](#property-references) it deletes it<br>Default: the contract config's `documentsCanBeDeletedContractDefault` (true unless set). |
 | [`canBeErased`](#document-removal) | boolean | **Added in 5.1.0.** If true, the retained revisions of a deleted document can be purged with [erase transitions](./document.md#document-erase-transition). Requires `documentsKeepHistory: true` and `canBeDeleted: true`. Default: false. |
-| `transferable`                       | integer  | Transferable without a marketplace sell:<br>`0` - Never<br>`1` - Always<br>See the [NFT page](../explanations/nft.md#transfer-and-trade) for more details |
-| `tradeMode`                          | integer  | Built-in marketplace system:<br>`0` - None<br>`1` - Direct purchase (the purchaser can buy the item without requiring approval)<br>See the [NFT page](../explanations/nft.md#transfer-and-trade) for more details |
-| `creationRestrictionMode`            | integer  | Restriction of document creation:<br>`0` - No restrictions<br>`1` - Contract owner only<br>`2` - No Creation Allowed<br>See the [NFT page](../explanations/nft.md#creation-restrictions) for more details |
-| `keepsTransferHistory`               | boolean  | If true, transfers of these documents are recorded in the [document history contract](#document-history-flags). Default: false. |
-| `keepsPurchaseHistory`               | boolean  | If true, purchases of these documents are recorded in the [document history contract](#document-history-flags). Default: false. |
-| `keepsPricingHistory`                | boolean  | If true, price updates on these documents are recorded in the [document history contract](#document-history-flags). Default: false. |
-| `indexOnly`                          | boolean  | **Added in 5.0.0.** If true, documents of this type are stored only as index entries; there is no primary document row. Requires `documentsMutable: false`, `transferable: 0`, `tradeMode: 0`, no history flags, no `transient` properties, no document-type aggregate flags, and at least one index. Every property must be required, except a [`skipIfAbsent`](#index-only-options) skip property, and every property other than a skip property or an `entryPayload` property must be held by an index that sets neither `skipIfAbsent` nor `outlivesDelete`. Indices on such a type cannot be `unique`, `contested`, or set `nullSearchable: false`, may index no system properties other than `$ownerId` and `$createdAt`, and, except a `summableOffCountIndex` index, must include `$ownerId` as a property or as its terminal. Default: false. |
+| `transferable` | integer | Transferable without a marketplace sell:<br>`0` - Never<br>`1` - Always<br>See the [NFT page](../explanations/nft.md#transfer-and-trade) for more details |
+| `tradeMode` | integer | Built-in marketplace system:<br>`0` - None<br>`1` - Direct purchase (the purchaser can buy the item without requiring approval)<br>See the [NFT page](../explanations/nft.md#transfer-and-trade) for more details |
+| `creationRestrictionMode` | integer | Restriction of document creation:<br>`0` - No restrictions<br>`1` - Contract owner only<br>`2` - No Creation Allowed<br>See the [NFT page](../explanations/nft.md#creation-restrictions) for more details |
+| `keepsTransferHistory` | boolean | If true, transfers of these documents are recorded in the [document history contract](#document-history-flags). Default: false. |
+| `keepsPurchaseHistory` | boolean | If true, purchases of these documents are recorded in the [document history contract](#document-history-flags). Default: false. |
+| `keepsPricingHistory` | boolean | If true, price updates on these documents are recorded in the [document history contract](#document-history-flags). Default: false. |
+| `indexOnly` | boolean | **Added in 5.0.0.** If true, documents of this type are stored only as index entries; there is no primary document row. Requires `documentsMutable: false`, `transferable: 0`, `tradeMode: 0`, no history flags, no `transient` properties, no document-type aggregate flags, and at least one index. Every property must be required, except a [`skipIfAbsent`](#index-only-options) skip property, and every property other than a skip property or an `entryPayload` property must be held by an index that sets neither `skipIfAbsent` nor `outlivesDelete`. Indices on such a type cannot be `unique`, `contested`, or set `nullSearchable: false`, may index no system properties other than `$ownerId` and `$createdAt`, and, except a `summableOffCountIndex` index, must include `$ownerId` as a property or as its terminal. Default: false. |
 | `entryPayload` | array of strings | **Added in 5.0.0.** Only on `indexOnly` types. 1-16 unique top-level property names whose values are stored in the value of every index entry instead of in a key. Listed properties must be required, bounded (`maxItems` on byte arrays, `maxLength` on strings), scalar, and not used by any index as a property or terminal component. Fixed when the document type is created. |
 | [`ttl`](#document-removal) | integer | **Added in 5.0.0.** Time to live in seconds. Platform deletes each document once its `$createdAt` plus `ttl` has passed. |
 | [`deleteConstraints`](#document-removal) | object | **Added in 5.0.0.** Named rules the stored document must meet before its owner may delete it. |
@@ -500,10 +500,10 @@ Documents support the following configuration options to provide flexibility in 
 | [`private`](#private-document-types) | object | **Added in 5.1.0.** `{"entrySize": <bytes>}` makes the type hold fixed-size encrypted entries instead of documents. See [Private Document Types](#private-document-types). |
 
 | Security option | Type | Description |
-|-----------------|------|-------------|
-| [`requiresIdentity`<br>`EncryptionBoundedKey`](./data-contract.md#key-management) | integer  | Key requirements for identity encryption:<br>`0` - Unique non-replaceable<br>`1` - Multiple<br>`2` - Multiple with reference to latest key |
-| [`requiresIdentity`<br>`DecryptionBoundedKey`](./data-contract.md#key-management) | integer  | Key requirements for identity decryption:<br>`0` - Unique non-replaceable<br>`1` - Multiple<br>`2` - Multiple with reference to latest key |
-| `signatureSecurity`<br>`LevelRequirement`  | integer  | Public key security level:<br>`1` - Critical<br>`2` - High<br>`3` - Medium. Default is High if none specified. |
+| --- | --- | --- |
+| [`requiresIdentity`<br>`EncryptionBoundedKey`](./data-contract.md#key-management) | integer | Key requirements for identity encryption:<br>`0` - Unique non-replaceable<br>`1` - Multiple<br>`2` - Multiple with reference to latest key |
+| [`requiresIdentity`<br>`DecryptionBoundedKey`](./data-contract.md#key-management) | integer | Key requirements for identity decryption:<br>`0` - Unique non-replaceable<br>`1` - Multiple<br>`2` - Multiple with reference to latest key |
+| `signatureSecurity`<br>`LevelRequirement` | integer | Public key security level:<br>`1` - Critical<br>`2` - High<br>`3` - Medium. Default is High if none specified. |
 
 :::{versionchanged} 5.1.0
 From protocol version 15, a document type with `documentsKeepHistory: true` may allow deletion (`canBeDeleted: true`, which is also the default unless the contract config changes it) and may set [`canBeErased`](#document-removal). Deleting such a document keeps its retained revisions. Under protocol version 14, a keep-history type could not allow deletion, so it had to set `canBeDeleted: false` unless the contract's `documentsCanBeDeletedContractDefault` was already `false` ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/class_methods/try_from_schema/v3/mod.rs#L777-L794)).
@@ -514,7 +514,7 @@ From protocol version 15, a document type with `documentsKeepHistory: true` may 
 The `tokenCost` option allows document types to require token payment for operations. When configured, users must pay a specified amount of tokens to perform each operation type. Each operation cost is defined as a [documentActionTokenCost](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L1980-L2027) object with the following properties:
 
 | Property | Type | Required | Description |
-|----------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `contractId` | array (32 bytes) | No | Identifier of the contract containing the payment token. Omit it for a token in the current contract; setting it to the contract's own ID is rejected. |
 | `tokenPosition` | integer (0–65535) | Yes | Position of the token within the contract |
 | `amount` | integer (1–281474976710655) | Yes | Number of tokens required for the operation |
@@ -525,7 +525,7 @@ The `tokenCost` option allows document types to require token payment for operat
 The following operation types can each have an independent cost configuration:
 
 | Operation | Description |
-|-----------|-------------|
+| --- | --- |
 | `create` | Creating a new document |
 | `replace` | Replacing an existing document |
 | `delete` | Deleting a document |
@@ -541,7 +541,7 @@ The following operation types can each have an independent cost configuration:
 A document type declares every way its documents can leave Platform state. These choices are fixed when the document type is created and cannot be changed by a contract update, except that a type that keeps history and has `canBeDeleted: true` may change it to `false`. From protocol version 15, it can do so only if it does not set `canBeErased: true`, and a contract update cannot change whether a type's documents can be erased (leaving `canBeErased` out is the same as setting it to `false`) ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/methods/validate_update/v2/mod.rs#L1-L14)).
 
 | Removed by | Controlled by |
-|------------|---------------|
+| --- | --- |
 | The document's owner, with a [delete transition](./document.md#document-delete-transition) | `canBeDeleted: true`. `deleteConstraints` can add rules the stored document must meet first. |
 | A create that consumes it | A [`refersTo`](#property-references) declaration with `consume` in the same contract, on a type with `canBeDeleted` `true` or `"onlyWhenConsumed"`, no `deleteConstraints`, and no delete token cost or delete action fee |
 | The contract's moderators | [`moderatorAbilities`](#moderator-abilities) on a [moderated contract](./data-contract.md#contract-moderation) |
@@ -559,7 +559,7 @@ A document type declares every way its documents can leave Platform state. These
 How a type's documents can be removed also determines how other documents may [reference](#property-references) it:
 
 | Reference type | Target document type |
-|----------------|----------------------|
+| --- | --- |
 | `permanentDocument` | Documents can never be removed: `canBeDeleted: false` (not `"onlyWhenConsumed"`), no `moderatorAbilities.delete`, and no `ttl` |
 | `moderatedDocument` | Documents are removed only by a moderator, always leaving a removal record: `canBeDeleted: false`, no `ttl`, and `moderatorAbilities.delete` with `deleteKeepsRecord` not `false`. The reference resolves to the document or to its removal record. |
 | `deletableDocument` | Any other type. The reference is checked again on every replace of the referring document, so one whose target was deleted must be repointed or cleared. |
@@ -572,7 +572,7 @@ How a type's documents can be removed also determines how other documents may [r
 On a contract that declares [moderation](./data-contract.md#contract-moderation), the `moderatorAbilities` object sets what the contract's moderators may do with documents of the type using the [contract user moderation](./data-contract.md#contract-user-moderation) transition. Granting any ability requires the contract to declare moderation. The object must not be empty and is fixed when the document type is created. See the [meta-schema](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L2564-L2631).
 
 | Option | Type | Description |
-|--------|------|-------------|
+| --- | --- | --- |
 | `delete` | boolean | If true, moderators may delete documents of this type and restore them. Independent of `canBeDeleted`. Rejected on a type that keeps history, is `indexOnly`, restricts document creation, or has a contested index. Default: false. |
 | `deleteWithin` | integer (1-4294967295) | Seconds after a document's last modification (`$updatedAt`, or `$createdAt` on a type without `$updatedAt`) during which moderators may delete it. After that the document is settled and no moderator can delete it alone. A replace or a price update opens the window again. Requires `delete: true` and `$updatedAt` in `required` (`$createdAt` is allowed instead only on a `documentsMutable: false` type). Default: no limit. |
 | `deleteKeepsRecord` | boolean | Whether a moderator's deletion leaves a [removal record](./data-contract.md#document-removal-records). Without a record, a deletion cannot be undone. Requires `delete: true`. Default: true. |
@@ -591,7 +591,7 @@ On a contract that declares moderation, a document type may also declare [`retra
 The `actionFees` option charges a fee in credits, on top of the processing fees, for actions on documents of the type. Each fee is split between the contract's owner pot and its moderators pot, which are paid out with the [contract fee claim](./data-contract.md#contract-fee-claim) transition. Whoever pays the gas of the action pays its fee, and the contract owner never pays into its own owner pot. See the [meta-schema](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L2654-L2686).
 
 | Property | Type | Description |
-|----------|------|-------------|
+| --- | --- | --- |
 | `pricing` | string | `feeMultiplier` (default): the declared amounts are scaled by the fee multiplier of the epoch in which the action executes.<br>`fixed`: the declared amounts are charged as written. |
 | `create`, `replace`, `delete`, `transfer`, `update_price`, `purchase` | object | (Optional) The fee for that action: `owner` and/or `moderators`, each an amount of credits from 0 to 9223372036854775807. An index-only delete pays the `delete` fee. |
 
@@ -611,24 +611,24 @@ A transition for a priced action must state the declared fee in its [`$actionFee
   This list of properties is defined in the [Rust DPP implementation](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/mod.rs#L71) and the [document meta-schema](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json).
 
   | Property Name | Type | Description |
-  |---------------|------|-------------|
-  | `type`                               | string   | Specifies the type of the document, constrained to "object". |
-  | `$schema`                            | string   | Platform-injected during enrichment; not accepted in user submissions. |
-  | `$defs`                              | object   | References the `documentProperties` definition. |
-  | [`indices`](#document-indices)       | array    | Defines indices for the document with properties like `name`, `unique`, `nullSearchable`, and `contested`. |
-  | `signatureSecurity`<br>`LevelRequirement`  | integer  | Public key security level:<br>`1` - Critical<br>`2` - High<br>`3` - Medium. Default is High if none specified. |
-  | `documentsKeepHistory`               | boolean  | If true, documents keep a history of all changes. Default: false. |
-  | `documentsMutable`                   | boolean  | If true, documents are mutable. Default: true. |
+  | --- | --- | --- |
+  | `type` | string | Specifies the type of the document, constrained to "object". |
+  | `$schema` | string | Platform-injected during enrichment; not accepted in user submissions. |
+  | `$defs` | object | References the `documentProperties` definition. |
+  | [`indices`](#document-indices) | array | Defines indices for the document with properties like `name`, `unique`, `nullSearchable`, and `contested`. |
+  | `signatureSecurity`<br>`LevelRequirement` | integer | Public key security level:<br>`1` - Critical<br>`2` - High<br>`3` - Medium. Default is High if none specified. |
+  | `documentsKeepHistory` | boolean | If true, documents keep a history of all changes. Default: false. |
+  | `documentsMutable` | boolean | If true, documents are mutable. Default: true. |
   | [`canBeDeleted`](#document-removal) | boolean or string | Whether the owner can delete documents: `true`, `false`, or `"onlyWhenConsumed"`. Default: the contract's `documentsCanBeDeletedContractDefault`. |
   | [`canBeErased`](#document-removal) | boolean | Whether a deleted document's retained revisions can be erased |
-  | `transferable`                       | integer  | Transferable without a marketplace sell:<br>`0` - Never<br>`1` - Always |
-  | `tradeMode`                          | integer  | Built-in marketplace system:<br>`0` - None<br>`1` - Direct purchase (the purchaser can buy the item without requiring approval) |
-  | `creationRestrictionMode`            | integer  | Restriction of document creation:<br>`0` - No restrictions<br>`1` - Contract owner only<br>`2` - No Creation Allowed. |
-  | [`requiresIdentity`<br>`EncryptionBoundedKey`](./data-contract.md#key-management) | integer  | Key requirements for identity encryption:<br>`0` - Unique non-replaceable<br>`1` - Multiple<br>`2` - Multiple with reference to latest key |
-  | [`requiresIdentity`<br>`DecryptionBoundedKey`](./data-contract.md#key-management) | integer  | Key requirements for identity decryption:<br>`0` - Unique non-replaceable<br>`1` - Multiple<br>`2` - Multiple with reference to latest key |
-  | [`properties`](#document-properties) | object   | Defines the properties of the document. |
-  | [`transient`](#transient-properties) | array    | An array of strings specifying transient properties that are validated by Platform but not stored. |
-  | [`tokenCost`](#token-costs)          | object   | Defines token costs for document operations (create, replace, update_price, delete, transfer, purchase) |
+  | `transferable` | integer | Transferable without a marketplace sell:<br>`0` - Never<br>`1` - Always |
+  | `tradeMode` | integer | Built-in marketplace system:<br>`0` - None<br>`1` - Direct purchase (the purchaser can buy the item without requiring approval) |
+  | `creationRestrictionMode` | integer | Restriction of document creation:<br>`0` - No restrictions<br>`1` - Contract owner only<br>`2` - No Creation Allowed. |
+  | [`requiresIdentity`<br>`EncryptionBoundedKey`](./data-contract.md#key-management) | integer | Key requirements for identity encryption:<br>`0` - Unique non-replaceable<br>`1` - Multiple<br>`2` - Multiple with reference to latest key |
+  | [`requiresIdentity`<br>`DecryptionBoundedKey`](./data-contract.md#key-management) | integer | Key requirements for identity decryption:<br>`0` - Unique non-replaceable<br>`1` - Multiple<br>`2` - Multiple with reference to latest key |
+  | [`properties`](#document-properties) | object | Defines the properties of the document. |
+  | [`transient`](#transient-properties) | array | An array of strings specifying transient properties that are validated by Platform but not stored. |
+  | [`tokenCost`](#token-costs) | object | Defines token costs for document operations (create, replace, update_price, delete, transfer, purchase) |
   | [`actionFees`](#action-fees) | object | Credit fees for document operations, paid into the contract's fee pots |
   | [`moderatorAbilities`](#moderator-abilities) | object | What the contract's moderators may do with documents of this type |
   | [`ttl`](#document-removal) | integer | Seconds after `$createdAt` at which Platform deletes each document |
@@ -650,13 +650,13 @@ A transition for a priced action must state the declared fee in its [`$actionFee
   | [`keepsPurchaseHistory`](#document-history-flags) | boolean | Records purchases in the document history contract. See [Document History Flags](#document-history-flags). |
   | [`keepsPricingHistory`](#document-history-flags) | boolean | Records price updates in the document history contract. See [Document History Flags](#document-history-flags). |
   | `indexOnly` | boolean | If true, index entries are the only storage for this document type. See [Document Configuration](#document-configuration). |
-  | `required`                           | array    | Standard JSON Schema keyword listing required property names. |
-  | `description`                        | string   | Standard JSON Schema keyword describing the document type. |
-  | `$comment`                           | string   | Standard JSON Schema keyword for a schema comment. |
-  | `minProperties`                      | integer  | Standard JSON Schema keyword bounding the minimum number of properties. |
-  | `maxProperties`                      | integer  | Standard JSON Schema keyword bounding the maximum number of properties. |
-  | `dependentRequired`                  | object   | Standard JSON Schema keyword declaring conditionally required properties. |
-  | [`additionalProperties`](./data-contract.md#additional-properties) | boolean  | Specifies whether additional properties are allowed. Must be set to false, meaning no additional properties are allowed beyond those defined. |
+  | `required` | array | Standard JSON Schema keyword listing required property names. |
+  | `description` | string | Standard JSON Schema keyword describing the document type. |
+  | `$comment` | string | Standard JSON Schema keyword for a schema comment. |
+  | `minProperties` | integer | Standard JSON Schema keyword bounding the minimum number of properties. |
+  | `maxProperties` | integer | Standard JSON Schema keyword bounding the maximum number of properties. |
+  | `dependentRequired` | object | Standard JSON Schema keyword declaring conditionally required properties. |
+  | [`additionalProperties`](./data-contract.md#additional-properties) | boolean | Specifies whether additional properties are allowed. Must be set to false, meaning no additional properties are allowed beyond those defined. |
 
 :::
 
@@ -787,19 +787,19 @@ Other rules apply to private types:
 There are a variety of keyword constraints currently defined for performance and security reasons. The following constraints apply to document definitions. Unless otherwise noted, these constraints are defined in Platform's JSON Schema rules (e.g., [rs-dpp document meta schema](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json)).
 
 | Keyword | Constraint |
-| ------- | ---------- |
-| `default`                   | Restricted - cannot be used (defined in DPP logic)  |
-| `propertyNames`             | Restricted - cannot be used (defined in DPP logic) |
-| `pattern: <something>`      | `maxLength` must be defined (maximum: 50000) |
-| `format: <something>`       | `maxLength` must be defined (maximum: 50000) |
-| `$ref: <something>`         | Internal references only - the value must begin with `#` (e.g. `#/$defs/myType`). External and remote references, and reference cycles, are rejected |
+| --- | --- |
+| `default` | Restricted - cannot be used (defined in DPP logic) |
+| `propertyNames` | Restricted - cannot be used (defined in DPP logic) |
+| `pattern: <something>` | `maxLength` must be defined (maximum: 50000) |
+| `format: <something>` | `maxLength` must be defined (maximum: 50000) |
+| `$ref: <something>` | Internal references only - the value must begin with `#` (e.g. `#/$defs/myType`). External and remote references, and reference cycles, are rejected |
 | `if`, `then`, `else`, `allOf`, `anyOf`, `oneOf`, `not` | Disabled for data contracts |
-| `dependencies`              | Not supported. Use `dependentRequired` instead |
-| `dependentSchemas`          | Not supported. Schema-based dependencies are not available in document schemas; use `dependentRequired` for property-presence dependencies |
-| `type: array`               | Must be a byte array (`byteArray: true`) or, from protocol version 14 (5.0.0), a typed array whose `items` is an element schema of one scalar type: integer, number, string, boolean, or byte array (including identifiers). Objects and arrays of arrays are not allowed as elements. A typed array must define `maxItems`, at most [1024](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L141), and `minItems` and `maxItems` count elements. From protocol version 15, a byte array element pinned to zero bytes (`minItems: 0, maxItems: 0`) is rejected ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/class_methods/try_from_schema/v4/mod.rs#L86-L115)). See the [`documentArrayItem` definition](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L1637) |
-| `additionalItems`           | Not supported. `prefixItems` is not available in document schemas, and `items` is limited to the typed array element schema described above |
-| `patternProperties`         | Restricted - cannot be used for data contracts |
-| `pattern`                   | Patterns are compiled with the Rust [`regex`](https://docs.rs/regex/latest/regex/) crate, whose semantics match [RE2](https://github.com/google/re2/wiki/Syntax) (no backtracking, lookaround, or backreferences). From protocol version 15, a contract holds at most [32](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L143) patterns, counting each contested index `regexPattern` and counting a pattern in `$defs` once for each document type. Together they take at most [4 KiB](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L146), each takes at most [256](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L145) bytes, a case-insensitive pattern's character classes may fold at most [4096](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L147) code points, and each must compile within [128 KiB](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L144). Contracts breaking a bound, or holding a pattern that uses unsupported constructs, are rejected |
+| `dependencies` | Not supported. Use `dependentRequired` instead |
+| `dependentSchemas` | Not supported. Schema-based dependencies are not available in document schemas; use `dependentRequired` for property-presence dependencies |
+| `type: array` | Must be a byte array (`byteArray: true`) or, from protocol version 14 (5.0.0), a typed array whose `items` is an element schema of one scalar type: integer, number, string, boolean, or byte array (including identifiers). Objects and arrays of arrays are not allowed as elements. A typed array must define `maxItems`, at most [1024](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L141), and `minItems` and `maxItems` count elements. From protocol version 15, a byte array element pinned to zero bytes (`minItems: 0, maxItems: 0`) is rejected ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/class_methods/try_from_schema/v4/mod.rs#L86-L115)). See the [`documentArrayItem` definition](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L1637) |
+| `additionalItems` | Not supported. `prefixItems` is not available in document schemas, and `items` is limited to the typed array element schema described above |
+| `patternProperties` | Restricted - cannot be used for data contracts |
+| `pattern` | Patterns are compiled with the Rust [`regex`](https://docs.rs/regex/latest/regex/) crate, whose semantics match [RE2](https://github.com/google/re2/wiki/Syntax) (no backtracking, lookaround, or backreferences). From protocol version 15, a contract holds at most [32](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L143) patterns, counting each contested index `regexPattern` and counting a pattern in `$defs` once for each document type. Together they take at most [4 KiB](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L146), each takes at most [256](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L145) bytes, a case-insensitive pattern's character classes may fold at most [4096](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L147) code points, and each must compile within [128 KiB](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L144). Contracts breaking a bound, or holding a pattern that uses unsupported constructs, are rejected |
 
 ## Example syntax
 

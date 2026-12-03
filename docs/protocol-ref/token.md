@@ -7,7 +7,7 @@ Dash Platform lets developers create and manage tokens (similar to ERC-20 style 
 ## Token constants and limits
 
 | Constant | Value | Description |
-|----------|-------|-------------|
+| --- | --- | --- |
 | `MAX_TOKEN_NOTE_LEN` | 2,048 bytes | Maximum length for public/private notes |
 | `document_batch_sub_transition` | 100,000 credits | Minimum fee per token sub-transition |
 
@@ -16,7 +16,7 @@ Dash Platform lets developers create and manage tokens (similar to ERC-20 style 
 A document action whose [token cost](data-contract-document.md#token-costs) is paid with a token can shift its gas fees (storage and processing) to the contract owner via the [`GasFeesPaidBy` enum](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/tokens/gas_fees_paid_by.rs#L27-L49). The document type's token cost states what the contract owner offers, and the transition's [token payment info](document.md#token-payment-info) states what the document owner asks for:
 
 | Value | Name | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | 0 | `DocumentOwner` | Fees paid by the identity submitting the transition |
 | 1 | `ContractOwner` | Fees paid by the contract owner |
 | 2 | `PreferContractOwner` | Fees paid by the contract owner if their balance covers them, otherwise by the document owner |
@@ -38,7 +38,7 @@ All token transitions include the [token base transition fields](#token-base-tra
 The following fields are included in all token transitions:
 
 | Field | Type | Size | Description |
-| ----- | ---- | ---- | ----------- |
+| --- | --- | --- | --- |
 | $identity-contract-nonce | unsigned integer | 64 bits | Identity contract nonce |
 | `$tokenContractPosition` | unsigned integer | 16 bits | Position of the token within the contract |
 | `$dataContractId` | array | 32 bytes | Data contract ID [generated](../protocol-ref/data-contract.md#data-contract-id) from the data contract's `ownerId` and `entropy` |
@@ -102,7 +102,7 @@ Some token transitions include optional notes fields. The maximum note length fo
 The token burn transition extends the [base transition](#token-base-transition) to include the following additional fields:
 
 | Field | Type | Size | Description |
-| ----- | ---- | ---- | ----------- |
+| --- | --- | --- | --- |
 | `burnAmount` | unsigned integer | 64 bits | Number of tokens to be burned |
 | `publicNote` | string | [<= 2048 bytes](#token-notes) | Optional public note |
 
@@ -113,7 +113,7 @@ Each token burn transition must comply with the [token burn transition defined i
 The token mint transition extends the [base transition](#token-base-transition) to include the following additional fields:
 
 | Field | Type | Size | Description |
-| ----- | ---- | ---- | ----------- |
+| --- | --- | --- | --- |
 | `issuedToIdentityId` | array | 32 bytes | Optional identity ID receiving the minted tokens. If this is unset, Platform issues the tokens to the identity set in the contract settings. |
 | `amount` | unsigned integer | 64 bits | Number of tokens to mint |
 | `publicNote` | string | [<= 2048 bytes](#token-notes) | Optional public note |
@@ -125,7 +125,7 @@ Each token mint transition must comply with the [token mint transition defined i
 The token transfer transition extends the [base transition](#token-base-transition) to include the following additional fields:
 
 | Field | Type | Size | Description |
-| ----- | ---- | ---- | ----------- |
+| --- | --- | --- | --- |
 | `$amount` | unsigned integer | 64 bits | Number of tokens to transfer. Note the `$` prefix, which is specific to the transfer transition - the mint transition uses a plain `amount` field |
 | `recipientId` | array | 32 bytes | Identity ID of the recipient |
 | `publicNote` | string | [<= 2048 bytes](#token-notes) | Optional public note |
@@ -143,7 +143,7 @@ Each token transfer transition must comply with the [token transfer transition d
 The token freeze transition extends the [base transition](#token-base-transition) to include the following additional fields:
 
 | Field | Type | Size | Description |
-| ----- | ---- | ---- | ----------- |
+| --- | --- | --- | --- |
 | `frozenIdentityId` | array | 32 bytes | Identity ID of the account to be frozen |
 | `publicNote` | string | [<= 2048 bytes](#token-notes) | Optional public note |
 
@@ -154,7 +154,7 @@ Each token freeze transition must comply with the [token freeze transition defin
 The token unfreeze transition extends the [base transition](#token-base-transition) to include the following additional fields:
 
 | Field | Type | Size | Description |
-| ----- | ---- | ---- | ----------- |
+| --- | --- | --- | --- |
 | `frozenIdentityId` | array | 32 bytes | Identity ID of the account to be unfrozen |
 | `publicNote` | string | [<= 2048 bytes](#token-notes) | Optional public note |
 
@@ -165,7 +165,7 @@ Each token unfreeze transition must comply with the [token unfreeze transition d
 The token destroy frozen funds transition extends the [base transition](#token-base-transition) to include the following additional fields:
 
 | Field | Type | Size | Description |
-| ----- | ---- | ---- | ----------- |
+| --- | --- | --- | --- |
 | `frozenIdentityId` | array | 32 bytes | Identity ID of the account whose frozen balance should be destroyed |
 | `publicNote` | string | [<= 2048 bytes](#token-notes) | Optional public note |
 
@@ -176,7 +176,7 @@ Each token destroy frozen funds transition must comply with the [token destroy f
 The token claim transition extends the [base transition](#token-base-transition) to include the following additional fields:
 
 | Field | Type | Size | Description |
-| ----- | ---- | ---- | ----------- |
+| --- | --- | --- | --- |
 | `distributionType` | [TokenDistributionType enum](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/associated_token/token_distribution_key.rs#L33-L43) | Varies | Type of [token distribution](../explanations/tokens.md#distribution-rules) targeted (binary `0` = PreProgrammed, `1` = Perpetual, `2` = OncePerIdentity; JSON `"PreProgrammed"`, `"Perpetual"`, or `"OncePerIdentity"`) |
 | `publicNote` | string | [<= 2048 bytes](#token-notes) | Optional public note (only saved for historical contracts) |
 
@@ -191,7 +191,7 @@ Each token claim transition must comply with the [token claim transition defined
 The token emergency action transition extends the [base transition](#token-base-transition) to include the following additional fields:
 
 | Field | Type | Size | Description |
-| ----- | ---- | ---- | ----------- |
+| --- | --- | --- | --- |
 | `emergencyAction` | [TokenEmergencyAction enum](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/tokens/emergency_action.rs#L20-L24) | Varies | The emergency action to be executed (binary `0` = Pause, `1` = Resume; JSON `"pause"` or `"resume"`) |
 | `publicNote` | string | [<= 2048 bytes](#token-notes) | Optional public note |
 
@@ -202,7 +202,7 @@ Each token emergency action transition must comply with the [token emergency act
 The token config update transition extends the [base transition](#token-base-transition) to include the following additional fields:
 
 | Field | Type | Size | Description |
-| ----- | ---- | ---- | ----------- |
+| --- | --- | --- | --- |
 | `updateTokenConfigurationItem` | [TokenConfigurationChangeItem object](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/associated_token/token_configuration_item.rs#L44-L83) | Varies | Updated token configuration item |
 | `publicNote` | string | [<= 2048 bytes](#token-notes) | Optional public note |
 
@@ -223,7 +223,7 @@ Only an identity authorized by the token's *change direct purchase pricing* rule
 This transition extends the [base transition](#token-base-transition) to include the following additional fields:
 
 | Field | Type | Size | Description |
-| ----- | ---- | ---- | ----------- |
+| --- | --- | --- | --- |
 | `price` | Optional [TokenPricingSchedule](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/tokens/token_pricing_schedule.rs#L41-L57) | Variable | (Optional) Set the fixed price or tiered price. Tiered pricing entries consists of a *minimum token amount* (unsigned 64-bit) and a *price in credits* (unsigned 64-bit) applicable for purchases of that size or greater. The smallest amount tier also defines the *minimum purchasable amount*. If the lowest tier has amount > 1, users cannot buy less than that amount in a single purchase.  If multiple tiers are provided, they should be ordered by ascending minimum amount.<br>**Note:** Setting price to null disables direct purchases for the token. |
 | `publicNote` | string | [<= 2048 bytes](#token-notes) | Optional public note |
 
@@ -263,8 +263,8 @@ Attempts to purchase tokens when no price is set, when providing insufficient pa
 This transition extends the [base transition](#token-base-transition) to include the following additional fields:
 
 | Field | Type | Size | Description |
-| ----- | ---- | ---- | ----------- |
-| `tokenCount`       | unsigned integer | 64 bits | Number of tokens the user is purchasing. Must be at least the minimum purchase amount defined by the current pricing and cannot exceed any available supply limits. |
+| --- | --- | --- | --- |
+| `tokenCount` | unsigned integer | 64 bits | Number of tokens the user is purchasing. Must be at least the minimum purchase amount defined by the current pricing and cannot exceed any available supply limits. |
 | `totalAgreedPrice` | unsigned integer | 64 bits | Maximum total price (in credits) the purchaser agrees to pay. Must be at least the unit price (or tiered price) times `tokenCount` according to the current pricing schedule. |
 
 Each token purchase transition must comply with the [token direct purchase transition defined in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/document/batch_transition/batched_transition/token_direct_purchase_transition/v0/mod.rs#L23-L34).
@@ -294,7 +294,7 @@ Move tokens from the batch owner's token balance into the token's shielded pool 
 This transition extends the [base transition](#token-base-transition) to include the following additional fields:
 
 | Field | Type | Size | Description |
-| ----- | ---- | ---- | ----------- |
+| --- | --- | --- | --- |
 | `amount` | unsigned integer | 64 bits | Tokens leaving the owner's balance and entering the pool |
 | `actions` | array | Varies | Orchard [actions](shielded-pool.md#actions) of the bundle in the token's shielded pool |
 | `anchor` | array of bytes | 32 bytes | [Anchor](shielded-pool.md#anchors) of the token pool's note commitment tree |
@@ -312,7 +312,7 @@ Mint new tokens directly into the token's shielded pool as new notes. The bundle
 This transition extends the [base transition](#token-base-transition) to include the following additional fields:
 
 | Field | Type | Size | Description |
-| ----- | ---- | ---- | ----------- |
+| --- | --- | --- | --- |
 | `amount` | unsigned integer | 64 bits | Tokens minted into the pool |
 | `actions` | array | Varies | Orchard [actions](shielded-pool.md#actions) of the bundle in the token's shielded pool |
 | `anchor` | array of bytes | 32 bytes | [Anchor](shielded-pool.md#anchors) of the token pool's note commitment tree |
@@ -331,7 +331,7 @@ Spend notes in the token's shielded pool and destroy `amount` tokens. The bundle
 This transition extends the [base transition](#token-base-transition) to include the following additional fields:
 
 | Field | Type | Size | Description |
-| ----- | ---- | ---- | ----------- |
+| --- | --- | --- | --- |
 | `amount` | unsigned integer | 64 bits | Tokens burned from the pool |
 | `actions` | array | Varies | Orchard [actions](shielded-pool.md#actions) of the bundle in the token's shielded pool |
 | `anchor` | array of bytes | 32 bytes | [Anchor](shielded-pool.md#anchors) of the token pool's note commitment tree |
@@ -350,7 +350,7 @@ Claim a token distribution into the token's shielded pool as new notes instead o
 This transition extends the [base transition](#token-base-transition) to include the following additional fields:
 
 | Field | Type | Size | Description |
-| ----- | ---- | ---- | ----------- |
+| --- | --- | --- | --- |
 | `distributionType` | [TokenDistributionType enum](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/associated_token/token_distribution_key.rs#L33-L43) | Varies | Type of distribution claimed |
 | `claimUpTo` | unsigned integer | 64 bits | The cycle-aligned moment to claim up to. Required for a perpetual distribution ([`InvalidTokenClaimPropertyMismatch`](errors.md) when missing) and ignored for other distribution types |
 | `actions` | array | Varies | Orchard [actions](shielded-pool.md#actions) of the bundle in the token's shielded pool |
@@ -370,7 +370,7 @@ Purchase tokens at the token's [direct purchase price](#token-set-purchase-price
 This transition extends the [base transition](#token-base-transition) to include the following additional fields:
 
 | Field | Type | Size | Description |
-| ----- | ---- | ---- | ----------- |
+| --- | --- | --- | --- |
 | `tokenCount` | unsigned integer | 64 bits | Number of tokens purchased and minted into the pool |
 | `totalAgreedPrice` | unsigned integer | 64 bits | Maximum total price (in credits) the purchaser agrees to pay |
 | `actions` | array | Varies | Orchard [actions](shielded-pool.md#actions) of the bundle in the token's shielded pool |
@@ -389,7 +389,7 @@ Spend notes in the token's shielded pool and credit `amount` to the recipient's 
 This transition extends the [base transition](#token-base-transition) to include the following additional fields:
 
 | Field | Type | Size | Description |
-| ----- | ---- | ---- | ----------- |
+| --- | --- | --- | --- |
 | `amount` | unsigned integer | 64 bits | Tokens leaving the pool and credited to `recipientId` |
 | `recipientId` | array | 32 bytes | Identity ID whose token balance receives `amount` |
 | `actions` | array | Varies | Orchard [actions](shielded-pool.md#actions) of the bundle in the token's shielded pool |
@@ -408,7 +408,7 @@ Spend and recreate notes inside the token's shielded pool. The bundle's value ba
 This transition extends the [base transition](#token-base-transition) to include the following additional fields:
 
 | Field | Type | Size | Description |
-| ----- | ---- | ---- | ----------- |
+| --- | --- | --- | --- |
 | `actions` | array | Varies | Orchard [actions](shielded-pool.md#actions) of the bundle in the token's shielded pool |
 | `anchor` | array of bytes | 32 bytes | [Anchor](shielded-pool.md#anchors) of the token pool's note commitment tree |
 | `proof` | array of bytes | Varies | Halo 2 proof |

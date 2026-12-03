@@ -17,11 +17,11 @@ DAPI decodes Dash Core v24 blocks and transactions, including version 3 provider
 **Returns**: The transaction ID (TXID) if successful  
 **Parameters**:
 
-| Name              | Type    | Required | Description                          |
-| ----------------- | ------- | -------- | ------------------------------------ |
-| `transaction`     | Bytes   | Yes      | A raw transaction. Must be non-empty and must not exceed the standard transaction weight limit (400,000). |
-| `allow_high_fees` | Boolean | No       | Enables bypassing the high fee check. Currently ignored by the node. |
-| `bypass_limits`   | Boolean | No       | Currently ignored by the node. |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `transaction` | Bytes | Yes | A raw transaction. Must be non-empty and must not exceed the standard transaction weight limit (400,000). |
+| `allow_high_fees` | Boolean | No | Enables bypassing the high fee check. Currently ignored by the node. |
+| `bypass_limits` | Boolean | No | Currently ignored by the node. |
 
 :::{versionadded} 4.1.0
 Two size checks were added. Raw transaction bytes exceeding the standard transaction weight limit are rejected with `RESOURCE_EXHAUSTED` before parsing, and a transaction whose computed weight exceeds that limit once parsed is rejected with `INVALID_ARGUMENT`. An empty or malformed transaction is also rejected with `INVALID_ARGUMENT`.
@@ -162,11 +162,11 @@ grpcurl -proto protos/core/v0/core.proto \
 
 **Parameters**:
 
-| Name                      | Type    | Required | Description                                         |
-| ------------------------- | ------- | -------- | --------------------------------------------------- |
-| **One of the following:** |         |          |                                                     |
-| `hash`                    | String  | No       | Return the block matching the hex-encoded block hash provided |
-| `height`                  | Integer | No       | Return the block matching the block height provided |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| **One of the following:** | | | |
+| `hash` | String | No | Return the block matching the hex-encoded block hash provided |
+| `height` | Integer | No | Return the block matching the block height provided |
 
 One of `hash` or `height` must be provided; the request carries them as a `oneof`, so supplying both is not possible on the wire. Omitting both, or sending a blank `hash`, returns `INVALID_ARGUMENT`. A `height` above the chain tip also returns `INVALID_ARGUMENT`, passing through Core's own message, while a correctly formatted but unknown `hash` returns `NOT_FOUND` ("Block not found").
 
@@ -484,9 +484,9 @@ Note: The gRPCurl response `proTxHash` data is Base64 encoded.
 **Returns**: A raw transaction  
 **Parameters**:
 
-| Name | Type   | Required | Description             |
-| ---- | ------ | -------- | ----------------------- |
-| `id` | String | Yes      | A transaction ID (TXID) |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `id` | String | Yes | A transaction ID (TXID) |
 
 An empty or whitespace-only `id` returns `INVALID_ARGUMENT` ("id is not specified"). An unknown transaction returns `NOT_FOUND` ("Transaction not found").
 
@@ -602,14 +602,14 @@ This endpoint helps support simplified payment verification ([SPV](https://docs.
 **Returns**: streams the requested block header information  
 **Parameters**:
 
-| Name                      | Type    | Required | Description                                                                                       |
-| ------------------------- | ------- | -------- | ------------------------------------------------------------------------------------------------- |
-| ----------                |         |          |                                                                                                   |
-| **Exactly one of the following is required:** |         |          |                                                                       |
-| `from_block_hash`         | Bytes   | No       | Return records beginning with the block hash provided. Must be exactly 32 bytes. |
-| `from_block_height`       | Integer | No       | Return records beginning with the block height provided. Minimum value is 1.     |
-| ----------                |         |          |                                                                                                   |
-| `count`                   | Integer | No       | Number of blocks to sync. If set to 0 syncing is continuously sends new data as well (default: 0) |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| ---------- | | | |
+| **Exactly one of the following is required:** | | | |
+| `from_block_hash` | Bytes | No | Return records beginning with the block hash provided. Must be exactly 32 bytes. |
+| `from_block_height` | Integer | No | Return records beginning with the block height provided. Minimum value is 1. |
+| ---------- | | | |
+| `count` | Integer | No | Number of blocks to sync. If set to 0 syncing is continuously sends new data as well (default: 0) |
 
 :::{versionadded} 4.1.0
 `from_block_height` must be at least 1 and `from_block_hash` must be exactly 32 bytes; other values are rejected with `INVALID_ARGUMENT`. Omitting both is also rejected.
@@ -711,19 +711,19 @@ The stream can deliver more than one transaction with the same txid. Platform re
 
 The `bloom_filter` message is optional. Omitting it streams all transactions. When it is supplied, `v_data` must be non-empty and `n_hash_funcs` must be between 1 and 50.
 
-| Name                         | Type    | Required | Description                                                                                              |
-| ---------------------------- | ------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| `bloom_filter.v_data`        | Bytes   | No       | The filter itself is simply a bit field of arbitrary byte-aligned size. Must be non-empty when a filter is supplied. The maximum size is 36,000 bytes |
-| `bloom_filter.n_hash_funcs`  | Integer | No       | The number of hash functions to use in this filter. Must be between 1 and 50                            |
-| `bloom_filter.n_tweak`       | Integer | No       | A random value to add to the seed value in the hash function used by the bloom filter                    |
-| `bloom_filter.n_flags`       | Integer | No       | A set of flags that control how matched items are added to the filter                                    |
-| ----------                   |         |          |                                                                                                          |
-| **Exactly one of the following is required:** |         |          |                                                                         |
-| `from_block_hash`            | Bytes   | No       | Return records beginning with the block hash provided. Must be exactly 32 bytes. |
-| `from_block_height`          | Integer | No       | Return records beginning with the block height provided. Minimum value is 1.     |
-| ----------                   |         |          |                                                                                                          |
-| `count`                      | Integer | No       | Number of blocks to sync. If set to 0, syncing continuously sends new data as well (default: 0)        |
-| `send_transaction_hashes`  | Boolean | No       | Defined in the protocol but currently ignored by the node |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `bloom_filter.v_data` | Bytes | No | The filter itself is simply a bit field of arbitrary byte-aligned size. Must be non-empty when a filter is supplied. The maximum size is 36,000 bytes |
+| `bloom_filter.n_hash_funcs` | Integer | No | The number of hash functions to use in this filter. Must be between 1 and 50 |
+| `bloom_filter.n_tweak` | Integer | No | A random value to add to the seed value in the hash function used by the bloom filter |
+| `bloom_filter.n_flags` | Integer | No | A set of flags that control how matched items are added to the filter |
+| ---------- | | | |
+| **Exactly one of the following is required:** | | | |
+| `from_block_hash` | Bytes | No | Return records beginning with the block hash provided. Must be exactly 32 bytes. |
+| `from_block_height` | Integer | No | Return records beginning with the block height provided. Minimum value is 1. |
+| ---------- | | | |
+| `count` | Integer | No | Number of blocks to sync. If set to 0, syncing continuously sends new data as well (default: 0) |
+| `send_transaction_hashes` | Boolean | No | Defined in the protocol but currently ignored by the node |
 
 :::{versionadded} 4.1.0
 `from_block_height` must be at least 1 and `from_block_hash` must be exactly 32 bytes; other values are rejected with `INVALID_ARGUMENT`. Omitting both is also rejected.

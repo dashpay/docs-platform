@@ -34,8 +34,8 @@ The following example shows a minimal `tokens` object defining a single token wi
 
 Tokens may also define [distribution rules](#token-distribution-rules), [history tracking](#token-history-tracking), [marketplace rules](#token-marketplace-rules), and various [configuration options](#token-configuration). Refer to this table for a brief description of the major token sections:
 
-| Feature    | Description                                   |
-|------------|-----------------------------------------------|
+| Feature | Description |
+| --- | --- |
 | [Conventions](#token-conventions) | Display properties including localization, decimals, and naming conventions |
 | [Configuration](#token-configuration) | Behavioral settings for token operations, freezing, and emergency actions |
 | [Change Control Rules](#token-change-control-rules) | Authorization rules governing who can modify token parameters |
@@ -47,7 +47,7 @@ Tokens may also define [distribution rules](#token-distribution-rules), [history
 Token creation incurs specific fees based on which token features are used:
 
 | Operation | Fee (DASH)| Description |
-|-----------|-----------|-------------|
+| --- | --- | --- |
 | Token registration | [0.1](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/data_contract_registration/v2.rs#L11)| Base fee for adding a token to a contract |
 | Perpetual distribution | [0.1](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/data_contract_registration/v2.rs#L12) | Fee for enabling perpetual distribution |
 | Pre-programmed distribution | [0.1](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/data_contract_registration/v2.rs#L13) | Fee for enabling pre-programmed distribution |
@@ -77,7 +77,7 @@ The `conventions` object defines the display and formatting properties of a toke
 The `localizations` object contains language-specific display properties using [ISO 639-1 language codes](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) as keys. Each localization entry includes:
 
 | Property | Type | Description |
-|----------|------|-------------|
+| --- | --- | --- |
 | `$formatVersion` | string | Version of the localization format (currently "0") |
 | `shouldCapitalize` | boolean | Whether the token name should be capitalized when displayed |
 | `singularForm` | string | Singular form of the token name |
@@ -123,13 +123,13 @@ Token configuration controls behavioral aspects of token operations, including s
 ### General
 
 | Property | Type | Description |
-|----------|------|-------------|
+| --- | --- | --- |
 | `description` | string | Optional text describing the token's purpose or behavior |
 
 ### Supply management
 
 | Property | Type | Default | Description |
-|----------|------|---------|-------------|
+| --- | --- | --- | --- |
 | `baseSupply` | unsigned integer | 0 | Initial supply of tokens created at contract deployment |
 | `maxSupply` | unsigned integer | null | Maximum number of tokens that can ever exist (null for unlimited) |
 
@@ -140,7 +140,7 @@ From protocol version 14, a token added to an existing contract by a [contract u
 ### Operational controls
 
 | Property | Type | Default | Description |
-|----------|------|---------|-------------|
+| --- | --- | --- | --- |
 | `startAsPaused` | boolean | false | Whether the token begins in a paused state where tokens cannot be transferred |
 | `allowTransferToFrozenBalance` | boolean | true | Whether minting and transfers to frozen balances are permitted |
 | `transferable` | boolean | true | **Added in 5.0.0.** Whether holders may transfer the token to another identity. When `false`, every [token transfer](token.md#token-transfer-transition) is rejected, only document types in the token's own contract may charge it as a [token cost](data-contract-document.md#token-costs), and only by burning it, and the token cannot have a [shielded pool](#shielded-pool). Minting, claims, direct purchases, burns, and freezes work as configured. Fixed when the token is created. Requires token configuration format version `1` |
@@ -148,7 +148,7 @@ From protocol version 14, a token added to an existing contract by a [contract u
 ### Control group management
 
 | Property | Type | Description |
-|----------|------|-------------|
+| --- | --- | --- |
 | `mainControlGroup` | unsigned integer | Position assigned to the main control group |
 | `mainControlGroupCanBeModified` | object | Who is authorized to modify the main control group, given as a `$type` map. Valid values are listed in the [authorized parties table](#authorized-parties). |
 
@@ -174,7 +174,7 @@ Protocol version 14 added token configuration format version `1` (`"$formatVersi
 A token can have its own [shielded pool](shielded-pool.md) that holds that token instead of credits. Holders and issuers use it through the [token shielded pool transitions](token.md#token-shielded-pool-transitions).
 
 | Property | Type | Default | Description |
-|----------|------|---------|-------------|
+| --- | --- | --- | --- |
 | `hasShieldedPool` | boolean | false | Whether the token has its own shielded pool. Fixed when the token is created |
 | `minimumPoolNotesForOutgoing` | unsigned integer | null | Number of notes the token's pool must hold before tokens may leave it for a visible destination (unshielding to an identity, burning from the pool, or paying a document's token cost from the pool). Transfers inside the pool are not limited. `null` or `0` means no threshold. At most [250](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L213) |
 | `minimumPoolNotesForOutgoingChangeRules` | object | No one | [Change control rules](#change-rule-structure) for changing `minimumPoolNotesForOutgoing` with a [token config update](token.md#token-config-update-transition) |
@@ -263,7 +263,7 @@ Each rule consists of the following parameters [defined in DPP](https://github.c
 Tokens support the following change control rules:
 
 | Rule Name | Description |
-|-----------|-------------|
+| --- | --- |
 | `conventionsChangeRules` | Controls who can modify token conventions (localization) |
 | `maxSupplyChangeRules` | Controls who can modify the maximum supply limit |
 | `perpetualDistributionRules` | Controls who can modify perpetual distribution settings (subset of `distributionRules`) |
@@ -299,7 +299,7 @@ Distribution rules govern how tokens are created, allocated, and priced within P
 ### Distribution properties
 
 | Property | Type | Description |
-|----------|------|-------------|
+| --- | --- | --- |
 | `perpetualDistribution` | object | Ongoing distribution mechanism for continuous token allocation |
 | `perpetualDistributionRules` | object | Change control rules for perpetual distribution |
 | `newTokensDestinationIdentity` | string | Default identity to receive newly minted tokens |
@@ -397,11 +397,11 @@ The Random distribution function is not supported in the current release. Contra
   ```
 
   | Period (x) | Emitted Tokens (Random) |
-  |------------|------------------------|
-  | 1          | 27                     |
-  | 2          | 94                     |
-  | 3          | 63                     |
-  | 4          | 12                     |
+  | --- | --- |
+  | 1 | 27 |
+  | 2 | 94 |
+  | 3 | 63 |
+  | 4 | 12 |
 
   - Each period, the function emits a **random number of tokens** between `min = 10` and `max = 100`.
   - Over time, the **average reward trends toward the midpoint** `(min + max) / 2`.
@@ -525,13 +525,13 @@ Emits tokens following an inverted logarithmic decay curve.
   - Sample outputs:
 
     | Period (x) | Emission (f(x)) |
-    |------------|----------------|
-    | 1000       | 500 tokens     |
-    | 1500       | 230 tokens     |
-    | 2000       | 150 tokens     |
-    | 5000       | 50 tokens      |
-    | 10,000     | 20 tokens      |
-    | 50,000     | 10 tokens      |
+    | --- | --- |
+    | 1000 | 500 tokens |
+    | 1500 | 230 tokens |
+    | 2000 | 150 tokens |
+    | 5000 | 50 tokens |
+    | 10,000 | 20 tokens |
+    | 50,000 | 10 tokens |
 
   - Starts high and decays gradually without hitting zero too fast
 
@@ -621,7 +621,7 @@ The properties below are token-level and are nested under the token's `keepsHist
 ### History properties
 
 | Property | Type | Default | Description |
-|----------|------|---------|-------------|
+| --- | --- | --- | --- |
 | `keepsTransferHistory` | boolean | true | Record all token transfers |
 | `keepsFreezingHistory` | boolean | true | Record freeze/unfreeze operations |
 | `keepsMintingHistory` | boolean | true | Record token minting events |
@@ -650,7 +650,7 @@ Marketplace rules define whether a token can be traded on a Platform marketplace
 ### Trade modes
 
 | Mode | Description |
-|------|-------------|
+| --- | --- |
 | `NotTradeable` | Token cannot be traded on the marketplace |
 
 **Example:**
@@ -675,7 +675,7 @@ Marketplace rules define whether a token can be traded on a Platform marketplace
 The distribution functions use the following parameters defined across various implementations:
 
 | Parameter | Type | Default | Description |
-|-----------|------|---------|-------------|
+| --- | --- | --- | --- |
 | `a` | integer | - | Coefficient/scaling factor |
 | `b` | integer | - | Base offset or constant term |
 | `d` | integer | 1 | Divisor for precision control |
@@ -732,7 +732,7 @@ For performance and security reasons, tokens have the following constraints:
 The keyword and description limits below apply to the data contract that holds the tokens, not to each token.
 
 | Parameter | Value |
-|-----------|-------|
+| --- | --- |
 | Maximum number of keywords | [50](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/methods/validate_update/common/mod.rs#L329-L335) |
 | Keyword length | [3 to 50 bytes](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/methods/validate_update/common/mod.rs#L340-L345) |
 | Description length | [3 to 100 characters](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/methods/validate_update/common/mod.rs#L379-L386) |
@@ -742,17 +742,17 @@ The keyword and description limits below apply to the data contract that holds t
 ### Convention constraints
 
 | Parameter | Value |
-|-----------|-------|
+| --- | --- |
 | Language code length | [2 to 12 characters](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/associated_token/token_configuration_convention/methods/validate_localizations/v0/mod.rs#L97-L101) |
 | Token name length (singular) | [3 to 25 characters](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/associated_token/token_configuration_convention/methods/validate_localizations/v0/mod.rs#L84-L89) |
-|  Token name length (plural)  | [3 to 25 characters](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/associated_token/token_configuration_convention/methods/validate_localizations/v0/mod.rs#L90-L95) |
+| Token name length (plural) | [3 to 25 characters](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/associated_token/token_configuration_convention/methods/validate_localizations/v0/mod.rs#L90-L95) |
 | Decimal places | [0 to 16](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/associated_token/token_configuration_convention/methods/validate_localizations/v0/mod.rs#L31-L36) |
 | Maximum localization entries | Only limited by [maximum contract size](./data-contract.md#data-size) |
 
 ### Supply constraints
 
 | Parameter | Value |
-|-----------|-------|
+| --- | --- |
 | Maximum token amount | [i64::MAX (2^63 - 1 = 9,223,372,036,854,775,807)](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/errors/consensus/basic/data_contract/invalid_token_base_supply_error.rs#L24-L28) |
 
 ## Example syntax

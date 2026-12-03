@@ -63,7 +63,7 @@ Production build: `npm run build && npm run preview`.
 Every Evo SDK call lives in its own file under `src/dash/`:
 
 | Operation | File | SDK method |
-| --------- | ---- | ---------- |
+| --- | --- | --- |
 | Connect to testnet | `src/dash/client.ts` | `EvoSDK.testnetTrusted()` + `sdk.connect()` |
 | Derive identity keys | `src/dash/keyManager.ts` | `wallet.deriveKeyFromSeedWithPath` |
 | Register note contract | `src/dash/contract.ts` | `sdk.contracts.publish` |

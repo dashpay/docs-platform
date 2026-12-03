@@ -29,11 +29,11 @@ Authorization for token actions is based on the configuration defined in the dat
 
 The initial token implementation includes all actions required to create, use, and manage tokens. This table summarizes available actions:
 
-| Action                 | Description |
-|------------------------|-------------|
-| [Mint](#mint)          | Mints new tokens to a specified recipient |
-| [Transfer](#transfer)  | Transfers tokens to another recipient |
-| [Burn](#burn)          | Burns (destroys) a specified amount of tokens |
+| Action | Description |
+| --- | --- |
+| [Mint](#mint) | Mints new tokens to a specified recipient |
+| [Transfer](#transfer) | Transfers tokens to another recipient |
+| [Burn](#burn) | Burns (destroys) a specified amount of tokens |
 | [Freeze / Thaw](#freeze-and-thaw) | Freezes/thaws a specific entity's tokens |
 | [Destroy frozen funds](#destroy-frozen) | Destroys frozen funds for a specified entity |
 | [Claim](#claim) | Redeems or withdraws tokens to the authorized identity (e.g., from rewards) |
@@ -123,22 +123,22 @@ The identity that signs the transition pays the fee in credits; tokens are never
 
 When creating a token, you define its configuration using the following parameters. Some parameters can be configured to allow modifications after data contract registration, but several are fixed permanently when the contract is registered:
 
-| Configuration Parameter | Mutable           | Default |
-|:------------------------|:------------------|:--------|
-| Description                              | **No** | None |
-| [Conventions](#display-conventions)      | Yes | Required; must include English |
+| Configuration Parameter | Mutable | Default |
+| :--- | :--- | :--- |
+| Description | **No** | None |
+| [Conventions](#display-conventions) | Yes | Required; must include English |
 | [Decimal precision](#display-conventions)| Yes | [8](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/associated_token/token_configuration_convention/v0/mod.rs#L57) |
-| [Base supply](#token-supply)             | **No**  | [0](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/associated_token/token_configuration/v0/mod.rs#L56) |
-| [Maximum supply](#token-supply)          | Yes | None |
-| [Keep history](#history)                 | **No** | True (all history types) |
-| [Start paused](#initial-state)           | **No** | False |
+| [Base supply](#token-supply) | **No** | [0](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/associated_token/token_configuration/v0/mod.rs#L56) |
+| [Maximum supply](#token-supply) | Yes | None |
+| [Keep history](#history) | **No** | True (all history types) |
+| [Start paused](#initial-state) | **No** | False |
 | [Allow transfer to frozen balance](#allow-transfer-to-frozen-balance) | **No** | True |
-| [Transferable](#transferability)         | **No** | True |
-| [Shielded pool](#shielded-pool)          | **No** | False |
+| [Transferable](#transferability) | **No** | True |
+| [Shielded pool](#shielded-pool) | **No** | False |
 | [Minimum pool notes for outgoing](#shielded-pool) | Yes | None |
 | [Main control group](#main-control-group)| Yes | None |
-| Main control group can be modified       | **No** | `NoOne` |
-| Marketplace rules                        | Yes | `NotTradeable` |
+| Main control group can be modified | **No** | `NoOne` |
+| Marketplace rules | Yes | `NotTradeable` |
 | [Distribution rules](#distribution-rules)| Yes (pre-programmed schedule excluded) | None |
 
 #### Display conventions
@@ -212,51 +212,51 @@ Token action rules can be configured to control access to many [token actions](#
 
 ###### General controls
 
-| Configuration Rule                    | Can be Changed? | Default Authorized Party |
-|:--------------------------------------|:----------------|:-------------------------|
-| Conventions change rules              | Yes             | `NoOne`                    |
-| Max supply change rules               | Yes             | `NoOne`                    |
-| Main control group can be modified    | No              | `NoOne`                    |
-| Marketplace trade mode change rules   | Yes             | `NoOne`                    |
-| Minimum pool notes for outgoing change rules | Yes      | `NoOne`                    |
+| Configuration Rule | Can be Changed? | Default Authorized Party |
+| :--- | :--- | :--- |
+| Conventions change rules | Yes | `NoOne` |
+| Max supply change rules | Yes | `NoOne` |
+| Main control group can be modified | No | `NoOne` |
+| Marketplace trade mode change rules | Yes | `NoOne` |
+| Minimum pool notes for outgoing change rules | Yes | `NoOne` |
 
 ###### Minting and burning
 
-| Configuration Rule                    | Can be Changed? | Default Authorized Party |
-|:--------------------------------------|:----------------|:-------------------------|
-| Manual minting rules                  | Yes             | Contract Owner           |
-| Manual burning rules                  | Yes             | Contract Owner           |
-| Minting: choosing destination rules   | Yes             | `NoOne`                    |
+| Configuration Rule | Can be Changed? | Default Authorized Party |
+| :--- | :--- | :--- |
+| Manual minting rules | Yes | Contract Owner |
+| Manual burning rules | Yes | Contract Owner |
+| Minting: choosing destination rules | Yes | `NoOne` |
 
 ###### Freezing controls
 
-| Configuration Rule                    | Can be Changed? | Default Authorized Party |
-|:--------------------------------------|:----------------|:-------------------------|
-| Freeze rules                          | Yes             | `NoOne`                    |
-| Unfreeze rules                        | Yes             | `NoOne`                    |
-| Destroy frozen funds rules            | Yes             | `NoOne`                    |
+| Configuration Rule | Can be Changed? | Default Authorized Party |
+| :--- | :--- | :--- |
+| Freeze rules | Yes | `NoOne` |
+| Unfreeze rules | Yes | `NoOne` |
+| Destroy frozen funds rules | Yes | `NoOne` |
 
 ###### Distribution
 
-| Configuration Rule                    | Can be Changed? | Default Authorized Party |
-|:--------------------------------------|:----------------|:-------------------------|
-| Perpetual distribution rules          | Yes             | `NoOne`                    |
-| New tokens destination identity rules | Yes             | `NoOne`                    |
-| Direct purchase pricing change rules  | Yes             | `NoOne`                    |
+| Configuration Rule | Can be Changed? | Default Authorized Party |
+| :--- | :--- | :--- |
+| Perpetual distribution rules | Yes | `NoOne` |
+| New tokens destination identity rules | Yes | `NoOne` |
+| Direct purchase pricing change rules | Yes | `NoOne` |
 
 ###### Emergency
 
-| Configuration Rule                    | Can be Changed? | Default Authorized Party |
-|:--------------------------------------|:----------------|:-------------------------|
-| Emergency action rules                | Yes             | `NoOne`                    |
+| Configuration Rule | Can be Changed? | Default Authorized Party |
+| :--- | :--- | :--- |
+| Emergency action rules | Yes | `NoOne` |
 
 ##### Distribution rules
 
 Tokens have distribution rules to define how new tokens are introduced over time. The distribution options are summarized below:
 
-| Method | Description |  Example |  Notes |
-| ------ | ----------- | -------- | ------ |
-| Manual Minting      | Authorized users/groups can create new tokens until `maxSupply` is reached | On-demand minting | - Requires proper configuration to enable<br>- Minting actions may be logged or controlled via permissions |
+| Method | Description | Example | Notes |
+| --- | --- | --- | --- |
+| Manual Minting | Authorized users/groups can create new tokens until `maxSupply` is reached | On-demand minting | - Requires proper configuration to enable<br>- Minting actions may be logged or controlled via permissions |
 | Programmed Distribution | A fixed number of tokens are allocated to designated identities at explicit timestamps, and the recipients must [claim](#claim) them to receive the tokens | *On Jan 1, 2047, allocate `X` tokens to the provided identity* | - Schedules token release at known times<br>- Each entry is a one-time allocation at a fixed timestamp; there is no recurrence option<br>- The schedule is set when the contract is registered and cannot be changed later |
 | [Perpetual Distribution](../protocol-ref/data-contract-token.md#perpetual-distribution-options) | Scheduled release of tokens based on block, time, or epoch intervals | *Emit 100 tokens every 20 blocks*, or *Halve the emission every year* | - Offers ongoing, dynamic token emission patterns.<br>- Supports variable rates (e.g., linear, steps).<br>- Emissions accrue on schedule and are always collected by the recipient via a [claim](#claim). |
 | [Once-per-identity Distribution](../protocol-ref/data-contract-token.md#once-per-identity-distribution) | Every identity may [claim](#claim) a fixed amount of the token once | *Airdrop 10 tokens to any identity that claims them* | - Set when the token is created and cannot be changed later<br>- Total payout is bounded only by `maxSupply`, so set a maximum supply<br>- Enabling it adds a [registration fee](../protocol-ref/data-contract-token.md#token-creation-fees) |
@@ -266,7 +266,7 @@ Dash Platform also supports options to control the destination for newly minted 
 | Option | Description | Notes |
 | - | - | - |
 | **Choose Destination** | The minter can dynamically specify which identity receives newly minted tokens at the time of minting. | - Offers flexibility for varied or on-demand allocation.<br>- Requires minter input for each mint event. |
-| **Fixed Destination**  | Newly minted tokens are always directed to one predetermined (fixed) identity. | - Ensures a strict, predictable allocation.<br>- No choice at the time of minting once configured. |
+| **Fixed Destination** | Newly minted tokens are always directed to one predetermined (fixed) identity. | - Ensures a strict, predictable allocation.<br>- No choice at the time of minting once configured. |
 | **Combination / Exclusive** | These two approaches can be used exclusively (only one rule active) or combined for more granular control. | - In a combined setup, some mints could go to a fixed address while others go to a chosen address. |
 
 Perpetual distributions can also target evonodes as a group rather than a single identity, allocating the emission across them in proportion to their participation. This recipient mode applies only to epoch-based perpetual distributions.

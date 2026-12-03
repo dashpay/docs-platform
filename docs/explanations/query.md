@@ -31,7 +31,7 @@ Queries can return locally verifiable cryptographic proofs, allowing clients to 
 Queries support these proof types:
 
 | Proof Type | Purpose |
-|------------|---------|
+| --- | --- |
 | Inclusion Proof | Confirms that specific data exists and has not been modified |
 | Non-Inclusion Proof | Confirms that specific data does *not* exist (useful for uniqueness checks such as usernames) |
 

@@ -23,13 +23,13 @@ State transitions are limited to a maximum size of [20 KiB / 20,480 bytes](https
 
 The list of common fields used by multiple state transitions is defined in [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/common_fields.rs). State transitions draw from the following common fields:
 
-| Field           | Type           | Size | Description |
-| --------------- | -------------- | ---- | ----------- |
-| `$formatVersion`  | unsigned integer | 16 bits | The state transition format version (FeatureVersion). Currently `0` for most transitions, `1` for Batch. This is not the global Platform protocol version, which is negotiated separately. |
-| `type`            | unsigned integer | 8 bits  | State transition type discriminator (defined in [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transition_types.rs#L22)). See [State Transition Types](#state-transition-types) for the full list. |
+| Field | Type | Size | Description |
+| --- | --- | --- | --- |
+| `$formatVersion` | unsigned integer | 16 bits | The state transition format version (FeatureVersion). Currently `0` for most transitions, `1` for Batch. This is not the global Platform protocol version, which is negotiated separately. |
+| `type` | unsigned integer | 8 bits | State transition type discriminator (defined in [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transition_types.rs#L22)). See [State Transition Types](#state-transition-types) for the full list. |
 | `userFeeIncrease` | unsigned integer | 16 bits | Extra fee to prioritize processing if the mempool is full. Typically set to zero. |
-| `signature`       | array of bytes | 65 or 96 bytes | Signature of state transition data. Present on identity-signed and asset-lock-signed transitions (types 0-9, 13, 18, 21, and 23-25): 65 bytes for ECDSA signatures or 96 bytes for BLS signatures. |
-| `inputWitnesses`  | array | Varies | Address-ownership witnesses. Present on address-authorized transitions (types 10-15); may be empty when the transition has no address inputs. |
+| `signature` | array of bytes | 65 or 96 bytes | Signature of state transition data. Present on identity-signed and asset-lock-signed transitions (types 0-9, 13, 18, 21, and 23-25): 65 bytes for ECDSA signatures or 96 bytes for BLS signatures. |
+| `inputWitnesses` | array | Varies | Address-ownership witnesses. Present on address-authorized transitions (types 10-15); may be empty when the transition has no address inputs. |
 | spendAuthSig<br>bindingSignature | array of bytes | 64 bytes each | Orchard authorization carried by shielded transitions (types 15-22 and 26-29). `spendAuthSig` appears on each action; `bindingSignature` appears at the transition level. Both also appear in the bundles of [token shielded pool transitions](token.md#token-shielded-pool-transitions) carried in a Batch (type 1). See [Shielded Transition Signing](shielded-pool.md#shielded-transition-signing). |
 
 :::{note}
@@ -38,8 +38,8 @@ The [masternode vote](#masternode-vote) transition does not include the `userFee
 
 Additionally, the identity-signed state transitions (types 0, 1, 4-9, 21, and 23-25) include:
 
-| Field           | Type           | Size | Description |
-| --------------- | -------------- | ---- |----------- |
+| Field | Type | Size | Description |
+| --- | --- | --- | --- |
 | `signaturePublicKeyId` | unsigned integer | 32 bits | The `id` of the [identity public key](../protocol-ref/identity.md#identity-publickeys) that signed the state transition (`=> 0`) |
 
 ## State transition types
@@ -81,21 +81,21 @@ Dash Platform Protocol defines the following [state transition types](https://gi
 
 ### Batch
 
-| Field       | Type           | Size | Description |
-| ----------- | -------------- | ---- | ----------- |
-| `ownerId`     | array of bytes | 32 bytes | [Identity](../protocol-ref/identity.md) submitting the document(s) or token action(s) |
+| Field | Type | Size | Description |
+| --- | --- | --- | --- |
+| `ownerId` | array of bytes | 32 bytes | [Identity](../protocol-ref/identity.md) submitting the document(s) or token action(s) |
 | `transitions` | array of transition objects | Varies | A batch of [document](../protocol-ref/document.md#document-overview) or token actions (currently limited to [1 object per batch](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L166)) |
 
 More detailed information about the `transitions` array can be found in the [document section](../protocol-ref/document.md). See the implementation in [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/document/batch_transition/v1/mod.rs#L30-L38).
 
 ### Masternode vote
 
-| Field           | Type           | Size | Description |
-| --------------- | -------------- | ---- | ----------- |
-| `proTxHash`       | array of bytes | 32 bytes | An identifier based on a masternode or evonode's [provider registration transaction](inv:user:std#ref-txs-proregtx) hash |
+| Field | Type | Size | Description |
+| --- | --- | --- | --- |
+| `proTxHash` | array of bytes | 32 bytes | An identifier based on a masternode or evonode's [provider registration transaction](inv:user:std#ref-txs-proregtx) hash |
 | `voterIdentityId` | array of bytes | 32 bytes | The voter's [Identity ID](../protocol-ref/identity.md#identity-id). This is a masternode identity based on the protx hash. |
 | `vote` | [Vote](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/voting/votes/mod.rs#L45-L50) | Varies | Vote information |
-| `nonce`           | unsigned integer | 64 bits | Identity nonce for this transition to prevent replay attacks |
+| `nonce` | unsigned integer | 64 bits | Identity nonce for this transition to prevent replay attacks |
 
 The `vote` is one of the following kinds:
 
@@ -109,8 +109,8 @@ See the implementation in [rs-dpp](https://github.com/dashpay/platform/blob/v5.1
 State transitions must be cryptographically signed to prove that an authorized party submitted them. Signing methods differ in the source of the private key. The following table specifies which signing method is used by each state transition type:
 
 | Signing Method | State Transitions |
-| -------------- | ----------------- |
-| [Identity](#signing-with-identity)     | Batch, Contract create, Contract update, Identity update, Identity credit transfer, Identity credit transfer to addresses, Identity credit withdrawal, Masternode vote, Shield from identity\*\*, Identity key limits update, Contract user moderation, Contract fee claim |
+| --- | --- |
+| [Identity](#signing-with-identity) | Batch, Contract create, Contract update, Identity update, Identity credit transfer, Identity credit transfer to addresses, Identity credit withdrawal, Masternode vote, Shield from identity\*\*, Identity key limits update, Contract user moderation, Contract fee claim |
 | [Asset lock](#signing-with-asset-lock) | Identity create, Identity top-up, Address funding from asset lock\*, Shield from asset lock\*\* |
 | [Address witness](#signing-with-address-witness) | Identity create from addresses, Identity top-up from addresses, Address funds transfer, Address credit withdrawal, Address funding from asset lock\*, Shield\*\* |
 | [Shielded (Orchard)](shielded-pool.md#shielded-transition-signing) | Shield\*\*, Shielded transfer, Unshield, Shield from asset lock\*\*, Shielded withdrawal, Identity create from shielded pool, Shield from identity\*\*, Identity top up from shielded pool, Token shielded transfer with shielded fee, Token unshield with shielded fee, Token purchase from shielded pool, Private document create from shielded pool |
@@ -142,7 +142,7 @@ The identity create and top-up state transition signatures are unique in that th
 Most state transitions must be signed by a private key associated with the identity creating the state transition. Each transition requires a key of a minimum [security level](./identity.md#public-key-securitylevel); some accept a range of levels. Only [identity update](identity.md#identity-update) requires a MASTER key (level `0`); every other transition requires at least a CRITICAL key (level `1`).
 
 | State transition | Accepted security level(s) |
-| ---------------- | -------------------------- |
+| --- | --- |
 | Identity update | MASTER (`0`) |
 | Identity key limits update | MASTER or CRITICAL (`0`-`1`). A CRITICAL signing key must not carry key limits itself |
 | Identity credit transfer, Identity credit transfer to addresses, Identity credit withdrawal, Data contract update, Shield from identity, Contract user moderation, Contract fee claim | CRITICAL (`1`) |
@@ -209,7 +209,7 @@ This table shows the fields that must be excluded when creating state transition
 | [Contract create](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/contract/data_contract_create_transition/v1/mod.rs#L60-L63) | Exclude | Exclude | N/A | N/A |
 | [Contract update](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/contract/data_contract_update_transition/v0/mod.rs#L51-L54) | Exclude | Exclude | N/A | N/A |
 | [Identity create](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/identity/identity_create_transition/v0/mod.rs#L49-L53) | Exclude | N/A | Exclude | [Exclude](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/identity/public_key_in_creation/v0/mod.rs#L56-L57) |
-| [Identity top-up](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/identity/identity_topup_transition/v0/mod.rs#L44-L45)  | Exclude | N/A | N/A | N/A |
+| [Identity top-up](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/identity/identity_topup_transition/v0/mod.rs#L44-L45) | Exclude | N/A | N/A | N/A |
 | [Identity update](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/identity/identity_update_transition/v0/mod.rs#L63-L67) | Exclude | Exclude | N/A | [Exclude for any keys being added by the state transition](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/identity/public_key_in_creation/v0/mod.rs#L56-L57) |
 | [Identity credit transfer](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/identity/identity_credit_transfer_transition/v0/mod.rs#L49-L52) | Exclude | Exclude | N/A | N/A |
 | [Identity credit withdrawal](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/identity/identity_credit_withdrawal_transition/v1/mod.rs#L44-L47) | Exclude | Exclude | N/A | N/A |

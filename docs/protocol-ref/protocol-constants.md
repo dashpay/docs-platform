@@ -11,7 +11,7 @@ This page provides a comprehensive reference for all constants, limits, and defa
 Maximum sizes and limits for various Platform components.
 
 | Limit | Value | Description | Source |
-|-------|-------|-------------|--------|
+| --- | --- | --- | --- |
 | Max contract size | 65,000 bytes | Maximum serialized data contract, in the format state transitions carry | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/dpp_versions/dpp_contract_versions/v6.rs#L39) |
 | Max compiled contract size | 1,048,576 bytes (1 MiB) | **Added in 5.1.0.** Maximum size of a data contract as stored compiled (protocol version 15 and later). Registration, update, and token configuration update refuse a contract that would exceed it | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v5.rs#L48) |
 | Max field value size | 5,120 bytes (5 KiB) | Maximum single field value | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L137) |
@@ -46,7 +46,7 @@ Maximum sizes and limits for various Platform components.
 Credits are the unit of account for fees on Dash Platform. They are created from Dash locked on the Core blockchain.
 
 | Constant | Value | Description | Source |
-|----------|-------|-------------|--------|
+| --- | --- | --- | --- |
 | `CREDITS_PER_DUFF` | 1,000 | Credits created per duff (satoshi) | [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/balances/credits.rs#L43) |
 | `MAX_CREDITS` | 9,223,372,036,854,775,807 | Maximum credit value (i64::MAX) | [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/balances/credits.rs#L41) |
 
@@ -59,7 +59,7 @@ Credits are the unit of account for fees on Dash Platform. They are created from
 These constants define the base costs for state transition processing.
 
 | Constant | Value (Credits) | Description | Source |
-|----------|-----------------|-------------|--------|
+| --- | --- | --- | --- |
 | `BASE_ST_PROCESSING_FEE` | 10,000 | Base state transition processing fee | [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/fee/default_costs/constants.rs#L3) |
 | `DEFAULT_USER_TIP` | 0 | Default priority tip | [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/fee/default_costs/constants.rs#L4) |
 | `STORAGE_CREDIT_PER_BYTE` | 5,000 | Storage cost per byte | [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/fee/default_costs/constants.rs#L5) |
@@ -73,7 +73,7 @@ These constants define the base costs for state transition processing.
 These constants define minimum values required for a state transition to be considered valid.
 
 | State Transition | Min Fee (Credits) | Min Fee (Dash) | Source |
-|------------------|-------------------|----------------|--------|
+| --- | --- | --- | --- |
 | Credit Transfer | 100,000 | 0.000001 | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/state_transition_min_fees/v1.rs#L4) |
 | Credit Transfer to Addresses | 500,000 | 0.000005 | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/state_transition_min_fees/v1.rs#L5) |
 | Credit Withdrawal | 400,000,000 | 0.004 | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/state_transition_min_fees/v1.rs#L6) |
@@ -98,7 +98,7 @@ These fees meter execution and resource usage. They do not affect validity, but 
 Fees for specific operations during state transition processing.
 
 | Operation | Fee (Credits) | Source |
-|-----------|---------------|--------|
+| --- | --- | --- |
 | Fetch identity balance | 10,000 | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/processing/v1.rs#L4) |
 | Fetch identity revision | 9,000 | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/processing/v1.rs#L5) |
 | Fetch identity balance and revision | 15,000 | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/processing/v1.rs#L6) |
@@ -115,7 +115,7 @@ Fees for specific operations during state transition processing.
 Fees related to data storage operations.
 
 | Operation | Fee (Credits) | Source |
-|-----------|---------------|--------|
+| --- | --- | --- |
 | Storage disk usage (per byte) | 27,000 | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/storage/v1.rs#L6) |
 | Storage processing (per byte) | 400 | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/storage/v1.rs#L7) |
 | Storage load (per byte) | 20 | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/storage/v1.rs#L8) |
@@ -130,7 +130,7 @@ Fees related to data storage operations.
 Fees for verifying different signature types.
 
 | Key Type | Verification Fee (Credits) | Source |
-|----------|----------------------------|--------|
+| --- | --- | --- |
 | ECDSA Secp256k1 | 15,000 | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/signature/v1.rs#L4) |
 | BLS 12-381 | 300,000 | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/signature/v1.rs#L5) |
 | ECDSA Hash160 | 15,500 | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/signature/v1.rs#L6) |
@@ -142,7 +142,7 @@ Fees for verifying different signature types.
 Fees for cryptographic hash operations.
 
 | Operation | Fee (Credits) | Source |
-|-----------|---------------|--------|
+| --- | --- | --- |
 | Single SHA256 (base) | 100 | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/hashing/v1.rs#L4) |
 | Blake3 (base) | 100 | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/hashing/v1.rs#L5) |
 | SHA256 + RIPEMD160 (base) | 6,000 | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/hashing/v1.rs#L6) |
@@ -156,7 +156,7 @@ Fees for cryptographic hash operations.
 Fees for validating data contract structure during state transition processing.
 
 | Fee Type | Amount (Credits) | Source |
-|----------|------------------|--------|
+| --- | --- | --- |
 | Document type base fee | 500 | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/data_contract_validation/v1.rs#L5) |
 | Schema size fee (per byte) | 10 | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/data_contract_validation/v1.rs#L6) |
 | Per property fee | 40 | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/data_contract_validation/v1.rs#L7) |
@@ -173,7 +173,7 @@ Fees for validating data contract structure during state transition processing.
 Documents of a type that declares a `ttl` are stored without a storage refund. Instead of the perpetual storage rate, each byte the document writes is priced by its remaining lifetime, and the document prepays the processing cost of its eventual deletion.
 
 | Fee | Amount (Credits) | Source |
-|-----|------------------|--------|
+| --- | --- | --- |
 | Lifetime up to 1 hour (per byte) | 1 | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/document_ttl/v1.rs#L15-L18) |
 | Lifetime up to 1 day (per byte) | 4 | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/document_ttl/v1.rs#L19-L22) |
 | Lifetime up to 2 days (per byte) | 8 | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/document_ttl/v1.rs#L23-L26) |
@@ -190,7 +190,7 @@ Documents of a type that declares a `ttl` are stored without a storage refund. I
 :::
 
 | Fee | Amount (Credits) | Description | Source |
-|-----|------------------|-------------|--------|
+| --- | --- | --- | --- |
 | `chooseFirst` candidate | 100,000 | Per-candidate unit of the `refersTo` `chooseFirst` scan budget (100,000 credits × max `chooseFirst` candidates). The scan's actual cost is charged, up to that budget; check tx requires the signer to hold the full budget beyond the estimated fee. From protocol version 15, each competitor's `validWhen` hash is also charged in full by the blocks it hashes, even past that budget, and check tx reserves that hash cost for a create that may scan competitors ([v15 notes](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/v15.rs#L1195-L1203)) | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/document_reference/v1.rs#L40) |
 | `where` list element | 100 | Charged per list element a `refersTo` `where` entry reads | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/document_reference/v1.rs#L41) |
 | `documentTypeRequirements` comparison | 100 | **Added in 5.1.0.** Charged per comparison in an upper bound computed from the requirements and the size of the named document type, before checking the document type a `refersTo` names through the referring document (`"$self.<property>"`) against its `documentTypeRequirements`. Billed even when the type does not meet them | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/document_reference/v1.rs#L42) |
@@ -200,7 +200,7 @@ Documents of a type that declares a `ttl` are stored without a storage refund. I
 Fees for the zero-knowledge compute and storage of [shielded transitions](shielded-pool.md) that GroveDB metering does not price. The [minimum shielded fee](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/compute_minimum_shielded_fee/v0/mod.rs#L67-L99) for a bundle of `n` actions is `proof verification fee + n × per-action processing fee + n × storage bytes per action × (27,000 + 400)`, where 27,000 and 400 are the [storage disk usage and storage processing](#storage) rates per byte. Transitions that meter their storage instead charge only the [compute portion](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/shielded/compute_minimum_shielded_fee/v0/mod.rs#L28-L46) (proof verification plus per-action processing). A [Private Document Create From Shielded Pool](shielded-pool.md#private-document-create-from-shielded-pool) pays the minimum shielded fee plus, for each entry, the entry's bytes and the entry overhead at the storage rate and the entry processing fee.
 
 | Fee | Amount | Source |
-|-----|--------|--------|
+| --- | --- | --- |
 | Proof verification (per bundle) | **Updated in 5.0.0.**<br>Through protocol version 13: 100,000,000 credits<br>Protocol version 14+: 40,000,000 credits | [through v13](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/drive_abci_versions/drive_abci_validation_versions/v9.rs#L433), [v14+](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/drive_abci_versions/drive_abci_validation_versions/v10.rs#L493) |
 | Processing (per action) | 22,000,000 credits | [through v13](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/drive_abci_versions/drive_abci_validation_versions/v9.rs#L437), [v14+](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/drive_abci_versions/drive_abci_validation_versions/v10.rs#L502) |
 | Storage bytes (per action) | **Updated in 5.0.0.**<br>Through protocol version 13: 344 bytes<br>Protocol version 14+: 550 bytes | [through v13](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/drive_abci_versions/drive_abci_validation_versions/v9.rs#L440), [v14+](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/drive_abci_versions/drive_abci_validation_versions/v10.rs#L511) |
@@ -212,7 +212,7 @@ Fees for the zero-knowledge compute and storage of [shielded transitions](shield
 Fees related to contested document voting and decision proposals.
 
 | Fee Type | Amount (Credits) | Amount (Dash) | Source |
-|----------|------------------|---------------|--------|
+| --- | --- | --- | --- |
 | Contested document vote resolution fund | **Updated in 5.0.0.**<br>Through protocol version 13: 20,000,000,000<br>Protocol version 14+: 10,000,000,000 | 0.2<br>0.1 | [through v13](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/vote_resolution_fund_fees/v1.rs#L4), [v14+](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/vote_resolution_fund_fees/v2.rs#L6) |
 | Contested document unlock fund | 400,000,000,000 | 4.0 | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/vote_resolution_fund_fees/v1.rs#L5) |
 | Single vote cost | **Updated in 5.0.0.**<br>Through protocol version 13: 10,000,000<br>Protocol version 14+: 2,000,000 | 0.0001<br>0.00002 | [through v13](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/vote_resolution_fund_fees/v1.rs#L6), [v14+](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/vote_resolution_fund_fees/v2.rs#L8) |
@@ -227,7 +227,7 @@ Fees related to contested document voting and decision proposals.
 ### Identity limits
 
 | Limit | Value | Description | Source |
-|-------|-------|-------------|--------|
+| --- | --- | --- | --- |
 | Max public keys per identity | 15,000 | Maximum keys an identity can have | [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/identity/fields.rs#L7) |
 | Max keys in creation | 6 | Keys allowed at identity creation | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/dpp_versions/dpp_state_transition_versions/v4.rs#L23) |
 | Identity nonce value filter | 0xFFFFFFFFFF | 40-bit nonce filter | [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/identity/identity_nonce.rs#L15) |
@@ -236,7 +236,7 @@ Fees related to contested document voting and decision proposals.
 ### Identity create fees
 
 | Requirement | Value | Description | Source |
-|-------------|-------|-------------|--------|
+| --- | --- | --- | --- |
 | Min asset lock balance | 200,000 duffs | 0.002 Dash minimum | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/dpp_versions/dpp_state_transition_versions/v4.rs#L25) |
 | Min top-up balance | 50,000 duffs | 0.0005 Dash minimum | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/dpp_versions/dpp_state_transition_versions/v4.rs#L26) |
 | Min address funding balance | 50,000 duffs | 0.0005 Dash minimum | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/dpp_versions/dpp_state_transition_versions/v4.rs#L27) |
@@ -248,7 +248,7 @@ Fees related to contested document voting and decision proposals.
 ### Document and index limits
 
 | Limit | Value | Description | Source |
-|-------|-------|-------------|--------|
+| --- | --- | --- | --- |
 | Max indexed string length | 63 characters | Maximum indexable string | [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/class_methods/try_from_schema/mod.rs#L86) |
 | Max indexed byte array length | 255 bytes | Maximum indexable byte array | [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/class_methods/try_from_schema/mod.rs#L87) |
 | Max index property name size | 255 bytes | **Added in 5.1.0.** Maximum size of a property name used in an index, which must fit in one GroveDB key. Checked when a contract is registered or updated | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L142) |
@@ -268,7 +268,7 @@ Fees related to contested document voting and decision proposals.
 Limits on the document type keywords added in protocol version 14 and later, enforced when a data contract is registered or updated unless noted otherwise.
 
 | Limit | Value | Description | Source |
-|-------|-------|-------------|--------|
+| --- | --- | --- | --- |
 | Max typed array items | 1,024 | Maximum `maxItems` a typed array property may declare | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L141) |
 | Max indexed typed array items | 16 | Maximum `maxItems` of a typed array whose elements an index keys documents by | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L225) |
 | Max windowed indexed typed array items | 4 | Maximum `maxItems` of an indexed typed array when the same index also has a `timeRange` or `integerRange` window | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L226) |
@@ -306,7 +306,7 @@ Limits on the document type keywords added in protocol version 14 and later, enf
 :::
 
 | Limit | Value | Description | Source |
-|-------|-------|-------------|--------|
+| --- | --- | --- | --- |
 | Max contract group memberships per contract | 16 | Maximum contract group memberships a data contract create transition may declare | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L179) |
 | Max contract group admins | 16 | Maximum admins a contract group may name besides its owner | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L180) |
 | Max contract group name length | 64 characters | Maximum length of a contract group name | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L181) |
@@ -326,7 +326,7 @@ Limits on the document type keywords added in protocol version 14 and later, enf
 ### Data contract constants
 
 | Constant | Value | Description | Source |
-|----------|-------|-------------|--------|
+| --- | --- | --- | --- |
 | Initial contract version | 1 | Starting version number | [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/mod.rs#L90) |
 
 ### Data contract registration fees
@@ -334,7 +334,7 @@ Limits on the document type keywords added in protocol version 14 and later, enf
 One-time fees for registering data contracts and their components.
 
 | Component | Fee (Credits) | Fee (Dash) | Source |
-|-----------|---------------|------------|--------|
+| --- | --- | --- | --- |
 | Base contract registration | 10,000,000,000 | 0.1 | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/data_contract_registration/v2.rs#L6) |
 | Document type registration | 2,000,000,000 | 0.02 | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/data_contract_registration/v2.rs#L7) |
 | Non-unique index registration | 1,000,000,000 | 0.01 | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/data_contract_registration/v2.rs#L8) |
@@ -353,7 +353,7 @@ Tokens are defined within data contracts and share the same lifecycle, versionin
 #### Token limits
 
 | Limit | Value | Description | Source |
-|-------|-------|-------------|--------|
+| --- | --- | --- | --- |
 | Max token note length | 2,048 bytes | Maximum note/memo length | [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/tokens/mod.rs#L19) |
 | Max token pool notes for outgoing | 250 | **Added in 5.0.0.** Highest `minimumPoolNotesForOutgoing` a token configuration may set for its [shielded pool](shielded-pool.md) | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L213) |
 | Max evonode reward claim epochs | 100 | **Added in 5.0.0.** Maximum finalized epochs one `EvonodesByParticipation` perpetual distribution claim reads, unless a single distribution cycle spans more. An evonode further behind is paid over several claims | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L204) |
@@ -363,7 +363,7 @@ Tokens are defined within data contracts and share the same lifecycle, versionin
 These limits apply to token perpetual distribution function parameters.
 
 | Parameter | Min | Max | Source |
-|-----------|-----|-----|--------|
+| --- | --- | --- | --- |
 | `MAX_DISTRIBUTION_PARAM` | 1 | 281,474,976,710,655 (2^48 - 1) | [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/associated_token/token_perpetual_distribution/distribution_function/mod.rs#L18) |
 | `MAX_DISTRIBUTION_CYCLES_PARAM` | 1 | 32,767 (2^(63-48) - 1) | [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/associated_token/token_perpetual_distribution/distribution_function/mod.rs#L24) |
 | Linear slope A | -255 | 256 | [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/associated_token/token_perpetual_distribution/distribution_function/mod.rs) |
@@ -384,7 +384,7 @@ These limits apply to token perpetual distribution function parameters.
 ### Address constants
 
 | Constant | Value | Description | Source |
-|----------|-------|-------------|--------|
+| --- | --- | --- | --- |
 | Address hash size | 20 bytes | Size of address hash | [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/address_funds/platform_address.rs#L27) |
 | Platform HRP (mainnet) | "dash" | Human-readable prefix | [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/address_funds/platform_address.rs#L261) |
 | Platform HRP (non-mainnet) | "tdash" | Human-readable prefix used for testnet, devnet, and regtest | [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/address_funds/platform_address.rs#L263) |
@@ -394,7 +394,7 @@ These limits apply to token perpetual distribution function parameters.
 ### Transaction limits
 
 | Limit | Value | Description | Source |
-|-------|-------|-------------|--------|
+| --- | --- | --- | --- |
 | Min output amount | 500,000 credits | Minimum output per address | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/dpp_versions/dpp_state_transition_versions/v4.rs#L46) |
 | Min input amount | 100,000 credits | Minimum input per address | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/dpp_versions/dpp_state_transition_versions/v4.rs#L47) |
 | Max fee strategies | 4 | Maximum fee strategy steps | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/dpp_versions/dpp_state_transition_versions/v4.rs#L55) |
@@ -405,7 +405,7 @@ These limits apply to token perpetual distribution function parameters.
 ## Epoch and time constants
 
 | Constant | Value | Description | Source |
-|----------|-------|-------------|--------|
+| --- | --- | --- | --- |
 | Genesis epoch index | 0 | First epoch number | [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/fee/epoch/mod.rs#L45) |
 | Perpetual storage eras | 50 | Number of storage eras (~50 years) | [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/fee/epoch/mod.rs#L49) |
 | Default epochs per era | 40 | Epochs in each era (~1 year) | [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/fee/epoch/mod.rs#L51) |
@@ -415,13 +415,13 @@ These limits apply to token perpetual distribution function parameters.
 ## Refund constants
 
 | Constant | Value | Description | Source |
-|----------|-------|-------------|--------|
+| --- | --- | --- | --- |
 | Min refund limit | 32 bytes | Minimum bytes for refund | [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/fee/fee_result/refunds.rs#L21) |
 
 ## Withdrawal constants
 
 | Constant | Value | Description | Source |
-|----------|-------|-------------|--------|
+| --- | --- | --- | --- |
 | Min withdrawal amount | 1,000,000 credits | 1,000 duffs minimum per withdrawal (protocol version 12 and later; raised from 190,000 credits in earlier versions). Starting in protocol version 14, the Core transaction fee is deducted from the withdrawn amount, so a withdrawal must be at least this minimum plus the Core fee (190-byte asset unlock transaction × `coreFeePerByte` × 1,000 credits) | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L175) |
 | Min core fee per byte | 1 | Must be Fibonacci number | [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/identity/identity_credit_withdrawal_transition/mod.rs#L39) |
 | Max core fee per byte | 6,765 | **Added in 5.0.0.** Highest `coreFeePerByte` a withdrawal may set (protocol version 14 and later; uncapped earlier) | [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L177) |

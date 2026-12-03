@@ -12,12 +12,12 @@ The endpoints described on this page provide access to information from the Core
 
 All valid JSON-RPC requests require the inclusion the parameters listed in the following table.
 
-| Name      | Type    | Description                                                                           |
-| --------- | ------- | ------------------------------------------------------------------------------------- |
-| `method`  | String  | Name of the endpoint                                                                  |
-| `id`      | Integer | Request ID (returned in the response to differentiate results from the same endpoint) |
-| `jsonrpc` | String  | JSON-RPC version ("2.0")                                                              |
-| `params`  | Object, array, or string | Endpoint arguments. Optional for endpoints that take none. |
+| Name | Type | Description |
+| --- | --- | --- |
+| `method` | String | Name of the endpoint |
+| `id` | Integer | Request ID (returned in the response to differentiate results from the same endpoint) |
+| `jsonrpc` | String | JSON-RPC version ("2.0") |
+| `params` | Object, array, or string | Endpoint arguments. Optional for endpoints that take none. |
 
 The shape `params` accepts varies by endpoint: [`getBlockHash`](#getblockhash) takes an object, while [`sendRawTransaction`](#sendrawtransaction) takes an array or a bare hex string. See each endpoint's parameters below.
 
@@ -144,9 +144,9 @@ puts response.read_body
 **Returns**:  the block hash for the given height  
 **Parameters**:
 
-| Name     | Type    | Required | Description  |
-| -------- | ------- | -------- | ------------ |
-| `height` | Integer | Yes      | Block height |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `height` | Integer | Yes | Block height |
 
 #### Example request and response
 

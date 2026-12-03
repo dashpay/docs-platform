@@ -21,9 +21,9 @@ All document transitions include the [document base transition fields](#document
 The following fields are included in all document transitions. Note that `$action` is present in the JSON wire format as a type discriminator (see [Document Transition Action](#document-transition-action)) but is not a stored field in the base transition structure — it is derived from the transition variant type.
 
 | Field | Type | Size | Description|
-| ----- | ---- | ---- | ---------- |
+| --- | --- | --- | --- |
 | [`$id`](#document-id) | array | 32 bytes | The [document ID](#document-id) |
-| `$identityContractNonce` | unsigned integer | 64 bits  | Identity contract nonce |
+| `$identityContractNonce` | unsigned integer | 64 bits | Identity contract nonce |
 | `$type` | string | 1-64 characters | Name of a document type found in the data contract associated with the `dataContractId`|
 | `$dataContractId` | array | 32 bytes | Data contract ID [generated](../protocol-ref/data-contract.md#data-contract-id) from the data contract's `ownerId` and `identity nonce` |
 | [`$tokenPaymentInfo`](#token-payment-info) | object | Varies | (Optional, V1+) Token-based fee payment information for this transition |
@@ -336,14 +336,14 @@ The document object represents the data provided by Platform in response to a qu
 | Property | Type | Required | Description |
 | - | - | - | - |
 | `$id` | array | Yes | The [document ID](#document-id) (32 bytes)|
-| `$type` | string | Yes  | Document type defined in the referenced contract (1-64 characters). Supplied by the query context; not a stored field of the `DocumentV0` struct. |
+| `$type` | string | Yes | Document type defined in the referenced contract (1-64 characters). Supplied by the query context; not a stored field of the `DocumentV0` struct. |
 | `$revision` | unsigned integer (64 bits) | No | Document revision (=>1) if the document is mutable |
 | `$dataContractId` | array | Yes | Data contract ID [generated](../protocol-ref/data-contract.md#data-contract-id) from the data contract's `ownerId` and `identity nonce` (32 bytes). Supplied by the query context; not a stored field of the `DocumentV0` struct. |
 | `$ownerId` | array | Yes | [Identity](../protocol-ref/identity.md) of the user submitting the document (32 bytes) |
 | `$createdAt` | unsigned integer (64 bits) | No | Time (in milliseconds) at document creation, if required by the document type schema |
 | `$updatedAt` | unsigned integer (64 bits) | No | Last document update time in milliseconds, if required by the document type schema |
 |`$transferredAt` | unsigned integer (64 bits) | No | Last transferred time in milliseconds, if required by the document type schema |
-| $createdAt<br>BlockHeight | unsigned integer (64 bits) |  No | Block height at document creation, if required by the schema |
+| $createdAt<br>BlockHeight | unsigned integer (64 bits) | No | Block height at document creation, if required by the schema |
 | $updatedAt<br>BlockHeight | unsigned integer (64 bits) | No | Block height at the document's last update, if required by the schema |
 | $transferredAt<br>BlockHeight | unsigned integer (64 bits) | No | Block height when document was last transferred, if required by the schema |
 | $createdAt<br>CoreBlockHeight | unsigned integer (32 bits) | No | Core block height at document creation, if required by the schema |

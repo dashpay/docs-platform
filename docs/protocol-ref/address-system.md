@@ -13,7 +13,7 @@ Address-based state transitions provide an alternative funding and transfer mech
 The address-based state transition types are:
 
 | Type | Name | Description |
-|------|------|-------------|
+| --- | --- | --- |
 | 9 | [Identity Credit Transfer to Addresses](#identity-credit-transfer-to-addresses) | Transfer credits from identity to Platform addresses |
 | 10 | [Identity Create from Addresses](#identity-create-from-addresses) | Create identity funded from Platform addresses |
 | 11 | [Identity Top-Up from Addresses](#identity-top-up-from-addresses) | Top up existing identity from Platform addresses |
@@ -28,9 +28,9 @@ The address-based state transition types are:
 Platform addresses are derived from standard Bitcoin/Dash address formats and encoded as bech32m strings per [DIP-0018](https://github.com/dashpay/dips/blob/master/dip-0018.md). The human-readable part (HRP) is `dash` on mainnet and `tdash` on testnet, devnet, and regtest. The 21-byte payload is `type_byte || Hash160(compressed_pubkey)`, where `Hash160 = RIPEMD160(SHA256(x))`. The checksum is bech32m ([BIP-350](https://github.com/bitcoin/bips/blob/master/bip-0350.mediawiki)).
 
 | Variant | Type Byte | Description |
-| ------- | --------- | ----------- |
+| --- | --- | --- |
 | `P2PKH` | 0xb0 | Pay-to-Public-Key-Hash |
-| `P2SH`  | 0x80 | Pay-to-Script-Hash |
+| `P2SH` | 0x80 | Pay-to-Script-Hash |
 
 :::{note}
 A `PlatformAddress` has two distinct byte encodings depending on context. The type bytes above (`0xb0` / `0x80`) apply to the user-facing bech32m encoding — what appears in address strings like `dash1k...`. Internal GroveDB storage keys use bincode variant indices `0x00` / `0x01` instead. Decoding one through the other's code path fails.
@@ -43,7 +43,7 @@ See the [Platform address implementation in rs-dpp](https://github.com/dashpay/p
 Witnesses provide cryptographic proof of address ownership. Each input in an address-based transition requires a corresponding witness at the same position in the `inputWitnesses` array.
 
 | Variant | JSON `$type` | Fields | Description |
-|---------|--------------|--------|-------------|
+| --- | --- | --- | --- |
 | `P2pkh` | `p2pkh` | `signature` | Recoverable ECDSA signature. A valid signature is 65 bytes, but the field is variable-length `BinaryData`; an invalid length fails during signature verification rather than structural decoding. |
 | `P2sh` | `p2sh` | `signatures`, `redeemScript` | Multiple signatures with a multisig redeem script. Bincode decoding permits at most 17 entries in `signatures`: 16 keys plus the `CHECKMULTISIG` dummy entry. The JSON/Value deserialization path does not enforce this cap. |
 
@@ -70,10 +70,10 @@ See the [witness implementation in rs-dpp](https://github.com/dashpay/platform/b
 
 The fee strategy specifies how transaction fees are deducted from inputs or outputs.
 
-| Step Type         | Type             | Size    | Description                              |
-|-------------------|------------------|---------|------------------------------------------|
+| Step Type | Type | Size | Description |
+| --- | --- | --- | --- |
 | `DeductFromInput` | unsigned integer | 16 bits | Deduct fee from input at specified index |
-| `ReduceOutput`    | unsigned integer | 16 bits | Reduce output amount to cover fee        |
+| `ReduceOutput` | unsigned integer | 16 bits | Reduce output amount to cover fee |
 
 :::{note}
 Fee strategy cannot be empty. Maximum steps: 4 (`max_address_fee_strategies`). No duplicate steps allowed. Steps are processed in sequence until the fee is fully covered.
@@ -83,11 +83,11 @@ See the [fee strategy implementation in rs-dpp](https://github.com/dashpay/platf
 
 ### Common type aliases
 
-| Type              | Definition       | Size    | Description                                      |
-|-------------------|------------------|---------|--------------------------------------------------|
-| `AddressNonce`    | unsigned integer | 32 bits | Sequential counter per address (prevents replay) |
-| `Credits`         | unsigned integer | 64 bits | Platform credit unit                             |
-| `UserFeeIncrease` | unsigned integer | 16 bits | User-specified fee multiplier                    |
+| Type | Definition | Size | Description |
+| --- | --- | --- | --- |
+| `AddressNonce` | unsigned integer | 32 bits | Sequential counter per address (prevents replay) |
+| `Credits` | unsigned integer | 64 bits | Platform credit unit |
+| `UserFeeIncrease` | unsigned integer | 16 bits | User-specified fee multiplier |
 
 ## Platform address state transition details
 
@@ -95,14 +95,14 @@ See the [fee strategy implementation in rs-dpp](https://github.com/dashpay/platf
 
 Transfer credits from an existing identity to one or more Platform addresses.
 
-| Field                | Type             | Size     | Description                                                                                   |
-|----------------------|------------------|----------|-----------------------------------------------------------------------------------------------|
-| `identityId`           | array of bytes   | 32 bytes | An [Identity ID](identity.md#identity-id) for the identity sending credits                    |
-| `recipientAddresses`   | map              | Varies   | Map of destination [Platform addresses](#platform-address) to credit amounts                  |
-| `nonce`                | unsigned integer | 64 bits  | Identity nonce for this transition to prevent replay attacks                                  |
-| `userFeeIncrease`      | unsigned integer | 16 bits  | Extra fee to prioritize processing if the mempool is full                                     |
-| `signaturePublicKeyId` | unsigned integer | 32 bits  | The ID of the [public key](identity.md#identity-publickeys) used to sign the state transition |
-| `signature`            | array of bytes   | 65 bytes | Signature of state transition data                                                            |
+| Field | Type | Size | Description |
+| --- | --- | --- | --- |
+| `identityId` | array of bytes | 32 bytes | An [Identity ID](identity.md#identity-id) for the identity sending credits |
+| `recipientAddresses` | map | Varies | Map of destination [Platform addresses](#platform-address) to credit amounts |
+| `nonce` | unsigned integer | 64 bits | Identity nonce for this transition to prevent replay attacks |
+| `userFeeIncrease` | unsigned integer | 16 bits | Extra fee to prioritize processing if the mempool is full |
+| `signaturePublicKeyId` | unsigned integer | 32 bits | The ID of the [public key](identity.md#identity-publickeys) used to sign the state transition |
+| `signature` | array of bytes | 65 bytes | Signature of state transition data |
 
 :::{note}
 Minimum recipients: 1. Maximum recipients: `max_address_outputs`. Minimum per recipient: 500,000 credits. Fee: 500,000 credits base + 6,000,000 credits per recipient (example: 1 recipient = 6,500,000 credits minimum fee).
@@ -114,14 +114,14 @@ See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1
 
 Create a new identity funded from Platform address balances.
 
-| Field           | Type             | Size    | Description                                                                      |
-|-----------------|------------------|---------|----------------------------------------------------------------------------------|
-| `publicKeys`      | array of keys    | Varies  | [Public key(s)](identity.md#identity-publickeys) for the new identity (1-6 keys) |
-| `inputs`          | map              | Varies  | Map of source [Platform addresses](#platform-address) to (nonce, credits) pairs  |
-| `output`          | tuple            | Varies  | (Optional) Change output as (Platform address, credits)                          |
-| `feeStrategy`     | array            | Varies  | [Fee deduction strategy](#fee-strategy)                                          |
-| `userFeeIncrease` | unsigned integer | 16 bits | Extra fee to prioritize processing if the mempool is full                        |
-| `inputWitnesses`  | array            | Varies  | [Address witnesses](#address-witness) for each input                             |
+| Field | Type | Size | Description |
+| --- | --- | --- | --- |
+| `publicKeys` | array of keys | Varies | [Public key(s)](identity.md#identity-publickeys) for the new identity (1-6 keys) |
+| `inputs` | map | Varies | Map of source [Platform addresses](#platform-address) to (nonce, credits) pairs |
+| `output` | tuple | Varies | (Optional) Change output as (Platform address, credits) |
+| `feeStrategy` | array | Varies | [Fee deduction strategy](#fee-strategy) |
+| `userFeeIncrease` | unsigned integer | 16 bits | Extra fee to prioritize processing if the mempool is full |
+| `inputWitnesses` | array | Varies | [Address witnesses](#address-witness) for each input |
 
 :::{note}
 **Constraints**: Minimum inputs: 1. Maximum inputs: `max_address_inputs`. Maximum public keys: 6. Minimum per input: 100,000 credits. Minimum output: 500,000 credits. Minimum funding: input sum ≥ output sum + 200,000 credits.
@@ -135,14 +135,14 @@ See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1
 
 Add credits to an existing identity from Platform address balances.
 
-| Field           | Type             | Size     | Description                                                                     |
-|-----------------|------------------|----------|---------------------------------------------------------------------------------|
-| `identityId`      | array of bytes   | 32 bytes | An [Identity ID](identity.md#identity-id) for the identity receiving the top-up |
-| `inputs`          | map              | Varies   | Map of source [Platform addresses](#platform-address) to (nonce, credits) pairs |
-| `output`          | tuple            | Varies   | (Optional) Change output as (Platform address, credits)                         |
-| `feeStrategy`     | array            | Varies   | [Fee deduction strategy](#fee-strategy)                                         |
-| `userFeeIncrease` | unsigned integer | 16 bits  | Extra fee to prioritize processing if the mempool is full                       |
-| `inputWitnesses`  | array            | Varies   | [Address witnesses](#address-witness) for each input                            |
+| Field | Type | Size | Description |
+| --- | --- | --- | --- |
+| `identityId` | array of bytes | 32 bytes | An [Identity ID](identity.md#identity-id) for the identity receiving the top-up |
+| `inputs` | map | Varies | Map of source [Platform addresses](#platform-address) to (nonce, credits) pairs |
+| `output` | tuple | Varies | (Optional) Change output as (Platform address, credits) |
+| `feeStrategy` | array | Varies | [Fee deduction strategy](#fee-strategy) |
+| `userFeeIncrease` | unsigned integer | 16 bits | Extra fee to prioritize processing if the mempool is full |
+| `inputWitnesses` | array | Varies | [Address witnesses](#address-witness) for each input |
 
 :::{note}
 **Constraints**: Minimum inputs: 1. Maximum inputs: `max_address_inputs`. Minimum per input: 100,000 credits. Minimum output: 500,000 credits. Minimum top-up: input sum ≥ output sum + 200,000 credits.
@@ -156,13 +156,13 @@ See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1
 
 Transfer credits between Platform addresses.
 
-| Field           | Type             | Size    | Description                                                                     |
-|-----------------|------------------|---------|---------------------------------------------------------------------------------|
-| `inputs`          | map              | Varies  | Map of source [Platform addresses](#platform-address) to (nonce, credits) pairs |
-| `outputs`         | map              | Varies  | Map of destination [Platform addresses](#platform-address) to credit amounts    |
-| `feeStrategy`     | array            | Varies  | [Fee deduction strategy](#fee-strategy)                                         |
-| `userFeeIncrease` | unsigned integer | 16 bits | Extra fee to prioritize processing if the mempool is full                       |
-| `inputWitnesses`  | array            | Varies  | [Address witnesses](#address-witness) for each input                            |
+| Field | Type | Size | Description |
+| --- | --- | --- | --- |
+| `inputs` | map | Varies | Map of source [Platform addresses](#platform-address) to (nonce, credits) pairs |
+| `outputs` | map | Varies | Map of destination [Platform addresses](#platform-address) to credit amounts |
+| `feeStrategy` | array | Varies | [Fee deduction strategy](#fee-strategy) |
+| `userFeeIncrease` | unsigned integer | 16 bits | Extra fee to prioritize processing if the mempool is full |
+| `inputWitnesses` | array | Varies | [Address witnesses](#address-witness) for each input |
 
 :::{attention}
 Unlike other address transitions, fund transfers enforce strict balance preservation. The total input amount must exactly equal the total output amount (before fee deduction).
@@ -180,15 +180,15 @@ See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1
 
 Fund Platform addresses from a Core chain asset lock special transaction.
 
-| Field           | Type             | Size     | Description                                                                          |
-|-----------------|------------------|----------|--------------------------------------------------------------------------------------|
-| `assetLockProof`  | object           | Varies   | [Asset lock proof](identity.md#asset-lock) proving locked funds (Instant or Chain)   |
-| `inputs`          | map              | Varies   | (Optional) Map of existing [Platform addresses](#platform-address) to combine        |
-| `outputs`         | map              | Varies   | Map of destination addresses to credits (one must be None for remainder)             |
-| `feeStrategy`     | array            | Varies   | [Fee deduction strategy](#fee-strategy)                                              |
-| `userFeeIncrease` | unsigned integer | 16 bits  | Extra fee to prioritize processing if the mempool is full                            |
-| `signature`       | array of bytes   | 65 bytes | Asset lock signature                                                                 |
-| `inputWitnesses`  | array            | Varies   | [Address witnesses](#address-witness) for any existing address inputs                |
+| Field | Type | Size | Description |
+| --- | --- | --- | --- |
+| `assetLockProof` | object | Varies | [Asset lock proof](identity.md#asset-lock) proving locked funds (Instant or Chain) |
+| `inputs` | map | Varies | (Optional) Map of existing [Platform addresses](#platform-address) to combine |
+| `outputs` | map | Varies | Map of destination addresses to credits (one must be None for remainder) |
+| `feeStrategy` | array | Varies | [Fee deduction strategy](#fee-strategy) |
+| `userFeeIncrease` | unsigned integer | 16 bits | Extra fee to prioritize processing if the mempool is full |
+| `signature` | array of bytes | 65 bytes | Asset lock signature |
+| `inputWitnesses` | array | Varies | [Address witnesses](#address-witness) for any existing address inputs |
 
 This transition uses **dual signing**: an asset lock signature proves ownership of locked funds, and address witnesses prove ownership of any existing address inputs (if combining funds).
 
@@ -208,16 +208,16 @@ See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1
 
 Withdraw credits from Platform addresses back to the Core chain.
 
-| Field           | Type             | Size     | Description                                                                                                          |
-|-----------------|------------------|----------|----------------------------------------------------------------------------------------------------------------------|
-| `inputs`          | map              | Varies   | Map of source [Platform addresses](#platform-address) to (nonce, credits) pairs                                      |
-| `output`          | tuple            | Varies   | (Optional) Change output as (Platform address, credits)                                                              |
-| `feeStrategy`     | array            | Varies   | [Fee deduction strategy](#fee-strategy)                                                                              |
-| `coreFeePerByte`  | unsigned integer | 32 bits  | Core transaction fee per byte (must be a [Fibonacci number](https://en.wikipedia.org/wiki/Fibonacci_sequence) ≥ 1; at most 6,765 from protocol version 14) |
-| `pooling`         | unsigned integer | 8 bits   | Pooling mode: `0` = Never (required), `1` = IfAvailable, `2` = Standard                                              |
-| `outputScript`    | array of bytes   | Varies   | Core chain destination script (P2PKH or P2SH only)                                                                   |
-| `userFeeIncrease` | unsigned integer | 16 bits  | Extra fee to prioritize processing if the mempool is full                                                            |
-| `inputWitnesses`  | array            | Varies   | [Address witnesses](#address-witness) for each input                                                                 |
+| Field | Type | Size | Description |
+| --- | --- | --- | --- |
+| `inputs` | map | Varies | Map of source [Platform addresses](#platform-address) to (nonce, credits) pairs |
+| `output` | tuple | Varies | (Optional) Change output as (Platform address, credits) |
+| `feeStrategy` | array | Varies | [Fee deduction strategy](#fee-strategy) |
+| `coreFeePerByte` | unsigned integer | 32 bits | Core transaction fee per byte (must be a [Fibonacci number](https://en.wikipedia.org/wiki/Fibonacci_sequence) ≥ 1; at most 6,765 from protocol version 14) |
+| `pooling` | unsigned integer | 8 bits | Pooling mode: `0` = Never (required), `1` = IfAvailable, `2` = Standard |
+| `outputScript` | array of bytes | Varies | Core chain destination script (P2PKH or P2SH only) |
+| `userFeeIncrease` | unsigned integer | 16 bits | Extra fee to prioritize processing if the mempool is full |
+| `inputWitnesses` | array | Varies | [Address witnesses](#address-witness) for each input |
 
 :::{note}
 **Constraints**: Minimum inputs: 1. Maximum inputs: `max_address_inputs`. Minimum per input: 100,000 credits. Minimum output: 500,000 credits. Pooling must be `Never` (others not yet implemented). Output script must be P2PKH or P2SH. The withdrawn amount (input sum minus the change output) must be greater than zero and within the [min and max withdrawal amount](protocol-constants.md) limits. Starting in protocol version 14, the Core transaction fee is deducted from the withdrawn amount, so the withdrawn amount must be at least the min withdrawal amount plus the Core fee (190-byte asset unlock transaction × `coreFeePerByte` × 1,000 credits).
@@ -231,11 +231,11 @@ See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1
 
 Address-based state transitions use different signing methods depending on the type. See the [state transition signing](./state-transition.md#state-transition-signing) page for full signing details.
 
-| Category                    | Transitions          | Signer                                     |
-|-----------------------------|----------------------|--------------------------------------------|
-| Identity-signed             | Type 9               | Existing identity key                      |
-| Address-witness-signed      | Types 10, 11, 12, 14 | Address owner(s)                           |
-| Dual (Asset lock + Address) | Type 13              | Asset lock owner + optional address owners |
+| Category | Transitions | Signer |
+| --- | --- | --- |
+| Identity-signed | Type 9 | Existing identity key |
+| Address-witness-signed | Types 10, 11, 12, 14 | Address owner(s) |
+| Dual (Asset lock + Address) | Type 13 | Asset lock owner + optional address owners |
 
 ### Other sources of address balance changes
 
@@ -253,13 +253,13 @@ The recent per-block set is served by the [`getRecentAddressBalanceChanges`](../
 
 For complete constants reference, see [Protocol Constants](protocol-constants.md).
 
-| Constant                     | Value           | Size    | Description                           |
-|------------------------------|-----------------|---------|---------------------------------------|
-| `min_input_amount`           | 100,000 credits | 64 bits | Minimum per input                     |
-| `min_output_amount`          | 500,000 credits | 64 bits | Minimum per output                    |
-| `min_identity_funding_amount`| 200,000 credits | 64 bits | Minimum for identity creation/top-up  |
-| `max_address_inputs`         | 16              | 16 bits | Maximum inputs per transition (Protocol Version 11+) |
-| `max_address_outputs`        | 128             | 16 bits | Maximum outputs per transition (Protocol Version 11+) |
-| `max_address_fee_strategies` | 4               | 16 bits | Maximum fee strategy steps            |
+| Constant | Value | Size | Description |
+| --- | --- | --- | --- |
+| `min_input_amount` | 100,000 credits | 64 bits | Minimum per input |
+| `min_output_amount` | 500,000 credits | 64 bits | Minimum per output |
+| `min_identity_funding_amount` | 200,000 credits | 64 bits | Minimum for identity creation/top-up |
+| `max_address_inputs` | 16 | 16 bits | Maximum inputs per transition (Protocol Version 11+) |
+| `max_address_outputs` | 128 | 16 bits | Maximum outputs per transition (Protocol Version 11+) |
+| `max_address_fee_strategies` | 4 | 16 bits | Maximum fee strategy steps |
 
 For related identity operations, see [Identity](identity.md) and [State Transitions](state-transition.md).
