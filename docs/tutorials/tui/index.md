@@ -24,7 +24,7 @@ Click an option below to jump to the section describing it in more detail:
 
 ## Identity management
 
-This screen is where identity operations are done, including requesting identities, transferring credits, and registering [DPNS names](https://docs.dash.org/projects/platform/en/stable/docs/explanations/dpns.html). Press `p` to enable proofs.
+This screen is where identity operations are done, including requesting identities, transferring credits, and registering [DPNS names](../../explanations/dpns.md). Press `p` to enable proofs.
 
 ![Identities screen](./img/identities/identities.png)
 
@@ -36,7 +36,7 @@ This screen view information related to your identities and any names linked to 
 
 ## Contracts
 
-This screen is where you will add, manage and remove [contracts](https://docs.dash.org/projects/platform/en/stable/docs/tutorials/contracts-and-documents.html). System contracts encompass [DashPay](https://docs.dash.org/projects/platform/en/stable/docs/explanations/dashpay.html) and [DPNS](https://docs.dash.org/projects/platform/en/stable/docs/explanations/dpns.html) contracts as of today, other contracts must be fetched by ID.
+This screen is where you will add, manage and remove [contracts](../contracts-and-documents.md). System contracts encompass [DashPay](../../explanations/dashpay.md) and [DPNS](../../explanations/dpns.md) contracts as of today, other contracts must be fetched by ID.
 
 ![Contracts screen](./img/contracts.png)
 
