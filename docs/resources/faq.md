@@ -192,7 +192,7 @@ No, apps can interact with an identity whether or not it has a DPNS name registe
 
 Identities are separate from names and work behind the scenes to provide the foundation for various
 features. An identity consists primarily of one or more public keys recorded on the Platform chain
-that can be used to control a user’s profile and cryptographically sign their data. All interactions
+that can be used to control a user's profile and cryptographically sign their data. All interactions
 with Platform, like creating and updating documents, are done using an identity.
 
 Usernames are DNS-like labels that can be associated with identities. Each identity can have

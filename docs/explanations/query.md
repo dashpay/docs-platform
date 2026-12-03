@@ -10,7 +10,7 @@ similar to traditional databases while retaining decentralized trust benefits.
 
 ## Querying the state
 
-Queries operate on the finalized data stored within Platform’s state tree. Responses reflect the
+Queries operate on the finalized data stored within Platform's state tree. Responses reflect the
 most recently committed block and do not include pending changes.
 
 This means:

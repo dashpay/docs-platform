@@ -10,7 +10,7 @@ Dash Platform lets developers create and manage tokens (similar to ERC-20 style 
 
 ## Token features
 
-Dash Platform’s token functionality provides a straightforward, account-based approach to creating and managing tokens that is much simpler than writing custom smart contracts. Features include:
+Dash Platform's token functionality provides a straightforward, account-based approach to creating and managing tokens that is much simpler than writing custom smart contracts. Features include:
 
 - **Flexible [Configuration](#configuration)**: Localization, supply limits, admin rules, freeze/pause rules, etc.
 - **Access Control [Groups](#groups)**: Multi-party groups with user-defined thresholds support complex authorization schemes for token management
@@ -59,7 +59,7 @@ The initial token implementation includes all actions required to create, use, a
 
 #### Burn
 
-- Destroys a specified amount of tokens from the sender’s balance
+- Destroys a specified amount of tokens from the sender's balance
 - Can be restricted (i.e., not everyone can burn tokens unless configured)
 
 #### Freeze and thaw
@@ -70,7 +70,7 @@ The initial token implementation includes all actions required to create, use, a
 
 #### Destroy frozen
 
-- Destroy tokens from a frozen identity’s balance (e.g., blacklisting stolen tokens in stablecoin systems).
+- Destroy tokens from a frozen identity's balance (e.g., blacklisting stolen tokens in stablecoin systems).
 - Not available for tokens with a [shielded pool](#shielded-pool)
 
 #### Claim
@@ -168,7 +168,7 @@ When creating a token, you define its configuration using the following paramete
 
 - Who (or what group) can change specific parameters later
 - Whether the authority to change these parameters can be transferred or locked to "no one"
-- Example: "Only group #1 can update the max supply.” See the [Rules section](#rules) for details.
+- Example: "Only group #1 can update the max supply." See the [Rules section](#rules) for details.
 
 #### Allow transfer to frozen balance
 
@@ -342,9 +342,9 @@ Once the data contract design is completed, the contract can be registered on th
 
 Tokens can be configured to enable direct purchase by users. This allows the contract owner (or other authorized party) to sell the token directly to users at a fixed price or according to a tiered pricing schedule.
 
-The token’s [change control rules](#change-control-rules) include a `changeDirectPurchasePricingRules` setting to determine who is authorized to set or update the price. By default this is set to no one (`NoOne`) to disable direct sales. To allow direct sales, this rule should be set to authorize someone (e.g., the contract owner) to change pricing.
+The token's [change control rules](#change-control-rules) include a `changeDirectPurchasePricingRules` setting to determine who is authorized to set or update the price. By default this is set to no one (`NoOne`) to disable direct sales. To allow direct sales, this rule should be set to authorize someone (e.g., the contract owner) to change pricing.
 
-When enabled, the authorized party can set the token price using a state transition. Users can purchase the token through Platform’s built-in mechanism (see [Token Set Purchase Price Transition](../protocol-ref/token.md#token-set-purchase-price-transition) and [Token Purchase Transition](../protocol-ref/token.md#token-purchase-transition)). The direct purchase system supports defining a minimum purchase amount and volume discounts via pricing tiers. The token’s price can also be removed to stop sales.
+When enabled, the authorized party can set the token price using a state transition. Users can purchase the token through Platform's built-in mechanism (see [Token Set Purchase Price Transition](../protocol-ref/token.md#token-set-purchase-price-transition) and [Token Purchase Transition](../protocol-ref/token.md#token-purchase-transition)). The direct purchase system supports defining a minimum purchase amount and volume discounts via pricing tiers. The token's price can also be removed to stop sales.
 
 ### Marketplace
 

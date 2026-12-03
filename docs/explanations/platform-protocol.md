@@ -28,7 +28,7 @@ For additional detail, see the [Data Contract](../explanations/platform-protocol
 
 ### Document
 
-A document is an atomic entity used by Platform to store user-submitted data. It resembles the documents stored in a [document-oriented DB](https://en.wikipedia.org/wiki/Document-oriented_database) (e.g. [MongoDB](https://www.mongodb.com/document-databases)). All documents must follow some specific rules that are defined by a generic document schema. Additionally, documents are always related to a particular application, so they must comply with the rules defined by the application’s data contract. Documents are submitted to the Platform API ([DAPI](../explanations/dapi.md)) by clients during their use of the application.
+A document is an atomic entity used by Platform to store user-submitted data. It resembles the documents stored in a [document-oriented DB](https://en.wikipedia.org/wiki/Document-oriented_database) (e.g. [MongoDB](https://www.mongodb.com/document-databases)). All documents must follow some specific rules that are defined by a generic document schema. Additionally, documents are always related to a particular application, so they must comply with the rules defined by the application's data contract. Documents are submitted to the Platform API ([DAPI](../explanations/dapi.md)) by clients during their use of the application.
 
 For additional detail, see the [Document](../explanations/platform-protocol-document.md) explanation.
 

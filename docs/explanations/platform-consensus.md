@@ -33,7 +33,7 @@ Tendermint has been mainly designed to enable efficient verification and authent
 
 - In classic Tendermint, block execution occurs after commit, so state proofs appear in the subsequent block. Tenderdash (used by Dash Platform) performs same-block execution, so the committed block's `AppHash` already commits to the post-execution state.
 - Information like the transaction results and the validator set is never directly included in the block - only their Merkle roots are.
-- Verification of a block requires a separate data structure to store this information. We call this the “State.”
+- Verification of a block requires a separate data structure to store this information. We call this the "State."
 - Block verification also requires access to the previous block.
 
 Additional information about Tendermint is available in the <a href="https://docs.tendermint.com/master/spec/#overview" target="_blank">Tendermint Core spec</a>.
@@ -57,7 +57,7 @@ As with Tendermint, Tenderdash provides Byzantine Fault Tolerant (BFT) State Mac
 - The resulting quorum is then committed to the Core blockchain as a transaction.
 - The members of a quorum operate somewhat like validators but do so more efficiently due to the pre-existing BLS threshold signature.
 - BLS threshold signing results in more compact block headers since only a single BLS threshold signature is required instead of individual signatures from each validator. Notably, this means that any client can easily verify the block signatures using the deterministic masternode list.
-- The validators' signature is produced by an LLMQ, which is secured by the Core blockchain’s Proof-of-Work (PoW).
+- The validators' signature is produced by an LLMQ, which is secured by the Core blockchain's Proof-of-Work (PoW).
 - Validators can attach signatures over additional data to their votes in the same consensus round. Dash Platform uses this to have the quorum collectively sign withdrawal transactions, so funds leaving Platform carry a signature the Core chain can verify.
 - While the chain waits for transactions, the proposer of the current round sends signed heartbeats to the other validators. If the heartbeats stop, the validators agree with a threshold signature to hand the round to the next proposer, so an offline proposer is replaced before new transactions arrive instead of delaying them.
 

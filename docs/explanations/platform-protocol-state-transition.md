@@ -8,7 +8,7 @@
 
 At any given point in time, the data stored by each application (and more broadly, the entire Platform) is in a specific state. State transitions are the means for submitting data that creates, updates, or deletes Platform data and results in a change to a new state.
 
-For example, Alice may have already added Bob and Carol as friends in [DashPay](../explanations/dashpay.md) while also having a pending friend request to Dan. If Dan declines the friend request, the state will transition to a new one where Alice and Bob remain in Alice’s friend list while Dan moves to the declined list.
+For example, Alice may have already added Bob and Carol as friends in [DashPay](../explanations/dashpay.md) while also having a pending friend request to Dan. If Dan declines the friend request, the state will transition to a new one where Alice and Bob remain in Alice's friend list while Dan moves to the declined list.
 
 ```{eval-rst}
 .. figure:: ../../img/state-transition.svg
@@ -80,7 +80,7 @@ Batch transitions (payload type `1`) carry either document or token actions:
 
 State transitions are constructed by client-side libraries and then submitted to Platform via [DAPI](../explanations/dapi.md). Based on the validation rules described in [DPP](../explanations/platform-protocol.md) (and an application [data contract](../explanations/platform-protocol-data-contract.md) where relevant), Dash Platform first validates the state transition.
 
-Some state transitions (e.g. data contracts, identity) are validated solely by rules explicitly defined in DPP, while others (e.g. documents) are also subject to the rules defined by the relevant application’s data contract. Once the state transition has been validated, Platform stores the data and updates the Platform state.
+Some state transitions (e.g. data contracts, identity) are validated solely by rules explicitly defined in DPP, while others (e.g. documents) are also subject to the rules defined by the relevant application's data contract. Once the state transition has been validated, Platform stores the data and updates the Platform state.
 
 :::{seealso}
 For more detailed information, see the [Platform Protocol Reference - State Transition](../protocol-ref/state-transition.md) page.

@@ -6108,11 +6108,11 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 ### getTokenPerpetualDistributionLastClaim
 
-Retrieves the last-claim timestamp for a token’s perpetual distribution for a specific identity.
+Retrieves the last-claim timestamp for a token's perpetual distribution for a specific identity.
 
 **Returns**: A timestamp indicating the last successful claim, or a cryptographic proof.
 
-The returned `last_claim` value takes one of several forms depending on the token’s distribution interval: `timestamp_ms` (milliseconds since epoch), `block_height`, `epoch`, or `raw_bytes`.
+The returned `last_claim` value takes one of several forms depending on the token's distribution interval: `timestamp_ms` (milliseconds since epoch), `block_height`, `epoch`, or `raw_bytes`.
 
 **Parameters**:
 
