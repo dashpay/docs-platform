@@ -58,7 +58,12 @@ Heading anchors are generated from the heading text, for example `## What's happ
 ### Markdown and MyST
 
 - Put each paragraph on one line. Don't hard-wrap.
-- Use colon-fenced directives, such as `:::{note}`, for callouts. Use `note` for supplementary information, `tip` for optional advice, `seealso` for related documentation, `attention` for requirements, limitations, and steps the reader must not miss, including deprecations, and `warning` for actions or conditions with harmful consequences. Don't fake a callout with bold text such as `**Note:**`.
+- Use colon-fenced directives, such as `:::{note}`, for callouts. Don't fake a callout with bold text such as `**Note:**`. Choose the type by purpose:
+  - `note`: supplementary information
+  - `tip`: optional advice
+  - `seealso`: related documentation
+  - `attention`: requirements, limitations, and steps the reader must not miss, including deprecations
+  - `warning`: actions or conditions with harmful consequences
 - Give every literal code block a language: `shell` (not `bash`), `javascript` (not `js`), `json`, or `text` for output, formulas, and plain-text diagrams. To title a code block, use `{code-block}` with `:caption:`, not words after the language.
 - For gRPCurl examples in the DAPI reference, label the tabs `gRPCurl` and `Response (gRPCurl)`.
 - Tutorial code blocks synced from the platform-tutorials repository are matched by their `:caption:`, `:sync:` option, or tab title. Don't change those without also updating [scripts/tutorial-sync/tutorial-code-map.yml](scripts/tutorial-sync/tutorial-code-map.yml).
