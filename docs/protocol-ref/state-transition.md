@@ -69,15 +69,15 @@ Dash Platform Protocol defines the following [state transition types](https://gi
 | 18 | Shield from Asset Lock | [Shield from Asset Lock](shielded-pool.md#shield-from-asset-lock) |
 | 19 | Shielded Withdrawal | [Shielded Withdrawal](shielded-pool.md#shielded-withdrawal) |
 | 20 | Identity Create From Shielded Pool | [Identity Create From Shielded Pool](shielded-pool.md#identity-create-from-shielded-pool) |
-| 21 | Shield from Identity | [Shield from Identity](shielded-pool.md#shield-from-identity) (added in 5.0.0) |
-| 22 | Identity Top Up From Shielded Pool | [Identity Top Up From Shielded Pool](shielded-pool.md#identity-top-up-from-shielded-pool) (added in 5.0.0) |
-| 23 | Identity Key Limits Update | [Identity Key Limits Update](identity.md#identity-key-limits-update) (added in 5.0.0) |
-| 24 | Contract User Moderation | [Contract User Moderation](data-contract.md#contract-user-moderation) (added in 5.0.0) |
-| 25 | Contract Fee Claim | [Contract Fee Claim](data-contract.md#contract-fee-claim) (added in 5.0.0) |
-| 26 | Token Shielded Transfer With Shielded Fee | [Token Shielded Transfer With Shielded Fee](shielded-pool.md#token-shielded-transfer-with-shielded-fee) (added in 5.0.0) |
-| 27 | Token Unshield With Shielded Fee | [Token Unshield With Shielded Fee](shielded-pool.md#token-unshield-with-shielded-fee) (added in 5.0.0) |
-| 28 | Token Purchase From Shielded Pool | [Token Purchase From Shielded Pool](shielded-pool.md#token-purchase-from-shielded-pool) (added in 5.0.0) |
-| 29 | Private Document Create From Shielded Pool | [Private Document Create From Shielded Pool](shielded-pool.md#private-document-create-from-shielded-pool) (added in 5.1.0) |
+| 21 | Shield from Identity | [Shield from Identity](shielded-pool.md#shield-from-identity) **Added in 5.0.0.** |
+| 22 | Identity Top Up From Shielded Pool | [Identity Top Up From Shielded Pool](shielded-pool.md#identity-top-up-from-shielded-pool) **Added in 5.0.0.** |
+| 23 | Identity Key Limits Update | [Identity Key Limits Update](identity.md#identity-key-limits-update) **Added in 5.0.0.** |
+| 24 | Contract User Moderation | [Contract User Moderation](data-contract.md#contract-user-moderation) **Added in 5.0.0.** |
+| 25 | Contract Fee Claim | [Contract Fee Claim](data-contract.md#contract-fee-claim) **Added in 5.0.0.** |
+| 26 | Token Shielded Transfer With Shielded Fee | [Token Shielded Transfer With Shielded Fee](shielded-pool.md#token-shielded-transfer-with-shielded-fee) **Added in 5.0.0.** |
+| 27 | Token Unshield With Shielded Fee | [Token Unshield With Shielded Fee](shielded-pool.md#token-unshield-with-shielded-fee) **Added in 5.0.0.** |
+| 28 | Token Purchase From Shielded Pool | [Token Purchase From Shielded Pool](shielded-pool.md#token-purchase-from-shielded-pool) **Added in 5.0.0.** |
+| 29 | Private Document Create From Shielded Pool | [Private Document Create From Shielded Pool](shielded-pool.md#private-document-create-from-shielded-pool) **Added in 5.1.0.** |
 
 ### Batch
 

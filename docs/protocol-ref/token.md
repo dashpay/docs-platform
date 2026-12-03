@@ -79,13 +79,13 @@ The token transition actions [defined in rs-dpp](https://github.com/dashpay/plat
 | 8 | [Config Update](#token-config-update-transition) | Modify the configuration settings of a token |
 | 9 | [Purchase](#token-purchase-transition) | Purchase tokens directly from the token’s owner or distribution pool at the predefined price (transfers tokens to the buyer in exchange for Platform credits) |
 | 10 | [Set Purchase Price](#token-set-purchase-price-transition) | Define or update the token’s direct purchase pricing schedule for users (enables or adjusts direct token sales) |
-| 11 | [Shield](#token-shield-transition) | Move tokens from the owner's balance into the token's shielded pool (added in 5.0.0) |
-| 12 | [Mint To Pool](#token-mint-to-pool-transition) | Mint new tokens directly into the token's shielded pool (added in 5.0.0) |
-| 13 | [Burn From Pool](#token-burn-from-pool-transition) | Burn tokens held in the token's shielded pool (added in 5.0.0) |
-| 14 | [Claim To Pool](#token-claim-to-pool-transition) | Claim a distribution into the token's shielded pool (added in 5.0.0) |
-| 15 | [Direct Purchase To Pool](#token-direct-purchase-to-pool-transition) | Purchase tokens at the direct purchase price and receive them in the token's shielded pool (added in 5.0.0) |
-| 16 | [Unshield](#token-unshield-transition) | Move tokens from the token's shielded pool to an identity's balance (added in 5.0.0) |
-| 17 | [Shielded Transfer](#token-shielded-transfer-transition) | Transfer tokens within the token's shielded pool (added in 5.0.0) |
+| 11 | [Shield](#token-shield-transition) | Move tokens from the owner's balance into the token's shielded pool **Added in 5.0.0.** |
+| 12 | [Mint To Pool](#token-mint-to-pool-transition) | Mint new tokens directly into the token's shielded pool **Added in 5.0.0.** |
+| 13 | [Burn From Pool](#token-burn-from-pool-transition) | Burn tokens held in the token's shielded pool **Added in 5.0.0.** |
+| 14 | [Claim To Pool](#token-claim-to-pool-transition) | Claim a distribution into the token's shielded pool **Added in 5.0.0.** |
+| 15 | [Direct Purchase To Pool](#token-direct-purchase-to-pool-transition) | Purchase tokens at the direct purchase price and receive them in the token's shielded pool **Added in 5.0.0.** |
+| 16 | [Unshield](#token-unshield-transition) | Move tokens from the token's shielded pool to an identity's balance **Added in 5.0.0.** |
+| 17 | [Shielded Transfer](#token-shielded-transfer-transition) | Transfer tokens within the token's shielded pool **Added in 5.0.0.** |
 
 :::{note}
 The numeric action codes above are for client-side reference ordering only. `TokenTransitionActionType` is not used by the Platform backend consensus directly.

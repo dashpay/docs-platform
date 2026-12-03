@@ -48,7 +48,7 @@ There are a variety of constraints currently defined for performance and securit
 | - | - |
 | Maximum field value size | [5120 bytes (5 KB)](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L137) |
 | Maximum state transition size | [20480 bytes (20 KB)](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L163) |
-| Maximum stored (compiled) data contract size (added in 5.1.0) | [1048576 bytes (1 MiB)](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v5.rs#L48) |
+| Maximum stored (compiled) data contract size **Added in 5.1.0.** | [1048576 bytes (1 MiB)](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v5.rs#L48) |
 
 A document cannot exceed the maximum state transition size in any case. For example, although it is
 possible to define a data contract with 10 document fields that each support the maximum field size
@@ -3450,8 +3450,8 @@ of a data contract can be updated:
 - Changing the `description`
 - Enabling `sizedIntegerTypes`. This is a one-way change; it cannot be disabled once enabled. From 5.0.0, it cannot be enabled if that would change the stored type of an existing integer property (see below), so it can only be enabled while every existing integer property would still be stored as a signed 64-bit integer
 - Changing `canBeDeleted` from `true` to `false` on a document type whose `documentsKeepHistory` is `true`, unless the type sets `canBeErased: true` (protocol version 15)
-- Adding properties to a document type's `immutable` list, or removing the condition from a conditional `immutable` entry (added in 5.0.0)
-- Changing the moderators of a contract that is not elected (added in 5.0.0). See [Moderation Config Updates](#moderation-config-updates) for what cannot change.
+- Adding properties to a document type's `immutable` list, or removing the condition from a conditional `immutable` entry **Added in 5.0.0.**
+- Changing the moderators of a contract that is not elected **Added in 5.0.0.** See [Moderation Config Updates](#moderation-config-updates) for what cannot change.
 
 An update cannot change how existing values are stored. A byte array property cannot switch between fixed size (`minItems` equal to `maxItems`) and variable size, or change its fixed size. From 5.0.0, an integer property also keeps its stored width and signedness, which its `minimum`, `maximum`, or `enum` values select when `sizedIntegerTypes` is enabled: raising `maximum` past the type's range, lowering `minimum` below 0, removing a bound, or adding `enum` values outside the type's range is refused when it changes the type, while bound changes that keep the type are allowed ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/methods/validate_update/v1/mod.rs#L179-L231)). Also from 5.0.0, the elements of a typed array keep their encoding in the same way, and on a document type with a [`ttl`](./data-contract-document.md#document-removal), the `maxItems` of an indexed typed array cannot be raised.
 
