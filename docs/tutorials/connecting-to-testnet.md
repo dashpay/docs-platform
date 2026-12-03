@@ -8,17 +8,17 @@ The purpose of this tutorial is to walk through the steps necessary to access th
 
 ## Overview
 
-Platform services are provided via a combination of HTTP and gRPC connections to DAPI. The easiest approach is to use the [Dash Evo SDK](https://www.npmjs.com/package/@dashevo/evo-sdk), which handles connection management automatically.
+Platform services are provided via a combination of HTTP and gRPC connections to DAPI. The easiest approach is to use the [Evo SDK](https://www.npmjs.com/package/@dashevo/evo-sdk), which handles connection management automatically.
 
 ## Prerequisites
 
 - An installation of [NodeJS v22 or higher](https://nodejs.org/en/download/)
 
-## Connect via Dash SDK
+## Connect via Evo SDK
 
-### 1. Install the Dash SDK
+### 1. Install the Evo SDK
 
-The JavaScript SDK package is available from npmjs.com and can be installed by running `npm install @dashevo/evo-sdk` from the command line:
+The Evo SDK package is available from npmjs.com and can be installed by running `npm install @dashevo/evo-sdk` from the command line:
 
 ```shell
 npm install @dashevo/evo-sdk
@@ -99,7 +99,7 @@ To connect to a remote devnet, use `EvoSDK.devnetTrusted('<devnet name>')`, whic
 ## Connect Directly to DAPI (Optional)
 
 :::{attention}
-Normally, the Dash SDK or another library should be used to interact with DAPI. Connecting directly may be helpful for debugging in some cases, but generally is not required.
+Normally, the Evo SDK or another library should be used to interact with DAPI. Connecting directly may be helpful for debugging in some cases, but generally is not required.
 :::
 
 The example below demonstrates retrieving the hash of the block at height 100 directly from a DAPI node via command line and several languages:

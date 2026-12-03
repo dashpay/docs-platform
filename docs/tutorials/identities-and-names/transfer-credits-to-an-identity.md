@@ -9,7 +9,7 @@ identity. Additional details regarding credits can be found in the [credits desc
 
 ## Prerequisites
 
-- [General prerequisites](../../tutorials/introduction.md#prerequisites) (Node.js / Dash SDK
+- [General prerequisites](../../tutorials/introduction.md#prerequisites) (Node.js / Evo SDK
   installed)
 - A configured client: [Setup SDK Client](../setup-sdk-client.md)
 - Two Dash Platform Identities: [Tutorial: Register an

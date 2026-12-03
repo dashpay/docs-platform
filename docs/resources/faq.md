@@ -47,7 +47,7 @@ Dash Platform Name Service (DPNS).
 :::{dropdown} How can I register a name?
 
 Currently, names can be registered using the [DashPay Android wallet](https://play.google.com/store/apps/details?id=hashengineering.darkcoin.wallet).
-Developers and other technical users may want to experiment with registering names using the [Dash Evo Tool](https://github.com/dashpay/dash-evo-tool) or the [JavaScript SDK](../tutorials/identities-and-names/register-a-name-for-an-identity.md).
+Developers and other technical users may want to experiment with registering names using the [Dash Evo Tool](https://github.com/dashpay/dash-evo-tool) or the [Evo SDK](../tutorials/identities-and-names/register-a-name-for-an-identity.md).
 :::
 
 ::::{dropdown} Can I register multiple names?

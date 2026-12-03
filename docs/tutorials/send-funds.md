@@ -8,7 +8,7 @@ The purpose of this tutorial is to walk through the steps necessary to transfer 
 
 ## Prerequisites
 
-- [General prerequisites](../tutorials/introduction.md#prerequisites) (Node.js / Dash SDK installed)
+- [General prerequisites](../tutorials/introduction.md#prerequisites) (Node.js / Evo SDK installed)
 - A platform address with a balance: [Tutorial: Create and Fund a Wallet](../tutorials/create-and-fund-a-wallet.md)
 - A configured client: [Setup SDK Client](./setup-sdk-client.md)
 

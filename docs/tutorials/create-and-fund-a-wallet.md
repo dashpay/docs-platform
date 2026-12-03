@@ -8,7 +8,7 @@ In order to make create an identity on Dash Platform, you need a platform addres
 
 ## Prerequisites
 
-- [General prerequisites](../tutorials/introduction.md#prerequisites) (Node.js / Dash SDK installed)
+- [General prerequisites](../tutorials/introduction.md#prerequisites) (Node.js / Evo SDK installed)
 
 # Code
 

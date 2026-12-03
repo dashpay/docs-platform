@@ -93,7 +93,7 @@ Example output of `dashmate wallet mint 10 --address=yYqfdpePzn2kWtMxr9nz22HBFM7
 
 Once the address is funded, you can begin creating identities, data contracts, etc. and experimenting with Dash Platform. The [other tutorials](../../tutorials/introduction.md) in this section will help you get started.
 
-To make the Dash SDK connect to your local network, use the `localTrusted()` factory method:
+To make the Evo SDK connect to your local network, use the `localTrusted()` factory method:
 
 ```javascript
 import { EvoSDK } from '@dashevo/evo-sdk';

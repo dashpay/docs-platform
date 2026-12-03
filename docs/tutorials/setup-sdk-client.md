@@ -5,7 +5,7 @@ tutorials.
 
 ## Prerequisites
 
-- [General prerequisites](../tutorials/introduction.md#prerequisites) (Node.js / Dash SDK installed)
+- [General prerequisites](../tutorials/introduction.md#prerequisites) (Node.js / Evo SDK installed)
 
 ## Code
 

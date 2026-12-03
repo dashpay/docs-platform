@@ -18,7 +18,7 @@ history](../../reference/glossary.md#history-document-ownership-and-pricing)).
 
 ## Prerequisites
 
-* [General prerequisites](../../tutorials/introduction.md#prerequisites) (Node.js / Dash SDK installed)
+* [General prerequisites](../../tutorials/introduction.md#prerequisites) (Node.js / Evo SDK installed)
 * A configured client: [Setup SDK Client](../setup-sdk-client.md)
 * A Dash Platform contract ID for a contract configured to keep history: [Tutorial: Register a Data Contract](../../tutorials/contracts-and-documents/register-a-data-contract.md)
 

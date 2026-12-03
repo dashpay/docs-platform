@@ -23,7 +23,7 @@ For background on Dash Platform NFT features such as transfer, trade, delete, an
 
 ## How the code is structured
 
-Every Platform SDK call lives in its own file under `src/dash/`. The React UI is a thin layer on top that wires those functions to forms and buttons. Because the app is browser-based, it imports the same `setupDashClient-core.mjs` module already covered in [Setup SDK Client](../setup-sdk-client.md), so the Node tutorials and this app share one source of truth for client creation and key derivation.
+Every Evo SDK call lives in its own file under `src/dash/`. The React UI is a thin layer on top that wires those functions to forms and buttons. Because the app is browser-based, it imports the same `setupDashClient-core.mjs` module already covered in [Setup SDK Client](../setup-sdk-client.md), so the Node tutorials and this app share one source of truth for client creation and key derivation.
 
 ## TL;DR
 
@@ -38,7 +38,7 @@ If you just want the mental model: read the architecture table, then `contract.t
 
 ## Prerequisites
 
-- [General prerequisites](../introduction.md#prerequisites) (Node.js / Dash SDK installed)
+- [General prerequisites](../introduction.md#prerequisites) (Node.js / Evo SDK installed)
 - A configured client: [Setup SDK Client](../setup-sdk-client.md) — DashMint re-uses `setupDashClient-core.mjs`
 - A registered identity: [Register an Identity](../identities-and-names/register-an-identity.md)
 - Familiarity with data contracts: [Register a Data Contract](../contracts-and-documents/register-a-data-contract.md) — particularly the NFT tab
@@ -61,7 +61,7 @@ Production build: `npm run build && npm run preview`.
 
 ## Architecture tour
 
-Every Platform SDK call lives in its own file under `src/dash/`:
+Every Evo SDK call lives in its own file under `src/dash/`:
 
 | Operation | File | SDK method |
 | --------- | ---- | ---------- |
