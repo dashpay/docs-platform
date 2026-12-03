@@ -64,7 +64,7 @@ Heading anchors are generated from the heading text, for example `## What's happ
   - `seealso`: related documentation
   - `attention`: requirements, limitations, and steps the reader must not miss, including deprecations
   - `warning`: actions or conditions with harmful consequences
-- Give every literal code block a language: `shell` (not `bash`), `javascript` (not `js`), `json`, or `text` for output, formulas, and plain-text diagrams. To title a code block, use `{code-block}` with `:caption:`, not words after the language.
+- Give every literal code block a language: `shell` (not `bash`), `javascript` (not `js`), `json`, or `text` for output, formulas, and plain-text diagrams. To show a title on a code block, use `{code-block}` with `:caption:`. Words after the language, such as ` ```ini dash-testnet.conf `, are allowed as a note to editors, but they don't render.
 - For gRPCurl examples in the DAPI reference, label the tabs `gRPCurl` and `Response (gRPCurl)`.
 - Tutorial code blocks synced from the platform-tutorials repository are matched by their `:caption:`, `:sync:` option, or tab title. Don't change those without also updating [scripts/tutorial-sync/tutorial-code-map.yml](scripts/tutorial-sync/tutorial-code-map.yml).
 - Format field, property, method, and enum names, file names, and commands as code.
