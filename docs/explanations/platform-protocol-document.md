@@ -60,7 +60,6 @@ Each application defines its own fields via document definitions in its data con
 | - | - | - |
 | preorder | ownerNameHash | array (32 bytes) |
 | preorder | nameHash | array (32 bytes) |
-| --- | --- | --- |
 | domain | label | string |
 | domain | normalizedLabel | string |
 | domain | parentDomainName | string |
@@ -70,7 +69,6 @@ Each application defines its own fields via document definitions in its data con
 | domain | records.identity | array (32 bytes) |
 | domain | subdomainRules | object |
 | domain | subdomainRules.allowSubdomains | boolean |
-| --- | --- | --- |
 | tombstone | normalizedLabel | string |
 | tombstone | normalizedParentDomainName | string |
 

@@ -25,7 +25,6 @@ As an example, Drive contains several [data triggers for DPNS](https://github.co
 | Data Contract | Document | Action(s) | Trigger Description |
 | - | - | - | - |
 | DPNS | `domain` | [`CREATE`](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-drive-abci/src/execution/validation/state_transition/state_transitions/batch/data_triggers/triggers/dpns/v2/mod.rs) | Restricts top-level domain (TLD) registration and checks that the parent domain exists and allows the new subdomain |
-| ---- | ----| ---- | ---- |
 | DPNS | `domain` | [`REPLACE`](https://github.com/dashpay/platform/blob/master/packages/rs-drive-abci/src/execution/validation/state_transition/state_transitions/batch/data_triggers/triggers/reject/v0/mod.rs) | Prevents updates to DPNS `domain` documents |
 | DPNS | `domain` | [`DELETE`](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-drive-abci/src/execution/validation/state_transition/state_transitions/batch/data_triggers/triggers/dpns/delete_domain/v0/mod.rs) | Prevents deletion of contested names, which can only be [tombstoned](../explanations/dpns.md#giving-up-a-name) |
 
@@ -40,7 +39,6 @@ In addition to DPNS, Drive ships data triggers for a small set of other system c
 | Data Contract | Document | Action(s) | Trigger Description |
 | - | - | - | - |
 | Masternode Rewards | `rewardShare` | [`CREATE`/`REPLACE`/`DELETE`](https://github.com/dashpay/platform/blob/master/packages/rs-drive-abci/src/execution/validation/state_transition/state_transitions/batch/data_triggers/triggers/reject/v0/mod.rs) | Rejects all three actions so ordinary identities cannot write reward share records |
-| ---- | ---- | ---- | ---- |
 | Withdrawals | `withdrawal` | [`REPLACE`](https://github.com/dashpay/platform/blob/master/packages/rs-drive-abci/src/execution/validation/state_transition/state_transitions/batch/data_triggers/triggers/reject/v0/mod.rs) | Prevents direct external mutation of withdrawal documents |
 | Withdrawals | `withdrawal` | [`DELETE`](https://github.com/dashpay/platform/tree/master/packages/rs-drive-abci/src/execution/validation/state_transition/state_transitions/batch/data_triggers/triggers/withdrawals) | Allows deletion in `COMPLETE` status or terminal `FAILED` status |
 
