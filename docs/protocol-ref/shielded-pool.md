@@ -234,10 +234,10 @@ Create a new identity funded directly from the shielded pool. The spend nullifie
 | proof | array of bytes | Varies | Halo 2 proof |
 | bindingSignature | array of bytes | 64 bytes | RedPallas binding signature |
 | sendToAddressOnCreationFailure | Platform address | Varies | Fallback [Platform address](address-system.md#platform-address) credited (minus a penalty) if identity creation fails a stateful check. The spend is still final — the denomination leaves the pool regardless |
-| identityId | array of bytes | 32 bytes | The id of the new identity, derived as `double_sha256` over the sorted spend nullifiers, then re-derived and checked at consensus |
+| identityId | array of bytes | 32 bytes | The ID of the new identity, derived as `double_sha256` over the sorted spend nullifiers, then re-derived and checked at consensus |
 
 :::{note}
-The new identity's id is derived from the sorted set of spend nullifiers, making it unique and single-use. The public keys, `denomination`, `sendToAddressOnCreationFailure`, and `identityId` are committed into the Orchard bundle (via `extra_sighash_data`), so the bundle cannot be redirected to a different identity. Maximum actions per transition: [`max_shielded_transition_actions`](protocol-constants.md).
+The new identity's ID is derived from the sorted set of spend nullifiers, making it unique and single-use. The public keys, `denomination`, `sendToAddressOnCreationFailure`, and `identityId` are committed into the Orchard bundle (via `extra_sighash_data`), so the bundle cannot be redirected to a different identity. Maximum actions per transition: [`max_shielded_transition_actions`](protocol-constants.md).
 :::
 
 #### Exit denominations

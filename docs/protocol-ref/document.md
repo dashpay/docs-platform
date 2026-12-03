@@ -35,7 +35,7 @@ Each document transition must comply with the document base transition defined i
 On a contract that declares [moderation](./data-contract.md#contract-moderation), document transitions from a banned or suspended identity are rejected. Delete and index-only delete transitions are still allowed, and so is a replace on a document type that declares [`retractedWhen`](./data-contract-document.md#document-configuration) when the document it writes meets that condition. A transfer to a barred identity or a purchase from a barred seller is rejected. Token transitions are not affected.
 :::
 
-#### Document id
+#### Document ID
 
 The document `$id` is created by double sha256 hashing the document's `dataContractId`, `ownerId`, `type`, and `entropy`, and from protocol version 14 also a domain tag and the create transition's `$identityContractNonce`, as shown in [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/document/generate_document_id.rs).
 
@@ -309,7 +309,7 @@ Each document update price transition must comply with the structure defined in 
 :::{versionadded} 5.0.0
 :::
 
-The document index-only delete transition deletes a document of an [indexOnly](../reference/data-contracts.md#indexonly-document-types) document type. These documents have no stored row to look up by id, so the transition carries the document's property values instead. Platform recomputes every index entry from those values and the signer's identity as owner, then removes the entries.
+The document index-only delete transition deletes a document of an [indexOnly](../reference/data-contracts.md#indexonly-document-types) document type. These documents have no stored row to look up by ID, so the transition carries the document's property values instead. Platform recomputes every index entry from those values and the signer's identity as owner, then removes the entries.
 
 In JSON, the document's property values are flattened into the transition object alongside the [document base transition](#document-base-transition) fields; there is no enclosing `data` property. Internally, rs-dpp collects the property values in a `data` map. The supplied values must match those used when the document was created.
 

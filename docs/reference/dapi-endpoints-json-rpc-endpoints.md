@@ -15,7 +15,7 @@ All valid JSON-RPC requests require the inclusion the parameters listed in the f
 | Name      | Type    | Description                                                                           |
 | --------- | ------- | ------------------------------------------------------------------------------------- |
 | `method`  | String  | Name of the endpoint                                                                  |
-| `id`      | Integer | Request id (returned in the response to differentiate results from the same endpoint) |
+| `id`      | Integer | Request ID (returned in the response to differentiate results from the same endpoint) |
 | `jsonrpc` | String  | JSON-RPC version ("2.0")                                                              |
 | `params`  | Object, array, or string | Endpoint arguments. Optional for endpoints that take none. |
 
@@ -258,7 +258,7 @@ curl -k --request POST \
 DAPI decodes Dash Core v24 transactions, so version 3 provider transactions (ProRegTx and ProUpServTx), previously refused, are now accepted.
 :::
 
-**Returns**: the transaction id (TXID) of the submitted transaction
+**Returns**: the transaction ID (TXID) of the submitted transaction
 
 **Parameters**:
 

@@ -515,7 +515,7 @@ The `tokenCost` option allows document types to require token payment for operat
 
 | Property | Type | Required | Description |
 |----------|------|----------|-------------|
-| `contractId` | array (32 bytes) | No | Identifier of the contract containing the payment token. Omit it for a token in the current contract; setting it to the contract's own id is rejected. |
+| `contractId` | array (32 bytes) | No | Identifier of the contract containing the payment token. Omit it for a token in the current contract; setting it to the contract's own ID is rejected. |
 | `tokenPosition` | integer (0–65535) | Yes | Position of the token within the contract |
 | `amount` | integer (1–281474976710655) | Yes | Number of tokens required for the operation |
 | `effect` | integer | No | Token disposition after payment:<br>`0` - Transfer to contract owner (default)<br>`1` - Burn (tokens destroyed). Burning is allowed only for a token in the current contract, so `1` is rejected when `contractId` is set. |

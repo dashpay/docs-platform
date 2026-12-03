@@ -74,7 +74,7 @@ The data contract object consists of the following fields as defined in the Rust
 
 | Property        | Type           | Size | Description |
 | --------------- | -------------- | ---- | ----------- |
-| [id](#data-contract-id)         | array of bytes | 32 bytes      | Contract ID generated from `ownerId` and identity nonce (content media type: `application/x.dash.dpp.identifier`) |
+| [`id`](#data-contract-id)         | array of bytes | 32 bytes      | Contract ID generated from `ownerId` and identity nonce (content media type: `application/x.dash.dpp.identifier`) |
 | [version](#data-contract-version) | unsigned integer        | 32 bits      | The data contract version |
 | ownerId         | array of bytes | 32 bytes      | [Identity](../protocol-ref/identity.md) that registered the data contract defining the document (content media type: `application/x.dash.dpp.identifier`) |
 | [documents](./data-contract-document.md) | object         | Varies    | (Optional \*) Document definitions (see [Contract Documents](./data-contract-document.md) for details) |
@@ -3078,7 +3078,7 @@ The full v3 schema is [defined in rs-dpp](https://github.com/dashpay/platform/bl
 `keywords` is a contract-level field (shown in the [data contract object table](#data-contract-object)), with a maximum of 50 enforced by Rust validation. It is not a document-type property.
 :::
 
-### Data Contract id
+### Data Contract ID
 
 The data contract `id` is a hash of the `ownerId` and `identity_nonce` as shown in the [rs-dpp implementation](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/generate_data_contract.rs).
 

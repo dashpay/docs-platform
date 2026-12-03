@@ -14,7 +14,7 @@ Please refer to the [gRPC Overview](../reference/dapi-endpoints-grpc-overview.md
 DAPI decodes Dash Core v24 blocks and transactions, including version 3 provider transactions (ProRegTx and ProUpServTx) and blocks whose coinbase special transaction is version 4. Version 3 provider transactions, previously refused with `INVALID_ARGUMENT`, are now accepted.
 :::
 
-**Returns**: The transaction id (TXID) if successful  
+**Returns**: The transaction ID (TXID) if successful  
 **Parameters**:
 
 | Name              | Type    | Required | Description                          |
@@ -486,7 +486,7 @@ Note: The gRPCurl response `proTxHash` data is Base64 encoded.
 
 | Name | Type   | Required | Description             |
 | ---- | ------ | -------- | ----------------------- |
-| `id` | String | Yes      | A transaction id (TXID) |
+| `id` | String | Yes      | A transaction ID (TXID) |
 
 An empty or whitespace-only `id` returns `INVALID_ARGUMENT` ("id is not specified"). An unknown transaction returns `NOT_FOUND` ("Transaction not found").
 

@@ -100,7 +100,7 @@ More detailed information about the `transitions` array can be found in the [doc
 The `vote` is one of the following kinds:
 
 - **Resource vote**: a vote on a [contested resource](../explanations/dpns.md#conflict-resolution). It carries the vote poll that identifies the contest and the voter's choice for it.
-- **Yes/no vote** (protocol version 15+): a [vote on a yes/no poll](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/voting/votes/yes_no_vote/v0/mod.rs#L34-L39), such as the poll a decision proposal opens. It names the poll by its id (`votePollId`) and answers `yes`, `no`, or `abstain` (`voteChoice`).
+- **Yes/no vote** (protocol version 15+): a [vote on a yes/no poll](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/voting/votes/yes_no_vote/v0/mod.rs#L34-L39), such as the poll a decision proposal opens. It names the poll by its ID (`votePollId`) and answers `yes`, `no`, or `abstain` (`voteChoice`).
 
 See the implementation in [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/identity/masternode_vote_transition/v0/mod.rs#L43-L53).
 

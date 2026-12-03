@@ -320,7 +320,7 @@ export async function createNote({
 `updateNote.ts` is the canonical fetch-then-bump-revision write:
 
 - Call `sdk.documents.get` to read the current on-chain revision.
-- Increment it by one and build a new `Document` with the same id and ownerId.
+- Increment it by one and build a new `Document` with the same `id` and `ownerId`.
 - Submit via `sdk.documents.replace`. Replays without bumping the revision are rejected by the state transition.
 
 The optional `expectedRevision` parameter guards against a concurrent edit: if the on-chain revision no longer matches what the caller last loaded, the update is refused with a "reload and try again" error instead of silently overwriting the newer version.
@@ -410,7 +410,7 @@ export async function updateNote({
 
 ### Delete a note
 
-`deleteNote.ts` is the inverse of create — no fetch needed. `sdk.documents.delete` only needs enough identifying fields (id, ownerId, dataContractId, documentTypeName), not a full document, so we can skip the round-trip.
+`deleteNote.ts` is the inverse of create — no fetch needed. `sdk.documents.delete` only needs enough identifying fields (`id`, `ownerId`, `dataContractId`, `documentTypeName`), not a full document, so we can skip the round-trip.
 
 ```{code-block} typescript
 :caption: deleteNote.ts
