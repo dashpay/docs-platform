@@ -74,6 +74,7 @@ Heading anchors are generated from the heading text, for example `## What's happ
 - End a list item with a period only when the item is a complete sentence. Where you can, make all items in a list complete sentences or all fragments.
 - Write tables with single spaces around the pipes and no column padding (`| --- | --- |`). An edit to a padded table forces every row to be re-padded, which makes noisy diffs and extra work for every editor, human or AI. Without padding, an edit touches only the rows that changed. Separate multiple values in one cell with `<br>`.
 - Give every image alt text.
+- Use straight quotes and apostrophes (`'` and `"`), not curly ones (`’`, `“`, `”`). Don't use invisible characters, such as non-breaking or zero-width spaces.
 
 ### Links and labels
 

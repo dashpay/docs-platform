@@ -88,6 +88,7 @@ Follow [STYLE.md](STYLE.md) for all content under `docs/`. It supplements the Go
 - Don't put version labels in `docs/explanations/`. Keep explanations conceptual, put edge cases in reference or protocol-ref, and don't mention removed features.
 - Put stacked `versionadded`/`versionchanged` notes oldest first. Inline labels use `**Added in X.Y.Z.**`, except on the DAPI endpoint overview page (see below).
 - Don't pad table columns. Put each paragraph on one line.
+- Use straight quotes and apostrophes, not curly ones. Don't insert non-breaking or zero-width spaces.
 - Apply STYLE.md to the text you add or change. Don't restyle the rest of an existing page.
 - Where STYLE.md doesn't cover something, follow the Google guide. Where neither does, match the conventions of the section you're editing.
 
