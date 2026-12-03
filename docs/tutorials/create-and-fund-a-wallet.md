@@ -1,5 +1,5 @@
 ```{eval-rst}
-.. tutorials-create-wallet:
+.. _tutorials-create-wallet:
 ```
 
 # Create and fund a wallet

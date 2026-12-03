@@ -1,5 +1,5 @@
 ```{eval-rst}
-.. tutorials-connect-to-network:
+.. _tutorials-connect-to-network:
 ```
 
 # Connect to a network

@@ -1,5 +1,5 @@
 ```{eval-rst}
-.. tutorials-purchase-documents:
+.. _tutorials-purchase-documents:
 ```
 
 # Purchase documents

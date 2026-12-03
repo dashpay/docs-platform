@@ -1,5 +1,5 @@
 ```{eval-rst}
-.. tutorials-send-funds:
+.. _tutorials-send-funds:
 ```
 
 # Send funds

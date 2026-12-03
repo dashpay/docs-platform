@@ -1,5 +1,5 @@
 ```{eval-rst}
-.. tutorials-setup-masternode:
+.. _tutorials-setup-masternode:
 ```
 
 # Dash masternode

@@ -1,5 +1,5 @@
 ```{eval-rst}
-.. tutorials-retrieve-name:
+.. _tutorials-retrieve-name:
 ```
 
 # Retrieve a name

@@ -1,5 +1,5 @@
 ```{eval-rst}
-.. tutorials-update-data-contract:
+.. _tutorials-update-data-contract:
 ```
 
 # Update a data contract

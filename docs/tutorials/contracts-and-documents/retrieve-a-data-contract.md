@@ -1,5 +1,5 @@
 ```{eval-rst}
-.. tutorials-retrieve-data-contract:
+.. _tutorials-retrieve-data-contract:
 ```
 
 # Retrieve a data contract

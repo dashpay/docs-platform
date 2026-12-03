@@ -1,5 +1,5 @@
 ```{eval-rst}
-.. tutorials-update-identity:
+.. _tutorials-update-identity:
 ```
 
 # Update an identity

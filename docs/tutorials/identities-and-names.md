@@ -1,5 +1,5 @@
 ```{eval-rst}
-.. tutorials-identities-and-names:
+.. _tutorials-identities-and-names:
 ```
 
 # Identities and names

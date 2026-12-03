@@ -1,5 +1,5 @@
 ```{eval-rst}
-.. tutorials-tokens:
+.. _tutorials-tokens:
 ```
 
 # Tokens

@@ -1,5 +1,5 @@
 ```{eval-rst}
-.. tutorials-mint-tokens:
+.. _tutorials-mint-tokens:
 ```
 
 # Mint tokens

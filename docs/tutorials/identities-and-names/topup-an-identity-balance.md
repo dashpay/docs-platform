@@ -1,5 +1,5 @@
 ```{eval-rst}
-.. tutorials-topup-identity-balance:
+.. _tutorials-topup-identity-balance:
 ```
 
 # Top up an identity's balance

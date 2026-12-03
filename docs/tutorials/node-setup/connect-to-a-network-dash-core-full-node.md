@@ -1,5 +1,5 @@
 ```{eval-rst}
-.. tutorials-setup-full-node:
+.. _tutorials-setup-full-node:
 ```
 
 # Dash Core full node

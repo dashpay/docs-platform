@@ -1,5 +1,5 @@
 ```{eval-rst}
-.. tutorials-register-token-contract:
+.. _tutorials-register-token-contract:
 ```
 
 # Register a token contract

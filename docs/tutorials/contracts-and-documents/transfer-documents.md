@@ -1,5 +1,5 @@
 ```{eval-rst}
-.. tutorials-transfer-documents:
+.. _tutorials-transfer-documents:
 ```
 
 # Transfer documents

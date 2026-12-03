@@ -1,5 +1,5 @@
 ```{eval-rst}
-.. tutorials-register-data-contract:
+.. _tutorials-register-data-contract:
 ```
 
 # Register a data contract

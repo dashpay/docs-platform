@@ -1,5 +1,5 @@
 ```{eval-rst}
-.. tutorials-example-apps-dashmint-lab:
+.. _tutorials-example-apps-dashmint-lab:
 ```
 
 # DashMint Lab — NFT marketplace

@@ -1,5 +1,5 @@
 ```{eval-rst}
-.. tutorials-withdraw-identity-balance:
+.. _tutorials-withdraw-identity-balance:
 ```
 
 # Withdraw an Identity's balance

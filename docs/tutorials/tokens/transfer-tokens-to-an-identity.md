@@ -1,5 +1,5 @@
 ```{eval-rst}
-.. tutorials-transfer-tokens-to-identity:
+.. _tutorials-transfer-tokens-to-identity:
 ```
 
 # Transfer tokens to an identity

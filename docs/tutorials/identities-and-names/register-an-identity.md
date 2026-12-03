@@ -1,5 +1,5 @@
 ```{eval-rst}
-.. tutorials-register-identity:
+.. _tutorials-register-identity:
 ```
 
 # Register an Identity

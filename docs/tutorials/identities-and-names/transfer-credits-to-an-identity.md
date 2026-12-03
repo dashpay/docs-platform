@@ -1,5 +1,5 @@
 ```{eval-rst}
-.. tutorials-transfer-credits-to-identity:
+.. _tutorials-transfer-credits-to-identity:
 ```
 
 # Transfer to an Identity

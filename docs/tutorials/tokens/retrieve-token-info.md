@@ -1,5 +1,5 @@
 ```{eval-rst}
-.. tutorials-retrieve-token-info:
+.. _tutorials-retrieve-token-info:
 ```
 
 # Retrieve token info

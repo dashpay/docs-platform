@@ -1,5 +1,5 @@
 ```{eval-rst}
-.. tutorials-submit-documents:
+.. _tutorials-submit-documents:
 ```
 
 # Submit documents

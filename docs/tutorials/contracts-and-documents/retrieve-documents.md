@@ -1,5 +1,5 @@
 ```{eval-rst}
-.. tutorials-retrieve-documents:
+.. _tutorials-retrieve-documents:
 ```
 
 # Retrieve documents

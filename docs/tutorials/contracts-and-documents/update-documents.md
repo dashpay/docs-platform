@@ -1,5 +1,5 @@
 ```{eval-rst}
-.. tutorials-update-documents:
+.. _tutorials-update-documents:
 ```
 
 # Update documents

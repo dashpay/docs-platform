@@ -1,5 +1,5 @@
 ```{eval-rst}
-.. tutorials-burn-tokens:
+.. _tutorials-burn-tokens:
 ```
 
 # Burn tokens

@@ -1,5 +1,5 @@
 ```{eval-rst}
-.. tutorials-contracts-and-documents:
+.. _tutorials-contracts-and-documents:
 ```
 
 # Contracts and documents

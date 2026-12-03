@@ -1,5 +1,5 @@
 ```{eval-rst}
-.. tutorials-setup-node:
+.. _tutorials-setup-node:
 ```
 
 # Set up a node

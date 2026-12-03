@@ -1,5 +1,5 @@
 ```{eval-rst}
-.. tutorials-retrieve-identity:
+.. _tutorials-retrieve-identity:
 ```
 
 # Retrieve an identity

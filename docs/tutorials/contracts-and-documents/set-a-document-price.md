@@ -1,5 +1,5 @@
 ```{eval-rst}
-.. tutorials-set-document-price:
+.. _tutorials-set-document-price:
 ```
 
 # Set a document price

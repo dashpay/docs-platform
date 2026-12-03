@@ -1,5 +1,5 @@
 ```{eval-rst}
-.. tutorials-delete-documents:
+.. _tutorials-delete-documents:
 ```
 
 # Delete documents
