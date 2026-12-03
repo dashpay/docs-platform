@@ -1475,7 +1475,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 ::::{tab-set}
 :::{tab-item} Response (JavaScript)
 :sync: js-dapi-client
-```json 
+```json
 {
   "$format_version":"0",
   "id":"2ciAVGRuzogbR2NNtNfbn6YdW7BkLWntC7jrLNRMZN9n",

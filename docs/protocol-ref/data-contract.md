@@ -3141,7 +3141,7 @@ These security options can be set at the root level of the data contract or the 
 
 The following example (from the [DashPay contract's `contactRequest` document](https://github.com/dashpay/platform/blob/v5.1.1/packages/dashpay-contract/schema/v3/dashpay.schema.json#L170-L174)) demonstrates the use of both key-related options at the document level:
 
-``` json
+```json
 "contactRequest": {
   "requiresIdentityEncryptionBoundedKey": 2,
   "requiresIdentityDecryptionBoundedKey": 2,

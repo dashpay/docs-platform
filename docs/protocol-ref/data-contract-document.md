@@ -435,7 +435,7 @@ A contract registered earlier with a contested index that breaks one of the firs
 
 This example (from the [DPNS contract's `domain` document](https://github.com/dashpay/platform/blob/v5.1.1/packages/dpns-contract/schema/v3/dpns-contract-documents.json#L23-L32)) demonstrates the use of a contested index:
 
-``` json
+```json
 "contested": {
   "fieldMatches": [
     {

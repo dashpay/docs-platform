@@ -77,7 +77,7 @@ Anchors are not retained indefinitely. Nodes keep a rolling window governed by [
 
 Every Orchard bundle is signed over a Platform sighash computed as:
 
-```
+```text
 SHA-256(SIGHASH_DOMAIN || bundle_commitment || extra_data)
 ```
 

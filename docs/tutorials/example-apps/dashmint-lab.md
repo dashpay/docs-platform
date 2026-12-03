@@ -48,7 +48,7 @@ If you just want the mental model: read the architecture table, then `contract.t
 
 ## Clone and run
 
-```bash
+```shell
 git clone https://github.com/dashpay/platform-tutorials.git
 cd platform-tutorials/example-apps/dashmint-lab
 npm install

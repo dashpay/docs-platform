@@ -47,7 +47,7 @@ If you just want the mental model: read the architecture table, then `createNote
 
 ## Clone and run
 
-```bash
+```shell
 git clone https://github.com/dashpay/platform-tutorials.git
 cd platform-tutorials/example-apps/dashnote
 npm install
