@@ -129,7 +129,7 @@ corepack enable
 yarn setup
 ```
 
-# Running Dash Platform
+## Running Dash Platform
 
 Run the following command to start Platform. Occasionally, this command will fail on first run. If it fails, run the command again as needed. If the command consistently fails on the same step, further debugging may be required.
 
@@ -137,7 +137,7 @@ Run the following command to start Platform. Occasionally, this command will fai
 yarn start
 ```
 
-## Check endpoint availability
+### Check endpoint availability
 
 Endpoints can be checked using [gRPCurl](https://github.com/fullstorydev/grpcurl). Install it by running:
 
@@ -158,7 +158,7 @@ Platform endpoint:
 grpcurl -insecure -proto packages/dapi-grpc/protos/platform/v0/platform.proto -d '{ "v0": {} }' 127.0.0.1:2443 org.dash.platform.dapi.v0.Platform/getStatus
 ```
 
-## Stopping Dash Platform
+### Stopping Dash Platform
 
 ```shell
 yarn stop
@@ -170,7 +170,7 @@ If the node is actively participating in a distributed key generation (DKG) sess
 yarn stop --force
 ```
 
-# Executing tests
+## Executing tests
 
 Install Firefox and Chrome:
 
@@ -187,9 +187,9 @@ Run tests with the following command:
 yarn test
 ```
 
-# Developer Utilities
+## Developer Utilities
 
-## Get Core RPC password
+### Get Core RPC password
 
 To connect to the Dash Core RPC server (e.g., using the [Dash Evo Tool](inv:user:std#evo-tool)), get the Core RPC password for the `dashmate` user from the dashmate config:
 
@@ -197,7 +197,7 @@ To connect to the Dash Core RPC server (e.g., using the [Dash Evo Tool](inv:user
 yarn dashmate config get core.rpc.users.dashmate --config=local_seed
 ```
 
-## Remove broken build
+### Remove broken build
 
 :::{warning}
 Only use these commands if you are certain your system is not running other Dashmate nodes or Docker services. The commands delete the dashmate configuration and all unused Docker containers, networks, and volumes.
@@ -212,7 +212,7 @@ docker system prune         # Removes unused Docker data
 rm -rf ~/.dashmate          # Deletes the Dashmate configuration
 ```
 
-## Use the Evo SDK
+### Use the Evo SDK
 
 To connect to the local network with the [Evo SDK](https://www.npmjs.com/package/@dashevo/evo-sdk), use the `localTrusted()` factory method. It connects to the local network's DAPI and uses the quorum sidecar that `yarn setup` enables on the seed node. See [Connect to a Local Devnet](./connecting-to-testnet.md#connect-to-a-local-devnet) for more detail. Install the SDK with `npm install @dashevo/evo-sdk` and save the example as an `.mjs` file, since it uses ES modules and top-level `await`.
 
