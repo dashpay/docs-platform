@@ -2,7 +2,7 @@
 
 Use this endpoint documentation as a template to create documentation for new platform endpoints:
 
-```
+````markdown
 ### getVotePollsByEndDate
 
 Retrieves vote polls that will end within a specified date range.
@@ -11,14 +11,14 @@ Retrieves vote polls that will end within a specified date range.
 
 **Parameters**:
 
-| Name               | Type     | Required | Description |
-| ------------------ | -------- | -------- | ----------- |
-| `start_time_info`  | Object   | No       | Start time information for filtering vote polls |
-| `end_time_info`    | Object   | No       | End time information for filtering vote polls |
-| `limit`            | Integer  | No       | Maximum number of results to return |
-| `offset`           | Integer  | No       | Offset for pagination |
-| `ascending`        | Boolean  | No       | Sort order for results |
-| `prove`            | Boolean  | No       | Set to `true` to receive a proof that contains the requested vote polls |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `start_time_info` | Object | No | Start time information for filtering vote polls |
+| `end_time_info` | Object | No | End time information for filtering vote polls |
+| `limit` | Integer | No | Maximum number of results to return |
+| `offset` | Integer | No | Offset for pagination |
+| `ascending` | Boolean | No | Sort order for results |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested vote polls |
 
 **Example Request and Response**
 
@@ -60,11 +60,11 @@ grpcurl -proto protos/platform/v0/platform.proto \
 ```
 :::
 ::::
-```
+````
 
 
 Create documentation for the following new endpoint using the style of previously provided endpoint documentation as a template:
 
-```
+```text
 INSERT DETAILS FROM THE .proto FILE HERE
 ```
