@@ -108,6 +108,7 @@ html_sidebars = {
 }
 
 html_theme_options = {
+    "announcement": "Dash Platform 5.1 is live on testnet and activates on mainnet around December 15. For the current mainnet version, see the <a href='https://docs.dash.org/projects/platform/en/5.0.0/'>5.0 documentation</a>.",
 #    "announcement": "This development version of documentation covers unreleased features.<br>See the <a href='https://docs.dash.org/platform'>stable version of the documentation</a> for information about the currently deployed Platform.",
     "external_links": [
         {"name": "Core docs", "url": "https://docs.dash.org/en/stable/docs/core/index.html"},
