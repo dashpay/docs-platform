@@ -5,6 +5,7 @@ Per-release tasks for the docs. For editing conventions, see [CLAUDE.md](CLAUDE.
 ## Branching and pull requests
 
 - Work for an upcoming Platform release happens on branches off `develop`, and pull requests target `develop`.
+- Fixes to the docs for the current release go on branches off that release's branch (for example, `5.1.0`), and pull requests target it. The release branch is later merged back into `develop`.
 - The release branch, named for the docs version (for example, `5.1.0`), is split off `develop` only when the docs are ready to go live. Don't create it while the release updates are still in progress.
 
 ## DAPI endpoint review
