@@ -4,7 +4,7 @@
 
 # Introduction
 
-The tutorials in this section walk through the steps necessary to begin building on Dash Platform using the Evo SDK. As all communication happens via the masternode hosted decentralized API (DAPI), you can begin using Dash Platform immediately without running a local blockchain node.
+The tutorials in this section walk through the steps necessary to begin building on Dash Platform using the Evo SDK for JavaScript. As all communication happens via the masternode hosted decentralized API (DAPI), you can begin using Dash Platform immediately without running a local blockchain node.
 
 Building on Dash Platform requires first registering an Identity and then registering a Data Contract describing the schema of data to be stored. Once that is done, data can be stored and updated by submitting Documents that comply with the Data Contract.
 

@@ -8,7 +8,7 @@ The purpose of this tutorial is to walk through the steps necessary to access th
 
 ## Overview
 
-Platform services are provided via a combination of HTTP and gRPC connections to DAPI. The easiest approach is to use the [Evo SDK](https://www.npmjs.com/package/@dashevo/evo-sdk), which handles connection management automatically.
+Platform services are provided via a combination of HTTP and gRPC connections to DAPI. The easiest approach is to use the [Evo SDK for JavaScript](https://www.npmjs.com/package/@dashevo/evo-sdk), which handles connection management automatically.
 
 ## Prerequisites
 
