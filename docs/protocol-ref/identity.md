@@ -71,8 +71,8 @@ Each item in the `publicKeys` array consists of an object containing:
 | [`readOnly`](#public-key-readonly) | boolean | Identity public key can't be modified with `readOnly` set to `true`. This can't be changed after adding a key. |
 | [`data`](#public-key-data) | array of bytes | Public key (`0` - ECDSA: 33 bytes, `1` - BLS: 48 bytes, `2` - ECDSA Hash160: 20 bytes, `3` - [BIP13](https://github.com/bitcoin/bips/blob/master/bip-0013.mediawiki) Hash160: 20 bytes, `4` - EDDSA_25519_HASH160: 20 bytes) |
 | [`disabledAt`](#public-key-disabledat) | integer | Timestamp indicating that the key was disabled at a specified time |
-| [`totalBudget`](#public-key-limits) | unsigned integer (64 bits) | (Optional) **Added in 5.0.0.** Total credits that state transitions signed with this key may take from the identity |
-| [`expiresAt`](#public-key-limits) | unsigned integer (64 bits) | (Optional) **Added in 5.0.0.** Block time (in milliseconds) from which the key can no longer sign |
+| [`totalBudget`](#public-key-limits) | unsigned integer (64 bits) | **Added in 5.0.0.** (Optional) Total credits that state transitions signed with this key may take from the identity |
+| [`expiresAt`](#public-key-limits) | unsigned integer (64 bits) | **Added in 5.0.0.** (Optional) Block time (in milliseconds) from which the key can no longer sign |
 | `signature` | array of bytes | Signature of the signable state transition adding the key (identity create, identity update, or identity create from addresses) by the private key for this public key. Must be empty for key types `2`, `3`, and `4`. |
 
 See the public key implementations in rs-dpp ([v0](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/identity/identity_public_key/v0/mod.rs#L43-L61), [v1](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/identity/identity_public_key/v1/mod.rs#L39-L58)) for more details.

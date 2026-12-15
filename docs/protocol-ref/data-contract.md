@@ -48,7 +48,7 @@ There are a variety of constraints currently defined for performance and securit
 | - | - |
 | Maximum field value size | [5120 bytes (5 KB)](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L137) |
 | Maximum state transition size | [20480 bytes (20 KB)](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L163) |
-| Maximum stored (compiled) data contract size **Added in 5.1.0.** | [1048576 bytes (1 MiB)](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v5.rs#L48) |
+| **Added in 5.1.0.** Maximum stored (compiled) data contract size | [1048576 bytes (1 MiB)](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v5.rs#L48) |
 
 A document cannot exceed the maximum state transition size in any case. For example, although it is possible to define a data contract with 10 document fields that each support the maximum field size (5120), it is not possible to create a document where all 10 fields contain the full 5120 bytes. This is because the overall document and state transition containing it would be too large (5120 * 10 = 51200 bytes).
 
@@ -3405,8 +3405,8 @@ Data contracts are created on Platform by submitting the [data contract object](
 | `type` | unsigned integer | 8 bits | State transition type (`0` for data contract create) |
 | `dataContract` | [data contract object](#data-contract-object) | Varies | Object containing the data contract details |
 | `identityNonce` | unsigned integer | 64 bits | Identity nonce for this transition to prevent replay attacks |
-| `contractGroup` | object | Varies | (Optional, V1 only) **Added in 5.0.0.** Registers a new [contract group](#contract-groups) owned by the signer |
-| `contractGroupMemberships` | array | Varies | (Optional, V1 only) **Added in 5.0.0.** Adds the created contract, one of its document types, or one of its tokens to [contract groups](#contract-groups) |
+| `contractGroup` | object | Varies | **Added in 5.0.0.** (Optional, V1 only) Registers a new [contract group](#contract-groups) owned by the signer |
+| `contractGroupMemberships` | array | Varies | **Added in 5.0.0.** (Optional, V1 only) Adds the created contract, one of its document types, or one of its tokens to [contract groups](#contract-groups) |
 | `userFeeIncrease` | unsigned integer | 16 bits | Extra fee to prioritize processing if the mempool is full. Typically set to zero. |
 | `signaturePublicKeyId` | unsigned integer | 32 bits | The `id` of the [identity public key](../protocol-ref/identity.md#identity-publickeys) that signed the state transition (`=> 0`) |
 | `signature` | array of bytes | 65 bytes | Signature of state transition data |
@@ -3443,8 +3443,8 @@ Existing data contracts can be updated in certain backwards-compatible ways. The
 - Changing the `description`
 - Enabling `sizedIntegerTypes`. This is a one-way change; it cannot be disabled once enabled. From 5.0.0, it cannot be enabled if that would change the stored type of an existing integer property (see below), so it can only be enabled while every existing integer property would still be stored as a signed 64-bit integer.
 - Changing `canBeDeleted` from `true` to `false` on a document type whose `documentsKeepHistory` is `true`, unless the type sets `canBeErased: true` (protocol version 15)
-- Adding properties to a document type's `immutable` list, or removing the condition from a conditional `immutable` entry **Added in 5.0.0.**
-- Changing the moderators of a contract that is not elected **Added in 5.0.0.** See [Moderation Config Updates](#moderation-config-updates) for what cannot change.
+- **Added in 5.0.0.** Adding properties to a document type's `immutable` list, or removing the condition from a conditional `immutable` entry
+- **Added in 5.0.0.** Changing the moderators of a contract that is not elected. See [Moderation Config Updates](#moderation-config-updates) for what cannot change.
 
 An update cannot change how existing values are stored. A byte array property cannot switch between fixed size (`minItems` equal to `maxItems`) and variable size, or change its fixed size. From 5.0.0, an integer property also keeps its stored width and signedness, which its `minimum`, `maximum`, or `enum` values select when `sizedIntegerTypes` is enabled: raising `maximum` past the type's range, lowering `minimum` below 0, removing a bound, or adding `enum` values outside the type's range is refused when it changes the type, while bound changes that keep the type are allowed ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/methods/validate_update/v1/mod.rs#L179-L231)). Also from 5.0.0, the elements of a typed array keep their encoding in the same way, and on a document type with a [`ttl`](./data-contract-document.md#document-removal), the `maxItems` of an indexed typed array cannot be raised.
 
