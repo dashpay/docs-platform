@@ -47,7 +47,7 @@ The word list governs ordinary prose. Capitalize a term normally when it starts 
 
 - Use `:::{versionadded}` and `:::{versionchanged}` only in reference and protocol-ref. The argument is a bare version number, such as `5.1.0`.
 - When notes stack, put them in chronological order, oldest first.
-- Inline labels in tables and lists use `**Added in X.Y.Z.**` or `**Updated in X.Y.Z.**`. Put the label first in the table cell, list item, or `<br>`-separated value, before any qualifier such as "(Optional)". The exception is the DAPI endpoint overview page (`docs/reference/dapi-endpoints.md`), whose annotations follow [RELEASE.md](RELEASE.md).
+- Inline labels in tables and lists use `**Added in X.Y.Z.**` or `**Updated in X.Y.Z.**`. The exception is the DAPI endpoint overview page (`docs/reference/dapi-endpoints.md`), whose annotations follow [RELEASE.md](RELEASE.md). Place the label where it doesn't get in the way of the content. Usually that's at the end of the table cell, list item, or `<br>`-separated value, after the content; if the content ends in text, end it with a period first. Put the label first when it describes the field the way a qualifier such as "(Optional)" does, and keep it next to that qualifier. Don't start several consecutive items with the same label.
 - Don't put version labels, such as "Since Platform v5.0", in explanations.
 
 ### Headings
