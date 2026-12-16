@@ -416,7 +416,7 @@ From protocol version 15, the index values of a contested create are written in 
 The table below describes the properties used to configure a contested index:
 
 | Property Name | Type | Description |
-|-|-|-|
+| --- | --- | --- |
 | `fieldMatches` | array | (Optional) Array containing conditions to check. Without it, every document entered for the index values contends |
 | fieldMatches.field | string | Name of the field to check for matches (1-256 characters) |
 | fieldMatches.regexPattern | string | Regex used to check for matches (1-256 characters) |

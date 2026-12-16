@@ -283,7 +283,7 @@ This method takes **positional** parameters. `params` must be either an array of
 Positional parameters have no names on the wire; the names below are for reference only.
 
 | Position | Name | Type | Required | Description |
-|-|-|-|-|-|
+| --- | --- | --- | --- | --- |
 | 0 | `transaction` | String | Yes | The raw transaction, hex-encoded |
 | 1 | `allowHighFees` | Boolean | No | Set to `true` to bypass the high-fee rejection check (default: `false`). Parsed but not forwarded to Core. |
 | 2 | `bypassLimits` | Boolean | No | Set to `true` to bypass mempool rate limits (default: `false`). Parsed but not forwarded to Core. |

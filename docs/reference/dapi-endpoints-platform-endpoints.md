@@ -2129,7 +2129,7 @@ Revision filters require the retained history to hold every revision from 1 to t
 | `limit` | Integer | No | Maximum number of history entries to return, between 1 and 10. Omitting the field uses the maximum (10); an explicit `0` or a value above 10 is rejected with `INVALID_ARGUMENT`. |
 | `offset` | Integer | No | Number of history entries to skip. Omitted and explicit `0` both start at the first entry. A non-zero `offset` is rejected with `INVALID_ARGUMENT` when `prove` is `true`. |
 | `start_at_ms` | Integer | No | Only return results *after* this time in milliseconds; the bound is exclusive. |
-| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested document history. The data requested is encoded as part of the proof in the response.|
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested document history. The data requested is encoded as part of the proof in the response. |
 
 **Response Object (`v1`)**
 
