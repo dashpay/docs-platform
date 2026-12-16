@@ -1,14 +1,14 @@
 ```{eval-rst}
-.. tutorials-retrieve-data-contract:
+.. _tutorials-retrieve-data-contract:
 ```
 
 # Retrieve a data contract
 
-In this tutorial we will retrieve the data contract created in the [Register a Data Contract tutorial](../../tutorials/contracts-and-documents/register-a-data-contract.md).
+In this tutorial, you retrieve the data contract created in the [Register a Data Contract tutorial](../../tutorials/contracts-and-documents/register-a-data-contract.md).
 
 ## Prerequisites
 
-- [General prerequisites](../../tutorials/introduction.md#prerequisites) (Node.js / Dash SDK installed)
+- [General prerequisites](../../tutorials/introduction.md#prerequisites) (Node.js / Evo SDK installed)
 - A configured client: [Setup SDK Client](../setup-sdk-client.md)
 - A Dash Platform Contract ID: [Tutorial: Register a Data Contract](../../tutorials/contracts-and-documents/register-a-data-contract.md)
 
@@ -59,7 +59,7 @@ try {
 </div>
 ```
 
-## Example Data Contract
+## Example data contract
 
 The following example response shows a retrieved contract:
 
@@ -101,10 +101,10 @@ The following example response shows a retrieved contract:
 }
 ```
 
-:::{note}
+:::{seealso}
 Please refer to the [data contract reference page](../../reference/data-contracts.md) for more comprehensive details related to contracts and documents.
 :::
 
-## What's Happening
+## What's happening
 
 After we initialize the client, we call `sdk.contracts.fetch()` with a contract ID. After the contract is retrieved, it is displayed on the console.

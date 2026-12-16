@@ -1,8 +1,8 @@
 ```{eval-rst}
-.. tutorials-register-identity:
+.. _tutorials-register-identity:
 ```
 
-# Register an Identity
+# Register an identity
 
 The purpose of this tutorial is to walk through the steps necessary to register an identity.
 
@@ -12,8 +12,8 @@ Identities serve as the basis for interactions with Dash Platform. They consist 
 
 ## Prerequisites
 
-- [General prerequisites](../../tutorials/introduction.md#prerequisites) (Node.js / Dash SDK installed)
-- A platform address with a balance: [How to Create and Fund a Wallet](../../tutorials/create-and-fund-a-wallet.md)
+- [General prerequisites](../../tutorials/introduction.md#prerequisites) (Node.js / Evo SDK installed)
+- A Platform address with a balance: [How to Create and Fund a Wallet](../../tutorials/create-and-fund-a-wallet.md)
 - A configured client: [Setup SDK Client](../setup-sdk-client.md)
 
 ## Code
@@ -62,10 +62,10 @@ try {
 Make a note of the returned identity ID as it will be used in subsequent tutorials throughout the documentation.
 :::
 
-## What's Happening
+## What's happening
 
 We call `setupDashClient({ requireIdentity: false })` since we're creating a new identity rather than loading an existing one. This connects to the network and derives keys from the mnemonic, returning `sdk`, `keyManager`, and `addressKeyManager`.
 
 1. **Identity shell**: We create a temporary `Identity` object with a random identifier and attach all 5 standard public keys from the key manager. These keys serve different purposes (master, authentication, transfer, and encryption).
 
-2. **On-chain creation**: We call `sdk.addresses.createIdentity()` which requires two signers -- the `identitySigner` (proves ownership of the identity keys) and the `addressSigner` (authorizes the credit transfer from the platform address). This submits an _Identity Create State Transition_ to the network.
+2. **On-chain creation**: We call `sdk.addresses.createIdentity()` which requires two signers -- the `identitySigner` (proves ownership of the identity keys) and the `addressSigner` (authorizes the credit transfer from the Platform address). This submits an *Identity Create State Transition* to the network.

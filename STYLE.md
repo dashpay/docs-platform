@@ -27,7 +27,7 @@ The word list governs ordinary prose. Capitalize a term normally when it starts 
 | Dash Platform, then Platform | Dash platform, the platform (for the product) | Write "Dash Platform" at the first mention in a page and "Platform" after that. Lowercase "platform" only for the generic word. |
 | Platform address, Platform addresses | platform address, Platform Address | The address type defined in DIP-17 and DIP-18. The full form is "Dash Platform address". |
 | Dash Platform Name Service (DPNS) | Dash Platform Naming Service | Spell it out at the first mention in a page. |
-| Evo SDK | Dash SDK, JS SDK | The name of the JavaScript SDK. Format the package name, `@dashevo/evo-sdk`, as code where the package itself is meant, such as install steps. |
+| Evo SDK | Dash SDK, JS SDK | The name of the JavaScript SDK. At the first mention in a page, write "Evo SDK for JavaScript" unless the context already shows the language, such as Node.js steps or JavaScript code. Format the package name, `@dashevo/evo-sdk`, as code where the package itself is meant, such as install steps. |
 | Dash Core | Dash core | |
 | DashPay | Dashpay | |
 | DAPI, GroveDB, Tenderdash, gRPC, JSON-RPC | | |
@@ -47,7 +47,7 @@ The word list governs ordinary prose. Capitalize a term normally when it starts 
 
 - Use `:::{versionadded}` and `:::{versionchanged}` only in reference and protocol-ref. The argument is a bare version number, such as `5.1.0`.
 - When notes stack, put them in chronological order, oldest first.
-- Inline labels in tables and lists use `**Added in X.Y.Z.**` or `**Updated in X.Y.Z.**`. The exception is the DAPI endpoint overview page (`docs/reference/dapi-endpoints.md`), whose annotations follow [RELEASE.md](RELEASE.md).
+- Inline labels in tables and lists use `**Added in X.Y.Z.**` or `**Updated in X.Y.Z.**`. The exception is the DAPI endpoint overview page (`docs/reference/dapi-endpoints.md`), whose annotations follow [RELEASE.md](RELEASE.md). Place the label where it doesn't get in the way of the content. Usually that's at the end of the table cell, list item, or `<br>`-separated value, after the content; if the content ends in text, end it with a period first. Put the label first when it describes the field the way a qualifier such as "(Optional)" does, and keep it next to that qualifier. Don't start several consecutive items with the same label.
 - Don't put version labels, such as "Since Platform v5.0", in explanations.
 
 ### Headings
@@ -73,6 +73,7 @@ Heading anchors are generated from the heading text, for example `## What's happ
 - Format lead-in labels as `**Term**: text`, with the colon outside the bold.
 - End a list item with a period only when the item is a complete sentence. Where you can, make all items in a list complete sentences or all fragments.
 - Write tables with single spaces around the pipes and no column padding (`| --- | --- |`). An edit to a padded table forces every row to be re-padded, which makes noisy diffs and extra work for every editor, human or AI. Without padding, an edit touches only the rows that changed. Separate multiple values in one cell with `<br>`.
+- A table body row whose cells contain only dashes, such as `| ---- | ---- |`, is an intentional divider between groups of rows in one table. Keep it.
 - Give every image alt text.
 - Use straight quotes and apostrophes (`'` and `"`), not curly ones (`’`, `“`, `”`). Don't use invisible characters, such as non-breaking or zero-width spaces.
 

@@ -1,5 +1,5 @@
 ```{eval-rst}
-.. tutorials-transfer-tokens-to-identity:
+.. _tutorials-transfer-tokens-to-identity:
 ```
 
 # Transfer tokens to an identity
@@ -12,7 +12,7 @@ Transferring moves tokens from the sender's balance to a recipient identity. The
 
 ## Prerequisites
 
-- [General prerequisites](../../tutorials/introduction.md#prerequisites) (Node.js / Dash SDK installed)
+- [General prerequisites](../../tutorials/introduction.md#prerequisites) (Node.js / Evo SDK installed)
 - A configured client: [Setup SDK Client](../setup-sdk-client.md)
 - A registered token contract with a balance to transfer: [Tutorial: Register a token contract](register-a-token-contract.md). Set the resulting contract ID as the `TOKEN_CONTRACT_ID` environment variable.
 - A second Dash Platform Identity to receive the tokens: [Tutorial: Register an Identity](../../tutorials/identities-and-names/register-an-identity.md)
@@ -83,14 +83,14 @@ try {
 }
 ```
 
-## What's Happening
+## What's happening
 
 After connecting to the client, we get the transfer key signer with `keyManager.getTransfer()`. Token transfers can be signed with the identity's transfer key; an authentication key is also accepted.
 
 We derive the token ID with `sdk.tokens.calculateId()` and read the recipient's balance before the transfer so the change is visible. A guard rejects transfers where the recipient matches the sender, since an identity cannot transfer tokens to itself.
 
-We then call `sdk.tokens.transfer()` with the contract ID, token position, amount, sender ID, recipient ID, and signing credentials to move 1 token. After the transfer, we read the recipient's balance again with `sdk.tokens.identityBalances()` to confirm it increased. The recipient defaults to a demo testnet identity, but set `RECIPIENT_ID` in the .env file to your own second identity when you want to verify a transfer to an identity you control.
+We then call `sdk.tokens.transfer()` with the contract ID, token position, amount, sender ID, recipient ID, and signing credentials to move 1 token. After the transfer, we read the recipient's balance again with `sdk.tokens.identityBalances()` to confirm it increased. The recipient defaults to a demo testnet identity, but set `RECIPIENT_ID` in the `.env` file to your own second identity when you want to verify a transfer to an identity you control.
 
-:::{tip}
+:::{seealso}
 See this in an example app: [DashMint Lab — Transfer DashMint tokens](../example-apps/dashmint-lab.md#transfer-dashmint-tokens).
 :::

@@ -1,5 +1,5 @@
 ```{eval-rst}
-.. tutorials-contracts-and-documents:
+.. _tutorials-contracts-and-documents:
 ```
 
 # Contracts and documents
@@ -32,9 +32,7 @@ contracts-and-documents/delete-documents
 
 ## Document marketplace
 
-Platform also has built-in support for transferring and trading documents. A direct transfer sends a
-transferable document to a chosen identity, while a sale is a two-step flow in which the owner sets a
-price and another identity purchases the document.
+Platform also has built-in support for transferring and trading documents. A direct transfer sends a transferable document to a chosen identity, while a sale is a two-step flow in which the owner sets a price and another identity purchases the document.
 
 ```{toctree}
 :maxdepth: 2

@@ -1,31 +1,25 @@
 ```{eval-rst}
-.. tutorials-purchase-documents:
+.. _tutorials-purchase-documents:
 ```
 
 # Purchase documents
 
-In this tutorial, we will purchase a document that its owner listed for sale. The example purchases
-the DPNS `domain` document behind a `.dash` name. The same API works with any document type whose
-data contract enables direct purchases with `tradeMode: 1`.
+In this tutorial, you purchase a document that its owner listed for sale. The example purchases the DPNS `domain` document behind a `.dash` name. The same API works with any document type whose data contract enables direct purchases with `tradeMode: 1`.
 
 ## Prerequisites
 
-- [General prerequisites](../../tutorials/introduction.md#prerequisites) (Node.js / Dash SDK installed)
+- [General prerequisites](../../tutorials/introduction.md#prerequisites) (Node.js / Evo SDK installed)
 - A configured client: [Setup SDK Client](../setup-sdk-client.md)
 - A second identity for the buyer with enough credits to cover the price: [Tutorial: Register an Identity](../../tutorials/identities-and-names/register-an-identity.md)
 - A document listed for sale by its owner: [Set a document price](set-a-document-price.md)
 
 ## Switch from the seller to the buyer
 
-This workflow requires two identities: the **seller** lists the document with the [Set a document
-price](set-a-document-price.md) tutorial, and the **buyer** purchases it with the code below.
-Because the tutorials share a single client configuration, switch it to the buyer before running
-this one:
+This workflow requires two identities: the **seller** lists the document with the [Set a document price](set-a-document-price.md) tutorial, and the **buyer** purchases it with the code below. Because the tutorials share a single client configuration, switch it to the buyer before running this one:
 
 1. Configure the [SDK client](../setup-sdk-client.md#code) with the **buyer's** mnemonic.
 2. Run [`document-purchase.mjs`](#code).
-3. Restore the SDK client's configuration to use the original mnemonic when finished with the
-   tutorial.
+3. Restore the SDK client's configuration to use the original mnemonic when finished with the tutorial.
 
 ## Code
 
@@ -99,21 +93,12 @@ try {
 
 ## What's happening
 
-The buyer queries the document immediately before purchase so its revision, owner, and price are
-current. The price is read directly from `document.properties['$price']` as a `bigint`; converting
-the document to JSON could lose precision for unsigned 64-bit credit values. After incrementing the
-revision, the code supplies that exact price to `sdk.documents.purchase()` as the buyer's agreed
-price.
+The buyer queries the document immediately before purchase so its revision, owner, and price are current. The price is read directly from `document.properties['$price']` as a `bigint`; converting the document to JSON could lose precision for unsigned 64-bit credit values. After incrementing the revision, the code supplies that exact price to `sdk.documents.purchase()` as the buyer's agreed price.
 
-Platform rejects the purchase if the seller changes or removes the listing first, if the supplied
-price no longer matches, or if the authenticated identity already owns the document. On success,
-Platform transfers the credits and ownership atomically and clears the sale price. For DPNS names,
-name resolution follows the buyer immediately.
+Platform rejects the purchase if the seller changes or removes the listing first, if the supplied price no longer matches, or if the authenticated identity already owns the document. On success, Platform transfers the credits and ownership atomically and clears the sale price. For DPNS names, name resolution follows the buyer immediately.
 
-See [Name transfers and sales](../../explanations/dpns.md#name-transfers-and-sales),
-[NFT transfer and trade](../../explanations/nft.md#transfer-and-trade), and the
-[document purchase protocol reference](../../protocol-ref/document.md#document-purchase-transition).
+See [Name transfers and sales](../../explanations/dpns.md#name-transfers-and-sales), [NFT transfer and trade](../../explanations/nft.md#transfer-and-trade), and the [document purchase protocol reference](../../protocol-ref/document.md#document-purchase-transition).
 
-:::{tip}
+:::{seealso}
 See this in an example app: [DashMint Lab — Purchase a card](../example-apps/dashmint-lab.md#purchase-a-card).
 :::

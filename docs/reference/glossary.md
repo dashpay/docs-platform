@@ -8,7 +8,7 @@
 
 The combination of Application Identity, Data Contract, and Application State that together represent a Dash Platform Application
 
-## Application State
+## Application state
 
 The collection of documents created by users during their use of an application
 
@@ -16,7 +16,7 @@ The collection of documents created by users during their use of an application
 
 One or more transactions prefaced by a block header and protected by proof of work. Blocks are the data stored on the [core blockchain](#core-chain)
 
-## Block Reward
+## Block reward
 
 The amount that miners may claim as a reward for creating a block. Equal to the sum of the block subsidy (newly available duffs) plus the transactions fees paid by transactions included in the block
 
@@ -24,11 +24,11 @@ The amount that miners may claim as a reward for creating a block. Equal to the 
 
 Defined in [DIP8](https://github.com/dashpay/dips/blob/master/dip-0008.md), ChainLocks are a method of using an LLMQ to threshold sign a block immediately after it is propagated by the miner in order to enforce the first-seen rule. This powerful method of mitigating 51% mining attacks results in near-instant consensus on the valid chain.
 
-## Classical Transactions
+## Classical transactions
 
 Standard Dash transactions moving Dash on the core blockchain ledger
 
-## Coinbase Transaction
+## Coinbase transaction
 
 The first transaction in a block. Always created by a miner, it includes a single coinbase.
 
@@ -38,61 +38,57 @@ Layer 1 blockchain used for payments, governance, and providing the foundation f
 
 ## Credits
 
-Means of paying fees on the layer 2 platform. Credits are the smallest unit of account on Platform:
-1 duff = 1,000 credits, and 1 Dash = 100,000,000,000 credits. See [Protocol
-constants](../protocol-ref/protocol-constants.md#credit-system) for the full conversion table.
+Means of paying fees on the layer 2 platform. Credits are the smallest unit of account on Platform: 1 duff = 1,000 credits, and 1 Dash = 100,000,000,000 credits. See [Protocol constants](../protocol-ref/protocol-constants.md#credit-system) for the full conversion table.
 
 ## DAPI  
 
-Dash's decentralized API for interacting with the core blockchain (layer 1) and the platform (layer 2)
+Dash's decentralized API for interacting with the core blockchain (layer 1) and Platform (layer 2)
 
-## DAPI Client  
+## DAPI client
 
-A client that connects to DAPI to read and write Platform data or access Core chain information.
-DAPI exposes gRPC services for Platform and Core, plus JSON-RPC for selected Core information and
-Platform status.
+A client that connects to DAPI to read and write Platform data or access Core chain information. DAPI exposes gRPC services for Platform and Core, plus JSON-RPC for selected Core information and Platform status.
 
 ## DashPay
 
 Dash Platform based wallet supporting payments via usernames
 
-## DashPay Contact Request
+## DashPay contact request
 
-A platform document that defines a one way relationship between a sender and a recipient. It includes an encrypted extended public key which will allow the sender to pay the recipient using addresses that other users have no knowledge of. The sender creates and publishes this document. When two users have both sent contact requests to each other, then each is considered a fully established contact with the other.
+A Platform document that defines a one way relationship between a sender and a recipient. It includes an encrypted extended public key which allows the sender to pay the recipient using addresses that other users have no knowledge of. The sender creates and publishes this document. When two users have both sent contact requests to each other, then each is considered a fully established contact with the other.
 
-## DashPay Contact Info
+## DashPay contact info
 
-A platform document containing an identity's set of private information related to other identities that are contacts.
+A Platform document containing an identity's set of private information related to other identities that are contacts.
 
-## DashPay Profile
+## DashPay profile
 
-A platform document containing a set of public information for an identity that includes a display name, a public message (bio/status) and an avatar URL. The display name and avatar help complement the identity's username from DPNS to better visually identify an identity in a user interface. An identity can only have a single DashPay profile.
+A Platform document containing a set of public information for an identity that includes a display name, a public message (bio/status) and an avatar URL. The display name and avatar help complement the identity's username from DPNS to better visually identify an identity in a user interface. An identity can only have a single DashPay profile.
 
 ## Dash Core  
 
 Layer 1 core blockchain reference client
 
-## Data Contract
+## Data contract
 
 The database schema a developer submits in order to start using Dash Platform as a back end for their application
 
-## Dash Platform Application
+## Dash Platform application
 
 A client application that leverages Dash Platform services
 
-## Dash Platform Naming Service (DPNS)
+## Dash Platform Name Service (DPNS)
 
-A service used to register names on the Dash Platform. Can be extended to work in a DNS-like mode. Implemented as an application on top of the platform that leverages platform capabilities
+A service used to register names on the Dash Platform. Can be extended to work in a DNS-like mode. Implemented as an application on top of Platform that leverages Platform capabilities
 
 ## Dash Platform Protocol (DPP)
 
-Describes data structures and validation rules for the data structures used by the platform (e.g. Data Contract, Document, and State Transition). Data structures are defined using JSON-Schema based format
+Describes data structures and validation rules for the data structures used by Platform (e.g. Data Contract, Document, and State Transition). Data structures are defined using JSON-Schema based format
 
-## Decentralized Autonomous Organization (DAO)
+## Decentralized autonomous organization (DAO)
 
 An organization where decision making is governed according to a set of rules that is transparent, controlled by organization members, and lacking any central authority. Financial records are tracked using a blockchain, which provides the transparency and trust required by organization members.
 
-## Decision Proposal
+## Decision proposal
 
 A question that any [identity](#identity) puts to the masternode network as a document in the decision proposals system data contract. A yes/no proposal passes when yes votes exceed a threshold and a minimum turnout is reached. A multiple-choice proposal is decided by a masternode vote among the choices entered for it. Results are signaling only: nothing on Platform acts on them. Introduced at protocol version 15. See [Decision Proposals](../explanations/decision-proposals.md).
 
@@ -100,21 +96,21 @@ A question that any [identity](#identity) puts to the masternode network as a do
 
 A development environment in which developers can obtain and spend Dash that has no real-world value on a network that is very similar to the Dash [mainnet](#mainnet). Multiple independent devnets can coexist without interference. Devnets can be either public or private networks. See the <a href="https://docs.dash.org/en/stable/docs/core/examples/testing-applications.html" target="_blank">Testing Applications page</a> for a more detailed description of network types.
 
-## Direct Settlement Payment Channel (DSPC)
+## Direct settlement payment channel (DSPC)
 
-In DashPay, established contacts have address spaces to send and receive from each other. When these are present either in one way or bi-directional we will call this a direct settlement payment channel.
+In DashPay, established contacts have address spaces to send and receive from each other. When these are present either in one way or bi-directional this is called a direct settlement payment channel.
 
-## Distributed Key Generation (DKG)
+## Distributed key generation (DKG)
 
 Distributed key generation (DKG) is a cryptographic process in which multiple parties contribute to the calculation of a shared public and private key set. In Dash, DKG is used to generate a BLS key pair for use in a [long-living masternode quorum](#long-living-masternode-quorum-llmq) (LLMQ) to perform threshold signing on network messages. Further detail can be found in [DIP-6 Long-Living Masternode Quorums](https://github.com/dashpay/dips/blob/master/dip-0006.md#llmq-dkg-network-protocol).
 
 ## Document
 
-A data entry, similar to a  document in a document-oriented database. Represented as a JSON.  An atomic entity used by the platform to store the user-submitted data
+A data entry, similar to a  document in a document-oriented database. Represented as a JSON.  An atomic entity used by Platform to store the user-submitted data
 
 ## Drive  
 
-Layer 2 platform storage
+Layer 2 Platform storage
 
 ## Epoch
 
@@ -150,7 +146,7 @@ The record of transfers, purchases and price updates for documents, written to t
 
 A Platform entity identified by a 32-byte identifier. An identity holds a set of public keys and a [credit](#credits) balance, and signs most [state transitions](#state-transition). Documents, tokens, and contracts are all created and updated on behalf of one. See [Identity](../explanations/identity.md).
 
-## Index-Only Document Type
+## Index-only document type
 
 A [document](#document) type whose documents are never written to primary storage - its index entries are the rows. Only what the indices hold exists and is recoverable, which makes the type cheaper to store but queryable only along its declared indices. Introduced at protocol version 14. See [indexOnly document types](../reference/data-contracts.md#indexonly-document-types).
 
@@ -164,7 +160,7 @@ A [document](#document) type whose documents are never written to primary storag
 
 A configuration unique to [dashmate](https://www.npmjs.com/package/dashmate) that uses Dash Core's [regtest](#regtest) network type to create a multi-node network on a single computer. This configuration allows developers to work independently on their own network for testing and development.
 
-## Long Living Masternode Quorum (LLMQ)  
+## Long living masternode quorum (LLMQ)
 
 Deterministic subset of the global deterministic masternode list used to perform threshold signing of consensus-related messages
 
@@ -176,15 +172,15 @@ The original and main network for Dash transactions, where transactions have rea
 
 2nd-tier collateralized Node in the Dash P2P network, performing additional functions and forming a provision layer
 
-## Platform Address
+## Platform address
 
 An account in Platform's address system, holding a credit balance that is not tied to an [identity](#identity). Address-system [state transitions](#state-transition) carry no owner identity. See [Address system](../protocol-ref/address-system.md).
 
-## Platform Chain
+## Platform chain
 
-Layer 2 blockchain that propagates platform data among masternodes, propagates platform blocks among masternodes, applies Layer 2 consensus, authoritatively orders state transitions, and controls platform state consistency
+Layer 2 blockchain that propagates Platform data among masternodes, propagates Platform blocks among masternodes, applies Layer 2 consensus, authoritatively orders state transitions, and controls Platform state consistency
 
-## Platform State
+## Platform state
 
 All Platform data including contracts, documents (user data), [tokens](#token), groups, [contract groups](../explanations/platform-protocol-data-contract.md#contract-groups), credit balance, [identity](#identity) (username), [address](#platform-address) balances, [shielded pool](#shielded-pool) state, and masternode voting/contested resource state. Platform state also includes protocol bookkeeping such as fee and epoch pools, pre-funded specialized balances, spent asset lock transactions, saved block transactions, withdrawal transactions, and proposer-desired protocol versions.
 
@@ -192,15 +188,15 @@ All Platform data including contracts, documents (user data), [tokens](#token), 
 
 A consensus algorithm designed to work efficiently in asynchronous environments while assuming the presence of adversarial actors. Advantages of pBFT include energy efficiency, transaction finality, and low reward variance.
 
-## Private Document Type
+## Private document type
 
 A [document](#document) type whose documents are fixed-size encrypted entries that Platform never reads. Entries are added by a [shielded pool](#shielded-pool) transition that carries no identity, cannot be replaced or deleted, and are read with a dedicated entries query instead of document queries. Recipients find their entries by trying to decrypt each one. Introduced at protocol version 15. See [Private Documents](../explanations/platform-protocol-document.md#private-documents).
 
-## Proof of Service (PoSe)  
+## Proof of service (PoSe)
 
 Ability to trustlessly prove that a [masternode](#masternode) provided the required service to the network in order to earn a reward
 
-## Proof of Work (PoW)
+## Proof of work (PoW)
 
 Ability to trustlessly prove that a node completed a certain amount of work during the process of confirming a new block to the blockchain.
 
@@ -208,11 +204,11 @@ Ability to trustlessly prove that a node completed a certain amount of work duri
 
 Group of masternodes signing some action, formation of the group determined by some determination algorithm
 
-## Quorum Signature  
+## Quorum signature
 
 BLS signature resulting from some agreement within a masternode quorum
 
-## Ranked Index
+## Ranked index
 
 An [index](../reference/data-contracts.md#document-indices) carrying a ranking axis, letting Platform answer "top or bottom K groups by aggregate value" queries with proofs. Each axis - count, sum, or average - adds its own ordered secondary tree and is opted into separately. Introduced at protocol version 14. See [Ranked index flags](../reference/data-contracts.md#ranked-index-flags) and [Ranked aggregate queries](../reference/query-syntax.md#ranked-aggregate-queries).
 
@@ -220,25 +216,25 @@ An [index](../reference/data-contracts.md#document-indices) carrying a ranking a
 
 A local regression testing environment in which developers can almost instantly generate blocks on demand for testing events, and can create private Dash with no real-world value. See the <a href="https://docs.dash.org/en/stable/docs/core/examples/testing-applications.html" target="_blank">Testing Applications page</a> for a more detailed description of network types.
 
-## Shielded Pool
+## Shielded pool
 
 Platform's privacy pool, holding value whose ownership and amounts are hidden from public state. Most shielded-pool [state transitions](#state-transition) carry no owner identity. See [Shielded pool](../explanations/shielded-pool.md).
 
-## Simple Payment Verification
+## Simple payment verification
 
 A method for verifying if transactions are part of a block without downloading the whole block. This is useful for lightweight clients which don't run continuously and which don't have the storage space or bandwidth for a full copy of the blockchain.
 
-## Special Transactions  
+## Special transactions
 
 Transactions containing an extra payload using the format defined by [DIP-2](https://github.com/dashpay/dips/blob/master/dip-0002.md)
 
-## State Machine
+## State machine
 
 The application that validates state transitions and updates state in Drive
 
-## State Transition
+## State transition
 
-A signed change to platform state. Most state transitions are submitted by an identity, but some are not owned by one - the address-system transitions and most shielded-pool transitions carry no owner identity. State transitions cover a range of operations, including data contract creation and updates, document and token changes (batched), identity lifecycle operations (create, top-up, update), credit transfers and withdrawals, address-system and shielded-pool operations, and masternode voting (cast by masternode and evonode operators)
+A signed change to Platform state. Most state transitions are submitted by an identity, but some are not owned by one - the address-system transitions and most shielded-pool transitions carry no owner identity. State transitions cover a range of operations, including data contract creation and updates, document and token changes (batched), identity lifecycle operations (create, top-up, update), credit transfers and withdrawals, address-system and shielded-pool operations, and masternode voting (cast by masternode and evonode operators)
 
 ## Tenderdash
 
@@ -250,14 +246,14 @@ A global testing environment in which developers can obtain and spend Dash that 
 
 See: [Intro to Testnet](../intro/testnet.md) for more information
 
-## Time-Range Index
+## Time-range index
 
 An [index](../reference/data-contracts.md#document-indices) that buckets a timestamp property into fixed-length, regularly spaced windows, enabling trending and leaderboard queries scoped to a time window. Introduced at protocol version 14. See [Ranked index flags](../reference/data-contracts.md#ranked-index-flags) and [Time-range selection](../reference/query-syntax.md#time-range-selection).
 
 ## Token
 
-A fungible asset defined by a [data contract](#data-contract) and tracked in [platform state](#platform-state). A contract may define multiple tokens, each with its own supply rules, distribution schedule, and authorization - which may be delegated to a [group](#group-data-contract). See [Tokens](../explanations/tokens.md).
+A fungible asset defined by a [data contract](#data-contract) and tracked in [Platform state](#platform-state). A contract may define multiple tokens, each with its own supply rules, distribution schedule, and authorization - which may be delegated to a [group](#group-data-contract). See [Tokens](../explanations/tokens.md).
 
-## Validator Set
+## Validator set
 
-The group of masternodes responsible for the layer 2 blockchain (platform chain) consensus at a given time. They vote on the content of each platform chain block and are analogous to miners on the layer 1's core blockchain
+The group of masternodes responsible for the layer 2 blockchain (Platform chain) consensus at a given time. They vote on the content of each Platform chain block and are analogous to miners on the layer 1's core blockchain

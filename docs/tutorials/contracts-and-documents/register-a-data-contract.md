@@ -1,5 +1,5 @@
 ```{eval-rst}
-.. tutorials-register-data-contract:
+.. _tutorials-register-data-contract:
 ```
 
 # Register a data contract
@@ -8,12 +8,12 @@ The purpose of this tutorial is to walk through the steps necessary to register 
 
 ## Overview
 
-Data contracts define the schema (structure) of the data an application stores on Dash Platform. Contracts are registered on the platform and referenced by applications when creating or querying documents. Additional details are available in the [data contract explanation](../../explanations/platform-protocol-data-contract.md).
+Data contracts define the schema (structure) of the data an application stores on Dash Platform. Contracts are registered on Platform and referenced by applications when creating or querying documents. Additional details are available in the [data contract explanation](../../explanations/platform-protocol-data-contract.md).
 
 ## Prerequisites
 
-- [General prerequisites](../../tutorials/introduction.md#prerequisites) (Node.js / Dash SDK installed)
-- A platform address with a balance: [Tutorial: Create and Fund a Wallet](../../tutorials/create-and-fund-a-wallet.md)
+- [General prerequisites](../../tutorials/introduction.md#prerequisites) (Node.js / Evo SDK installed)
+- A Platform address with a balance: [Tutorial: Create and Fund a Wallet](../../tutorials/create-and-fund-a-wallet.md)
 - A configured client: [Setup SDK Client](../setup-sdk-client.md)
 - A Dash Platform Identity: [Tutorial: Register an Identity](../../tutorials/identities-and-names/register-an-identity.md)
 
@@ -27,15 +27,11 @@ The most basic example below (tab 1) demonstrates a data contract containing a s
 
 The second tab shows the same data contract with an index defined on the `$ownerId` field. This would allow querying for documents owned by a specific identity using a [where clause](../../reference/query-syntax.md#where-clause).
 
-The third tab shows a data contract requiring the optional `$createdAt` and `$updatedAt` [base
-fields](../../explanations/platform-protocol-document.md#base-fields). Using these fields enables
-retrieving timestamps that indicate when a document was created or modified.
+The third tab shows a data contract requiring the optional `$createdAt` and `$updatedAt` [base fields](../../explanations/platform-protocol-document.md#base-fields). Using these fields enables retrieving timestamps that indicate when a document was created or modified.
 
-The fourth tab shows a data contract using a byte array. This allows a contract to store binary
-data.
+The fourth tab shows a data contract using a byte array. This allows a contract to store binary data.
 
-The fifth tab shows a data contract configured to store contract history. This allows all contract
-revisions to be retrieved in the future as needed.
+The fifth tab shows a data contract configured to store contract history. This allows all contract revisions to be retrieved in the future as needed.
 
 The sixth tab shows a data contract configured for creating NFTs. It allows documents to be deleted, transferred, or traded. It also limits document creation to the contract owner. See the [NFT explanation section](../../explanations/nft.md) for more details about NFTs on Dash Platform.
 
@@ -245,7 +241,7 @@ array of bytes (e.g. a NodeJS Buffer).
 :::
 ::::
 
-:::{note}
+:::{seealso}
 Please refer to the [data contract reference page](../../reference/data-contracts.md) for more comprehensive details related to contracts and documents.
 :::
 
@@ -613,12 +609,12 @@ try {
 Make a note of the returned data contract ID as it will be used in subsequent tutorials throughout the documentation.
 :::
 
-## What's Happening
+## What's happening
 
 After we initialize the client, we get the auth key signer from the key manager. We then define the document schemas for our contract (e.g. a `note` document).
 
 To create the contract, we first fetch the identity's current nonce and increment it. We then create a `DataContract` object with the owner identity, nonce, and document schemas. Finally, we call `sdk.contracts.publish()` with the contract and signing credentials to submit it to the network.
 
-:::{tip}
+:::{seealso}
 See this in an example app: [Dashnote — Contract schema](../example-apps/dashnote.md#contract-schema) and [DashMint Lab — Contract schema](../example-apps/dashmint-lab.md#contract-schema).
 :::

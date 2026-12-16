@@ -15,8 +15,7 @@ Each app is a stand-alone project in the [`platform-tutorials/example-apps/`](ht
 :img-top: example-apps/img/dashmint-collection.png
 :class-card: example-app-card
 
-Explore a live NFT marketplace that demonstrates minting, transfers, pricing, purchases, burns,
-and token-powered document creation.
+Explore a live NFT marketplace that demonstrates minting, transfers, pricing, purchases, burns, and token-powered document creation.
 
 ```{button-link} https://dashpay.github.io/platform-tutorials/dashmint-lab/
 :color: primary
@@ -32,8 +31,7 @@ Try DashMint Lab live
 :img-top: example-apps/img/dashnote.png
 :class-card: example-app-card
 
-Try a complete mutable-document workflow with note creation, queries, editing, deletion, and
-read-only browsing.
+Try a complete mutable-document workflow with note creation, queries, editing, deletion, and read-only browsing.
 
 ```{button-link} https://dashpay.github.io/platform-tutorials/dashnote/
 :color: primary

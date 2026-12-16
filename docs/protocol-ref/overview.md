@@ -12,10 +12,10 @@ Dash Platform data objects consist of JSON and are validated primarily through R
 
 In addition to ensuring data complies with predefined JSON Schemas, DPP also defines rules for hashing and serialization of these objects.
 
-## Reference Implementation
+## Reference implementation
 
 The current reference implementation is the (Rust) [rs-dpp](https://github.com/dashpay/platform/tree/master/packages/rs-dpp) library. The reference implementation contains both [DPP schemas](https://github.com/dashpay/platform/tree/master/packages/rs-dpp/src/schema) and [document meta-schemas](https://github.com/dashpay/platform/tree/master/packages/rs-dpp/schema/meta_schemas).
 
-## Release Notes
+## Release notes
 
 Release notes for past versions are located on the [dashpay/platform GitHub release page](https://github.com/dashpay/platform/releases). They provide information about breaking changes, features, and fixes.

@@ -2,17 +2,17 @@
 .. _reference-query-syntax:
 ```
 
-# Query Syntax
+# Query syntax
 
 ## Overview
 
-Generally queries will consist of a `where` clause plus optional [modifiers](#query-modifiers) controlling the specific subset of results returned.
+Generally queries consist of a `where` clause plus optional [modifiers](#query-modifiers) controlling the specific subset of results returned.
 
 From protocol version 15, document queries on a [private document type](../protocol-ref/data-contract-document.md#private-document-types) are rejected, because it holds encrypted entries rather than documents. Read its entries with [`getPrivateDocumentEntries`](../reference/dapi-endpoints-platform-endpoints.md#getprivatedocumententries) instead ([rs-drive](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-drive/src/query/mod.rs#L1859-L1876)).
 
-## Where Clause
+## Where clause
 
-The Where clause is an optional array of conditions. If omitted or empty, all documents of the queried type are returned (subject to `limit`). For some operators, `value` will be an array. All fields referenced in a query's where clause must be defined in the same index. This includes system timestamp fields (e.g., `$createdAt`, `$updatedAt`, `$transferredAt`, and their block-height variants such as `$createdAtBlockHeight` and `$createdAtCoreBlockHeight`). See the following general syntax example:
+The Where clause is an optional array of conditions. If omitted or empty, all documents of the queried type are returned (subject to `limit`). For some operators, `value` is an array. All fields referenced in a query's where clause must be defined in the same index. This includes system timestamp fields (e.g., `$createdAt`, `$updatedAt`, `$transferredAt`, and their block-height variants such as `$createdAtBlockHeight` and `$createdAtCoreBlockHeight`). See the following general syntax example:
 
 :::{code-block} json
 :force:
@@ -32,8 +32,8 @@ Valid fields consist of the indices defined for the document being queried. For 
 
 | Index Field(s) | Index Type | Unique |
 | - | - | :-: |
-| [normalizedParentDomainName, normalizedLabel](https://github.com/dashpay/platform/blob/v5.1.1/packages/dpns-contract/schema/v3/dpns-contract-documents.json#L12-L33) | Compound | Yes |
-| [records.identity](https://github.com/dashpay/platform/blob/v5.1.1/packages/dpns-contract/schema/v3/dpns-contract-documents.json#L34-L42) | Single Field | No |
+| [`normalizedParentDomainName`, `normalizedLabel`](https://github.com/dashpay/platform/blob/v5.1.1/packages/dpns-contract/schema/v3/dpns-contract-documents.json#L12-L33) | Compound | Yes |
+| [`records.identity`](https://github.com/dashpay/platform/blob/v5.1.1/packages/dpns-contract/schema/v3/dpns-contract-documents.json#L34-L42) | Single Field | No |
 
 ```{eval-rst}
 ..
@@ -45,46 +45,46 @@ Valid fields consist of the indices defined for the document being queried. For 
   [/block]
 ```
 
-### Comparison Operators
+### Comparison operators
 
 #### Equal
 
 | Name | Description |
 | :-: | - |
-| == (or =) | Matches values that are equal to a specified value |
+| `==` (or `=`) | Matches values that are equal to a specified value |
 
 #### Range
 
 | Name | Description |
 | :-: | - |
-| < | Matches values that are less than a specified value |
-| <= | Matches values that are less than or equal to a specified value |
-| >= | Matches values that are greater than or equal to a specified value |
-| > | Matches values that are greater than a specified value |
-| in | Matches all document(s) where the value of the field equals any value in the specified array <br>The array must contain between 1 and 100 values, with no duplicates. Empty arrays, oversized arrays, and duplicate values are rejected with `InvalidInClause` |
-| Between | Matches values between two bounds (inclusive on both sides) — value must be a two-element array `[lower, upper]` with `lower < upper` |
-| BetweenExcludeBounds | Matches values strictly between two bounds (exclusive on both sides) |
-| BetweenExcludeLeft | Matches values between two bounds, excluding the lower bound |
-| BetweenExcludeRight | Matches values between two bounds, excluding the upper bound |
+| `<` | Matches values that are less than a specified value |
+| `<=` | Matches values that are less than or equal to a specified value |
+| `>=` | Matches values that are greater than or equal to a specified value |
+| `>` | Matches values that are greater than a specified value |
+| `in` | Matches all document(s) where the value of the field equals any value in the specified array <br>The array must contain between 1 and 100 values, with no duplicates. Empty arrays, oversized arrays, and duplicate values are rejected with `InvalidInClause` |
+| `Between` | Matches values between two bounds (inclusive on both sides) — value must be a two-element array `[lower, upper]` with `lower < upper` |
+| `BetweenExcludeBounds` | Matches values strictly between two bounds (exclusive on both sides) |
+| `BetweenExcludeLeft` | Matches values between two bounds, excluding the lower bound |
+| `BetweenExcludeRight` | Matches values between two bounds, excluding the upper bound |
 
 **Range operator constraints**
 
-- A query can have only one effective range clause. Use `Between` or one of its variants to express both bounds, or supply two complementary range clauses on the same field; Platform normalizes the pair to the equivalent `Between*` form
-- A single `in` clause is only allowed for the last two indexed properties. This applies to ordinary document queries and grouped aggregates; [ranked](#ranked-aggregate-queries) and [having-range](#having-range-queries) queries instead pin each leading index property with one clause, at most one of which may be an `in` of 2 to 10 elements
-- *Added in Dash Platform v5.0.0:* from protocol version 14, a query returning `DOCUMENTS` may carry several `in` clauses when they sit on consecutive properties of one compound index, after any `==` clauses and with an optional range clause right after the last `in`. Each `in` property needs an `orderBy` entry, the product of the `in` array sizes may not exceed 100 (`InvalidInClause` otherwise), and `startAt` / `startAfter` cannot be combined with more than one `in`. Grouped aggregate queries still accept only one `in` clause, and protocol version 13 and earlier reject a second `in` clause with `MultipleInClauses`
-- Range operators apply to an indexed field that follows any `==` and `in` clauses in the index. A standalone range (with no preceding `==`/`in` clause) is valid when a matching index exists
-- Range operators are only allowed for the last two fields used in the where condition
-- Queries using range operators (including `in`, which is treated as a range) must also include an `orderBy` statement
+- A query can have only one effective range clause. Use `Between` or one of its variants to express both bounds, or supply two complementary range clauses on the same field; Platform normalizes the pair to the equivalent `Between*` form.
+- A single `in` clause is only allowed for the last two indexed properties. This applies to ordinary document queries and grouped aggregates; [ranked](#ranked-aggregate-queries) and [having-range](#having-range-queries) queries instead pin each leading index property with one clause, at most one of which may be an `in` of 2 to 10 elements.
+- **Added in 5.0.0.** From protocol version 14, a query returning `DOCUMENTS` may carry several `in` clauses when they sit on consecutive properties of one compound index, after any `==` clauses and with an optional range clause right after the last `in`. Each `in` property needs an `orderBy` entry, the product of the `in` array sizes may not exceed 100 (`InvalidInClause` otherwise), and `startAt` / `startAfter` cannot be combined with more than one `in`. Grouped aggregate queries still accept only one `in` clause, and protocol version 13 and earlier reject a second `in` clause with `MultipleInClauses`.
+- Range operators apply to an indexed field that follows any `==` and `in` clauses in the index. A standalone range (with no preceding `==`/`in` clause) is valid when a matching index exists.
+- Range operators are only allowed for the last two fields used in the where condition.
+- Queries using range operators (including `in`, which is treated as a range) must also include an `orderBy` statement.
 
-### Evaluation Operators
+### Evaluation operators
 
 | Name | Description |
 | :-: | - |
-| startsWith | Selects documents where the value of a field begins with the specified characters. Must include an `orderBy` statement. |
-| inTimeRange | Selects documents falling in one window of a `timeRange` index grid. See [Time-range selection](#time-range-selection). Available on the v1 query surface only. |
-| inIntegerRange | *Added in Dash Platform v5.0.0.* Selects documents falling in one window of an `integerRange` index grid. See [Integer-range selection](#integer-range-selection). Available on the v1 query surface only. |
-| contains | *Added in Dash Platform v5.0.0.* Selects documents whose typed array holds the specified element. See [Typed array elements](#typed-array-elements). |
-| containsAny | *Added in Dash Platform v5.0.0.* Selects documents whose typed array holds any of the specified elements. See [Typed array elements](#typed-array-elements). |
+| `startsWith` | Selects documents where the value of a field begins with the specified characters. Must include an `orderBy` statement. |
+| `inTimeRange` | Selects documents falling in one window of a `timeRange` index grid. See [Time-range selection](#time-range-selection). Available on the v1 query surface only. |
+| `inIntegerRange` | **Added in 5.0.0.** Selects documents falling in one window of an `integerRange` index grid. See [Integer-range selection](#integer-range-selection). Available on the v1 query surface only. |
+| `contains` | **Added in 5.0.0.** Selects documents whose typed array holds the specified element. See [Typed array elements](#typed-array-elements). |
+| `containsAny` | **Added in 5.0.0.** Selects documents whose typed array holds any of the specified elements. See [Typed array elements](#typed-array-elements). |
 
 #### Time-range selection
 
@@ -152,7 +152,7 @@ Operator names are matched against a fixed set of aliases:
 
 Any other spelling is rejected.
 
-### Operator Examples
+### Operator examples
 
 :::::{tab-set}
 ::::{tab-item} Range
@@ -224,9 +224,9 @@ Any other spelling is rejected.
 ::::
 :::::
 
-## Query Modifiers
+## Query modifiers
 
-The query modifiers described here determine how query results will be sorted and what subset of data matching the query will be returned.
+The query modifiers described here determine how query results are sorted and what subset of data matching the query is returned.
 
 | Modifier | Effect | Example |
 | - | - | - |
@@ -253,7 +253,7 @@ When a `startAt` / `startAfter` cursor is combined with a range operator (`>`, `
 Ascending queries that combined a cursor with a `<` or `<=` clause previously [built their range backwards](https://github.com/dashpay/platform/blob/v4.1.0/packages/rs-drive/src/query/conditions.rs#L944-L990), returning incorrect or empty results. Paginating a bounded range now returns the expected results, so a query written against the earlier behavior may return different results after upgrading.
 :::
 
-## Aggregate Queries
+## Aggregate queries
 
 :::{versionadded} 4.0.0
 :::
@@ -262,7 +262,7 @@ Ascending queries that combined a cursor with a `<` or `<=` clause previously [b
 Protocol version 14 adds [ranked](#ranked-aggregate-queries) and [having-range](#having-range-queries) query modes, and relaxes the blanket rejection of `HAVING` and `OFFSET` accordingly.
 :::
 
-The [getDocuments](../reference/dapi-endpoints-platform-endpoints.md#getdocuments) v1 surface adds an aggregate-query mode. The same `where` / `orderBy` clauses described above still apply; an additional `select` projection (and optional `groupBy`) determines whether the request returns documents or aggregate values over the matched set.
+The [`getDocuments`](../reference/dapi-endpoints-platform-endpoints.md#getdocuments) v1 surface adds an aggregate-query mode. The same `where` / `orderBy` clauses described above still apply; an additional `select` projection (and optional `groupBy`) determines whether the request returns documents or aggregate values over the matched set.
 
 | `select` | Returns |
 | - | - |

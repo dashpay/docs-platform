@@ -1,14 +1,14 @@
 ```{eval-rst}
-.. tutorials-retrieve-identity:
+.. _tutorials-retrieve-identity:
 ```
 
 # Retrieve an identity
 
-In this tutorial we will retrieve the identity created in the [Register an Identity tutorial](../../tutorials/identities-and-names/register-an-identity.md).
+In this tutorial, you retrieve the identity created in the [Register an Identity tutorial](../../tutorials/identities-and-names/register-an-identity.md).
 
 ## Prerequisites
 
-- [General prerequisites](../../tutorials/introduction.md#prerequisites) (Node.js / Dash SDK installed)
+- [General prerequisites](../../tutorials/introduction.md#prerequisites) (Node.js / Evo SDK installed)
 - A configured client: [Setup SDK Client](../setup-sdk-client.md)
 - A Dash Platform Identity: [Tutorial: Register an Identity](../../tutorials/identities-and-names/register-an-identity.md)
 
@@ -75,7 +75,7 @@ try {
 </div>
 ```
 
-## Example Identity
+## Example identity
 
 The following example response shows a retrieved identity:
 
@@ -145,6 +145,6 @@ The following example response shows a retrieved identity:
 }
 ```
 
-## What's Happening
+## What's happening
 
 After we initialize the client, we request an identity. The `sdk.identities.fetch` method takes a single argument: an identity ID. After the identity is retrieved, it is displayed on the console.

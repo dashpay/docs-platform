@@ -1,5 +1,5 @@
 ```{eval-rst}
-.. tutorials-connect-to-network:
+.. _tutorials-connect-to-network:
 ```
 
 # Connect to a network
@@ -8,17 +8,17 @@ The purpose of this tutorial is to walk through the steps necessary to access th
 
 ## Overview
 
-Platform services are provided via a combination of HTTP and gRPC connections to DAPI. The easiest approach is to use the [Dash Evo SDK](https://www.npmjs.com/package/@dashevo/evo-sdk), which handles connection management automatically.
+Dash Platform services are provided via a combination of HTTP and gRPC connections to DAPI. The easiest approach is to use the [Evo SDK for JavaScript](https://www.npmjs.com/package/@dashevo/evo-sdk), which handles connection management automatically.
 
 ## Prerequisites
 
-- An installation of [NodeJS v22 or higher](https://nodejs.org/en/download/)
+- An installation of [Node.js v22 or higher](https://nodejs.org/en/download/)
 
-## Connect via Dash SDK
+## Connect via Evo SDK
 
-### 1. Install the Dash SDK
+### 1. Install the Evo SDK
 
-The JavaScript SDK package is available from npmjs.com and can be installed by running `npm install @dashevo/evo-sdk` from the command line:
+The Evo SDK package is available from npmjs.com and can be installed by running `npm install @dashevo/evo-sdk` from the command line:
 
 ```shell
 npm install @dashevo/evo-sdk
@@ -73,7 +73,7 @@ try {
 
 Once this returns successfully, you're ready to begin developing! See the [Quickstart](../tutorials/introduction.md#quickstart) for recommended next steps. For details on SDK methods, please refer to the [SDK documentation](https://evo-sdk.dash.org/docs.html).
 
-## Connect to a Local Devnet
+## Connect to a local devnet
 
 The SDK supports connecting to a local development network managed by [dashmate](https://github.com/dashpay/platform/tree/master/packages/dashmate). The `local` factory methods expect a dashmate-managed environment with a quorum sidecar running at `127.0.0.1:22444`.
 
@@ -96,10 +96,10 @@ try {
 To connect to a remote devnet, use `EvoSDK.devnetTrusted('<devnet name>')`, which fetches the devnet's quorum information for proof verification, or `EvoSDK.devnet('<devnet name>', { addresses: [...] })` without proof verification. To target specific DAPI nodes on any network, use `EvoSDK.withAddresses(['https://<ip>:<port>'], '<network>')`.
 :::
 
-## Connect Directly to DAPI (Optional)
+## Connect directly to DAPI (optional)
 
 :::{attention}
-Normally, the Dash SDK or another library should be used to interact with DAPI. Connecting directly may be helpful for debugging in some cases, but generally is not required.
+Normally, the Evo SDK or another library should be used to interact with DAPI. Connecting directly may be helpful for debugging in some cases, but generally is not required.
 :::
 
 The example below demonstrates retrieving the hash of the block at height 100 directly from a DAPI node via command line and several languages:

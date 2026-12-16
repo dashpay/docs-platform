@@ -1,5 +1,5 @@
 ```{eval-rst}
-.. tutorials-setup-masternode:
+.. _tutorials-setup-masternode:
 ```
 
 # Dash masternode
@@ -10,7 +10,7 @@ The purpose of this tutorial is to walk through the steps necessary to set up a 
 
 Please follow the steps in [the installation section](https://docs.dash.org/en/stable/docs/user/network/dashmate/index.html#installation) of dashmate documentation.
 
-## Local Network
+## Local network
 
 Dashmate can be used to create a local network on a single computer. This network contains multiple nodes to mimic conditions and features found in testnet/mainnet settings.
 
@@ -46,7 +46,7 @@ dashmate group status
 
 ### Mining Dash
 
-During development it may be necessary to obtain Dash to create and topup [identities](../../explanations/identity.md). This can be done using the dashmate `wallet mint` command, which mines Dash to a Dash Core address. Provide a Core address you control, or omit `--address` to have dashmate generate a new address and private key. The Platform address created in the [Create and Fund a Wallet](../../tutorials/create-and-fund-a-wallet.md) tutorial cannot receive mined Dash directly.
+During development it may be necessary to obtain Dash to create and top up [identities](../../explanations/identity.md). This can be done using the dashmate `wallet mint` command, which mines Dash to a Dash Core address. Provide a Core address you control, or omit `--address` to have dashmate generate a new address and private key. The Platform address created in the [Create and Fund a Wallet](../../tutorials/create-and-fund-a-wallet.md) tutorial cannot receive mined Dash directly.
 
 ::::{tab-set}
 :::{tab-item} Mine to provided address
@@ -93,7 +93,7 @@ Example output of `dashmate wallet mint 10 --address=yYqfdpePzn2kWtMxr9nz22HBFM7
 
 Once the address is funded, you can begin creating identities, data contracts, etc. and experimenting with Dash Platform. The [other tutorials](../../tutorials/introduction.md) in this section will help you get started.
 
-To make the Dash SDK connect to your local network, use the `localTrusted()` factory method:
+To make the Evo SDK connect to your local network, use the `localTrusted()` factory method:
 
 ```javascript
 import { EvoSDK } from '@dashevo/evo-sdk';
@@ -104,13 +104,13 @@ await sdk.connect();
 
 See [Connect to a Local Devnet](../connecting-to-testnet.md#connect-to-a-local-devnet) for more detail.
 
-## Testnet Masternode Setup
+## Testnet masternode setup
 
-:::{important}
+:::{attention}
 Running a masternode requires familiarity with Dash Platform services. Improper configuration may impact testing so please exercise caution if running a masternode.
 :::
 
-When upgrading an existing node, check the [platform release notes](https://github.com/dashpay/platform/releases) for per-release upgrade steps and breaking changes.
+When upgrading an existing node, check the [Platform release notes](https://github.com/dashpay/platform/releases) for per-release upgrade steps and breaking changes.
 
 To setup a testnet masternode, please refer to the comprehensive documentation of the process as described [here](https://docs.dash.org/en/stable/masternodes/setup-testnet.html#dashmate-installation). The following video also details how to complete the process.
 
@@ -124,11 +124,11 @@ To setup a testnet masternode, please refer to the comprehensive documentation o
 
 A full node with all Platform services can be started by running the [setup command](https://github.com/dashpay/platform/blob/v5.1.1/packages/dashmate/docs/commands/setup.md), selecting `evolution fullnode` when prompted for the node type, and then starting the node.
 
-``` text
+```shell
 dashmate setup testnet
 dashmate start
 ```
 
-## Remote Development Network
+## Remote development network
 
 For development we recommend using either a local network created via dashmate as [described above](#local-network) or using Testnet. While configuring a remote development network is possible using the Dash network deployment tool, it is beyond the scope of this documentation. For details regarding this tool, please refer to the [GitHub repository](https://github.com/dashpay/dash-network-deploy).

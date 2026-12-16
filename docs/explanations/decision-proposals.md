@@ -2,13 +2,13 @@
 .. _explanations-decision-proposals:
 ```
 
-# Decision Proposals
+# Decision proposals
 
 ## Overview
 
 Decision proposals let any identity put a question to the masternode network and receive a verifiable answer. A proposal is a document in the decision proposals system data contract, and masternodes and evonodes vote on it using their [masternode identities](../explanations/identity.md#voting).
 
-There are two kinds of proposals:
+Proposals come in these forms:
 
 * **Yes/no proposals** ask whether something should happen. They pass or fail by a rule the proposer sets when creating the proposal.
 * **Multiple-choice proposals** ask masternodes to pick one answer from a set of choices that identities enter for it.
@@ -45,7 +45,7 @@ A multiple-choice proposal has no pass threshold, minimum turnout, or end date o
 
 Because a proposal can never be deleted, a multiple-choice proposal holds no description text of its own. Text stored in the proposal could never be taken down. Instead, the proposal points to where the question is described: a URL, a description document in another data contract, or both.
 
-A description document must belong to a data contract whose masternode-elected [moderators](../explanations/platform-protocol-data-contract.md#contract-moderation) can remove it at any time. If the moderators remove the description, the proposal and its vote remain, but the text is gone. Nothing on chain checks or moderates what a URL points to.
+A description document must belong to a data contract whose masternode-elected [moderators](../explanations/platform-protocol-data-contract.md#contract-moderation) can remove it at any time. If the moderators remove the description, the proposal and its vote remain, but the text is gone. Nothing on-chain checks or moderates what a URL points to.
 
 The proposal's owner can edit its title and URL, and point it at a different description document, for two hours after creating it. Every version of the proposal is kept.
 

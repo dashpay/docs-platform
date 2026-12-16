@@ -1,5 +1,5 @@
 ```{eval-rst}
-.. tutorials-update-data-contract:
+.. _tutorials-update-data-contract:
 ```
 
 # Update a data contract
@@ -10,12 +10,12 @@ It is possible to update existing data contracts in certain backwards-compatible
 * Adding new optional properties to existing documents
 * Adding new indices only as part of new documents. Indices on existing documents cannot be added, removed, or changed.
 
-In this tutorial we will update an existing data contract.
+In this tutorial, you update an existing data contract.
 
 ## Prerequisites
 
-* [General prerequisites](../../tutorials/introduction.md#prerequisites) (Node.js / Dash SDK installed)
-* A platform address with a balance: [Tutorial: Create and Fund a Wallet](../../tutorials/create-and-fund-a-wallet.md)
+* [General prerequisites](../../tutorials/introduction.md#prerequisites) (Node.js / Evo SDK installed)
+* A Platform address with a balance: [Tutorial: Create and Fund a Wallet](../../tutorials/create-and-fund-a-wallet.md)
 * A configured client: [Setup SDK Client](../setup-sdk-client.md)
 * A Dash Platform Identity: [Tutorial: Register an Identity](../../tutorials/identities-and-names/register-an-identity.md)
 * A Dash Platform Contract ID: [Tutorial: Register a Data Contract](../../tutorials/contracts-and-documents/register-a-data-contract.md)
@@ -135,11 +135,11 @@ try {
 :::
 ::::
 
-:::{note}
+:::{seealso}
 Please refer to the [data contract reference page](../../reference/data-contracts.md) for more comprehensive details related to contracts and documents.
 :::
 
-## What's Happening
+## What's happening
 
 After we initialize the client, we get the auth key signer from the key manager. We then fetch the existing contract and modify the contract's document schema (adding an `author` property to the `note` document schema).
 

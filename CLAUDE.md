@@ -68,7 +68,7 @@ The site uses a hierarchical structure with:
 
 ## Key Development Notes
 
-- Branch from `develop` and open pull requests against `develop`. Release branches (for example, `5.1.0`) are split off `develop` only when the docs go live; see [RELEASE.md](RELEASE.md).
+- Work for an upcoming release branches from `develop` and targets `develop`. Fixes to the docs for the current release target that release's branch (for example, `5.1.0`), which is later merged back into `develop`. Release branches are split off `develop` only when the docs go live; see [RELEASE.md](RELEASE.md).
 - Uses MyST parser for enhanced Markdown features with reStructuredText compatibility
 - Custom sidebar template requires syncing via `scripts/sync_sidebar.py` after structural changes
 - Intersphinx links to related Dash documentation (user and core docs)
@@ -105,7 +105,7 @@ When updating documentation values that include GitHub source links:
 
 A new page is only visible in the rendered site if it appears in a Sphinx toctree. Sphinx will emit a `document isn't included in any toctree` warning at build time for any orphaned page, and the page won't show up in the sidebar.
 
-Top-level toctrees live in [docs/index.md](docs/index.md), grouped by section caption (`Tutorials`, `Explanations`, `Reference`, `Platform Protocol Reference`, `Resources`). When you add a new page under `docs/<section>/`, add its path (without the `.md` extension) to the matching toctree in `docs/index.md`. After editing the toctree, run `python scripts/sync_sidebar.py` so the custom sidebar template picks up the new entry.
+Top-level toctrees live in [docs/index.md](docs/index.md), grouped by section caption (`Tutorials`, `Explanations`, `Reference`, `Platform Protocol reference`, `Resources`). When you add a new page under `docs/<section>/`, add its path (without the `.md` extension) to the matching toctree in `docs/index.md`. After editing the toctree, run `python scripts/sync_sidebar.py` so the custom sidebar template picks up the new entry.
 
 Tutorials and the TUI section use nested `index.md` files with their own toctrees — check the parent `index.md` of the directory you're adding to.
 

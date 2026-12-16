@@ -1,19 +1,16 @@
 ```{eval-rst}
-.. tutorials-transfer-credits-to-identity:
+.. _tutorials-transfer-credits-to-identity:
 ```
 
-# Transfer to an Identity
+# Transfer to an identity
 
-The purpose of this tutorial is to walk through the steps necessary to transfer credits to an
-identity. Additional details regarding credits can be found in the [credits description](../../explanations/identity.md#credits).
+The purpose of this tutorial is to walk through the steps necessary to transfer credits to an identity. Additional details regarding credits can be found in the [credits description](../../explanations/identity.md#credits).
 
 ## Prerequisites
 
-- [General prerequisites](../../tutorials/introduction.md#prerequisites) (Node.js / Dash SDK
-  installed)
+- [General prerequisites](../../tutorials/introduction.md#prerequisites) (Node.js / Evo SDK installed)
 - A configured client: [Setup SDK Client](../setup-sdk-client.md)
-- Two Dash Platform Identities: [Tutorial: Register an
-  Identity](../../tutorials/identities-and-names/register-an-identity.md)
+- Two Dash Platform Identities: [Tutorial: Register an Identity](../../tutorials/identities-and-names/register-an-identity.md)
 
 ## Code
 
@@ -45,6 +42,6 @@ try {
 }
 ```
 
-## What's Happening
+## What's happening
 
 After connecting to the client, we get the transfer key signer using `keyManager.getTransfer()`. We then call `sdk.identities.creditTransfer()` with our identity, the recipient's identity ID, and the amount to transfer. After the credits are transferred, we retrieve the recipient's identity and output their updated balance to the console.

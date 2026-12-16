@@ -2,13 +2,13 @@
 .. _explanations-data-contract:
 ```
 
-# Data Contract
+# Data contract
 
 ## Overview
 
-As described briefly in the [Dash Platform Protocol explanation](../explanations/platform-protocol.md#data-contract), Dash Platform uses data contracts to define the schema (structure) of data it stores. Therefore, an application must first register a data contract before using the platform to store its data. Then, when the application attempts to store or change data, the request will only succeed if the new data matches the data contract's schema.
+As described briefly in the [Dash Platform Protocol explanation](../explanations/platform-protocol.md#data-contract), Dash Platform uses data contracts to define the schema (structure) of data it stores. Therefore, an application must first register a data contract before using Platform to store its data. Then, when the application attempts to store or change data, the request will only succeed if the new data matches the data contract's schema.
 
-The first two data contracts are the [DashPay wallet](https://www.dash.org/dashpay/) and [Dash Platform Name Service (DPNS)](../explanations/dpns.md). The concept of the social, username-based DashPay wallet served as the catalyst for development of the platform, with DPNS providing the mechanism to support usernames.
+The first two data contracts are the [DashPay wallet](https://www.dash.org/dashpay/) and [Dash Platform Name Service (DPNS)](../explanations/dpns.md). The concept of the social, username-based DashPay wallet served as the catalyst for development of Platform, with DPNS providing the mechanism to support usernames.
 
 ```{eval-rst}
 .. raw:: html
@@ -28,7 +28,7 @@ Data contracts are owned by the [identity](../explanations/identity.md) that reg
 
 Each data contract must define several fields. When using the [reference implementation](https://github.com/dashpay/platform/tree/master/packages/rs-dpp) of the Dash Platform Protocol, some of these fields are automatically set to a default value and do not have to be explicitly provided. These include:
 
-* The platform protocol schema it uses
+* The Platform protocol schema it uses
 * A contract ID (generated from a hash of the data contract's owner identity and the identity nonce)
 * One or more [documents](../explanations/platform-protocol-document.md)
 * Optional [tokens](../explanations/tokens.md) with their own configuration, distribution, and authorization rules
@@ -39,21 +39,21 @@ Each document type's schema also determines how applications can query and relat
 
 For a practical example, see the [DashPay contract](#example-contract).
 
-### Contract Groups
+### Contract groups
 
 Contract groups organize contracts, document types, and tokens into an identity-owned collection. They can scope [authentication keys](../explanations/identity.md#keys) to those members. These are separate from [token groups](../explanations/tokens.md#groups), whose member identities jointly authorize token actions.
 
 When registering a contract, the creation transition can also register a contract group, optionally with admins, and declare memberships for the new contract, its document types, or its tokens in groups the creating identity owns or administers.
 
-### Contract Moderation
+### Contract moderation
 
 A data contract can declare moderation when it is registered. Moderation gives an application a consensus-enforced way to keep abusive identities out and to take down content, rather than relying on client-side blocklists that bind only the clients that keep them.
 
 A moderated contract can keep any of three lists of identities:
 
-* **Banlist** - a banned identity cannot submit document transitions for the contract until it is unbanned.
-* **Suspension list** - a suspended identity is barred in the same way until a block time set by the moderator.
-* **Warning list** - a warning records a reason without barring anything, giving the identity and its moderators a visible step short of a suspension.
+* **Banlist**: a banned identity cannot submit document transitions for the contract until it is unbanned.
+* **Suspension list**: a suspended identity is barred in the same way until a block time set by the moderator.
+* **Warning list**: a warning records a reason without barring anything, giving the identity and its moderators a visible step short of a suspension.
 
 A banned or suspended identity can still delete its own documents under the document type's normal deletion rules. If the document type defines a retracted form (`retractedWhen`), the identity can also replace a document with that form. Token transitions are not affected. Transferring a document to a barred identity, or buying one from a barred seller, is refused.
 
@@ -61,15 +61,15 @@ A contract's moderators are its owner alone, its owner together with up to 16 id
 
 Each document type also controls what moderators may do with its documents through its `moderatorAbilities`:
 
-* **Deletion** - moderators may delete documents of the type, optionally only within a window after each document's last modification. On a contract with an elected team, a type can also let the seated team delete documents past that window by jointly approving the deletion.
-* **Removal records** - by default, a moderator's deletion leaves a permanent removal record showing whose document it was, who removed it, when, and why, plus a hash of the document and any fields the type chooses to keep public. The author is not refunded the document's storage unless the type says otherwise. Within one week, a moderator who still has a copy of the deleted document can restore it exactly as it was, unless the seated team deleted it together.
-* **Moderator-only fields** - a type can list properties that only moderators write, such as the status of a report. Documents record the last such write in the `$moderatedAt` and `$moderatedBy` fields.
+* **Deletion**: moderators may delete documents of the type, optionally only within a window after each document's last modification. On a contract with an elected team, a type can also let the seated team delete documents past that window by jointly approving the deletion.
+* **Removal records**: by default, a moderator's deletion leaves a permanent removal record showing whose document it was, who removed it, when, and why, plus a hash of the document and any fields the type chooses to keep public. The author is not refunded the document's storage unless the type says otherwise. Within one week, a moderator who still has a copy of the deleted document can restore it exactly as it was, unless the seated team deleted it together.
+* **Moderator-only fields**: a type can list properties that only moderators write, such as the status of a report. Documents record the last such write in the `$moderatedAt` and `$moderatedBy` fields.
 
 These abilities are fixed when the document type is defined. Any document type, moderated or not, can also charge declared action fees, on top of normal processing fees, for actions on its documents. Each fee has an owner part that the contract owner claims and, on a moderated contract, a moderators part that the moderation team shares (see [`getContractFeePots`](../reference/dapi-endpoints-platform-endpoints.md#getcontractfeepots)). Moderation status, list entries, removal records, and the actions of an elected team can be queried and proven; see the [Contract Moderation endpoints](../reference/dapi-endpoints.md#contract-moderation).
 
 ### Registration
 
-Once a [Dash Platform Protocol](../explanations/platform-protocol.md) compliant data contract has been defined, it may be registered on the platform. Registration is completed by submitting a state transition containing the data contract to [DAPI](../explanations/dapi.md).
+Once a [Dash Platform Protocol](../explanations/platform-protocol.md) compliant data contract has been defined, it may be registered on Platform. Registration is completed by submitting a state transition containing the data contract to [DAPI](../explanations/dapi.md).
 
 The drawing below illustrates the steps an application developer follows to complete registration.
 
@@ -101,11 +101,11 @@ A contract update cannot remove or modify an existing token or group. Changing a
 
 Optional contract revision history storage allows contracts to retain a record of their revisions that can be retrieved and verified. Identity key access rules also allow an encryption or decryption key to be bound to a specific contract or document type for more granular key management. Non-master authentication keys can also be bound to a contract, document type, or contract group, restricting them to batch transitions within those bounds. See [Identity keys](../explanations/identity.md#keys).
 
-:::{note}
+:::{seealso}
 For more detailed information, see the [Platform Protocol Reference - Data Contract](../protocol-ref/data-contract.md) page.
 :::
 
-## Example Contract
+## Example contract
 
 The [DashPay contract](https://github.com/dashpay/platform/blob/v5.1.1/packages/dashpay-contract/schema/v3/dashpay.schema.json) is included below for reference. It defines `profile`, `contactInfo`, `contactRequest`, and `privateContactRequest` documents. Each of these documents then defines the properties and indices they require:
 
@@ -485,9 +485,9 @@ The [DashPay contract](https://github.com/dashpay/platform/blob/v5.1.1/packages/
     :class: no-scaled-link
     :align: center
     :width: 90%
-    :alt: Dashpay Contract Diagram
+    :alt: DashPay Contract Diagram
 
-    Dashpay Contract Diagram
+    DashPay Contract Diagram
   ```
 
   View [a full-size copy of this diagram](./img/dashpay-uml.png).

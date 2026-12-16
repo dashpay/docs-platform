@@ -4,15 +4,10 @@
 
 # Platform docs
 
-Welcome to the Dash Platform developer documentation. You'll find guides and documentation to help
-you start working with Dash Platform and building decentralized applications on Dash. This site
-focuses on the developer-facing concepts, tutorials, and API references for working with Platform's
-public network and open-source tooling.
+Welcome to the Dash Platform developer documentation. You'll find guides and documentation to help you start working with Dash Platform and building decentralized applications on Dash. This site focuses on the developer-facing concepts, tutorials, and API references for working with Platform's public network and open-source tooling.
 
-:::{note}
-Looking for the current source tree or lower-level implementation details? See the
-[Dash Platform monorepo](https://github.com/dashpay/platform) and the
-[Dash Platform Book](https://dashpay.github.io/platform/).
+:::{seealso}
+Looking for the current source tree or lower-level implementation details? See the [Dash Platform monorepo](https://github.com/dashpay/platform) and the [Dash Platform Book](https://dashpay.github.io/platform/).
 :::
 
 ```{eval-rst}
@@ -58,12 +53,12 @@ Looking for the current source tree or lower-level implementation details? See t
         +++
         :ref:`Click to begin <reference-dapi-endpoints>`
 
-    .. grid-item-card:: 🔍 Platform Protocol Reference
+    .. grid-item-card:: 🔍 Platform Protocol reference
         :margin: 2 2 auto auto
         :link-type: ref
         :link: protocol-ref-overview
         
-        Dash Platform protocol reference
+        Dash Platform Protocol reference
         
         +++
         :ref:`Click to begin <protocol-ref-overview>`
@@ -157,7 +152,7 @@ reference/glossary
 ```{toctree}
 :maxdepth: 2
 :titlesonly:
-:caption: Platform Protocol Reference
+:caption: Platform Protocol reference
 :hidden:
 
 protocol-ref/overview

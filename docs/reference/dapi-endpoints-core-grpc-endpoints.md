@@ -2,11 +2,11 @@
 .. _reference-dapi-endpoints-core-grpc:
 ```
 
-# Core gRPC Endpoints
+# Core gRPC endpoints
 
-Please refer to the [gRPC Overview](../reference/dapi-endpoints-grpc-overview.md) for details regarding running the examples shown below, encoding/decoding the request/response data, and clients available for several languages.
+See the [gRPC Overview](../reference/dapi-endpoints-grpc-overview.md) for details regarding running the examples shown below, encoding/decoding the request/response data, and clients available for several languages.
 
-## Endpoint Details
+## Endpoint details
 
 ### broadcastTransaction
 
@@ -14,20 +14,20 @@ Please refer to the [gRPC Overview](../reference/dapi-endpoints-grpc-overview.md
 DAPI decodes Dash Core v24 blocks and transactions, including version 3 provider transactions (ProRegTx and ProUpServTx) and blocks whose coinbase special transaction is version 4. Version 3 provider transactions, previously refused with `INVALID_ARGUMENT`, are now accepted.
 :::
 
-**Returns**: The transaction id (TXID) if successful  
+**Returns**: The transaction ID (TXID) if successful  
 **Parameters**:
 
-| Name              | Type    | Required | Description                          |
-| ----------------- | ------- | -------- | ------------------------------------ |
-| `transaction`     | Bytes   | Yes      | A raw transaction. Must be non-empty and must not exceed the standard transaction weight limit (400,000). |
-| `allow_high_fees` | Boolean | No       | Enables bypassing the high fee check. Currently ignored by the node. |
-| `bypass_limits`   | Boolean | No       | Currently ignored by the node. |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `transaction` | Bytes | Yes | A raw transaction. Must be non-empty and must not exceed the standard transaction weight limit (400,000). |
+| `allow_high_fees` | Boolean | No | Enables bypassing the high fee check. Currently ignored by the node. |
+| `bypass_limits` | Boolean | No | Currently ignored by the node. |
 
 :::{versionadded} 4.1.0
 Two size checks were added. Raw transaction bytes exceeding the standard transaction weight limit are rejected with `RESOURCE_EXHAUSTED` before parsing, and a transaction whose computed weight exceeds that limit once parsed is rejected with `INVALID_ARGUMENT`. An empty or malformed transaction is also rejected with `INVALID_ARGUMENT`.
 :::
 
-#### Example Request and Response
+#### Example request and response
 
 ::::{tab-set}
 :::{tab-item} JavaScript (dapi-client)
@@ -90,7 +90,7 @@ corePromiseClient.client.broadcastTransaction({ transaction: tx.toBuffer() })
 
 **Parameters**: None
 
-#### Example Request and Response
+#### Example request and response
 
 ::::{tab-set}
 :::{tab-item} JavaScript (dapi-client)
@@ -128,7 +128,7 @@ corePromiseClient.client.getBestBlockHeight(new GetBestBlockHeightRequest())
 ```
 :::
 
-:::{tab-item} Shell (gRPCurl)
+:::{tab-item} gRPCurl
 :sync: grpcurl
 ```shell
 grpcurl -proto protos/core/v0/core.proto \
@@ -162,15 +162,15 @@ grpcurl -proto protos/core/v0/core.proto \
 
 **Parameters**:
 
-| Name                      | Type    | Required | Description                                         |
-| ------------------------- | ------- | -------- | --------------------------------------------------- |
-| **One of the following:** |         |          |                                                     |
-| `hash`                    | String  | No       | Return the block matching the hex-encoded block hash provided |
-| `height`                  | Integer | No       | Return the block matching the block height provided |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| **One of the following:** | | | |
+| `hash` | String | No | Return the block matching the hex-encoded block hash provided |
+| `height` | Integer | No | Return the block matching the block height provided |
 
 One of `hash` or `height` must be provided; the request carries them as a `oneof`, so supplying both is not possible on the wire. Omitting both, or sending a blank `hash`, returns `INVALID_ARGUMENT`. A `height` above the chain tip also returns `INVALID_ARGUMENT`, passing through Core's own message, while a correctly formatted but unknown `hash` returns `NOT_FOUND` ("Block not found").
 
-#### Example Request and Response
+#### Example request and response
 
 ::::{tab-set}
 :::{tab-item} JavaScript (dapi-client)
@@ -225,7 +225,7 @@ corePromiseClient.client.getBlock({
 ```
 :::
 
-:::{tab-item} Shell (gRPCurl)
+:::{tab-item} gRPCurl
 :sync: grpcurl
 ```shell
 grpcurl -proto protos/core/v0/core.proto \
@@ -266,10 +266,10 @@ Note: The gRPCurl response `block` data is Base64 encoded
 
 The response `status` is one of `NOT_STARTED`, `SYNCING`, `READY`, or `ERROR`, derived from Core: `ERROR` when Core reports any warning, `READY` when verification progress reaches at least 0.9999, and `SYNCING` otherwise. `NOT_STARTED` is defined on the wire but is not currently emitted, and `status` falls back to `ERROR` if the Core query itself fails. `chain.is_synced` is simply `status == READY`.
 
-#### Example Request and Response
+#### Example request and response
 
 ::::{tab-set}
-:::{tab-item}  JavaScript (dapi-client)
+:::{tab-item} JavaScript (dapi-client)
 :sync: js-dapi-client
 ```javascript
 const DAPIClient = require('@dashevo/dapi-client');
@@ -304,7 +304,7 @@ corePromiseClient.client.getBlockchainStatus(new GetBlockchainStatusRequest())
 ```
 :::
 
-:::{tab-item} Shell (gRPCurl)
+:::{tab-item} gRPCurl
 :sync: grpcurl
 ```shell
 # Run in the platform repository's `packages/dapi-grpc/` directory
@@ -400,10 +400,10 @@ Note: The gRPCurl response `bestBlockHash` and `chainWork` data is Base64 encode
 
 The response `status` is one of `UNKNOWN`, `WAITING_FOR_PROTX`, `POSE_BANNED`, `REMOVED`, `OPERATOR_KEY_CHANGED`, `PROTX_IP_CHANGED`, `READY`, or `ERROR`. Note two caveats: `pose_penalty` returns `0` both when there is no penalty and when the lookup fails, and `sync_progress` here is quantized to `0`, `1/3`, `2/3`, or `1`, unlike the continuous [`getBlockchainStatus`](#getblockchainstatus) `sync_progress`.
 
-#### Example Request and Response
+#### Example request and response
 
 ::::{tab-set}
-:::{tab-item}  JavaScript (dapi-client)
+:::{tab-item} JavaScript (dapi-client)
 :sync: js-dapi-client
 ```javascript
 const DAPIClient = require('@dashevo/dapi-client');
@@ -438,7 +438,7 @@ corePromiseClient.client.getMasternodeStatus(new GetMasternodeStatusRequest())
 ```
 :::
 
-:::{tab-item} Shell (gRPCurl)
+:::{tab-item} gRPCurl
 :sync: grpcurl
 ```shell
 # Run in the platform repository's `packages/dapi-grpc/` directory
@@ -484,13 +484,13 @@ Note: The gRPCurl response `proTxHash` data is Base64 encoded.
 **Returns**: A raw transaction  
 **Parameters**:
 
-| Name | Type   | Required | Description             |
-| ---- | ------ | -------- | ----------------------- |
-| `id` | String | Yes      | A transaction id (TXID) |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `id` | String | Yes | A transaction ID (TXID) |
 
 An empty or whitespace-only `id` returns `INVALID_ARGUMENT` ("id is not specified"). An unknown transaction returns `NOT_FOUND` ("Transaction not found").
 
-#### Example Request and Response
+#### Example request and response
 
 ::::{tab-set}
 :::{tab-item} JavaScript (dapi-client)
@@ -530,7 +530,7 @@ corePromiseClient.client.getTransaction({ id: txid })
 ```
 :::
 
-:::{tab-item} Shell (gRPCurl)
+:::{tab-item} gRPCurl
 :sync: grpcurl
 ```shell
 grpcurl -proto protos/core/v0/core.proto \
@@ -602,14 +602,14 @@ This endpoint helps support simplified payment verification ([SPV](https://docs.
 **Returns**: streams the requested block header information  
 **Parameters**:
 
-| Name                      | Type    | Required | Description                                                                                       |
-| ------------------------- | ------- | -------- | ------------------------------------------------------------------------------------------------- |
-| ----------                |         |          |                                                                                                   |
-| **Exactly one of the following is required:** |         |          |                                                                       |
-| `from_block_hash`         | Bytes   | No       | Return records beginning with the block hash provided. Must be exactly 32 bytes. |
-| `from_block_height`       | Integer | No       | Return records beginning with the block height provided. Minimum value is 1.     |
-| ----------                |         |          |                                                                                                   |
-| `count`                   | Integer | No       | Number of blocks to sync. If set to 0 syncing is continuously sends new data as well (default: 0) |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| ---------- | | | |
+| **Exactly one of the following is required:** | | | |
+| `from_block_hash` | Bytes | No | Return records beginning with the block hash provided. Must be exactly 32 bytes. |
+| `from_block_height` | Integer | No | Return records beginning with the block height provided. Minimum value is 1. |
+| ---------- | | | |
+| `count` | Integer | No | Number of blocks to sync. If set to 0 syncing is continuously sends new data as well (default: 0) |
 
 :::{versionadded} 4.1.0
 `from_block_height` must be at least 1 and `from_block_hash` must be exactly 32 bytes; other values are rejected with `INVALID_ARGUMENT`. Omitting both is also rejected.
@@ -620,7 +620,7 @@ A node accepts at most 64 concurrent streams on this endpoint. A subscribe attem
 **Example Request and Response**
 
 ::::{tab-set}
-:::{tab-item} Shell (gRPCurl)
+:::{tab-item} gRPCurl
 :sync: grpcurl
 ```shell
 grpcurl -proto protos/core/v0/core.proto \
@@ -658,8 +658,7 @@ Note: The gRPCurl response `chainlock` and `headers` data is Base64 encoded
 
 ### subscribeToMasternodeList
 
-This endpoint returns the full masternode list from the genesis block to the chain tip as the first
-message and then streams masternode list updates with every new block.
+This endpoint returns the full masternode list from the genesis block to the chain tip as the first message and then streams masternode list updates with every new block.
 
 **Returns**: Streams the requested masternode list updates
 
@@ -669,10 +668,10 @@ message and then streams masternode list updates with every new block.
 A node accepts at most 64 concurrent streams on this endpoint. A subscribe attempt beyond that returns `RESOURCE_EXHAUSTED` — back off and retry, or connect to a different node.
 :::
 
-#### Example Request and Response
+#### Example request and response
 
 ::::{tab-set}
-:::{tab-item} Shell (gRPCurl)
+:::{tab-item} gRPCurl
 :sync: grpcurl
 ```shell
 grpcurl -proto protos/core/v0/core.proto \
@@ -710,29 +709,26 @@ The stream can deliver more than one transaction with the same txid. Platform re
 **Returns**: streams the requested transaction information  
 **Parameters**:
 
-The `bloom_filter` message is optional. Omitting it streams all transactions. When it is supplied,
-`v_data` must be non-empty and `n_hash_funcs` must be between 1 and 50.
+The `bloom_filter` message is optional. Omitting it streams all transactions. When it is supplied, `v_data` must be non-empty and `n_hash_funcs` must be between 1 and 50.
 
-| Name                         | Type    | Required | Description                                                                                              |
-| ---------------------------- | ------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| `bloom_filter.v_data`        | Bytes   | No       | The filter itself is simply a bit field of arbitrary byte-aligned size. Must be non-empty when a filter is supplied. The maximum size is 36,000 bytes |
-| `bloom_filter.n_hash_funcs`  | Integer | No       | The number of hash functions to use in this filter. Must be between 1 and 50                            |
-| `bloom_filter.n_tweak`       | Integer | No       | A random value to add to the seed value in the hash function used by the bloom filter                    |
-| `bloom_filter.n_flags`       | Integer | No       | A set of flags that control how matched items are added to the filter                                    |
-| ----------                   |         |          |                                                                                                          |
-| **Exactly one of the following is required:** |         |          |                                                                         |
-| `from_block_hash`            | Bytes   | No       | Return records beginning with the block hash provided. Must be exactly 32 bytes. |
-| `from_block_height`          | Integer | No       | Return records beginning with the block height provided. Minimum value is 1.     |
-| ----------                   |         |          |                                                                                                          |
-| `count`                      | Integer | No       | Number of blocks to sync. If set to 0, syncing continuously sends new data as well (default: 0)        |
-| `send_transaction_hashes`  | Boolean | No       | Defined in the protocol but currently ignored by the node |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `bloom_filter.v_data` | Bytes | No | The filter itself is simply a bit field of arbitrary byte-aligned size. Must be non-empty when a filter is supplied. The maximum size is 36,000 bytes |
+| `bloom_filter.n_hash_funcs` | Integer | No | The number of hash functions to use in this filter. Must be between 1 and 50 |
+| `bloom_filter.n_tweak` | Integer | No | A random value to add to the seed value in the hash function used by the bloom filter |
+| `bloom_filter.n_flags` | Integer | No | A set of flags that control how matched items are added to the filter |
+| ---------- | | | |
+| **Exactly one of the following is required:** | | | |
+| `from_block_hash` | Bytes | No | Return records beginning with the block hash provided. Must be exactly 32 bytes. |
+| `from_block_height` | Integer | No | Return records beginning with the block height provided. Minimum value is 1. |
+| ---------- | | | |
+| `count` | Integer | No | Number of blocks to sync. If set to 0, syncing continuously sends new data as well (default: 0) |
+| `send_transaction_hashes` | Boolean | No | Defined in the protocol but currently ignored by the node |
 
 :::{versionadded} 4.1.0
 `from_block_height` must be at least 1 and `from_block_hash` must be exactly 32 bytes; other values are rejected with `INVALID_ARGUMENT`. Omitting both is also rejected.
 
-An interrupted mempool snapshot has no equivalent cursor because the request specifies only a
-starting block. A reconnecting client therefore requests the snapshot in full and should reconcile
-mempool state rather than assume the interrupted snapshot completed.
+An interrupted mempool snapshot has no equivalent cursor because the request specifies only a starting block. A reconnecting client therefore requests the snapshot in full and should reconcile mempool state rather than assume the interrupted snapshot completed.
 
 A node accepts at most 64 concurrent streams on this endpoint. A subscribe attempt beyond that returns `RESOURCE_EXHAUSTED` — back off and retry, or connect to a different node. An established stream can also be terminated with `RESOURCE_EXHAUSTED`; see [stream termination and backpressure](dapi-endpoints-grpc-overview.md#stream-termination-and-backpressure).
 :::
@@ -800,7 +796,7 @@ const DAPIClient = require('@dashevo/dapi-client');
 })();
 ```
 :::
-:::{tab-item} Request (gRPCurl)
+:::{tab-item} gRPCurl
 :sync: grpcurl
 ```shell
 grpcurl -proto protos/core/v0/core.proto \
@@ -895,11 +891,11 @@ Note: The gRPCurl response `transactions` and `rawMerkleBlock` data is Base64 en
   Response shape: { "fee": <double> }
 ```
 
-## Deprecated Endpoints
+## Deprecated endpoints
 
 There are no recently deprecated endpoints. For older endpoints, see the [previous version of this documentation](https://docs.dash.org/projects/platform/en/5.0.0/docs/reference/dapi-endpoints-core-grpc-endpoints.html).
 
-## Code Reference
+## Code reference
 
 Implementation details related to the information on this page can be found in:
 

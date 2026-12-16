@@ -19,13 +19,13 @@ Where [DashMint Lab](dashmint-lab.md) covers the NFT-shaped operations (mint, tr
 
 ## What this app does
 
-The app ships with a bundled note contract so the read path works on a fresh install without registering anything. After login, users can create notes (optional `title`, required `message`), edit them in place, and delete them. The editor reports field length in **UTF-8 bytes** rather than characters, because that's what Platform's `maxLength` constraint actually checks. A localStorage-backed cache paints the recent-notes list instantly on reload while a background query revalidates against the network.
+The app ships with a bundled note contract so the read path works on a fresh install without registering anything. After login, users can create notes (optional `title`, required `message`), edit them in place, and delete them. The editor reports field length in **UTF-8 bytes** rather than characters, because that's what Platform's `maxLength` constraint actually checks. A `localStorage`-backed cache paints the recent-notes list instantly on reload while a background query revalidates against the network.
 
 For background on data contracts and document state transitions, see [Submit documents](../contracts-and-documents/submit-documents.md), [Update documents](../contracts-and-documents/update-documents.md), and [Delete documents](../contracts-and-documents/delete-documents.md).
 
 ## How the code is structured
 
-Every Platform SDK call lives in its own file under `src/dash/`. The React UI is a thin layer on top that wires those functions to forms and buttons. Like DashMint, Dashnote imports the same `setupDashClient-core.mjs` module covered in [Setup SDK Client](../setup-sdk-client.md), so the Node tutorials and this app share one source of truth for client creation and key derivation.
+Every Evo SDK call lives in its own file under `src/dash/`. The React UI is a thin layer on top that wires those functions to forms and buttons. Like DashMint, Dashnote imports the same `setupDashClient-core.mjs` module covered in [Setup SDK Client](../setup-sdk-client.md), so the Node tutorials and this app share one source of truth for client creation and key derivation.
 
 ## TL;DR
 
@@ -38,7 +38,7 @@ If you just want the mental model: read the architecture table, then `createNote
 
 ## Prerequisites
 
-- [General prerequisites](../introduction.md#prerequisites) (Node.js / Dash SDK installed)
+- [General prerequisites](../introduction.md#prerequisites) (Node.js / Evo SDK installed)
 - A configured client: [Setup SDK Client](../setup-sdk-client.md) — Dashnote re-uses `setupDashClient-core.mjs`
 - A registered identity: [Register an Identity](../identities-and-names/register-an-identity.md)
 - Familiarity with data contracts: [Register a Data Contract](../contracts-and-documents/register-a-data-contract.md)
@@ -47,7 +47,7 @@ If you just want the mental model: read the architecture table, then `createNote
 
 ## Clone and run
 
-```bash
+```shell
 git clone https://github.com/dashpay/platform-tutorials.git
 cd platform-tutorials/example-apps/dashnote
 npm install
@@ -60,10 +60,10 @@ Production build: `npm run build && npm run preview`.
 
 ## Architecture tour
 
-Every Platform SDK call lives in its own file under `src/dash/`:
+Every Evo SDK call lives in its own file under `src/dash/`:
 
 | Operation | File | SDK method |
-| --------- | ---- | ---------- |
+| --- | --- | --- |
 | Connect to testnet | `src/dash/client.ts` | `EvoSDK.testnetTrusted()` + `sdk.connect()` |
 | Derive identity keys | `src/dash/keyManager.ts` | `wallet.deriveKeyFromSeedWithPath` |
 | Register note contract | `src/dash/contract.ts` | `sdk.contracts.publish` |
@@ -73,11 +73,11 @@ Every Platform SDK call lives in its own file under `src/dash/`:
 | List notes | `src/dash/queries.ts` | `sdk.documents.query` |
 | Get one note | `src/dash/queries.ts` | `sdk.documents.get` |
 
-Three supporting files glue the operations together:
+These supporting files glue the operations together:
 
 - `src/dash/types.ts` — shared SDK types (`DashSdk`, `DashKeyManager`, query result shapes) wired through every dash helper.
 - `src/lib/logger.ts` — `Logger` function type plus `errorMessage(err)`. Plumbed through every dash call so progress streams to the activity log; `level: "success" | "error"` raises sonner toasts.
-- `src/lib/notesCache.ts` — localStorage-backed note list keyed by `identityId + contractId + network`. Powers optimistic paint on reload before background revalidation completes.
+- `src/lib/notesCache.ts` — `localStorage`-backed note list keyed by `identityId + contractId + network`. Powers optimistic paint on reload before background revalidation completes.
 
 `client.ts` and `keyManager.ts` are just re-exports:
 
@@ -90,7 +90,7 @@ That means the connection and key-derivation behavior are the same as in the Nod
 
 ## The update pattern
 
-Every update on an existing Platform document follows the same three steps:
+Every update on an existing Platform document follows the same steps:
 
 1. Fetch the current on-chain document so you can read its revision.
 2. Set `revision = BigInt(existing.revision ?? 0) + 1n`. Platform rejects state transitions that don't strictly increase the revision.
@@ -320,7 +320,7 @@ export async function createNote({
 `updateNote.ts` is the canonical fetch-then-bump-revision write:
 
 - Call `sdk.documents.get` to read the current on-chain revision.
-- Increment it by one and build a new `Document` with the same id and ownerId.
+- Increment it by one and build a new `Document` with the same `id` and `ownerId`.
 - Submit via `sdk.documents.replace`. Replays without bumping the revision are rejected by the state transition.
 
 The optional `expectedRevision` parameter guards against a concurrent edit: if the on-chain revision no longer matches what the caller last loaded, the update is refused with a "reload and try again" error instead of silently overwriting the newer version.
@@ -410,7 +410,7 @@ export async function updateNote({
 
 ### Delete a note
 
-`deleteNote.ts` is the inverse of create — no fetch needed. `sdk.documents.delete` only needs enough identifying fields (id, ownerId, dataContractId, documentTypeName), not a full document, so we can skip the round-trip.
+`deleteNote.ts` is the inverse of create — no fetch needed. `sdk.documents.delete` only needs enough identifying fields (`id`, `ownerId`, `dataContractId`, `documentTypeName`), not a full document, so we can skip the round-trip.
 
 ```{code-block} typescript
 :caption: deleteNote.ts

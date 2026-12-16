@@ -2,35 +2,35 @@
 .. _reference-dapi-endpoints-core-jsonrpc:
 ```
 
-# JSON-RPC Endpoints
+# JSON-RPC endpoints
 
 ## Overview
 
 The endpoints described on this page provide access to information from the Core chain (layer 1).
 
-### Required Parameters
+### Required parameters
 
 All valid JSON-RPC requests require the inclusion the parameters listed in the following table.
 
-| Name      | Type    | Description                                                                           |
-| --------- | ------- | ------------------------------------------------------------------------------------- |
-| `method`  | String  | Name of the endpoint                                                                  |
-| `id`      | Integer | Request id (returned in the response to differentiate results from the same endpoint) |
-| `jsonrpc` | String  | JSON-RPC version ("2.0")                                                              |
-| `params`  | Object, array, or string | Endpoint arguments. Optional for endpoints that take none. |
+| Name | Type | Description |
+| --- | --- | --- |
+| `method` | String | Name of the endpoint |
+| `id` | Integer | Request ID (returned in the response to differentiate results from the same endpoint) |
+| `jsonrpc` | String | JSON-RPC version ("2.0") |
+| `params` | Object, array, or string | Endpoint arguments. Optional for endpoints that take none. |
 
 The shape `params` accepts varies by endpoint: [`getBlockHash`](#getblockhash) takes an object, while [`sendRawTransaction`](#sendrawtransaction) takes an array or a bare hex string. See each endpoint's parameters below.
 
 Additional information may be found in the [JSON-RPC 2.0 specification](https://www.jsonrpc.org/specification#request_object).
 
-## Endpoint Details
+## Endpoint details
 
 ### getBestBlockHash
 
 **Returns**: the block hash of the chaintip  
 **Parameters**: none
 
-#### Example Request and Response
+#### Example request and response
 
 ::::{tab-set}
 :::{tab-item} Curl
@@ -66,7 +66,7 @@ request(options, function (error, response, body) {
 });
 ```
 :::
-:::{tab-item} NodeJS
+:::{tab-item} Node.js
 ```javascript
 var XMLHttpRequest = require('xhr2');
 var data = '{"method":"getBestBlockHash","id":1,"jsonrpc":"2.0"}';
@@ -144,11 +144,11 @@ puts response.read_body
 **Returns**:  the block hash for the given height  
 **Parameters**:
 
-| Name     | Type    | Required | Description  |
-| -------- | ------- | -------- | ------------ |
-| `height` | Integer | Yes      | Block height |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `height` | Integer | Yes | Block height |
 
-#### Example Request and Response
+#### Example request and response
 
 ::::{tab-set}
 :::{tab-item} Curl
@@ -227,13 +227,11 @@ puts response.read_body
 
 ### getStatus
 
-**Returns**: Platform status information. This is the JSON-RPC equivalent of the Platform
-[`getStatus`](../reference/dapi-endpoints-platform-endpoints.md#getstatus) gRPC endpoint, and returns
-the same response object.
+**Returns**: Platform status information. This is the JSON-RPC equivalent of the Platform [`getStatus`](../reference/dapi-endpoints-platform-endpoints.md#getstatus) gRPC endpoint, and returns the same response object.
 
 **Parameters**: none
 
-#### Example Request and Response
+#### Example request and response
 
 ::::{tab-set}
 :::{tab-item} Curl
@@ -258,7 +256,7 @@ curl -k --request POST \
 DAPI decodes Dash Core v24 transactions, so version 3 provider transactions (ProRegTx and ProUpServTx), previously refused, are now accepted.
 :::
 
-**Returns**: the transaction id (TXID) of the submitted transaction
+**Returns**: the transaction ID (TXID) of the submitted transaction
 
 **Parameters**:
 
@@ -274,7 +272,7 @@ Positional parameters have no names on the wire; the names below are for referen
 
 The transaction is validated before broadcast: it must be non-empty, must not exceed the standard transaction weight limit as a raw byte count on the wire, and must not exceed that same weight limit once parsed. All three are reported as `-32602` over JSON-RPC; the [gRPC equivalent](../reference/dapi-endpoints-core-grpc-endpoints.md#broadcasttransaction) returns `RESOURCE_EXHAUSTED` for the wire-size check and `INVALID_ARGUMENT` for the other two.
 
-#### Example Request and Response
+#### Example request and response
 
 ::::{tab-set}
 :::{tab-item} Curl
@@ -293,11 +291,11 @@ curl -k --request POST \
 :::
 ::::
 
-## Deprecated Endpoints
+## Deprecated endpoints
 
 There are no recently deprecated endpoints. For older endpoints, see the [previous version of this documentation](https://docs.dash.org/projects/platform/en/5.0.0/docs/reference/dapi-endpoints-json-rpc-endpoints.html).
 
-## Code Reference
+## Code reference
 
 Implementation details related to the information on this page can be found in:
 

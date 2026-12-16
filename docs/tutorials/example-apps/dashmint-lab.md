@@ -1,5 +1,5 @@
 ```{eval-rst}
-.. tutorials-example-apps-dashmint-lab:
+.. _tutorials-example-apps-dashmint-lab:
 ```
 
 # DashMint Lab — NFT marketplace
@@ -23,7 +23,7 @@ For background on Dash Platform NFT features such as transfer, trade, delete, an
 
 ## How the code is structured
 
-Every Platform SDK call lives in its own file under `src/dash/`. The React UI is a thin layer on top that wires those functions to forms and buttons. Because the app is browser-based, it imports the same `setupDashClient-core.mjs` module already covered in [Setup SDK Client](../setup-sdk-client.md), so the Node tutorials and this app share one source of truth for client creation and key derivation.
+Every Evo SDK call lives in its own file under `src/dash/`. The React UI is a thin layer on top that wires those functions to forms and buttons. Because the app is browser-based, it imports the same `setupDashClient-core.mjs` module already covered in [Setup SDK Client](../setup-sdk-client.md), so the Node tutorials and this app share one source of truth for client creation and key derivation.
 
 ## TL;DR
 
@@ -38,7 +38,7 @@ If you just want the mental model: read the architecture table, then `contract.t
 
 ## Prerequisites
 
-- [General prerequisites](../introduction.md#prerequisites) (Node.js / Dash SDK installed)
+- [General prerequisites](../introduction.md#prerequisites) (Node.js / Evo SDK installed)
 - A configured client: [Setup SDK Client](../setup-sdk-client.md) — DashMint re-uses `setupDashClient-core.mjs`
 - A registered identity: [Register an Identity](../identities-and-names/register-an-identity.md)
 - Familiarity with data contracts: [Register a Data Contract](../contracts-and-documents/register-a-data-contract.md) — particularly the NFT tab
@@ -48,7 +48,7 @@ If you just want the mental model: read the architecture table, then `contract.t
 
 ## Clone and run
 
-```bash
+```shell
 git clone https://github.com/dashpay/platform-tutorials.git
 cd platform-tutorials/example-apps/dashmint-lab
 npm install
@@ -61,10 +61,10 @@ Production build: `npm run build && npm run preview`.
 
 ## Architecture tour
 
-Every Platform SDK call lives in its own file under `src/dash/`:
+Every Evo SDK call lives in its own file under `src/dash/`:
 
 | Operation | File | SDK method |
-| --------- | ---- | ---------- |
+| --- | --- | --- |
 | Connect to testnet | `src/dash/client.ts` | `EvoSDK.testnetTrusted()` + `sdk.connect()` |
 | Derive identity keys | `src/dash/keyManager.ts` | `wallet.deriveKeyFromSeedWithPath` |
 | Deploy card contract | `src/dash/contract.ts` | `sdk.contracts.publish` |
@@ -79,7 +79,7 @@ Every Platform SDK call lives in its own file under `src/dash/`:
 
 A few supporting files glue the operations together:
 
-- `src/dash/withAuthedCard.ts` — shared mutation prelude used by transfer, setPrice, purchase, and burn. Fetches the document, bumps its revision, and resolves the auth signer.
+- `src/dash/withAuthedCard.ts` — shared mutation prelude used by transfer, `setPrice`, purchase, and burn. Fetches the document, bumps its revision, and resolves the auth signer.
 - `src/dash/dashMintToken.ts` — fixed-supply DashMint token constants, `tokenPaymentInfo`, token balance lookup, and minted-count calculation.
 - `src/dash/logger.ts` — shared `Logger` type so every operation can stream progress to the UI activity log.
 
@@ -166,7 +166,7 @@ The Mint tab uses `fetchDashMintTokenBalance()` to disable minting when the sign
 
 ## Shared mutation pattern
 
-Every mutation on an existing card — transfer, set price, purchase, burn — runs the same four steps:
+Every mutation on an existing card — transfer, set price, purchase, burn — runs the same steps:
 
 1. Get an auth signer for the current identity.
 2. Fetch the current on-chain `Document` (needed to know its revision).

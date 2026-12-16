@@ -1,10 +1,10 @@
 ```{eval-rst}
-.. tutorials-register-name-for-identity:
+.. _tutorials-register-name-for-identity:
 ```
 
 # Register a name for an identity
 
-The purpose of this tutorial is to walk through the steps necessary to register a [Dash Platform Name Service (DPNS)](../../reference/glossary.md#dash-platform-naming-service-dpns) name.
+The purpose of this tutorial is to walk through the steps necessary to register a [Dash Platform Name Service (DPNS)](../../reference/glossary.md#dash-platform-name-service-dpns) name.
 
 ## Overview
 
@@ -12,8 +12,8 @@ Dash Platform names make cryptographic identities easy to remember and communica
 
 ## Prerequisites
 
-- [General prerequisites](../../tutorials/introduction.md#prerequisites) (Node.js / Dash SDK installed)
-- A platform address with a balance: [Tutorial: Create and Fund a Wallet](../../tutorials/create-and-fund-a-wallet.md)
+- [General prerequisites](../../tutorials/introduction.md#prerequisites) (Node.js / Evo SDK installed)
+- A Platform address with a balance: [Tutorial: Create and Fund a Wallet](../../tutorials/create-and-fund-a-wallet.md)
 - A configured client: [Setup SDK Client](../setup-sdk-client.md)
 - A Dash Platform identity: [Tutorial: Register an Identity](../../tutorials/identities-and-names/register-an-identity.md)
 - A name you want to register: [Name restrictions](../../explanations/dpns.md#implementation)
@@ -56,6 +56,6 @@ try {
 }
 ```
 
-## What's Happening
+## What's happening
 
 After initializing the client, we get the auth key signer using `keyManager.getAuth()`. We then call `sdk.dpns.registerName()` with the label (name without the `.dash` suffix), the identity, and the signing credentials. The SDK submits a DPNS domain document to the network. We wait for the result and output it to the console.

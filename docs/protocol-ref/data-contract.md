@@ -2,11 +2,11 @@
 .. _protocol-ref-data-contract:
 ```
 
-# Data Contract
+# Data contract
 
-## Data Contract Overview
+## Data contract overview
 
-Data contracts define the schema (structure) of data an application will store on Dash Platform. Contracts are described using [JSON Schema](https://json-schema.org/understanding-json-schema/) which allows the platform to validate the contract-related data submitted to it.
+Data contracts define the schema (structure) of data an application stores on Dash Platform. Contracts are described using [JSON Schema](https://json-schema.org/understanding-json-schema/) which allows Platform to validate the contract-related data submitted to it.
 
 The following sections provide details that developers need to construct valid contracts. All data contracts must define at least one [document](#data-contract-documents) or [token](#data-contract-tokens). A contract may define multiple documents and/or tokens.
 
@@ -16,18 +16,18 @@ Dash Platform charges fees for registering data contracts based on complexity. T
 
 The table below outlines the current fee structure for various data contract components. Fees are denominated in DASH and are charged at registration time based on the structure of the contract. The amounts are [defined in rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/data_contract_registration/v2.rs#L4-L16).
 
-| Fee Component                                          | Amount (DASH) | Description |
-|--------------------------------------------------------|-------------------|---------|
-| `base_contract_registration_fee`                       | 0.1  | Fixed fee for every data contract. Covers the baseline cost of anchoring a contract into platform state. |
-| `document_type_registration_fee`                       | 0.02 | Charged per [document type](./data-contract-document.md#contract-documents). Reflects indexing and storage schema overhead. |
+| Fee Component | Amount (DASH) | Description |
+| --- | --- | --- |
+| `base_contract_registration_fee` | 0.1 | Fixed fee for every data contract. Covers the baseline cost of anchoring a contract into Platform state. |
+| `document_type_registration_fee` | 0.02 | Charged per [document type](./data-contract-document.md#contract-documents). Reflects indexing and storage schema overhead. |
 | `document_type_base_non_unique`<br>`_index_registration_fee` | 0.01 | Per non-unique [index](./data-contract-document.md#document-indices) in a document type. Supports query operations. |
-| `document_type_base_unique_index`<br>`_registration_fee`            | 0.01 | Per unique [index](./data-contract-document.md#document-indices). Enforces uniqueness and adds validation complexity. |
-| `document_type_base_contested`<br>`_index_registration_fee`         | 1.0  | Per [contested index](./data-contract-document.md#contested-indices). Used for identity/username resolution; requires voting and [conflict resolution](../explanations/dpns.md#conflict-resolution) by masternodes and evonodes. |
-| `token_registration_fee`                                      | 0.1  | Per token defined in the contract. Reflects additional overhead from managing balances, transfers, and supply. |
-| `token_uses_perpetual`<br>`_distribution_fee`                       | 0.1  | Additional fee for tokens that use perpetual (e.g., block-based) distribution mechanisms. These create ongoing state changes triggered by network events. |
-| `token_uses_pre_programmed`<br>`_distribution_fee`                  | 0.1  | Charged when tokens use scheduled distributions (e.g., airdrops). Adds periodic complexity. |
-| `token_uses_once_per_identity`<br>`_distribution_fee`               | [0.1](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/data_contract_registration/v3.rs#L8) | **Added in 5.0.0.** Charged when a token uses a [once-per-identity distribution](./data-contract-token.md#once-per-identity-distribution). |
-| `search_keyword_fee`                                          | 0.1 per keyword   | Charged per search keyword defined. Keywords enable reverse lookups and indexing, increasing on-chain storage and filtering load. |
+| `document_type_base_unique_index`<br>`_registration_fee` | 0.01 | Per unique [index](./data-contract-document.md#document-indices). Enforces uniqueness and adds validation complexity. |
+| `document_type_base_contested`<br>`_index_registration_fee` | 1.0 | Per [contested index](./data-contract-document.md#contested-indices). Used for identity/username resolution; requires voting and [conflict resolution](../explanations/dpns.md#conflict-resolution) by masternodes and evonodes. |
+| `token_registration_fee` | 0.1 | Per token defined in the contract. Reflects additional overhead from managing balances, transfers, and supply. |
+| `token_uses_perpetual`<br>`_distribution_fee` | 0.1 | Additional fee for tokens that use perpetual (e.g., block-based) distribution mechanisms. These create ongoing state changes triggered by network events. |
+| `token_uses_pre_programmed`<br>`_distribution_fee` | 0.1 | Charged when tokens use scheduled distributions (e.g., airdrops). Adds periodic complexity. |
+| `token_uses_once_per_identity`<br>`_distribution_fee` | [0.1](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/data_contract_registration/v3.rs#L8) | **Added in 5.0.0.** Charged when a token uses a [once-per-identity distribution](./data-contract-token.md#once-per-identity-distribution). |
+| `search_keyword_fee` | 0.1 per keyword | Charged per search keyword defined. Keywords enable reverse lookups and indexing, increasing on-chain storage and filtering load. |
 
 These fees are additive, but each index pays only one of the three index fees: the contested fee if the index is contested, otherwise the unique fee if it is unique, otherwise the non-unique fee. A contested index is always unique and pays only the contested fee. For example, a contract that defines two document types, each with one unique index, and one token using a perpetual distribution will incur the following total fee:
 
@@ -38,27 +38,23 @@ These fees are additive, but each index pays only one of the three index fees: t
 Total fee: 0.16 + 0.2 = 0.36 DASH
 ```
 
-### General Constraints
+### General constraints
 
 There are a variety of constraints currently defined for performance and security reasons. The following constraints are applicable to all aspects of data contracts.
 
-#### Data Size
+#### Data size
 
 | Parameter | Size |
 | - | - |
 | Maximum field value size | [5120 bytes (5 KB)](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L137) |
 | Maximum state transition size | [20480 bytes (20 KB)](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L163) |
-| Maximum stored (compiled) data contract size (added in 5.1.0) | [1048576 bytes (1 MiB)](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v5.rs#L48) |
+| Maximum stored (compiled) data contract size **Added in 5.1.0.** | [1048576 bytes (1 MiB)](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v5.rs#L48) |
 
-A document cannot exceed the maximum state transition size in any case. For example, although it is
-possible to define a data contract with 10 document fields that each support the maximum field size
-(5120), it is not possible to create a document where all 10 fields contain the full 5120 bytes.
-This is because the overall document and state transition containing it would be too large (5120 *
-10 = 51200 bytes).
+A document cannot exceed the maximum state transition size in any case. For example, although it is possible to define a data contract with 10 document fields that each support the maximum field size (5120), it is not possible to create a document where all 10 fields contain the full 5120 bytes. This is because the overall document and state transition containing it would be too large (5120 * 10 = 51200 bytes).
 
 From protocol version 15, Platform stores each contract it creates or updates in a compiled form, with each document type's schema already parsed, so a stored contract keeps the meaning it was registered with. State transitions and unproved query responses still carry the contract's serialized form. The compiled form is larger than the serialized one and is charged for by the byte. Registration, a contract update, or a token configuration update that would make a contract's compiled form larger than the maximum is rejected. A contract stored before protocol version 15 is re-stored compiled on its next update or token configuration update, and the sender of that transition pays for the growth ([v15 notes](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/v15.rs#L252-L281)).
 
-#### Additional Properties
+#### Additional properties
 
 Although JSON Schema allows additional, undefined properties [by default](https://json-schema.org/understanding-json-schema/reference/object.html?#properties), they are not allowed in Dash Platform data contracts. Data contract validation will fail if they are not explicitly forbidden using the `additionalProperties` keyword anywhere `properties` are defined (including within document properties of type `object`).
 
@@ -68,28 +64,28 @@ Include the following at the same level as the `properties` keyword to ensure pr
 "additionalProperties": false
 ```
 
-## Data Contract Object
+## Data contract object
 
 The data contract object consists of the following fields as defined in the Rust reference client ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/v1/data_contract.rs#L77-L121)):
 
-| Property        | Type           | Size | Description |
-| --------------- | -------------- | ---- | ----------- |
-| [id](#data-contract-id)         | array of bytes | 32 bytes      | Contract ID generated from `ownerId` and identity nonce (content media type: `application/x.dash.dpp.identifier`) |
-| [version](#data-contract-version) | unsigned integer        | 32 bits      | The data contract version |
-| ownerId         | array of bytes | 32 bytes      | [Identity](../protocol-ref/identity.md) that registered the data contract defining the document (content media type: `application/x.dash.dpp.identifier`) |
-| [documents](./data-contract-document.md) | object         | Varies    | (Optional \*) Document definitions (see [Contract Documents](./data-contract-document.md) for details) |
-| [config](#data-contract-config) | DataContractConfig | Varies | (Optional) Internal configuration for the contract |
-| $defs           | object         | Varies       | (Optional) Definitions for `$ref` references used in the `documents` object (if present, must be a non-empty object with \<= 100 valid properties) |
-| [groups](#data-contract-groups) | Group | Varies | (Optional) Groups that allow for specific multiparty actions on the contract. |
-| [tokens](./data-contract-token.md) | object         | Varies    | (Optional \*) Token definitions (see [Contract Tokens](./data-contract-token.md) for details) |
-| keywords | array of strings | Varies | (Optional) Keywords associated with the contract to improve searchability. Maximum of 50 keywords. Each keyword must be 3-50 bytes, must not contain control or whitespace characters, and must be unique within the array. |
-| description | string | 3-100 bytes on create<br>3-100 characters on update | (Optional) Brief description of the contract. The length limit is measured in bytes at registration and in characters on update, so the two bounds differ for non-ASCII text. |
-| createdAt | unsigned integer | 64 bits | (Read-only) Timestamp in milliseconds when the contract was created. Set by platform. |
-| updatedAt | unsigned integer | 64 bits | (Read-only) Timestamp in milliseconds when the contract was last updated. Set by platform. |
-| createdAtBlockHeight | unsigned integer | 64 bits | (Read-only) Block height at contract creation. Set by platform. |
-| updatedAtBlockHeight | unsigned integer | 64 bits | (Read-only) Block height at last contract update. Set by platform. |
-| createdAtEpoch | unsigned integer | 16 bits | (Read-only) Epoch index at contract creation. Set by platform. |
-| updatedAtEpoch | unsigned integer | 16 bits | (Read-only) Epoch index at last contract update. Set by platform. |
+| Property | Type | Size | Description |
+| --- | --- | --- | --- |
+| [`id`](#data-contract-id) | array of bytes | 32 bytes | Contract ID generated from `ownerId` and identity nonce (content media type: `application/x.dash.dpp.identifier`) |
+| [`version`](#data-contract-version) | unsigned integer | 32 bits | The data contract version |
+| `ownerId` | array of bytes | 32 bytes | [Identity](../protocol-ref/identity.md) that registered the data contract defining the document (content media type: `application/x.dash.dpp.identifier`) |
+| [`documents`](./data-contract-document.md) | object | Varies | (Optional \*) Document definitions (see [Contract Documents](./data-contract-document.md) for details) |
+| [`config`](#data-contract-config) | DataContractConfig | Varies | (Optional) Internal configuration for the contract |
+| `$defs` | object | Varies | (Optional) Definitions for `$ref` references used in the `documents` object (if present, must be a non-empty object with \<= 100 valid properties) |
+| [`groups`](#data-contract-groups) | Group | Varies | (Optional) Groups that allow for specific multiparty actions on the contract. |
+| [`tokens`](./data-contract-token.md) | object | Varies | (Optional \*) Token definitions (see [Contract Tokens](./data-contract-token.md) for details) |
+| `keywords` | array of strings | Varies | (Optional) Keywords associated with the contract to improve searchability. Maximum of 50 keywords. Each keyword must be 3-50 bytes, must not contain control or whitespace characters, and must be unique within the array. |
+| `description` | string | 3-100 bytes on create<br>3-100 characters on update | (Optional) Brief description of the contract. The length limit is measured in bytes at registration and in characters on update, so the two bounds differ for non-ASCII text. |
+| `createdAt` | unsigned integer | 64 bits | (Read-only) Timestamp in milliseconds when the contract was created. Set by Platform. |
+| `updatedAt` | unsigned integer | 64 bits | (Read-only) Timestamp in milliseconds when the contract was last updated. Set by Platform. |
+| `createdAtBlockHeight` | unsigned integer | 64 bits | (Read-only) Block height at contract creation. Set by Platform. |
+| `updatedAtBlockHeight` | unsigned integer | 64 bits | (Read-only) Block height at last contract update. Set by Platform. |
+| `createdAtEpoch` | unsigned integer | 16 bits | (Read-only) Epoch index at contract creation. Set by Platform. |
+| `updatedAtEpoch` | unsigned integer | 16 bits | (Read-only) Epoch index at last contract update. Set by Platform. |
 
 \* The data contract object must define documents or tokens. It may include both documents and tokens.
 
@@ -3078,7 +3074,7 @@ The full v3 schema is [defined in rs-dpp](https://github.com/dashpay/platform/bl
 `keywords` is a contract-level field (shown in the [data contract object table](#data-contract-object)), with a maximum of 50 enforced by Rust validation. It is not a document-type property.
 :::
 
-### Data Contract id
+### Data contract ID
 
 The data contract `id` is a hash of the `ownerId` and `identity_nonce` as shown in the [rs-dpp implementation](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/generate_data_contract.rs).
 
@@ -3097,41 +3093,41 @@ pub fn generate_data_contract_id_v0(
 }
 ```
 
-### Data Contract version
+### Data contract version
 
 The data contract `version` is an integer representing the current version of the contract. This  
 property must be incremented if the contract is updated.
 
-### Data Contract documents
+### Data contract documents
 
 See the [data contract documents](./data-contract-document.md) page for details, including the [aggregate query flags](./data-contract-document.md#aggregate-query-flags) that opt document types into count/sum/average queries.
 
-### Data Contract config
+### Data contract config
 
 The data contract config defines configuration options for data contracts, controlling their lifecycle, mutability, history management, and encryption requirements. Data contracts support three categories of configuration options to provide flexibility in contract design. It is only necessary to include them in a data contract when non-default values are used. The default values for these configuration options are defined in the [Rust DPP implementation](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/config/fields.rs).
 
-| Contract option                         | Default | Description |
-|-----------------------------------------|---------|-------------|
-| `canBeDeleted`                          | `false` | Determines if the data contract itself can be deleted. Note: documents have a separate `canBeDeleted` option (default: `true`) defined per document type in [data-contract-document.md](./data-contract-document.md). |
-| `readonly`                              | `false` | Determines if the contract is read-only. Read-only contracts cannot be updated. |
-| `keepsHistory`                          | `false` | Determines if changes to the contract itself are tracked, maintaining a historical record of contract modifications. |
-| `sizedIntegerTypes`                     | `true`  | Enables sized integer types for the contract. |
-| [`moderation`](#contract-moderation)    | None    | **Added in 5.0.0.** (Optional) Declares the contract's [moderation](#contract-moderation) lists and moderators. |
+| Contract option | Default | Description |
+| --- | --- | --- |
+| `canBeDeleted` | `false` | Determines if the data contract itself can be deleted. Note: documents have a separate `canBeDeleted` option (default: `true`) defined per document type in [data-contract-document.md](./data-contract-document.md). |
+| `readonly` | `false` | Determines if the contract is read-only. Read-only contracts cannot be updated. |
+| `keepsHistory` | `false` | Determines if changes to the contract itself are tracked, maintaining a historical record of contract modifications. |
+| `sizedIntegerTypes` | `true` | Enables sized integer types for the contract. |
+| [`moderation`](#contract-moderation) | None | **Added in 5.0.0.** (Optional) Declares the contract's [moderation](#contract-moderation) lists and moderators. |
 
-| Document default option                 | Default | Description |
-|-----------------------------------------|---------|-------------|
-| `documentsKeepHistory`<br>`ContractDefault`   | `false` | Sets the default behavior for tracking historical changes of documents within the contract |
-| `documentsMutable`<br>`ContractDefault`       | `true`  | Sets the default mutability of documents within the contract, indicating if documents can be edited. |
-| `documentsCanBeDeleted`<br>`ContractDefault`  | `true`  | Sets the default behavior for whether documents within the contract can be deleted |
+| Document default option | Default | Description |
+| --- | --- | --- |
+| `documentsKeepHistory`<br>`ContractDefault` | `false` | Sets the default behavior for tracking historical changes of documents within the contract |
+| `documentsMutable`<br>`ContractDefault` | `true` | Sets the default mutability of documents within the contract, indicating if documents can be edited. |
+| `documentsCanBeDeleted`<br>`ContractDefault` | `true` | Sets the default behavior for whether documents within the contract can be deleted |
 
-#### Key Management
+#### Key management
 
 Dash Platform provides an advanced level of security and control by enabling the isolation of encryption and decryption keys on a contract-specific or document-specific basis. This granular approach to key management enables developers to configure their applications for whatever level of security they require.
 
-| Security option                         | Description |
-|-----------------------------------------|-------------|
-| `requiresIdentity`<br>`EncryptionBoundedKey`  | Indicates the contract requires a contract-specific identity encryption key. Key options:<br>`0` - Unique non-replaceable<br>`1` - Multiple<br>`2` - Multiple with reference to latest  |
-| `requiresIdentity`<br>`DecryptionBoundedKey`  | Indicates the contract requires a contract-specific identity decryption key. Key options:<br>`0` - Unique non-replaceable<br>`1` - Multiple<br>`2` - Multiple with reference to latest |
+| Security option | Description |
+| --- | --- |
+| `requiresIdentity`<br>`EncryptionBoundedKey` | Indicates the contract requires a contract-specific identity encryption key. Key options:<br>`0` - Unique non-replaceable<br>`1` - Multiple<br>`2` - Multiple with reference to latest |
+| `requiresIdentity`<br>`DecryptionBoundedKey` | Indicates the contract requires a contract-specific identity decryption key. Key options:<br>`0` - Unique non-replaceable<br>`1` - Multiple<br>`2` - Multiple with reference to latest |
 
 :::{tip}
 These security options can be set at the root level of the data contract or the root level of specific documents within the contract depending on requirements.
@@ -3141,7 +3137,7 @@ These security options can be set at the root level of the data contract or the 
 
 The following example (from the [DashPay contract's `contactRequest` document](https://github.com/dashpay/platform/blob/v5.1.1/packages/dashpay-contract/schema/v3/dashpay.schema.json#L170-L174)) demonstrates the use of both key-related options at the document level:
 
-``` json
+```json
 "contactRequest": {
   "requiresIdentityEncryptionBoundedKey": 2,
   "requiresIdentityDecryptionBoundedKey": 2,
@@ -3150,7 +3146,7 @@ The following example (from the [DashPay contract's `contactRequest` document](h
 
 See the data contract config implementation in rs-dpp ([v1](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/config/v1/mod.rs#L23-L50), [v2](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/config/v2/mod.rs#L22-L55)) for more details, and the [config update rules](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/config/methods/validate_update/v2/mod.rs) for what may change after registration. Starting with protocol version 14, new contracts use config format version `2`, which adds `moderation`.
 
-### Contract Moderation
+### Contract moderation
 
 :::{versionadded} 5.0.0
 :::
@@ -3158,7 +3154,7 @@ See the data contract config implementation in rs-dpp ([v1](https://github.com/d
 A data contract can declare moderation in its config (`config.moderation`, config format version `2`). Moderation lets the contract keep lists of identities that are barred from writing its documents, and lets its moderators act on its documents as each document type's [`moderatorAbilities`](./data-contract-document.md#moderator-abilities) allow. Moderators act with the [contract user moderation](#contract-user-moderation) state transition. A contract config carrying `moderation` is rejected before protocol version 14.
 
 | Field | Type | Default | Description |
-|-------|------|---------|-------------|
+| --- | --- | --- | --- |
 | `banlist` | boolean | `false` | The contract keeps a banlist. A banned identity cannot submit document transitions for the contract, other than the exceptions described in [document state transitions](./document.md#document-base-transition). |
 | `suspensions` | boolean | `false` | The contract keeps a suspension list. A suspended identity is barred like a banned one until the block time set when it was suspended. |
 | `warnings` | boolean | `false` | The contract keeps a warning list. Warnings record a reason but bar nothing. |
@@ -3169,7 +3165,7 @@ Unknown fields are rejected. See the [moderation config implementation in rs-dpp
 The `moderators` object is selected by its `$type`:
 
 | `$type` | Fields | Who moderates |
-|---------|--------|---------------|
+| --- | --- | --- |
 | `contractOwner` | None | The contract owner only |
 | `appointedModerators` | `identities` - array of [identity](./identity.md) IDs | The contract owner and the named identities. The array must not be empty and may hold at most [16](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L183) identities, counting the owner if it is named. Each must be an existing identity. |
 | `elected` | See [elected moderation](#elected-moderation) | A team elected by masternodes and evonodes through the [moderation charters system contract](#moderation-charters-system-contract) once one is seated, and the declaration's interim moderators until then |
@@ -3195,12 +3191,12 @@ Ban, suspend, and warn actions require the matching list. A moderation declarati
 }
 ```
 
-#### Elected Moderation
+#### Elected moderation
 
 An `elected` declaration can only be made when the contract is created. It contains the following fields ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/config/moderation/elected.rs#L325-L385)):
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `joinWindow` | unsigned integer (32 bits) | No | Seconds, counted from the start of the contest (the first `electedCharter`), during which candidate teams may join the election. Default: 604,800 (one week). At most [2,419,200](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L196) (four weeks), and at least [86,400](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L195) (one day) on mainnet. |
 | `voteWindow` | unsigned integer (32 bits) | No | Seconds during which masternodes and evonodes vote. Same default and bounds as `joinWindow`. |
 | `seatContestable` | boolean | Yes | Whether the seat can be contested again once a team is seated. Under protocol version 14 a seat is never contested again, whatever this says. |
@@ -3215,7 +3211,7 @@ Each ability must be backed by the contract: `ban`, `suspend`, and `warn` need t
 
 Once a team is seated, only its leader and active members moderate, each only with the abilities the declaration grants. A document action needs the ability on the document's type, and a ban, suspend, or warn action needs the ability on any moderated type. The interim moderators can no longer moderate.
 
-#### Moderation Config Updates
+#### Moderation config updates
 
 A [data contract update](#data-contract-update) is validated against the moderation rules as follows ([config update rules in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/config/methods/validate_update/v2/mod.rs#L18-L91)):
 
@@ -3226,25 +3222,25 @@ A [data contract update](#data-contract-update) is validated against the moderat
 
 These changes are rejected. The `moderatorAbilities` and [`actionFees`](./data-contract-document.md#action-fees) of an existing document type cannot be changed either.
 
-#### Contract Fee Pots
+#### Contract fee pots
 
 A document type's [action fees](./data-contract-document.md#action-fees) are split between two pots per contract. The owner pot is claimed by the contract owner, and the moderators pot is shared by the contract's moderation team (see [contract fee claim](#contract-fee-claim)). Both are paid out with the [contract fee claim](#contract-fee-claim) state transition, at most once per epoch each. A `moderators` fee part requires the contract to declare moderation. See the [fee pot implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/action_fees/mod.rs#L87-L151).
 
-### Data Contract groups
+### Data contract groups
 
 Groups can be used to distribute contract configuration and update authorization across multiple identities. They are particularly useful for contracts where multiple parties are involved in controlling or managing contract-specific features. Each group defines a set of member identities, the voting power of each member, and the required power threshold to authorize an action.
 
-#### Group Structure
+#### Group structure
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `members` | Map\<Identifier, MemberPower\> | Map of identity IDs to their voting power |
 | `requiredPower` | GroupRequiredPower | Threshold power needed to authorize actions |
 
-#### Group Constants
+#### Group constants
 
 | Constant | Value | Description |
-|----------|-------|-------------|
+| --- | --- | --- |
 | Minimum group size | [2](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/group/v0/mod.rs#L111-L114) | Minimum members per group |
 | `max_group_member_count` | [256](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L178) | Maximum members per group. Named `max_contract_group_size` before Dash Platform 5.0.0. |
 | Maximum member power | 65,535 (u32; cap enforced at u16::MAX) | Maximum voting power per member. Each member's power must also not exceed the group's [`requiredPower`](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/group/v0/mod.rs#L133-L138) value. |
@@ -3255,21 +3251,19 @@ Groups are also checked against these rules at contract registration:
 - No member may have a power of `0`.
 - `requiredPower` must be greater than `0`.
 - The powers of all members must add up to at least `requiredPower`.
-- If any members have power below `requiredPower` and therefore cannot act alone,
-  their combined power must reach `requiredPower`. This prevents a group where one
-  member can act alone but all remaining members together cannot reach the threshold.
+- If any members have power below `requiredPower` and therefore cannot act alone, their combined power must reach `requiredPower`. This prevents a group where one member can act alone but all remaining members together cannot reach the threshold.
 
-#### Group Action Info
+#### Group action info
 
 When submitting a group-authorized action, the transition includes:
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `$groupContractPosition` | u16 | Position of the group in the contract |
 | `$groupActionId` | Identifier (32 bytes) | The action identifier |
 | `$groupActionIsProposer` | bool | Whether the signer is the action proposer |
 
-#### Use Cases
+#### Use cases
 
 - **Multi-party token control**: Require multiple administrators to approve minting or burning
 - **Governance**: Implement weighted voting for configuration changes
@@ -3296,7 +3290,7 @@ In this example, any two of the three members can authorize an action.
 
 See the [groups implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/group/v0/mod.rs#L40-L43) for more details.
 
-### Data Contract tokens
+### Data contract tokens
 
 :::{versionadded} 2.0.0
 :::
@@ -3397,29 +3391,29 @@ The decision proposals contract is a [system data contract](https://github.com/d
 
 See the [contract schema in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/decision-proposals-contract/schema/v1/decision-proposals-contract-documents.json).
 
-## Data Contract State Transition Details
+## Data contract state transition details
 
 There are four data contract-related state transitions: [data contract create](#data-contract-create), [data contract update](#data-contract-update), [contract user moderation](#contract-user-moderation), and [contract fee claim](#contract-fee-claim). Details are provided in this section.
 
-### Data Contract Create
+### Data contract create
 
-Data contracts are created on the platform by submitting the [data contract object](#data-contract-object) in a data contract create state transition consisting of:
+Data contracts are created on Platform by submitting the [data contract object](#data-contract-object) in a data contract create state transition consisting of:
 
-| Field           | Type           | Size | Description |
-| --------------- | -------------- | ---- | ----------- |
-| $formatVersion  | unsigned integer | 16 bits | The state transition format version (`0`, or `1` from protocol version 14) |
-| type            | unsigned integer | 8 bits  | State transition type (`0` for data contract create)  |
-| dataContract    | [data contract object](#data-contract-object) | Varies | Object containing the data contract details |
-| identityNonce   | unsigned integer | 64 bits | Identity nonce for this transition to prevent replay attacks |
-| contractGroup   | object | Varies | (Optional, V1 only) **Added in 5.0.0.** Registers a new [contract group](#contract-groups) owned by the signer |
-| contractGroupMemberships | array | Varies | (Optional, V1 only) **Added in 5.0.0.** Adds the created contract, one of its document types, or one of its tokens to [contract groups](#contract-groups) |
-| userFeeIncrease | unsigned integer | 16 bits | Extra fee to prioritize processing if the mempool is full. Typically set to zero. |
-| signaturePublicKeyId | unsigned integer | 32 bits | The `id` of the [identity public key](../protocol-ref/identity.md#identity-publickeys) that signed the state transition (`=> 0`) |
-| signature            | array of bytes | 65 bytes | Signature of state transition data |
+| Field | Type | Size | Description |
+| --- | --- | --- | --- |
+| `$formatVersion` | unsigned integer | 16 bits | The state transition format version (`0`, or `1` from protocol version 14) |
+| `type` | unsigned integer | 8 bits | State transition type (`0` for data contract create) |
+| `dataContract` | [data contract object](#data-contract-object) | Varies | Object containing the data contract details |
+| `identityNonce` | unsigned integer | 64 bits | Identity nonce for this transition to prevent replay attacks |
+| `contractGroup` | object | Varies | **Added in 5.0.0.** (Optional, V1 only) Registers a new [contract group](#contract-groups) owned by the signer |
+| `contractGroupMemberships` | array | Varies | **Added in 5.0.0.** (Optional, V1 only) Adds the created contract, one of its document types, or one of its tokens to [contract groups](#contract-groups) |
+| `userFeeIncrease` | unsigned integer | 16 bits | Extra fee to prioritize processing if the mempool is full. Typically set to zero. |
+| `signaturePublicKeyId` | unsigned integer | 32 bits | The `id` of the [identity public key](../protocol-ref/identity.md#identity-publickeys) that signed the state transition (`=> 0`) |
+| `signature` | array of bytes | 65 bytes | Signature of state transition data |
 
 See the data contract create implementation in rs-dpp ([v0](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/contract/data_contract_create_transition/v0/mod.rs#L44-L56), [v1](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/contract/data_contract_create_transition/v1/mod.rs#L48-L64)) for more details. Version `1` is the default from protocol version 14 and is rejected under earlier protocol versions.
 
-#### Contract Groups
+#### Contract groups
 
 :::{versionadded} 5.0.0
 :::
@@ -3429,17 +3423,16 @@ A contract group is an identity-owned collection of contracts, document types, a
 The `contractGroup` object ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/contract_group/mod.rs#L165-L176)) registers a group owned by the signer. Its ID is the double SHA-256 of `contract_group`, the owner ID, and the identity nonce ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/contract_group/mod.rs#L35-L43)).
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `admins` | array of identifiers | (Optional) Identities that may add members alongside the owner. At most [16](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L180), not including the owner. Each must be an existing identity that is not a masternode identity. |
 | `name` | string | (Optional) 1-[64](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L181) characters |
 | `description` | string | (Optional) 1-[256](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L182) characters |
 
 Each entry of `contractGroupMemberships` ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/contract_group/mod.rs#L121-L153)) names a `contractGroupId` and a `member`: the whole created contract (`contract`), one of its document types (`documentType`), or one of its tokens by position (`token`). A transition may declare at most [16](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L179) memberships. The signer must be the owner or an admin of each group it joins, or the group must be the one the same transition registers.
 
-### Data Contract Update
+### Data contract update
 
-Existing data contracts can be updated in certain backwards-compatible ways. The following aspects
-of a data contract can be updated:
+Existing data contracts can be updated in certain backwards-compatible ways. The following aspects of a data contract can be updated:
 
 - Adding a new document
 - Adding a new property to an existing document type. The property may be optional, or required if it carries a `requiredSince` value equal to the contract version the update creates. Existing properties and system (`$`-prefixed) fields cannot become required, and required fields cannot be removed. In a document type added by the update, any `requiredSince` a top-level property sets must equal that same version ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/methods/validate_update/v1/mod.rs#L85-L121)), and on contract creation `requiredSince` may only be `1`. From protocol version 15, an existing object property may gain members under the same rules, with [some exceptions](./data-contract-document.md#adding-required-properties-in-a-contract-update) where an added member must be optional, and new properties and members are added after the existing ones, at the next free [positions](./data-contract-document.md#assigning-position).
@@ -3448,10 +3441,10 @@ of a data contract can be updated:
 - Adding a new group at a previously unused position
 - Changing the `keywords` array
 - Changing the `description`
-- Enabling `sizedIntegerTypes`. This is a one-way change; it cannot be disabled once enabled. From 5.0.0, it cannot be enabled if that would change the stored type of an existing integer property (see below), so it can only be enabled while every existing integer property would still be stored as a signed 64-bit integer
+- Enabling `sizedIntegerTypes`. This is a one-way change; it cannot be disabled once enabled. From 5.0.0, it cannot be enabled if that would change the stored type of an existing integer property (see below), so it can only be enabled while every existing integer property would still be stored as a signed 64-bit integer.
 - Changing `canBeDeleted` from `true` to `false` on a document type whose `documentsKeepHistory` is `true`, unless the type sets `canBeErased: true` (protocol version 15)
-- Adding properties to a document type's `immutable` list, or removing the condition from a conditional `immutable` entry (added in 5.0.0)
-- Changing the moderators of a contract that is not elected (added in 5.0.0). See [Moderation Config Updates](#moderation-config-updates) for what cannot change.
+- Adding properties to a document type's `immutable` list, or removing the condition from a conditional `immutable` entry. **Added in 5.0.0.**
+- Changing the moderators of a contract that is not elected. See [Moderation Config Updates](#moderation-config-updates) for what cannot change. **Added in 5.0.0.**
 
 An update cannot change how existing values are stored. A byte array property cannot switch between fixed size (`minItems` equal to `maxItems`) and variable size, or change its fixed size. From 5.0.0, an integer property also keeps its stored width and signedness, which its `minimum`, `maximum`, or `enum` values select when `sizedIntegerTypes` is enabled: raising `maximum` past the type's range, lowering `minimum` below 0, removing a bound, or adding `enum` values outside the type's range is refused when it changes the type, while bound changes that keep the type are allowed ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/methods/validate_update/v1/mod.rs#L179-L231)). Also from 5.0.0, the elements of a typed array keep their encoding in the same way, and on a document type with a [`ttl`](./data-contract-document.md#document-removal), the `maxItems` of an indexed typed array cannot be raised.
 
@@ -3459,44 +3452,44 @@ From protocol version 15, an update also cannot add, remove, or change a documen
 
 Existing tokens and groups cannot be removed or modified once the contract is registered.
 
-Data contracts are updated on the platform by submitting the modified [data contract  
+Data contracts are updated on Platform by submitting the modified [data contract  
 object](#data-contract-object) in a data contract update state transition consisting of:
 
-| Field           | Type           | Size | Description |
-| --------------- | -------------- | ---- | ----------- |
-| $formatVersion  | unsigned integer | 16 bits | The state transition format version (currently `0`) |
-| type            | unsigned integer | 8 bits  | State transition type (`4` for data contract update)  |
-| dataContract    | [data contract object](#data-contract-object) | Varies | Object containing the updated data contract details<br>**Note:** the data contract's [`version` property](#data-contract-version) must be incremented with each update |
-| identityContractNonce | unsigned integer | 64 bits | Identity contract nonce for replay protection |
-| userFeeIncrease | unsigned integer | 16 bits | Extra fee to prioritize processing if the mempool is full. Typically set to zero. |
-| signaturePublicKeyId | unsigned integer | 32 bits | The `id` of the [identity public key](../protocol-ref/identity.md#identity-publickeys) that signed the state transition (`=> 0`) |
-| signature            | array of bytes | 65 bytes | Signature of state transition data |
+| Field | Type | Size | Description |
+| --- | --- | --- | --- |
+| `$formatVersion` | unsigned integer | 16 bits | The state transition format version (currently `0`) |
+| `type` | unsigned integer | 8 bits | State transition type (`4` for data contract update) |
+| `dataContract` | [data contract object](#data-contract-object) | Varies | Object containing the updated data contract details<br>**Note:** the data contract's [`version` property](#data-contract-version) must be incremented with each update |
+| `identityContractNonce` | unsigned integer | 64 bits | Identity contract nonce for replay protection |
+| `userFeeIncrease` | unsigned integer | 16 bits | Extra fee to prioritize processing if the mempool is full. Typically set to zero. |
+| `signaturePublicKeyId` | unsigned integer | 32 bits | The `id` of the [identity public key](../protocol-ref/identity.md#identity-publickeys) that signed the state transition (`=> 0`) |
+| `signature` | array of bytes | 65 bytes | Signature of state transition data |
 
 See the [data contract update implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/contract/data_contract_update_transition/v0/mod.rs#L39-L55) for more details.
 
-### Contract User Moderation
+### Contract user moderation
 
 :::{versionadded} 5.0.0
 :::
 
 The moderators of a [moderated contract](#contract-moderation) act on its users and documents by submitting a contract user moderation state transition (type `24`). The transition must be signed by a critical authentication key of a moderator.
 
-| Field           | Type           | Size | Description |
-| --------------- | -------------- | ---- | ----------- |
-| $formatVersion  | unsigned integer | 16 bits | The state transition format version (currently `0`) |
-| type            | unsigned integer | 8 bits  | State transition type (`24` for contract user moderation) |
-| ownerId         | array of bytes | 32 bytes | [Identity](./identity.md) of the moderator submitting the transition |
-| dataContractId  | array of bytes | 32 bytes | ID of the moderated data contract |
-| identityContractNonce | unsigned integer | 64 bits | Identity contract nonce for replay protection |
-| action          | object | Varies | The moderation action, selected by its `$type` (see below) |
-| userFeeIncrease | unsigned integer | 16 bits | Extra fee to prioritize processing if the mempool is full. Typically set to zero. |
-| signaturePublicKeyId | unsigned integer | 32 bits | The `id` of the [identity public key](../protocol-ref/identity.md#identity-publickeys) that signed the state transition |
-| signature            | array of bytes | 65 bytes | Signature of state transition data |
+| Field | Type | Size | Description |
+| --- | --- | --- | --- |
+| `$formatVersion` | unsigned integer | 16 bits | The state transition format version (currently `0`) |
+| `type` | unsigned integer | 8 bits | State transition type (`24` for contract user moderation) |
+| `ownerId` | array of bytes | 32 bytes | [Identity](./identity.md) of the moderator submitting the transition |
+| `dataContractId` | array of bytes | 32 bytes | ID of the moderated data contract |
+| `identityContractNonce` | unsigned integer | 64 bits | Identity contract nonce for replay protection |
+| `action` | object | Varies | The moderation action, selected by its `$type` (see below) |
+| `userFeeIncrease` | unsigned integer | 16 bits | Extra fee to prioritize processing if the mempool is full. Typically set to zero. |
+| `signaturePublicKeyId` | unsigned integer | 32 bits | The `id` of the [identity public key](../protocol-ref/identity.md#identity-publickeys) that signed the state transition |
+| `signature` | array of bytes | 65 bytes | Signature of state transition data |
 
 The `action` is one of the following ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/contract/contract_user_moderation_transition/v0/mod.rs#L31-L139)):
 
 | `$type` | Fields | Description |
-| ------- | ------ | ----------- |
+| --- | --- | --- |
 | `ban` | `identityId`, `reason` | Adds the identity to the banlist, removing any suspension |
 | `unban` | `identityId` | Removes the identity from the banlist |
 | `suspend` | `identityId`, `until`, `reason` | Suspends the identity until `until`, a block time in milliseconds that must be in the future and at most [2^53 - 1](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L184). Replaces any existing suspension. Rejected for a banned identity. |
@@ -3512,7 +3505,7 @@ The `action` is one of the following ([rs-dpp](https://github.com/dashpay/platfo
 A `reason` object contains:
 
 | Field | Type | Description |
-| ----- | ---- | ----------- |
+| --- | --- | --- |
 | `text` | string | Free text, at most [1024](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L185) bytes of UTF-8. May be empty. |
 | `code` | unsigned integer (16 bits) | (Optional) Reserved. Stored as written and not checked. |
 | `documents` | array | (Optional) Up to [16](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L194) documents the reason is about, each as `documentTypeName` and `documentId`, without duplicates. They are not looked up. |
@@ -3530,12 +3523,12 @@ Key validation rules:
 
 Every rejection in state validation still consumes the signer's identity contract nonce. See the [contract user moderation implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/contract/contract_user_moderation_transition/v0/mod.rs#L465-L487) for more details.
 
-#### Document Removal Records
+#### Document removal records
 
 A moderator's document deletion leaves a removal record under the contract, unless the document type sets `deleteKeepsRecord` to `false`. Records are not deleted; if a restored document is deleted by a moderator again, a new record replaces the old one ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/config/moderation/document_removal.rs#L33-L73)):
 
 | Field | Description |
-| ----- | ----------- |
+| --- | --- |
 | `documentOwnerId` | Owner of the deleted document |
 | `moderatorId` | Moderator that deleted it |
 | `reason` | The deletion's `reason` |
@@ -3544,33 +3537,33 @@ A moderator's document deletion leaves a removal record under the contract, unle
 | `restoration` | (Optional) `moderatorId` and `restoredAt` of the restore, once the document is restored |
 | `keptFields` | (Optional) Serialized values of the properties the type lists in `moderatorAbilities.deleteKeepsFields` |
 
-### Contract Fee Claim
+### Contract fee claim
 
 :::{versionadded} 5.0.0
 :::
 
 A contract's [fee pots](#contract-fee-pots) are paid out with a contract fee claim state transition (type `25`). A claim pays out the whole pot to the recipients' identity balances, apart from any rounding remainder; it has no amount or recipient field. The transition must be signed by a critical authentication key.
 
-| Field           | Type           | Size | Description |
-| --------------- | -------------- | ---- | ----------- |
-| $formatVersion  | unsigned integer | 16 bits | The state transition format version (currently `0`) |
-| type            | unsigned integer | 8 bits  | State transition type (`25` for contract fee claim) |
-| ownerId         | array of bytes | 32 bytes | [Identity](./identity.md) submitting the claim |
-| dataContractId  | array of bytes | 32 bytes | ID of the data contract whose pot is paid out |
-| identityContractNonce | unsigned integer | 64 bits | Identity contract nonce for replay protection |
-| pot             | string | | The pot to pay out: `owner` or `moderators` |
-| userFeeIncrease | unsigned integer | 16 bits | Extra fee to prioritize processing if the mempool is full. Typically set to zero. |
-| signaturePublicKeyId | unsigned integer | 32 bits | The `id` of the [identity public key](../protocol-ref/identity.md#identity-publickeys) that signed the state transition |
-| signature            | array of bytes | 65 bytes | Signature of state transition data |
+| Field | Type | Size | Description |
+| --- | --- | --- | --- |
+| `$formatVersion` | unsigned integer | 16 bits | The state transition format version (currently `0`) |
+| `type` | unsigned integer | 8 bits | State transition type (`25` for contract fee claim) |
+| `ownerId` | array of bytes | 32 bytes | [Identity](./identity.md) submitting the claim |
+| `dataContractId` | array of bytes | 32 bytes | ID of the data contract whose pot is paid out |
+| `identityContractNonce` | unsigned integer | 64 bits | Identity contract nonce for replay protection |
+| `pot` | string | | The pot to pay out: `owner` or `moderators` |
+| `userFeeIncrease` | unsigned integer | 16 bits | Extra fee to prioritize processing if the mempool is full. Typically set to zero. |
+| `signaturePublicKeyId` | unsigned integer | 32 bits | The `id` of the [identity public key](../protocol-ref/identity.md#identity-publickeys) that signed the state transition |
+| `signature` | array of bytes | 65 bytes | Signature of state transition data |
 
 The pot determines who may claim it and who is paid:
 
-- **Owner pot** - Only the contract owner may claim it, and receives all of it.
-- **Moderators pot** - Paid to the contract's moderation team: the contract owner under `contractOwner`, the named identities under `appointedModerators` (the owner only if it is named), or an elected contract's `contractOwner` or `appointedModerators` interim moderators until a team is seated. Any member of that team may claim it, and it is split equally between them. On an elected contract with a seated team, the leader or an active member claims it, and it is split according to the team's charter (`rewardSplit`). Shares are rounded down, and the remainder stays in the pot. If the contract declares no moderation, nobody can claim the pot. With a `notYetUsable` or `noModeration` interim, nobody can claim it until a team is seated, and it accumulates for that team.
+- **Owner pot**: Only the contract owner may claim it, and receives all of it.
+- **Moderators pot**: Paid to the contract's moderation team: the contract owner under `contractOwner`, the named identities under `appointedModerators` (the owner only if it is named), or an elected contract's `contractOwner` or `appointedModerators` interim moderators until a team is seated. Any member of that team may claim it, and it is split equally between them. On an elected contract with a seated team, the leader or an active member claims it, and it is split according to the team's charter (`rewardSplit`). Shares are rounded down, and the remainder stays in the pot. If the contract declares no moderation, nobody can claim the pot. With a `notYetUsable` or `noModeration` interim, nobody can claim it until a team is seated, and it accumulates for that team.
 
 Each pot can be paid out at most once per epoch. A claim by an identity that may not claim the pot is rejected, and so is a claim of an empty pot or one whose shares round down to zero. See the [contract fee claim implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/contract/contract_fee_claim_transition/v0/mod.rs#L33-L55) for more details.
 
-### Data Contract State Transition Signing
+### Data contract state transition signing
 
 Data contract create and update state transitions must be signed by a private key associated with the contract owner's identity. From protocol version 15, the signing key cannot carry a [`totalBudget` or `expiresAt` limit](./identity.md#public-key-limits) ([rs-drive-abci](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-drive-abci/src/execution/validation/state_transition/common/validate_state_transition_identity_signed/v2/mod.rs#L27-L36)). Contract user moderation and contract fee claim transitions are signed by the moderator or claimant. See the [state transition signing](./state-transition.md#state-transition-signing) page for full signing details.
 

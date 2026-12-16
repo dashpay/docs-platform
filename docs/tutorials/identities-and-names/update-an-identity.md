@@ -1,5 +1,5 @@
 ```{eval-rst}
-.. tutorials-update-identity:
+.. _tutorials-update-identity:
 ```
 
 # Update an identity
@@ -8,14 +8,14 @@ It is possible to update identities to add new keys or disable existing ones. Pl
 
 ## Prerequisites
 
-- [General prerequisites](../../tutorials/introduction.md#prerequisites) (Node.js / Dash SDK installed)
-- A platform address with a balance: [Tutorial: Create and Fund a Wallet](../../tutorials/create-and-fund-a-wallet.md)
+- [General prerequisites](../../tutorials/introduction.md#prerequisites) (Node.js / Evo SDK installed)
+- A Platform address with a balance: [Tutorial: Create and Fund a Wallet](../../tutorials/create-and-fund-a-wallet.md)
 - A configured client: [Setup SDK Client](../setup-sdk-client.md)
 - A Dash Platform Identity: [Tutorial: Register an Identity](../../tutorials/identities-and-names/register-an-identity.md)
 
 ## Code
 
-The two examples below demonstrate updating an existing identity to disable an existing key and to add a new key:
+The examples below demonstrate updating an existing identity to disable an existing key and to add a new key:
 
 :::{attention}
 The identity's master key must be used to sign identity update state transitions.
@@ -122,7 +122,7 @@ try {
 :::
 ::::
 
-## What's Happening
+## What's happening
 
 ### Disabling keys
 

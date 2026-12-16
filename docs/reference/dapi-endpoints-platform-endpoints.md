@@ -2,16 +2,15 @@
 .. _reference-dapi-endpoints-platform-grpc:
 ```
 
-# Platform gRPC Endpoints
+# Platform gRPC endpoints
 
-Please refer to the [gRPC Overview](../reference/dapi-endpoints-grpc-overview.md) for details regarding running the examples shown below.
+See the [gRPC Overview](../reference/dapi-endpoints-grpc-overview.md) for details regarding running the examples shown below.
 
-## General Behavior
+## General behavior
 
 ### Versioning
 
-All Dash Platform endpoints are versioned so future updates can be done without creating significant
-issues for API consumers.
+All Dash Platform endpoints are versioned so future updates can be done without creating significant issues for API consumers.
 
 ### Request size limit
 
@@ -30,7 +29,7 @@ A request version older than the versions the current protocol version serves no
 Clients use the gRPC status code to decide whose fault a failure is: `INVALID_ARGUMENT` is the caller's mistake and should not be retried on another node, while `UNKNOWN` and `INTERNAL` indicate a node problem. Platform endpoints map errors as follows:
 
 | Status | Returned for |
-| ------ | ------------ |
+| --- | --- |
 | `INVALID_ARGUMENT` | A request payload that is not valid protobuf, an invalid argument, too many elements, or a query syntax error (including errors such as `InvalidLimit`, `InvalidInClause`, and `Unsupported` described on the [Query Syntax](../reference/query-syntax.md) page). Also returned for a request version older than the current protocol version serves, and for a feature the current protocol version does not have yet |
 | `NOT_FOUND` | A requested item that does not exist, where the endpoint reports absence as an error. The [block endpoints](#block-endpoints) also return it for a block height the node does not hold |
 | `FAILED_PRECONDITION` | A proved [`getOwnerTransactionsInBlock`](#getownertransactionsinblock) answer that would be too large to return. Read the block with [`getBlocks`](#getblocks) instead |
@@ -45,7 +44,7 @@ Status messages longer than 1,024 bytes are truncated and end with `... (N bytes
 GroveDB cannot prove an empty query or one with a limit of zero, so several endpoints answer an empty selection differently depending on `prove`:
 
 | Request | Without a proof | With a proof |
-| ------- | --------------- | ------------ |
+| --- | --- | --- |
 | Empty ID list: [`getDataContracts`](#getdatacontracts), [`getIdentitiesBalances`](#getidentitiesbalances), [`getIdentitiesContractKeys`](#getidentitiescontractkeys) (IDs or purposes), [`getEvonodesProposedEpochBlocksByIds`](#getevonodesproposedepochblocksbyids), [`getIdentityTokenBalances`](#getidentitytokenbalances), [`getIdentitiesTokenBalances`](#getidentitiestokenbalances), [`getIdentityTokenInfos`](#getidentitytokeninfos), [`getIdentitiesTokenInfos`](#getidentitiestokeninfos), [`getTokenStatuses`](#gettokenstatuses), [`getAddressesInfos`](#getaddressesinfos) | Empty answer | `INVALID_ARGUMENT` |
 | [`getIdentityKeys`](#getidentitykeys) with `limit` 0, [`getEpochsInfo`](#getepochsinfo) with `count` 0 | Empty answer | `INVALID_ARGUMENT` |
 | `limit` or `count` 0 on [`getDataContractHistory`](#getdatacontracthistory), [`getProtocolVersionUpgradeVoteStatus`](#getprotocolversionupgradevotestatus), [`getEvonodesProposedEpochBlocksByRange`](#getevonodesproposedepochblocksbyrange), [`getContestedResourceIdentityVotes`](#getcontestedresourceidentityvotes), [`getTokenPreProgrammedDistributions`](#gettokenpreprogrammeddistributions), [`getGroupInfos`](#getgroupinfos), [`getGroupActions`](#getgroupactions) | `INVALID_ARGUMENT` | `INVALID_ARGUMENT` |
@@ -54,45 +53,39 @@ A non-zero `offset` on a proved request is rejected with `INVALID_ARGUMENT` for 
 
 ### Result limits and pagination
 
-Endpoints that return a list accept a `count` or `limit` field. Unless an endpoint states otherwise,
-the default and maximum are 100, although node operators may configure a different limit. A value of
-`0` or a value above the node's limit is rejected. Exceptions are documented in the relevant
-endpoint sections; some endpoints accept `0` only when no proof is requested (see
-[Error status codes](#error-status-codes)).
+Endpoints that return a list accept a `count` or `limit` field. Unless an endpoint states otherwise, the default and maximum are 100, although node operators may configure a different limit. A value of `0` or a value above the node's limit is rejected. Exceptions are documented in the relevant endpoint sections; some endpoints accept `0` only when no proof is requested (see [Error status codes](#error-status-codes)).
 
-Endpoints that accept an array of identifiers (for example identity IDs, token IDs, or ProTx hashes)
-accept at most 100 entries.
+Endpoints that accept an array of identifiers (for example identity IDs, token IDs, or ProTx hashes) accept at most 100 entries.
 
 A few endpoints accept a different range:
 
 | Endpoint | Accepted range |
-| -------- | -------------- |
+| --- | --- |
 | [`getShieldedEncryptedNotes`](#getshieldedencryptednotes) | `count` is capped at 8,192 notes; `0` requests the maximum rather than being rejected |
 | [`getBlocks`](#getblocks) | `count` must be between 1 and 10 |
 
-Some endpoints also cap the response independently of what the request asks for. These caps are
-applied by the server and cannot be raised by the caller:
+Some endpoints also cap the response independently of what the request asks for. These caps are applied by the server and cannot be raised by the caller:
 
 | Endpoint | Response cap |
-| -------- | ------------ |
+| --- | --- |
 | [`getRecentAddressBalanceChanges`](#getrecentaddressbalancechanges) | 100 blocks |
 | [`getRecentCompactedAddressBalanceChanges`](#getrecentcompactedaddressbalancechanges) | 25 entries |
 | [`getBlocks`](#getblocks) | About 4 MB, applied to every block after the first. The first available block is always returned, so a response can hold fewer blocks than requested |
 
-### Data Proofs and Metadata
+### Data proofs and metadata
 
-Platform gRPC endpoints can provide [proofs](https://github.com/dashpay/platform/blob/v5.1.1/packages/dapi-grpc/protos/platform/v0/platform.proto#L188-L195) so the data returned for a request can be verified as being valid. When requesting proofs, the data requested will be encoded as part of the proof in the response. Proofs are supported in the [js-evo-sdk](https://github.com/dashpay/platform/tree/master/packages/js-evo-sdk) and via the low-level [dapi-grpc library](https://github.com/dashpay/platform/tree/master/packages/dapi-grpc).
+Platform gRPC endpoints can provide [proofs](https://github.com/dashpay/platform/blob/v5.1.1/packages/dapi-grpc/protos/platform/v0/platform.proto#L188-L195) so the data returned for a request can be verified as being valid. When requesting proofs, the data requested is encoded as part of the proof in the response. Proofs are supported in the [Evo SDK for JavaScript](https://github.com/dashpay/platform/tree/master/packages/js-evo-sdk) and via the low-level [dapi-grpc library](https://github.com/dashpay/platform/tree/master/packages/dapi-grpc).
 
 Some [additional metadata](https://github.com/dashpay/platform/blob/v5.1.1/packages/dapi-grpc/protos/platform/v0/platform.proto#L199-L206) is also provided with responses:
 
-| Metadata field          | Description                                           |
-| :---------------------- | :---------------------------------------------------- |
-| `height`                | Last committed platform chain height                  |
+| Metadata field | Description |
+| :--- | :--- |
+| `height` | Last committed Platform chain height |
 | `coreChainLockedHeight` | Height of the most recent ChainLock on the core chain |
-| `epoch`                 | The current Platform epoch                            |
-| `timeMs`                | Unix timestamp in milliseconds for the response       |
-| `protocolVersion`       | Platform protocol version                             |
-| `chainId`               | Name of the network                                   |
+| `epoch` | The current Platform epoch |
+| `timeMs` | Unix timestamp in milliseconds for the response |
+| `protocolVersion` | Platform protocol version |
+| `chainId` | Name of the network |
 
 The [block endpoints](#block-endpoints) are an exception: with `prove`, they return a Tenderdash block proof instead of a `Proof` message, and their responses carry no metadata. See [Platform proofs](../reference/platform-proofs.md#tenderdash-block-proofs).
 
@@ -102,19 +95,9 @@ The [block endpoints](#block-endpoints) are an exception: with `prove`, they ret
 
 ### Masternode identity IDs
 
-[Masternode identities](../explanations/identity.md#masternode-identities) are created automatically
-by the system based on the [Core masternode registration transaction (protx)
-hash](inv:user:std#ref-txs-proregtx). The masternode *owner* identity ID is the protx hash itself, so
-it is created by converting the protx hash to base58. This can be done using an [online base58
-encoder](https://appdevtools.com/base58-encoder-decoder) or through JavaScript using the [bs58
-package](https://www.npmjs.com/package/bs58) as shown below. For gRPCurl, convert the protx hash to
-base64 instead. This can be done using an [online hex to base64
-encoder](https://base64.guru/converter/encode/hex).
+[Masternode identities](../explanations/identity.md#masternode-identities) are created automatically by the system based on the [Core masternode registration transaction (protx) hash](inv:user:std#ref-txs-proregtx). The masternode *owner* identity ID is the protx hash itself, so it is created by converting the protx hash to base58. This can be done using an [online base58 encoder](https://appdevtools.com/base58-encoder-decoder) or through JavaScript using the [bs58 package](https://www.npmjs.com/package/bs58) as shown below. For gRPCurl, convert the protx hash to base64 instead. This can be done using an [online hex to base64 encoder](https://base64.guru/converter/encode/hex).
 
-The *voter* and *operator* identities use derived IDs instead: `SHA-256(protx_hash || voting_address)`
-for the voter identity and `SHA-256(protx_hash || operator_public_key)` for the operator identity
-([source](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/identifier/mod.rs#L5-L31)).
-Encoding the protx hash alone will not produce a voter or operator identity ID.
+The *voter* and *operator* identities use derived IDs instead: `SHA-256(protx_hash || voting_address)` for the voter identity and `SHA-256(protx_hash || operator_public_key)` for the operator identity ([source](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/identifier/mod.rs#L5-L31)). Encoding the protx hash alone does not produce a voter or operator identity ID.
 
 ```{eval-rst}
 .. _reference-dapi-endpoints-platform-grpc-protx-to-id:
@@ -135,39 +118,18 @@ console.log(`Masternode owner identity id (base64): ${base64Protx}`);
 //  Masternode owner identity id (base64): jspLy7OhJKsoOv1C2tO9sgd7OAlll4ig8dr/zlufAB8=
 :::
 
-## Contested Resource Endpoints
+## Contested resource endpoints
 
-Contested resources are a special class of Dash Platform documents that require deterministic
-conflict resolution when multiple identities request the same logical resource (e.g., a DPNS name),
-or when multiple documents are entered for it.
-These resources are defined at the data contract level using [contested
-indexes](./data-contracts.md#contested-indices). See the [DPNS conflict resolution
-section](../explanations/dpns.md#conflict-resolution) for an example of how this works for premium
-DPNS names.
+Contested resources are a special class of Dash Platform documents that require deterministic conflict resolution when multiple identities request the same logical resource (e.g., a DPNS name), or when multiple documents are entered for it. These resources are defined at the data contract level using [contested indexes](./data-contracts.md#contested-indices). See the [DPNS conflict resolution section](../explanations/dpns.md#conflict-resolution) for an example of how this works for premium DPNS names.
 
-The endpoints in this section allow clients to check the status of active contests, retrieve
-contestants, and obtain the outcome.
-
-:::{versionchanged} 5.1.0
-From protocol version 15, a contested index can declare [`resolution`
-`2`](../protocol-ref/data-contract-document.md#contested-indices), which the [decision
-proposals](../explanations/decision-proposals.md) `choice` document type uses. In a resolution 2
-contest, each document entered is a [contender of its
-own](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/index/mod.rs#L221-L228),
-so a contender's `identifier`, a `TOWARDS_IDENTITY` vote choice's
-[`identityId`](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/voting/vote_choices/resource_vote_choice/mod.rs#L36-L40),
-`contestant_id`, and
-[`wonByIdentityId`](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/voting/vote_info_storage/contested_document_vote_poll_winner_info/mod.rs#L21-L25)
-are document IDs rather than identity IDs. The enum and field names are unchanged.
-:::
+The endpoints in this section allow clients to check the status of active contests, retrieve contestants, and obtain the outcome.
 
 :::{versionadded} 4.1.0
-Serialized index and cursor values are now bounded. A request to `getContestedResources`,
-`getContestedResourceVotersForIdentity`, or `getContestedResourceVoteState` is rejected with
-`InvalidArgument` if it supplies more values than the contested index has properties, if any single
-encoded value exceeds 4 KiB, if the combined encoded size of all index and cursor values in the
-request exceeds 4 KiB, if a value nests arrays or maps more than 64 levels deep, or if a value has
-trailing bytes after its encoding. Previously these values were decoded without bounds.
+Serialized index and cursor values are now bounded. A request to `getContestedResources`, `getContestedResourceVotersForIdentity`, or `getContestedResourceVoteState` is rejected with `InvalidArgument` if it supplies more values than the contested index has properties, if any single encoded value exceeds 4 KiB, if the combined encoded size of all index and cursor values in the request exceeds 4 KiB, if a value nests arrays or maps more than 64 levels deep, or if a value has trailing bytes after its encoding. Previously these values were decoded without bounds.
+:::
+
+:::{versionchanged} 5.1.0
+From protocol version 15, a contested index can declare [`resolution` `2`](../protocol-ref/data-contract-document.md#contested-indices), which the [decision proposals](../explanations/decision-proposals.md) `choice` document type uses. In a resolution 2 contest, each document entered is a [contender of its own](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/index/mod.rs#L221-L228), so a contender's `identifier`, a `TOWARDS_IDENTITY` vote choice's [`identityId`](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/voting/vote_choices/resource_vote_choice/mod.rs#L36-L40), `contestant_id`, and [`wonByIdentityId`](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/voting/vote_info_storage/contested_document_vote_poll_winner_info/mod.rs#L21-L25) are document IDs rather than identity IDs. The enum and field names are unchanged.
 :::
 
 ### getContestedResources
@@ -178,17 +140,17 @@ Retrieves the contested resources for a specific contract, document type, and in
 
 **Parameters**:
 
-| Name                   | Type     | Required | Description                                                                 |
-| ---------------------- | -------- | -------- | --------------------------------------------------------------------------- |
-| `contract_id`          | Bytes    | Yes      | The ID of the data contract associated with the contested resources         |
-| `document_type_name`   | String   | Yes      | The name of the document type associated with the contested resources       |
-| `index_name`           | String   | Yes      | The name of the document type's contested index. A document type has at most one contested index; naming any other index is rejected with `InvalidArgument` |
-| `start_index_values`   | Array    | No       | Start values for index, for pagination                                      |
-| `end_index_values`     | Array    | No       | End values for index, for pagination                                        |
-| `start_at_value_info`  | Object   | No       | Start value information for pagination                                      |
-| `count`                | Integer  | No       | Number of contested resources to return. See [Result limits and pagination](#result-limits-and-pagination) |
-| `order_ascending`      | Boolean  | No       | Sort order for results                                                      |
-| `prove`                | Boolean  | No       | Set to `true` to receive a proof that contains the requested contested resources |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `contract_id` | Bytes | Yes | The ID of the data contract associated with the contested resources |
+| `document_type_name` | String | Yes | The name of the document type associated with the contested resources |
+| `index_name` | String | Yes | The name of the document type's contested index. A document type has at most one contested index; naming any other index is rejected with `InvalidArgument` |
+| `start_index_values` | Array | No | Start values for index, for pagination |
+| `end_index_values` | Array | No | End values for index, for pagination |
+| `start_at_value_info` | Object | No | Start value information for pagination |
+| `count` | Integer | No | Number of contested resources to return. See [Result limits and pagination](#result-limits-and-pagination) |
+| `order_ascending` | Boolean | No | Sort order for results |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested contested resources |
 
 **Example Request and Response**
 
@@ -248,14 +210,14 @@ Retrieves the voting record of a specific identity.
 
 **Parameters**:
 
-| Name                           | Type     | Required | Description |
-| ------------------------------ | -------- | -------- | ------------|
-| `identity_id`                  | Bytes    | Yes      | The ID of the identity whose votes are being requested |
-| `limit`                        | Integer  | No       | Maximum number of results to return. See [Result limits and pagination](#result-limits-and-pagination) |
-| `offset`                       | Integer  | No       | Offset for pagination. A non-zero `offset` is rejected with `INVALID_ARGUMENT` when `prove` is `true` |
-| `order_ascending`              | Boolean  | No       | Sort order for results |
-| `start_at_vote_poll_id_info`   | Object   | No       | Start poll ID information for pagination |
-| `prove`                        | Boolean  | No       | Set to `true` to receive a proof that contains the requested identity votes |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `identity_id` | Bytes | Yes | The ID of the identity whose votes are being requested |
+| `limit` | Integer | No | Maximum number of results to return. See [Result limits and pagination](#result-limits-and-pagination) |
+| `offset` | Integer | No | Offset for pagination. A non-zero `offset` is rejected with `INVALID_ARGUMENT` when `prove` is `true` |
+| `order_ascending` | Boolean | No | Sort order for results |
+| `start_at_vote_poll_id_info` | Object | No | Start poll ID information for pagination |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested identity votes |
 
 **Example Request and Response**
 
@@ -365,11 +327,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 :::
 ::::
 
-Each `voteChoice` carries a `voteChoiceType` of `TOWARDS_IDENTITY`, `ABSTAIN`, or `LOCK`. Because
-`TOWARDS_IDENTITY` is the proto3 default it is omitted from JSON output, so the entries above are all
-`TOWARDS_IDENTITY` votes. `identityId` (the contender's identity ID, or its document ID in a resolution 2
-contest) is present only for `TOWARDS_IDENTITY`; abstain and lock votes
-carry no `identityId`.
+Each `voteChoice` carries a `voteChoiceType` of `TOWARDS_IDENTITY`, `ABSTAIN`, or `LOCK`. Because `TOWARDS_IDENTITY` is the proto3 default it is omitted from JSON output, so the entries above are all `TOWARDS_IDENTITY` votes. `identityId` (the contender's identity ID, or its document ID in a resolution 2 contest) is present only for `TOWARDS_IDENTITY`; abstain and lock votes carry no `identityId`.
 
 ### getContestedResourceVotersForIdentity
 
@@ -379,17 +337,17 @@ Retrieves the voters for a specific contender associated with a contested resour
 
 **Parameters**:
 
-| Name                   | Type     | Required | Description                                                                 |
-| ---------------------- | -------- | -------- | --------------------------------------------------------------------------- |
-| `contract_id`          | Bytes    | Yes      | The ID of the data contract associated with the contested resource          |
-| `document_type_name`   | String   | Yes      | The name of the document type associated with the contested resource        |
-| `index_name`           | String   | Yes      | The name of the document type's contested index. A document type has at most one contested index; naming any other index is rejected with `INVALID_ARGUMENT` |
-| `index_values`         | Array    | Yes      | The values used to query the contested resource. Must contain exactly one value per contested index property; supplying more returns `INVALID_ARGUMENT`, and supplying fewer surfaces as an `InvalidParameter` error from Drive. |
-| `contestant_id`        | Bytes    | Yes      | The ID of the identity for which to retrieve voters (the contender's document ID in a resolution 2 contest) |
-| `start_at_identifier_info` | Object | No      | Start identifier information for pagination                                 |
-| `count`                | Integer  | No       | Number of results to return. See [Result limits and pagination](#result-limits-and-pagination) |
-| `order_ascending`      | Boolean  | No       | Sort order for results                                                      |
-| `prove`                | Boolean  | No       | Set to `true` to receive a proof that contains the requested voters         |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `contract_id` | Bytes | Yes | The ID of the data contract associated with the contested resource |
+| `document_type_name` | String | Yes | The name of the document type associated with the contested resource |
+| `index_name` | String | Yes | The name of the document type's contested index. A document type has at most one contested index; naming any other index is rejected with `INVALID_ARGUMENT` |
+| `index_values` | Array | Yes | The values used to query the contested resource. Must contain exactly one value per contested index property; supplying more returns `INVALID_ARGUMENT`, and supplying fewer surfaces as an `InvalidParameter` error from Drive. |
+| `contestant_id` | Bytes | Yes | The ID of the identity for which to retrieve voters (the contender's document ID in a resolution 2 contest) |
+| `start_at_identifier_info` | Object | No | Start identifier information for pagination |
+| `count` | Integer | No | Number of results to return. See [Result limits and pagination](#result-limits-and-pagination) |
+| `order_ascending` | Boolean | No | Sort order for results |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested voters |
 
 **Example Request and Response**
 
@@ -455,22 +413,22 @@ Retrieves the state of a vote for a specific contested resource.
 
 **Parameters**:
 
-| Name                                             | Type     | Required | Description                                                                                             |
-| ------------------------------------------------ | -------- | -------- | ------------------------------------------------------------------------------------------------------- |
-| `contract_id`                                    | Bytes    | Yes      | The ID of the data contract associated with the contested resource |
-| `document_type_name`                             | String   | Yes      | The name of the document type associated with the contested resource |
-| `index_name`                                     | String   | Yes      | The name of the document type's contested index. A document type has at most one contested index; naming any other index is rejected with `InvalidArgument` |
-| `index_values`                                   | Array    | Yes      | The values used to query the contested resource. Must contain exactly one value per contested index property. |
-| `result_type`                                    | Enum     | Yes      | Specifies the result type to return: `DOCUMENTS`, `VOTE_TALLY`, or `DOCUMENTS_AND_VOTE_TALLY` |
-| `allow_include_locked_and`<br>`_abstaining_vote_tally` | Boolean  | No       | Include votes that are locked or abstaining in the tally |
-| `start_at_identifier_info`                       | Object   | No       | Start identifier information for pagination |
-| `count`                                          | Integer  | No       | Number of results to return. See [Result limits and pagination](#result-limits-and-pagination) |
-| `prove`                                          | Boolean  | No       | Set to `true` to receive a proof that contains the requested vote state |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `contract_id` | Bytes | Yes | The ID of the data contract associated with the contested resource |
+| `document_type_name` | String | Yes | The name of the document type associated with the contested resource |
+| `index_name` | String | Yes | The name of the document type's contested index. A document type has at most one contested index; naming any other index is rejected with `InvalidArgument` |
+| `index_values` | Array | Yes | The values used to query the contested resource. Must contain exactly one value per contested index property. |
+| `result_type` | Enum | Yes | Specifies the result type to return: `DOCUMENTS`, `VOTE_TALLY`, or `DOCUMENTS_AND_VOTE_TALLY` |
+| `allow_include_locked_and`<br>`_abstaining_vote_tally` | Boolean | No | Include votes that are locked or abstaining in the tally |
+| `start_at_identifier_info` | Object | No | Start identifier information for pagination |
+| `count` | Integer | No | Number of results to return. See [Result limits and pagination](#result-limits-and-pagination) |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested vote state |
 
 **Response Object** (`contestedResourceContenders`)
 
 | Name | Type | Description |
-| ---- | ---- | ----------- |
+| --- | --- | --- |
 | `contenders` | Array | Contenders in the contest. Each has an `identifier` (an identity ID, or a document ID in a resolution 2 contest), an optional `voteCount`, and an optional serialized `document` |
 | `abstainVoteTally` | Integer | Number of abstain votes. Returned only when `allow_include_locked_and_abstaining_vote_tally` is `true` |
 | `lockVoteTally` | Integer | Number of lock votes. Returned only when `allow_include_locked_and_abstaining_vote_tally` is `true` |
@@ -479,7 +437,7 @@ Retrieves the state of a vote for a specific contested resource.
 When the contest has finished, `finishedVoteInfo` contains:
 
 | Name | Type | Description |
-| ---- | ---- | ----------- |
+| --- | --- | --- |
 | `finishedVoteOutcome` | Enum | `TOWARDS_IDENTITY`, `LOCKED`, or `NO_PREVIOUS_WINNER`. `TOWARDS_IDENTITY` is the proto3 default and is omitted from JSON output |
 | `wonByIdentityId` | Bytes | The winning identity (the winning document's ID in a resolution 2 contest). Present only when the outcome is `TOWARDS_IDENTITY` |
 | `finishedAtBlockHeight` | String (uint64) | Platform block height at which the contest concluded |
@@ -547,19 +505,19 @@ Retrieves vote polls that will end within a specified date range.
 
 **Parameters**:
 
-| Name               | Type     | Required | Description |
-| ------------------ | -------- | -------- | ----------- |
-| `start_time_info`  | Object   | No       | Start time information for filtering vote polls |
-| `end_time_info`    | Object   | No       | End time information for filtering vote polls |
-| `limit`            | Integer  | No       | Maximum number of results to return. See [Result limits and pagination](#result-limits-and-pagination) |
-| `offset`           | Integer  | No       | Offset for pagination. Cannot be combined with `prove`; a proof request with a non-zero `offset` is rejected |
-| `ascending`        | Boolean  | No       | Sort order for results |
-| `prove`            | Boolean  | No       | Set to `true` to receive a proof that contains the requested vote polls |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `start_time_info` | Object | No | Start time information for filtering vote polls |
+| `end_time_info` | Object | No | End time information for filtering vote polls |
+| `limit` | Integer | No | Maximum number of results to return. See [Result limits and pagination](#result-limits-and-pagination) |
+| `offset` | Integer | No | Offset for pagination. Cannot be combined with `prove`; a proof request with a non-zero `offset` is rejected |
+| `ascending` | Boolean | No | Sort order for results |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested vote polls |
 
 **Response Object**
 
 | Name | Type | Description |
-| ---- | ---- | ----------- |
+| --- | --- | --- |
 | `votePollsByTimestamps` | Array | Vote polls grouped by end timestamp. Each entry has a `timestamp` and a `serializedVotePolls` array holding the serialized vote polls ending at that time, contested resource and yes/no alike |
 | `finishedResults` | Boolean | `true` when the returned page is the last one for the requested range |
 
@@ -630,7 +588,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 :::
 ::::
 
-## Yes/No Vote Poll Endpoints
+## Yes/no vote poll endpoints
 
 :::{versionadded} 5.1.0
 Requires protocol version 15. Earlier protocol versions reject these requests with `INVALID_ARGUMENT`.
@@ -648,17 +606,17 @@ Returns the state of a yes/no vote poll: whether it is open or finished, its res
 
 **Parameters**:
 
-| Name           | Type    | Required | Description |
-| -------------- | ------- | -------- | ----------- |
-| `vote_poll_id` | Bytes   | Yes      | The poll's 32-byte ID |
-| `prove`        | Boolean | No       | Set to `true` to receive a proof that contains the poll's state |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `vote_poll_id` | Bytes | Yes | The poll's 32-byte ID |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the poll's state |
 
 **Response Object**
 
 When no poll was ever opened with the requested ID, `state` has neither `started` nor `finished` set.
 
 | Name | Type | Description |
-| ---- | ---- | ----------- |
+| --- | --- | --- |
 | `state.started` | Object | Set while the poll is open: the block it opened in. See the block fields below |
 | `state.finished` | Object | Set once the poll is finished: `passed`, the final `yes_voting_power`, `no_voting_power`, and `abstain_voting_power`, the `required_voting_power` (the least yes plus no voting power the poll needed), and the `start_block` and `finalization_block` |
 | `state.yes_voting_power`, `state.no_voting_power`, `state.abstain_voting_power` | Integer | The voting power cast so far. Zero once the poll is finished and its votes are removed; read the final tallies from `state.finished` |
@@ -669,7 +627,7 @@ When no poll was ever opened with the requested ID, `state` has neither `started
 **Block fields** (`started`, `start_block`, and `finalization_block`)
 
 | Name | Type | Description |
-| ---- | ---- | ----------- |
+| --- | --- | --- |
 | `height` | Integer | The Platform block height |
 | `core_height` | Integer | The Core chain height of the block |
 | `time_ms` | Integer | The block time, in milliseconds |
@@ -678,7 +636,7 @@ When no poll was ever opened with the requested ID, `state` has neither `started
 **Poll fields** (`vote_poll`)
 
 | Name | Type | Description |
-| ---- | ---- | ----------- |
+| --- | --- | --- |
 | `decision_proposal.document_id` | Bytes | What the poll decides: the 32-byte ID of the proposal document that asked it |
 | `supermajority_numerator`, `supermajority_denominator` | Integer | The poll passes only if its yes voting power is strictly more than this fraction of the yes plus no voting power |
 | `absolute` | Integer | Set when the minimum is a fixed voting power: the least yes plus no voting power the poll needs to pass |
@@ -753,16 +711,16 @@ Returns how a masternode voted on a yes/no vote poll and how many times it has v
 
 **Parameters**:
 
-| Name           | Type    | Required | Description |
-| -------------- | ------- | -------- | ----------- |
-| `pro_tx_hash`  | Bytes   | Yes      | The masternode's 32-byte ProTx hash. A value that is not 32 bytes is rejected with `INVALID_ARGUMENT` |
-| `vote_poll_id` | Bytes   | Yes      | The poll's 32-byte ID |
-| `prove`        | Boolean | No       | Set to `true` to receive a proof that contains the masternode's vote |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `pro_tx_hash` | Bytes | Yes | The masternode's 32-byte ProTx hash. A value that is not 32 bytes is rejected with `INVALID_ARGUMENT` |
+| `vote_poll_id` | Bytes | Yes | The poll's 32-byte ID |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the masternode's vote |
 
 **Response Object**
 
 | Name | Type | Description |
-| ---- | ---- | ----------- |
+| --- | --- | --- |
 | `entry.vote.choice` | Enum | The masternode's current answer: `YES`, `NO`, or `ABSTAIN` |
 | `entry.vote.times_voted` | Integer | How many times the masternode has voted on the poll, its first vote included |
 | `proof` | Object | Returned instead of `entry` when `prove` is `true` |
@@ -817,17 +775,17 @@ grpcurl -proto protos/platform/v0/platform.proto \
 :::
 ::::
 
-## Data Contract Endpoints
+## Data contract endpoints
 
 ### getDataContract
 
 **Returns**: [Data Contract](../explanations/platform-protocol-data-contract.md) information for the requested data contract  
 **Parameters**:
 
-| Name    | Type    | Required | Description                                                                |
-| ------- | ------- | -------- | -------------------------------------------------------------------------- |
-| `id`    | Bytes   | Yes      | A data contract `id`                                                       |
-| `prove` | Boolean | No       | Set to `true` to receive a proof that contains the requested data contract. The data requested will be encoded as part of the proof in the response. |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `id` | Bytes | Yes | A data contract `id` |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested data contract. The data requested is encoded as part of the proof in the response. |
 
 **Example Request and Response**
 
@@ -1118,10 +1076,10 @@ An empty `ids` array is now rejected with `INVALID_ARGUMENT` on proved requests.
 
 **Parameters**:
 
-| Name    | Type    | Required | Description                               |
-| ------- | ------- | -------- | ----------------------------------------- |
-| `ids`   | Array   | Yes      | An array of data contract IDs. An empty array is rejected with `INVALID_ARGUMENT` when `prove` is `true`; without a proof it returns an empty result |
-| `prove` | Boolean | No       | Set to `true` to receive a proof that contains the requested data contracts |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `ids` | Array | Yes | An array of data contract IDs. An empty array is rejected with `INVALID_ARGUMENT` when `prove` is `true`; without a proof it returns an empty result |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested data contracts |
 
 **Example Request and Response**
 
@@ -1183,18 +1141,15 @@ Enumerates every data contract on Platform, one page at a time, in ascending con
 
 **Parameters**:
 
-| Name          | Type    | Required | Description |
-| ------------- | ------- | -------- | ----------- |
-| `limit`       | Integer | No       | Maximum number of contracts to return, from 1 to 100. Omit to return up to 100. `0` or a value above 100 is rejected with `InvalidLimit`. The default and maximum are protocol constants, not node settings, so an omitted limit selects the same page on every node |
-| `start_after` | Bytes   | No       | 32-byte contract ID. The page starts after this contract. Mutually exclusive with `start_at` |
-| `start_at`    | Bytes   | No       | 32-byte contract ID. The page starts at this contract (inclusive). Mutually exclusive with `start_after` |
-| `ids_only`    | Boolean | No       | Set to `true` to return only contract IDs. Each entry's `data_contract` is left unset |
-| `prove`       | Boolean | No       | Set to `true` to receive a proof that contains the requested page |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `limit` | Integer | No | Maximum number of contracts to return, from 1 to 100. Omit to return up to 100. `0` or a value above 100 is rejected with `InvalidLimit`. The default and maximum are protocol constants, not node settings, so an omitted limit selects the same page on every node |
+| `start_after` | Bytes | No | 32-byte contract ID. The page starts after this contract. Mutually exclusive with `start_at` |
+| `start_at` | Bytes | No | 32-byte contract ID. The page starts at this contract (inclusive). Mutually exclusive with `start_after` |
+| `ids_only` | Boolean | No | Set to `true` to return only contract IDs. Each entry's `data_contract` is left unset |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested page |
 
-A cursor that is not 32 bytes long is rejected with `INVALID_ARGUMENT`. When no contracts remain, the
-response contains an empty `data_contract_entries` list rather than a `NotFound` error. A page with
-fewer entries than `limit` is the last page; otherwise pass the last entry's `identifier` as
-`start_after` to fetch the next page.
+A cursor that is not 32 bytes long is rejected with `INVALID_ARGUMENT`. When no contracts remain, the response contains an empty `data_contract_entries` list rather than a `NotFound` error. A page with fewer entries than `limit` is the last page; otherwise pass the last entry's `identifier` as `start_after` to fetch the next page.
 
 **Example Request and Response**
 
@@ -1258,17 +1213,13 @@ Returns the current version number of each requested data contract. Clients can 
 
 **Parameters**:
 
-| Name                | Type    | Required | Description |
-| ------------------- | ------- | -------- | ----------- |
-| `ids`               | Array   | Yes      | An array of 32-byte data contract IDs. At least one and at most 100 IDs; an empty array or an ID that is not 32 bytes is rejected with `INVALID_ARGUMENT`, and more than 100 returns `InvalidLimit` |
-| `include_contracts` | Boolean | No       | Set to `true` to also return the serialized contract in each entry for a contract that exists |
-| `prove`             | Boolean | No       | Set to `true` to receive a proof that contains the requested contract versions |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `ids` | Array | Yes | An array of 32-byte data contract IDs. At least one and at most 100 IDs; an empty array or an ID that is not 32 bytes is rejected with `INVALID_ARGUMENT`, and more than 100 returns `InvalidLimit` |
+| `include_contracts` | Boolean | No | Set to `true` to also return the serialized contract in each entry for a contract that exists |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested contract versions |
 
-From protocol version 14, every contract has a small version record stored beside it. When
-`include_contracts` is not set, the response is read from that record and a proof covers only the
-version records (a few hundred bytes per contract) rather than the full contracts. When
-`include_contracts` is set, or on protocol versions before 14, the proof is the same
-multi-contract proof that [`getDataContracts`](#getdatacontracts) returns.
+From protocol version 14, every contract has a small version record stored beside it. When `include_contracts` is not set, the response is read from that record and a proof covers only the version records (a few hundred bytes per contract) rather than the full contracts. When `include_contracts` is set, or on protocol versions before 14, the proof is the same multi-contract proof that [`getDataContracts`](#getdatacontracts) returns.
 
 **Example Request and Response**
 
@@ -1332,24 +1283,16 @@ grpcurl -proto protos/platform/v0/platform.proto \
 :::{versionadded} 5.0.0
 :::
 
-Returns the two fee pots of a data contract. From protocol version 14, a document type can charge a
-fixed action fee, on top of the normal processing fees, for actions on its documents. Each fee has
-an owner part, which collects in the owner pot that the contract owner claims, and a moderators part,
-which collects in the moderators pot that the contract's moderation team shares. A pot is paid out
-by a contract fee claim, at most once per epoch. A change to an elected contract's seated moderation
-team also pays out the moderators pot.
+Returns the two fee pots of a data contract. From protocol version 14, a document type can charge a fixed action fee, on top of the normal processing fees, for actions on its documents. Each fee has an owner part, which collects in the owner pot that the contract owner claims, and a moderators part, which collects in the moderators pot that the contract's moderation team shares. A pot is paid out by a contract fee claim, at most once per epoch. A change to an elected contract's seated moderation team also pays out the moderators pot.
 
-**Returns**: The `owner` and `moderators` pots, or a cryptographic proof. Each pot contains the
-`credits` it holds and, if the pot has ever been claimed, its `last_claim`: the `epoch` and block
-time (`time_ms`) of the most recent claim and the `claimant_id` of the identity that signed it.
-`last_claim` is unset for a pot that has never been claimed.
+**Returns**: The `owner` and `moderators` pots, or a cryptographic proof. Each pot contains the `credits` it holds and, if the pot has ever been claimed, its `last_claim`: the `epoch` and block time (`time_ms`) of the most recent claim and the `claimant_id` of the identity that signed it. `last_claim` is unset for a pot that has never been claimed.
 
 **Parameters**:
 
-| Name          | Type    | Required | Description |
-| ------------- | ------- | -------- | ----------- |
-| `contract_id` | Bytes   | Yes      | The 32-byte ID of the data contract. An ID that is not 32 bytes is rejected with `INVALID_ARGUMENT`, and an ID with no contract returns `NotFound` |
-| `prove`       | Boolean | No       | Set to `true` to receive a proof that contains both pots and their last claims |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `contract_id` | Bytes | Yes | The 32-byte ID of the data contract. An ID that is not 32 bytes is rejected with `INVALID_ARGUMENT`, and an ID with no contract returns `NotFound` |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains both pots and their last claims |
 
 **Example Request and Response**
 
@@ -1415,13 +1358,13 @@ A `limit` outside 1 to 10 is now rejected with `INVALID_ARGUMENT`, and a non-zer
 **Returns**: [Data Contract](../explanations/platform-protocol-data-contract.md) information for the requested data contract  
 **Parameters**:
 
-| Name    | Type     | Required | Description                              |
-| ------- | -------- | -------- | ---------------------------------------- |
-| `id`    | Bytes    | Yes      | A data contract `id`                     |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `id` | Bytes | Yes | A data contract `id` |
 | `start_at_ms` | Integer | No | Request revisions starting at this timestamp |
-| `limit` | Integer  | No      | The maximum number of revisions to return, between 1 and 10. Omitting the field uses the maximum (10). An explicit `0` or a value above 10 is rejected with `INVALID_ARGUMENT` |
-| `offset` | Integer | No      | The offset of the first revision to return. A non-zero `offset` is rejected with `INVALID_ARGUMENT` when `prove` is `true` |
-| `prove` | Boolean  | No       | Set to `true` to receive a proof that contains the requested data contract. The data requested will be encoded as part of the proof in the response.|
+| `limit` | Integer | No | The maximum number of revisions to return, between 1 and 10. Omitting the field uses the maximum (10). An explicit `0` or a value above 10 is rejected with `INVALID_ARGUMENT` |
+| `offset` | Integer | No | The offset of the first revision to return. A non-zero `offset` is rejected with `INVALID_ARGUMENT` when `prove` is `true` |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested data contract. The data requested is encoded as part of the proof in the response. |
 
 **Example Request and Response**
 
@@ -1475,7 +1418,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 ::::{tab-set}
 :::{tab-item} Response (JavaScript)
 :sync: js-dapi-client
-```json 
+```json
 {
   "$format_version":"0",
   "id":"2ciAVGRuzogbR2NNtNfbn6YdW7BkLWntC7jrLNRMZN9n",
@@ -1572,7 +1515,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 :::
 ::::
 
-## Document Endpoints
+## Document endpoints
 
 ### getDocuments
 
@@ -1600,7 +1543,7 @@ The request envelope is `oneof version { v0; v1; }`. Pick a version per call:
 **Common request fields** (apply to every variant below)
 
 | Name | Type | Required | Description |
-| ---- | ---- | -------- | ----------- |
+| --- | --- | --- | --- |
 | `data_contract_id` | Bytes | Yes | A data contract `id`. |
 | `document_type` | String | Yes | A document type defined by the data contract. |
 | `where_clauses` (v1) / `where` (v0) | Typed (v1) or CBOR bytes (v0) | No | Filter clauses. A v1 clause carries `field`, `operator`, and exactly one operand: `IN_TIME_RANGE` clauses set `time_range`, `IN_INTEGER_RANGE` clauses set `integer_range`, and every other operator sets `value`. Any mismatch is rejected with `INVALID_ARGUMENT`. The window operators exist only on v1; `CONTAINS` / `CONTAINS_ANY` are also accepted in v0 as `contains` / `containsAny`. See [Query Syntax](../reference/query-syntax.md), [Time-range selection](../reference/query-syntax.md#time-range-selection), [Integer-range selection](../reference/query-syntax.md#integer-range-selection), and [Typed array elements](../reference/query-syntax.md#typed-array-elements). |
@@ -1618,7 +1561,7 @@ Returns matched documents.
 **Mode-specific request fields**
 
 | Name | Type | Required | Description |
-| ---- | ---- | -------- | ----------- |
+| --- | --- | --- | --- |
 | `limit` | Integer | No | Maximum number of documents to return. A value of `0` or an omitted value uses the configured default of 100; the [maximum is also 100](query-syntax.md#query-modifiers) by default, and a larger value is rejected with `InvalidLimit`. |
 | `start_at` _or_ `start_after` | Bytes | No | Cursor — start at / after this document ID. |
 
@@ -1797,7 +1740,7 @@ Returns one aggregate count, or per-group counts when `group_by` is set. Require
 **Mode-specific request fields**
 
 | Name | Type | Required | Description |
-| ---- | ---- | -------- | ----------- |
+| --- | --- | --- | --- |
 | `selects` | `[Select{ function: COUNT }]` | Yes | Projection. |
 | `group_by` | Repeated string | No | `[]`, `[in_field]`, `[range_field]`, or `[in_field, range_field]`. |
 
@@ -1808,7 +1751,7 @@ Returns one aggregate count, or per-group counts when `group_by` is set. Require
 - `group_by = []` → `counts.aggregate_count` (single integer).
 - `group_by = [...]` → `counts.entries[]` of `{ in_key?, key, count }`.
 
-`IN` values that match no documents are omitted from `counts.entries` rather than returned with `count: 0`. Diff your request's `IN` array against the returned `key` values to detect "queried but absent."
+`IN` values that match no documents are omitted from `counts.entries` rather than returned with `count: 0`. Comparing the request's `IN` array against the returned `key` values detects "queried but absent."
 
 **Example Request**
 
@@ -1865,7 +1808,7 @@ Returns the sum of an integer field across matched documents, or per-group sums 
 **Mode-specific request fields**
 
 | Name | Type | Required | Description |
-| ---- | ---- | -------- | ----------- |
+| --- | --- | --- | --- |
 | `selects` | `[Select{ function: SUM, field: "<prop>" }]` | Yes | `field` must name the summable property. |
 | `group_by` | Repeated string | No | Same shape rules as Count above. |
 
@@ -1931,7 +1874,7 @@ Why `(count, sum)` instead of a single `average`? Returning the pair preserves f
 **Mode-specific request fields**
 
 | Name | Type | Required | Description |
-| ---- | ---- | -------- | ----------- |
+| --- | --- | --- | --- |
 | `selects` | `[Select{ function: AVG, field: "<prop>" }]` | Yes | `field` must name the averageable property. |
 | `group_by` | Repeated string | No | Same shape rules as Count above. |
 
@@ -2001,7 +1944,7 @@ Returns the top or bottom groups by their aggregate value. A request routes here
 **Mode-specific request fields**
 
 | Name | Type | Required | Description |
-| ---- | ---- | -------- | ----------- |
+| --- | --- | --- | --- |
 | `limit` | Integer | Yes | Number of groups to return, between 1 and 100. A larger value is rejected with `InvalidLimit` rather than clamped. |
 | `offset` | Integer | No | Number of ranks to skip before the returned page. Counted rather than walked, so there is no ceiling. Combining a non-zero offset with a multi-element `in` prefix pin is rejected with `InvalidLimit`. |
 
@@ -2032,7 +1975,7 @@ Performs a provable semi-join. Presence of the `chained` message selects this mo
 **Mode-specific request fields**
 
 | Name | Type | Required | Description |
-| ---- | ---- | -------- | ----------- |
+| --- | --- | --- | --- |
 | `chained.join_property` | String | Yes | The inner property whose proven values become the outer documents' `$id`s. |
 | `chained.outer_document_type` | String | Yes | The joined document type - the `refersTo` target. |
 | `limit` | Integer | Yes | Bounds the derived outer query, so there is no server-default fallback. A value outside 1 to 100 is rejected with `InvalidLimit` rather than clamped. |
@@ -2042,7 +1985,7 @@ The inner document type must be `indexOnly` and resolve to an index carrying the
 The response is carried in `result.data.chained` as `inner_documents` and `outer_documents`. Join values with no outer document are reported according to the join property's `refersTo` kind:
 
 | `refersTo` kind | Missing outer document |
-| --------------- | ---------------------- |
+| --- | --- |
 | `permanentDocument` | Cannot occur; a dangling reference fails the query. |
 | `deletableDocument` | Reported in `missing_outer_ids`, in first-appearance order. |
 | `moderatedDocument` | Reported in `removed_outer_documents` with the moderators' removal record (a [`ContractDocumentRemoval`](#getcontractdocumentremovals)), in first-appearance order. A join value with neither a document nor a removal record fails the query. |
@@ -2059,7 +2002,7 @@ Returns a page plus sub-queries derived from it, answered as one merged proof ov
 **Sub-query fields**
 
 | Name | Type | Required | Description |
-| ---- | ---- | -------- | ----------- |
+| --- | --- | --- | --- |
 | `data_contract_id` | Bytes | No | The contract targeted. Empty means the page's own contract. |
 | `document_type` | String | Yes | The document type queried. |
 | `where_clauses` | Typed | No | The fixed clauses - everything but the derived `IN`, which must not be named here. |
@@ -2071,7 +2014,7 @@ Returns a page plus sub-queries derived from it, answered as one merged proof ov
 **Binding fields**
 
 | Name | Type | Description |
-| ---- | ---- | ----------- |
+| --- | --- | --- |
 | `source` | Integer | `0` is the page; `n` is `sub_queries[n - 1]`, which must precede this one and be a `DOCUMENTS` sub-query. |
 | `source_property` | String | The property read off each source document - `$id`, `$ownerId`, or an identifier-typed property. Dotted paths reach nested properties. |
 | `field` | String | The sub-query field receiving the `IN` clause. `$id` makes this a by-ID join, requiring the source property to declare a by-ID `refersTo` (`permanentDocument`, `deletableDocument`, or `moderatedDocument`) targeting this sub-query's contract and document type. |
@@ -2097,12 +2040,12 @@ A request naming a private document type is rejected with `INVALID_ARGUMENT`. A 
 **Parameters (`v1`)**:
 
 | Name | Type | Required | Description |
-| ---- | ---- | -------- | ----------- |
+| --- | --- | --- | --- |
 | `data_contract_id` | Bytes | Yes | A data contract `id` |
 | `document_type_name` | String | Yes | A document type defined by the data contract |
 | `document_id` | Bytes | Yes | The `id` of the document whose history is requested |
 | `limit` | Integer | No | Maximum number of history entries to return, between 1 and 10. Omitting the field uses the maximum (10); an explicit `0` or a value above 10 is rejected with `INVALID_ARGUMENT`. |
-| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested document history. The data requested will be encoded as part of the proof in the response. |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested document history. The data requested is encoded as part of the proof in the response. |
 | ---------- | | | |
 | **Exactly one of the following is required:** | | | |
 | `start_at_ms` | Integer | No | Return entries from this time in milliseconds; the bound is inclusive. Must be below 2^63. |
@@ -2117,19 +2060,19 @@ Revision filters require the retained history to hold every revision from 1 to t
 `v0` is served only before protocol version 15.
 
 | Name | Type | Required | Description |
-| ---- | ---- | -------- | ----------- |
+| --- | --- | --- | --- |
 | `data_contract_id` | Bytes | Yes | A data contract `id` |
 | `document_type_name` | String | Yes | A document type defined by the data contract |
 | `document_id` | Bytes | Yes | The `id` of the document whose history is requested |
 | `limit` | Integer | No | Maximum number of history entries to return, between 1 and 10. Omitting the field uses the maximum (10); an explicit `0` or a value above 10 is rejected with `INVALID_ARGUMENT`. |
 | `offset` | Integer | No | Number of history entries to skip. Omitted and explicit `0` both start at the first entry. A non-zero `offset` is rejected with `INVALID_ARGUMENT` when `prove` is `true`. |
 | `start_at_ms` | Integer | No | Only return results *after* this time in milliseconds; the bound is exclusive. |
-| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested document history. The data requested will be encoded as part of the proof in the response.|
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested document history. The data requested is encoded as part of the proof in the response.|
 
 **Response Object (`v1`)**
 
 | Name | Type | Description |
-| ---- | ---- | ----------- |
+| --- | --- | --- |
 | `history.entries` | Array | The page of retained revisions, oldest first. Each entry has `time_ms` (the block time of the revision), `revision`, and `document` (the serialized document at that revision). Pass the last entry's `time_ms` and `revision` as `start_after` to fetch the next page |
 | `history.lifecycle.state` | Enum | `ACTIVE` (the document exists), `DELETED` (the document was deleted and its revisions are still retained), `ERASING` (an authorized erasure has started and not finished), or `ABSENT` (no document and no retained history) |
 | `history.lifecycle.remaining_revisions` | Integer | The number of revisions the history still retains |
@@ -2266,12 +2209,12 @@ Returns a page of the entries of a [private document type](../protocol-ref/data-
 
 **Parameters**:
 
-| Name                 | Type    | Required | Description |
-| -------------------- | ------- | -------- | ----------- |
-| `data_contract_id`   | Bytes   | Yes      | The 32-byte ID of the data contract that defines the private document type |
-| `document_type_name` | String  | Yes      | The name of the private document type |
-| `start_position`     | Integer | No       | The position of the page's first entry. Positions count from 0 in append order |
-| `prove`              | Boolean | No       | Set to `true` to receive a proof that contains the requested page |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `data_contract_id` | Bytes | Yes | The 32-byte ID of the data contract that defines the private document type |
+| `document_type_name` | String | Yes | The name of the private document type |
+| `start_position` | Integer | No | The position of the page's first entry. Positions count from 0 in append order |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested page |
 
 The request has no `count` or `limit`. A store is divided into chunks of a fixed power of two entries, set when the store is created, and a page runs from `start_position` to the end of the chunk that holds it. A page that ends before its chunk does ends at the store's last entry. To read the next page, request the position after the last returned entry. A `start_position` at or beyond `total_count` returns an empty page with the same `total_count`.
 
@@ -2280,7 +2223,7 @@ A request is rejected with `INVALID_ARGUMENT` before protocol version 15, or if 
 **Response Object**
 
 | Name | Type | Description |
-| ---- | ---- | ----------- |
+| --- | --- | --- |
 | `entries.entries` | Array | The page's entries, in append order. Each has its `position`, the `block_height` and `block_time_ms` of the block that appended it, and its `data`: the entry itself, as many bytes as the type's entry size |
 | `entries.total_count` | Integer | The number of entries the store holds |
 | `proof` | Object | Returned instead of `entries` when `prove` is `true` |
@@ -2341,26 +2284,14 @@ grpcurl -proto protos/platform/v0/platform.proto \
 :::
 ::::
 
-## Contract Moderation Endpoints
+## Contract moderation endpoints
 
 :::{versionadded} 5.0.0
 :::
 
-Contract moderation, introduced in protocol version 14, lets a data contract declare moderation
-rules in its config. A moderated contract can keep up to three lists of identities: a
-**banlist** (barred until unbanned), a **suspension list** (barred until a given block time), and
-a **warning list** (a record of warnings that bars nothing). A banned identity, or one with an
-active suspension, cannot submit document transitions for the contract. Document types can also
-let moderators delete documents; by default each deletion leaves a removal record, and the
-document can be restored within 7 days. A contract's moderators are its owner, a set of
-identities the contract appoints, or a team elected by masternodes. Once seated, an elected team
-can jointly delete settled documents through proposals and approvals, and each member's
-moderation actions are counted toward a share of the contract's moderators fee pot.
+Contract moderation, introduced in protocol version 14, lets a data contract declare moderation rules in its config. A moderated contract can keep up to three lists of identities: a **banlist** (barred until unbanned), a **suspension list** (barred until a given block time), and a **warning list** (a record of warnings that bars nothing). A banned identity, or one with an active suspension, cannot submit document transitions for the contract. Document types can also let moderators delete documents; by default each deletion leaves a removal record, and the document can be restored within 7 days. A contract's moderators are its owner, a set of identities the contract appoints, or a team elected by masternodes. Once seated, an elected team can jointly delete settled documents through proposals and approvals, and each member's moderation actions are counted toward a share of the contract's moderators fee pot.
 
-The endpoints in this section read that state. The contract must keep the data being queried.
-Querying a moderation list the contract doesn't keep, a document type whose deletions keep no
-records, or team actions or action counts that the contract doesn't track is rejected with
-`INVALID_ARGUMENT`. A contract that doesn't exist returns `NotFound`.
+The endpoints in this section read that state. The contract must keep the data being queried. Querying a moderation list the contract doesn't keep, a document type whose deletions keep no records, or team actions or action counts that the contract doesn't track is rejected with `INVALID_ARGUMENT`. A contract that doesn't exist returns `NotFound`.
 
 ### getContractModerationStatus
 
@@ -2370,23 +2301,21 @@ Returns an identity's status on one or more moderation lists of a moderated data
 
 **Parameters**:
 
-| Name          | Type    | Required | Description |
-|---------------|---------|----------|-------------|
-| `contract_id` | Bytes   | Yes      | The 32-byte ID of the moderated data contract |
-| `identity_id` | Bytes   | Yes      | The 32-byte ID of the identity to check |
-| `lists`       | Array of enums | Yes | The lists to read: `CONTRACT_MODERATION_LIST_BANLIST = 1`, `CONTRACT_MODERATION_LIST_SUSPENSIONS = 2`, or `CONTRACT_MODERATION_LIST_WARNINGS = 3`. Name at least one list, with no repeats. Each list must be one the contract keeps. `CONTRACT_MODERATION_LIST_UNSPECIFIED = 0` is rejected |
-| `prove`       | Boolean | No       | Set to `true` to receive a proof of the identity's entry, present or absent, on each requested list |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `contract_id` | Bytes | Yes | The 32-byte ID of the moderated data contract |
+| `identity_id` | Bytes | Yes | The 32-byte ID of the identity to check |
+| `lists` | Array of enums | Yes | The lists to read: `CONTRACT_MODERATION_LIST_BANLIST = 1`, `CONTRACT_MODERATION_LIST_SUSPENSIONS = 2`, or `CONTRACT_MODERATION_LIST_WARNINGS = 3`. Name at least one list, with no repeats. Each list must be one the contract keeps. `CONTRACT_MODERATION_LIST_UNSPECIFIED = 0` is rejected |
+| `prove` | Boolean | No | Set to `true` to receive a proof of the identity's entry, present or absent, on each requested list |
 
-A request is rejected with `INVALID_ARGUMENT` if `lists` is empty, names a list twice, or names a
-list the contract doesn't keep, or if the contract isn't moderated.
+A request is rejected with `INVALID_ARGUMENT` if `lists` is empty, names a list twice, or names a list the contract doesn't keep, or if the contract isn't moderated.
 
 **Response Object**
 
-The status covers only the lists named in the request. Fields for a list that wasn't read are
-left unset rather than reported as empty.
+The status covers only the lists named in the request. Fields for a list that wasn't read are left unset rather than reported as empty.
 
 | Name | Type | Description |
-|------|------|-------------|
+| --- | --- | --- |
 | `status.lists` | Array of enums | The lists this status covers, as named in the request |
 | `status.banned` | Boolean (optional) | Set only when the banlist was read: `true` if the identity is on it |
 | `status.ban_reason` | Object (optional) | Set when the identity is banned. See [Moderation reason fields](#moderation-reason-fields) |
@@ -2397,11 +2326,10 @@ left unset rather than reported as empty.
 
 #### Moderation reason fields
 
-Every ban, suspension, warning, document removal, and team action carries a reason. Platform
-doesn't check what a moderator writes, and the documents a reason cites aren't looked up.
+Every ban, suspension, warning, document removal, and team action carries a reason. Platform doesn't check what a moderator writes, and the documents a reason cites aren't looked up.
 
 | Name | Type | Description |
-|------|------|-------------|
+| --- | --- | --- |
 | `code` | UInt32 (optional) | Reserved for ban codes that contracts may declare in a later protocol version. Expected to be unset; not validated |
 | `text` | String | Free-text reason, up to 1024 bytes of UTF-8. May be empty |
 | `documents` | Array | Up to 16 documents on the moderated contract that the reason is about, each with a `document_type_name` and a 32-byte `document_id`. No document is listed twice |
@@ -2483,21 +2411,20 @@ Returns one page of a moderated contract's banlist, suspension list, or warning 
 
 **Parameters**:
 
-| Name          | Type    | Required | Description |
-|---------------|---------|----------|-------------|
-| `contract_id` | Bytes   | Yes      | The 32-byte ID of the moderated data contract |
-| `list`        | Enum    | Yes      | The list to read: `CONTRACT_MODERATION_LIST_BANLIST = 1`, `CONTRACT_MODERATION_LIST_SUSPENSIONS = 2`, or `CONTRACT_MODERATION_LIST_WARNINGS = 3`. Must be a list the contract keeps. `CONTRACT_MODERATION_LIST_UNSPECIFIED = 0` is rejected |
-| `start_after` | Bytes   | No       | A 32-byte identity ID. The page starts after this identity (exclusive) |
-| `limit`       | UInt32  | No       | Maximum number of entries to return, from 1 to 100. Omit to return up to 100. `0` or a value above 100 is rejected with `INVALID_ARGUMENT`. The default and maximum are protocol constants, not node settings |
-| `prove`       | Boolean | No       | Set to `true` to receive a proof that contains the requested page |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `contract_id` | Bytes | Yes | The 32-byte ID of the moderated data contract |
+| `list` | Enum | Yes | The list to read: `CONTRACT_MODERATION_LIST_BANLIST = 1`, `CONTRACT_MODERATION_LIST_SUSPENSIONS = 2`, or `CONTRACT_MODERATION_LIST_WARNINGS = 3`. Must be a list the contract keeps. `CONTRACT_MODERATION_LIST_UNSPECIFIED = 0` is rejected |
+| `start_after` | Bytes | No | A 32-byte identity ID. The page starts after this identity (exclusive) |
+| `limit` | UInt32 | No | Maximum number of entries to return, from 1 to 100. Omit to return up to 100. `0` or a value above 100 is rejected with `INVALID_ARGUMENT`. The default and maximum are protocol constants, not node settings |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested page |
 
-To read the next page, pass the last `identity_id` returned as `start_after`. A page with fewer
-entries than the limit is the last one.
+To read the next page, pass the last `identity_id` returned as `start_after`. A page with fewer entries than the limit is the last one.
 
 **Response Object**
 
 | Name | Type | Description |
-|------|------|-------------|
+| --- | --- | --- |
 | `entries.entries` | Array | The page of entries, in identity ID order |
 | `entries.entries[]`<br>`.identity_id` | Bytes | The identity on the list |
 | `entries.entries[]`<br>`.until` | UInt64 (optional) | Suspension list only: the block time, in milliseconds, at which the suspension lapses. A lapsed suspension stays listed until it is removed |
@@ -2579,25 +2506,23 @@ Returns the removal records of documents that a contract's moderators deleted fr
 
 **Parameters**:
 
-| Name                 | Type    | Required | Description |
-|----------------------|---------|----------|-------------|
-| `contract_id`        | Bytes   | Yes      | The 32-byte ID of the moderated data contract |
-| `document_type_name` | String  | Yes      | A document type whose moderator deletions keep records: one that sets `moderatorAbilities.delete` without turning off `deleteKeepsRecord` |
-| `document_ids`       | Object  | No\*     | Select the records of specific documents |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `contract_id` | Bytes | Yes | The 32-byte ID of the moderated data contract |
+| `document_type_name` | String | Yes | A document type whose moderator deletions keep records: one that sets `moderatorAbilities.delete` without turning off `deleteKeepsRecord` |
+| `document_ids` | Object | No\* | Select the records of specific documents |
 | `document_ids.`<br>`document_ids` | Array of bytes | Yes | 32-byte document IDs, from 1 to 100, with no repeats. An empty list, more than 100 IDs, or a repeated ID is rejected with `INVALID_ARGUMENT`. An ID with no removal record is left out of the response, and proved absent when a proof is requested |
-| `page`               | Object  | No\*     | Select one page of the type's records, in document ID order |
-| `page.start_after`   | Bytes   | No       | A 32-byte document ID. The page starts after this document (exclusive) |
-| `page.limit`         | UInt32  | No       | Maximum number of records to return, from 1 to 100. Omit to return up to 100. `0` or a value above 100 is rejected with `INVALID_ARGUMENT`. The default and maximum are protocol constants, not node settings |
-| `prove`              | Boolean | No       | Set to `true` to receive a proof that contains the requested records |
+| `page` | Object | No\* | Select one page of the type's records, in document ID order |
+| `page.start_after` | Bytes | No | A 32-byte document ID. The page starts after this document (exclusive) |
+| `page.limit` | UInt32 | No | Maximum number of records to return, from 1 to 100. Omit to return up to 100. `0` or a value above 100 is rejected with `INVALID_ARGUMENT`. The default and maximum are protocol constants, not node settings |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested records |
 
-\* Exactly one of `document_ids` or `page` must be set. A request with neither is rejected with
-`INVALID_ARGUMENT`, as is a request for a document type that doesn't exist or doesn't keep
-removal records.
+\* Exactly one of `document_ids` or `page` must be set. A request with neither is rejected with `INVALID_ARGUMENT`, as is a request for a document type that doesn't exist or doesn't keep removal records.
 
 **Response Object**
 
 | Name | Type | Description |
-|------|------|-------------|
+| --- | --- | --- |
 | `removals.removals` | Array | The removal records, in document ID order |
 | `removals.removals[]`<br>`.document_id` | Bytes | The ID of the removed document |
 | `removals.removals[]`<br>`.document_owner_id` | Bytes | The identity that owned the document |
@@ -2677,23 +2602,22 @@ Returns one page of the actions that an elected contract's seated moderation tea
 
 **Parameters**:
 
-| Name                 | Type    | Required | Description |
-|----------------------|---------|----------|-------------|
-| `contract_id`        | Bytes   | Yes      | The 32-byte ID of the elected contract. At least one of its document types must set `moderatorAbilities.deleteSettled` |
-| `status`             | Enum    | No       | `ACTIVE = 0` (still gathering approvals) or `CLOSED = 1` (approvals met the rule and the action ran). Omitting the field selects `ACTIVE` |
-| `start_at_action_id` | Object  | No       | Where the page starts. Omit to start at the first action |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `contract_id` | Bytes | Yes | The 32-byte ID of the elected contract. At least one of its document types must set `moderatorAbilities.deleteSettled` |
+| `status` | Enum | No | `ACTIVE = 0` (still gathering approvals) or `CLOSED = 1` (approvals met the rule and the action ran). Omitting the field selects `ACTIVE` |
+| `start_at_action_id` | Object | No | Where the page starts. Omit to start at the first action |
 | `start_at_action_id.`<br>`start_action_id` | Bytes | Yes | The 32-byte action ID to start from |
 | `start_at_action_id.`<br>`start_action_id_included` | Boolean | No | Whether the page includes the start action |
-| `count`              | UInt32  | No       | Maximum number of actions to return, from 1 to 100. Omit to return up to 100. `0` or a value above 100 is rejected with `INVALID_ARGUMENT`. The default and maximum are protocol constants, not node settings |
-| `prove`              | Boolean | No       | Set to `true` to receive a proof that contains the requested actions |
+| `count` | UInt32 | No | Maximum number of actions to return, from 1 to 100. Omit to return up to 100. `0` or a value above 100 is rejected with `INVALID_ARGUMENT`. The default and maximum are protocol constants, not node settings |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested actions |
 
-A request for a contract with no document type that sets `moderatorAbilities.deleteSettled` is
-rejected with `INVALID_ARGUMENT`.
+A request for a contract with no document type that sets `moderatorAbilities.deleteSettled` is rejected with `INVALID_ARGUMENT`.
 
 **Response Object**
 
 | Name | Type | Description |
-|------|------|-------------|
+| --- | --- | --- |
 | `actions.actions` | Array | The actions, in action ID order |
 | `actions.actions[]`<br>`.action_id` | Bytes | The 32-byte ID of the action |
 | `actions.actions[]`<br>`.proposer_id` | Bytes | The team member that proposed it |
@@ -2779,16 +2703,14 @@ Returns the team members that approved one of the actions an elected contract's 
 
 **Parameters**:
 
-| Name          | Type    | Required | Description |
-|---------------|---------|----------|-------------|
-| `contract_id` | Bytes   | Yes      | The 32-byte ID of the elected contract. At least one of its document types must set `moderatorAbilities.deleteSettled` |
-| `status`      | Enum    | No       | Whether the action is `ACTIVE = 0` or `CLOSED = 1`. Omitting the field selects `ACTIVE` |
-| `action_id`   | Bytes   | Yes      | The 32-byte ID of the action |
-| `prove`       | Boolean | No       | Set to `true` to receive a proof that contains the requested approvals |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `contract_id` | Bytes | Yes | The 32-byte ID of the elected contract. At least one of its document types must set `moderatorAbilities.deleteSettled` |
+| `status` | Enum | No | Whether the action is `ACTIVE = 0` or `CLOSED = 1`. Omitting the field selects `ACTIVE` |
+| `action_id` | Bytes | Yes | The 32-byte ID of the action |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested approvals |
 
-The response's `signers.signer_ids` lists the 32-byte IDs of the approving members in ID order.
-The proposer is included unless it has left the team and its approval was dropped. The list is
-empty when there is no action with that ID and status.
+The response's `signers.signer_ids` lists the 32-byte IDs of the approving members in ID order. The proposer is included unless it has left the team and its approval was dropped. The list is empty when there is no action with that ID and status.
 
 **Example Request and Response**
 
@@ -2849,17 +2771,14 @@ Returns how many counted moderation actions (bans, suspensions, warnings, and do
 
 **Parameters**:
 
-| Name          | Type    | Required | Description |
-|---------------|---------|----------|-------------|
-| `contract_id` | Bytes   | Yes      | The 32-byte ID of a contract whose moderators are an elected team |
-| `prove`       | Boolean | No       | Set to `true` to receive a proof that contains the requested counts |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `contract_id` | Bytes | Yes | The 32-byte ID of a contract whose moderators are an elected team |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested counts |
 
-The response isn't paginated: it returns every count, which the team's size bounds. A request
-for a contract whose moderators aren't an elected team is rejected with `INVALID_ARGUMENT`.
+The response isn't paginated: it returns every count, which the team's size bounds. A request for a contract whose moderators aren't an elected team is rejected with `INVALID_ARGUMENT`.
 
-The response's `counts.counts` lists one entry per member, in identity ID order, each with the
-member's `identity_id` and `count` (UInt32). A member that hasn't signed a counted action since
-the last payout has no entry.
+The response's `counts.counts` lists one entry per member, in identity ID order, each with the member's `identity_id` and `count` (UInt32). A member that hasn't signed a counted action since the last payout has no entry.
 
 **Example Request and Response**
 
@@ -2916,17 +2835,17 @@ grpcurl -proto protos/platform/v0/platform.proto \
 :::
 ::::
 
-## Identity Endpoints
+## Identity endpoints
 
 ### getIdentity
 
 **Returns**: [Identity](../explanations/identity.md) information for the requested identity  
 **Parameters**:
 
-| Name    | Type    | Required | Description                                                           |
-| ------- | ------- | -------- | --------------------------------------------------------------------- |
-| `id`    | Bytes   | Yes      | An identity `id`<br>Note: masternode IDs are created uniquely as described in the [masternode identity IDs section](#masternode-identity-ids) |
-| `prove` | Boolean | No       | Set to `true` to receive a proof that contains the requested identity. The data requested will be encoded as part of the proof in the response.|
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `id` | Bytes | Yes | An identity `id`<br>Note: masternode IDs are created uniquely as described in the [masternode identity IDs section](#masternode-identity-ids) |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested identity. The data requested is encoded as part of the proof in the response. |
 
 **Example Request and Response**
 
@@ -3066,10 +2985,10 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 **Parameters**:
 
-| Name    | Type    | Required | Description |
-| ------- | ------- | -------- | ------------ |
-| `id`    | Bytes   | Yes      | An identity ID<br>Note: masternode IDs are created uniquely as described in the [masternode identity IDs section](#masternode-identity-ids)
-| `prove` | Boolean | No       | Set to `true` to receive a proof that contains the requested identity
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `id` | Bytes | Yes | An identity ID<br>Note: masternode IDs are created uniquely as described in the [masternode identity IDs section](#masternode-identity-ids) 
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested identity 
 
 **Example Request and Response**
 
@@ -3117,10 +3036,10 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 **Parameters**:
 
-| Name    | Type    | Required | Description |
-| ------- | ------- | -------- | ------------ |
-| `id`    | Bytes   | Yes      | An identity ID<br>Note: masternode IDs are created uniquely as described in the [masternode identity IDs section](#masternode-identity-ids)
-| `prove` | Boolean | No       | Set to `true` to receive a proof that contains the requested identity
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `id` | Bytes | Yes | An identity ID<br>Note: masternode IDs are created uniquely as described in the [masternode identity IDs section](#masternode-identity-ids) 
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested identity 
 
 **Example Request and Response**
 
@@ -3164,9 +3083,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 :::
 ::::
 
-`balanceAndRevision` also carries a `revision` field. The example above was captured for an identity
-at revision `0`, and proto3 omits zero-valued scalars from JSON output, so the field does not appear.
-An identity that has been updated returns it alongside `balance`, quoted as a string.
+`balanceAndRevision` also carries a `revision` field. The example above was captured for an identity at revision `0`, and proto3 omits zero-valued scalars from JSON output, so the field does not appear. An identity that has been updated returns it alongside `balance`, quoted as a string.
 
 ### getIdentityByNonUniquePublicKeyHash
 
@@ -3177,22 +3094,19 @@ An identity that has been updated returns it alongside `balance`, quoted as a st
 Adds a `v1` request and response. A proved `v1` response is one proof covering both the key-hash index selection and the identity, carried in the standard `proof` field. A proved `v0` response still carries two separate proofs: `grovedb_identity_public_key_hash_proof` and `identity_proof_bytes`. Request `v1` is accepted from protocol version 14; earlier protocol versions accept only `v0` and reject `v1` as an unsupported query version. `v0` remains supported.
 :::
 
-**Returns**: One or more [identities](../explanations/identity.md) associated with a public key
-hash, including non-unique masternode keys.
+**Returns**: One or more [identities](../explanations/identity.md) associated with a public key hash, including non-unique masternode keys.
 
 :::{note}
-Unlike [`getIdentityByPublicKeyHash`](#getidentitybypublickeyhash), this endpoint supports public
-key hashes that may be associated with multiple identities, such as masternode voting keys. Use the
-`start_after` parameter to paginate through results.
+Unlike [`getIdentityByPublicKeyHash`](#getidentitybypublickeyhash), this endpoint supports public key hashes that may be associated with multiple identities, such as masternode voting keys. Use the `start_after` parameter to paginate through results.
 :::
 
 **Parameters** (identical for `v0` and `v1`):
 
-| Name             | Type   | Required | Description |
-| ---------------- | ------ | -------- | ----------- |
-| `public_key_hash`| Bytes  | Yes      | Public key hash (sha256-ripemd160) to search for |
-| `start_after`    | Bytes  | No       | Identity ID to start after (for pagination) |
-| `prove`          | Boolean| No       | Set to `true` to receive a proof that contains the requested identity |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `public_key_hash` | Bytes | Yes | Public key hash (sha256-ripemd160) to search for |
+| `start_after` | Bytes | No | Identity ID to start after (for pagination) |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested identity |
 
 **Example Request and Response**
 
@@ -3241,18 +3155,15 @@ grpcurl -proto protos/platform/v0/platform.proto \
 **Returns**: An [identity](../explanations/identity.md) associated with the provided public key hash
 
 :::{note}
-This endpoint only works for unique keys. Since masternode keys do not have to be unique
-(e.g., voting keys), some masternode identities cannot be retrieved using this endpoint. See
-[`getIdentityByNonUniquePublicKeyHash`](#getidentitybynonuniquepublickeyhash) for masternode
-identities.
+This endpoint only works for unique keys. Since masternode keys do not have to be unique (e.g., voting keys), some masternode identities cannot be retrieved using this endpoint. See [`getIdentityByNonUniquePublicKeyHash`](#getidentitybynonuniquepublickeyhash) for masternode identities.
 :::
 
 **Parameters**:
 
-| Name    | Type    | Required | Description |
-| ------- | ------- | -------- | ------------ |
-| `public_key_hash` | Bytes   | Yes | Public key hash (sha256-ripemd160) of identity public key
-| `prove` | Boolean | No       | Set to `true` to receive a proof that contains the requested identity
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `public_key_hash` | Bytes | Yes | Public key hash (sha256-ripemd160) of identity public key 
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested identity 
 
 **Example Request and Response**
 
@@ -3300,11 +3211,11 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 **Parameters**:
 
-| Name    | Type    | Required | Description |
-| ------- | ------- | -------- | ------------ |
-| `identity_id`    | Bytes   | Yes      | An identity ID<br>Note: masternode IDs are created uniquely as described in the [masternode identity IDs section](#masternode-identity-ids)
-| `contract_id`    | Bytes   | Yes      | A contract ID
-| `prove` | Boolean | No       | Set to `true` to receive a proof that contains the requested identity contract nonce
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `identity_id` | Bytes | Yes | An identity ID<br>Note: masternode IDs are created uniquely as described in the [masternode identity IDs section](#masternode-identity-ids) 
+| `contract_id` | Bytes | Yes | A contract ID 
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested identity contract nonce 
 
 **Example Request and Response**
 
@@ -3382,13 +3293,13 @@ Current identity contract nonce: 0
 
 **Parameters**:
 
-| Name    | Type    | Required | Description |
-| ------- | ------- | -------- | ------------ |
-| `identity_id`  | Bytes | Yes | An identity ID<br>Note: masternode IDs are created uniquely as described in the [masternode identity IDs section](#masternode-identity-ids)
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `identity_id` | Bytes | Yes | An identity ID<br>Note: masternode IDs are created uniquely as described in the [masternode identity IDs section](#masternode-identity-ids) 
 | `request_type` | [KeyRequestType](#request-types) | Yes | Request all keys (`all_keys`), specific keys (`specific_keys`), search for keys (`search_key`)
-| `limit` | Integer  | No      | The maximum number of keys to return. Values above 100 are rejected with `InvalidLimit` |
-| `offset` | Integer | No      | The offset for pagination through the keys |
-| `prove` | Boolean | No       | Set to `true` to receive a proof that contains the requested identity
+| `limit` | Integer | No | The maximum number of keys to return. Values above 100 are rejected with `InvalidLimit` |
+| `offset` | Integer | No | The offset for pagination through the keys |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested identity 
 
 :::{versionchanged} 5.0.0
 Request validation is stricter, and invalid requests are rejected with `INVALID_ARGUMENT`:
@@ -3399,7 +3310,7 @@ Request validation is stricter, and invalid requests are rejected with `INVALID_
 - `search_key` without a proof requires a `limit` and rejects a non-zero `offset`.
 :::
 
-#### Request Types
+#### Request types
 
 **All keys**
 
@@ -3437,7 +3348,7 @@ To search for identity keys, use the `search_key` request type. The options for 
 }
 ```
 
-#### Example Request and Response
+#### Example request and response
 
 ::::{tab-set}
 :::{tab-item} gRPCurl (All keys)
@@ -3551,26 +3462,19 @@ All keys
 :::{versionadded} 5.0.0
 :::
 
-Returns what is left of the credit budgets of an identity's keys. From protocol version 14, a
-non-master authentication key can carry a total credit budget (see [Identity
-keys](../explanations/identity.md#keys)). Spending against a budget doesn't modify the stored key,
-so the remaining budget is tracked separately and read with this endpoint.
+Returns what is left of the credit budgets of an identity's keys. From protocol version 14, a non-master authentication key can carry a total credit budget (see [Identity keys](../explanations/identity.md#keys)). Spending against a budget doesn't modify the stored key, so the remaining budget is tracked separately and read with this endpoint.
 
-**Returns**: One entry per requested key, in key ID order, or a cryptographic proof. Each entry
-contains the `key_id` and its `remaining_budget` in credits. `remaining_budget` is absent when the
-key has no budget, or when the key or identity does not exist. A `remaining_budget` of `0` means
-the key can no longer sign transitions.
+**Returns**: One entry per requested key, in key ID order, or a cryptographic proof. Each entry contains the `key_id` and its `remaining_budget` in credits. `remaining_budget` is absent when the key has no budget, or when the key or identity does not exist. A `remaining_budget` of `0` means the key can no longer sign transitions.
 
 **Parameters**:
 
-| Name          | Type    | Required | Description |
-| ------------- | ------- | -------- | ----------- |
-| `identity_id` | Bytes   | Yes      | An identity ID. An ID that is not 32 bytes is rejected with `INVALID_ARGUMENT` |
-| `key_ids`     | Array   | Yes      | An array of key IDs to look up. At least one and at most 100 IDs, with no repeats; an empty array or a repeated ID is rejected with `INVALID_ARGUMENT`, and more than 100 returns `InvalidLimit` |
-| `prove`       | Boolean | No       | Set to `true` to receive a proof that contains the requested remaining budgets |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `identity_id` | Bytes | Yes | An identity ID. An ID that is not 32 bytes is rejected with `INVALID_ARGUMENT` |
+| `key_ids` | Array | Yes | An array of key IDs to look up. At least one and at most 100 IDs, with no repeats; an empty array or a repeated ID is rejected with `INVALID_ARGUMENT`, and more than 100 returns `InvalidLimit` |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested remaining budgets |
 
-Key budgets only exist from protocol version 14. On earlier protocol versions, the endpoint returns
-`UNKNOWN` instead of a result.
+Key budgets only exist from protocol version 14. On earlier protocol versions, the endpoint returns `UNKNOWN` instead of a result.
 
 **Example Request and Response**
 
@@ -3632,10 +3536,10 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 **Parameters**:
 
-| Name    | Type    | Required | Description |
-| ------- | ------- | -------- | ------------ |
-| `identity_id`    | Bytes   | Yes      | An identity ID<br>Note: masternode IDs are created uniquely as described in the [masternode identity IDs section](#masternode-identity-ids)
-| `prove` | Boolean | No       | Set to `true` to receive a proof that contains the requested identity nonce
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `identity_id` | Bytes | Yes | An identity ID<br>Note: masternode IDs are created uniquely as described in the [masternode identity IDs section](#masternode-identity-ids) 
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested identity nonce 
 
 **Example Request and Response**
 
@@ -3717,10 +3621,10 @@ Retrieves the balances for a list of identities.
 
 **Parameters**:
 
-| Name      | Type    | Required | Description                                              |
-|-----------|---------|----------|----------------------------------------------------------|
-| `ids`     | Array   | No       | An array of identity IDs for which balances are requested. At most 100 IDs per call; more returns `InvalidLimit`. An empty array is rejected with `INVALID_ARGUMENT` when `prove` is `true`<br>Note: masternode IDs are created uniquely as described in the [masternode identity IDs section](#masternode-identity-ids) |
-| `prove`   | Boolean | No       | Set to `true` to receive a proof containing the requested balances |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `ids` | Array | No | An array of identity IDs for which balances are requested. At most 100 IDs per call; more returns `InvalidLimit`. An empty array is rejected with `INVALID_ARGUMENT` when `prove` is `true`<br>Note: masternode IDs are created uniquely as described in the [masternode identity IDs section](#masternode-identity-ids) |
+| `prove` | Boolean | No | Set to `true` to receive a proof containing the requested balances |
 
 **Example Request and Response**
 
@@ -3783,15 +3687,15 @@ On proved requests, an empty `identities_ids` array is now rejected with `INVALI
 
 **Parameters**:
 
-| Name                 | Type                    | Required | Description |
-|----------------------|-------------------------|----------|-------------|
-| `identities_ids`     | Array                   | Yes      | An array of identity IDs. At most 100 IDs per call; more returns `InvalidLimit`. An empty array is rejected with `INVALID_ARGUMENT` when `prove` is `true`<br>Note: masternode IDs are created uniquely as described in the [masternode identity IDs section](#masternode-identity-ids) |
-| `contract_id`        | Bytes                   | Yes      | The ID of the contract |
-| `document_type_name` | String                  | No       | Name of the document type |
-| `purposes`           | Array of [KeyPurpose](#key-purposes) | No | Array of purposes for which keys are requested. Required when `prove` is `true`; an empty array is then rejected with `INVALID_ARGUMENT` |
-| `prove`              | Boolean                 | No       | Set to `true` to receive a proof that contains the requested identity keys |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `identities_ids` | Array | Yes | An array of identity IDs. At most 100 IDs per call; more returns `InvalidLimit`. An empty array is rejected with `INVALID_ARGUMENT` when `prove` is `true`<br>Note: masternode IDs are created uniquely as described in the [masternode identity IDs section](#masternode-identity-ids) |
+| `contract_id` | Bytes | Yes | The ID of the contract |
+| `document_type_name` | String | No | Name of the document type |
+| `purposes` | Array of [KeyPurpose](#key-purposes) | No | Array of purposes for which keys are requested. Required when `prove` is `true`; an empty array is then rejected with `INVALID_ARGUMENT` |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested identity keys |
 
-#### Key Purposes
+#### Key purposes
 
 **Key Purposes** define the intent of usage for each key. Here are the available purposes:
 
@@ -3801,7 +3705,7 @@ On proved requests, an empty `identities_ids` array is now rejected with `INVALI
 - `TRANSFER` - Keys used for transferring assets.
 - `VOTING` - Keys used for voting mechanisms.
 
-#### Example Request and Response
+#### Example request and response
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -3846,7 +3750,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 :::
 ::::
 
-## Security Group Endpoints
+## Security group endpoints
 
 :::{versionadded} 2.0.0
 :::
@@ -3861,11 +3765,11 @@ Retrieves information about a specific group within a contract, including its me
 
 **Parameters**:
 
-| Name                     | Type     | Required | Description |
-|--------------------------|---------|----------|-------------|
-| `contract_id`            | Bytes   | Yes      | The ID of the contract containing the group |
-| `group_contract_position` | UInt32  | Yes      | The position of the group within the contract |
-| `prove`                  | Boolean | No       | Set to `true` to receive a proof that contains the requested group information |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `contract_id` | Bytes | Yes | The ID of the contract containing the group |
+| `group_contract_position` | UInt32 | Yes | The position of the group within the contract |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested group information |
 
 **Example Request and Response**
 
@@ -3928,14 +3832,14 @@ Retrieves information about multiple groups within a contract, including their m
 
 **Parameters**:
 
-| Name                                      | Type     | Required | Description |
-|-------------------------------------------|---------|----------|-------------|
-| `contract_id`                             | Bytes   | Yes      | The ID of the contract containing the groups |
-| `start_at_group_contract_position`        | Object  | No       | Filtering options for retrieving groups |
-| `start_at_group_contract_position`<br>`.start_group_contract_position` | UInt32  | No       | The position of the first group to retrieve |
-| `start_at_group_contract_position`<br>`.start_group_contract_position_included` | Boolean | No       | Whether the start position should be included in the results |
-| `count`                                   | UInt32  | No       | The maximum number of groups to retrieve. See [Result limits and pagination](#result-limits-and-pagination) |
-| `prove`                                   | Boolean | No       | Set to `true` to receive a proof that contains the requested group information |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `contract_id` | Bytes | Yes | The ID of the contract containing the groups |
+| `start_at_group_contract_position` | Object | No | Filtering options for retrieving groups |
+| `start_at_group_contract_position`<br>`.start_group_contract_position` | UInt32 | No | The position of the first group to retrieve |
+| `start_at_group_contract_position`<br>`.start_group_contract_position_included` | Boolean | No | Whether the start position should be included in the results |
+| `count` | UInt32 | No | The maximum number of groups to retrieve. See [Result limits and pagination](#result-limits-and-pagination) |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested group information |
 
 **Example Request and Response**
 
@@ -4021,82 +3925,82 @@ Retrieves a list of actions performed by a specific group within a contract.
 
 **Parameters**:
 
-| Name                              | Type     | Required | Description |
-|-----------------------------------|---------|----------|-------------|
-| `contract_id`                     | Bytes   | Yes      | The ID of the contract containing the group |
-| `group_contract_position`         | UInt32  | Yes      | The position of the group within the contract |
-| `status`                          | Enum    | No       | The status of the actions to retrieve (`ACTIVE = 0`, `CLOSED = 1`). Omitting the field selects `ACTIVE` |
-| `start_at_action_id`              | Object  | No       | Filtering options for retrieving actions |
-| `start_at_action_id.`<br>`start_action_id` | Bytes  | No       | The action ID to start retrieving from |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `contract_id` | Bytes | Yes | The ID of the contract containing the group |
+| `group_contract_position` | UInt32 | Yes | The position of the group within the contract |
+| `status` | Enum | No | The status of the actions to retrieve (`ACTIVE = 0`, `CLOSED = 1`). Omitting the field selects `ACTIVE` |
+| `start_at_action_id` | Object | No | Filtering options for retrieving actions |
+| `start_at_action_id.`<br>`start_action_id` | Bytes | No | The action ID to start retrieving from |
 | `start_at_action_id.`<br>`start_action_id_included` | Boolean | No | Whether the start action should be included in the results |
-| `count`                           | UInt32  | No       | The maximum number of actions to retrieve. See [Result limits and pagination](#result-limits-and-pagination) |
-| `prove`                           | Boolean | No       | Set to `true` to receive a proof that contains the requested group actions |
+| `count` | UInt32 | No | The maximum number of actions to retrieve. See [Result limits and pagination](#result-limits-and-pagination) |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested group actions |
 
 **Returns**: A list of group actions or a cryptographic proof. The response message contains details about actions performed by a group, including various event types related to token operations, document updates, contract updates, and emergency actions. The list of possible actions is shown in the table below:
 
-| Event Type        | Subtype                     | Description |
-|-------------------|---------------------------|-------------|
-| **TokenEvent**    | `mint`                     | Mints new tokens to a specified recipient. |
-|                   | `burn`                     | Burns (destroys) a specified amount of tokens. |
-|                   | `freeze`                   | Freezes a specific entity's tokens. |
-|                   | `unfreeze`                 | Unfreezes a specific entity's tokens. |
-|                   | `destroy_frozen_funds`     | Destroys frozen funds for a specified entity. |
-|                   | `emergency_action`         | Performs emergency actions like pausing or resuming the contract. |
-|                   | `token_config_update`      | Updates token configuration settings. |
-|                   | `update_price`             | Updates the token's direct purchase price (fixed or tiered). |
-|                   | `mint_to_pool`             | *Added in Dash Platform v5.0.0.* Mints new tokens straight into the token's shielded pool. Protocol version 14+. |
-|                   | `burn_from_pool`           | *Added in Dash Platform v5.0.0.* Burns notes held in the token's shielded pool. Protocol version 14+. |
-| **DocumentEvent** | `create`                   | Represents the creation of a document. |
-| **ContractEvent** | `update`                   | Represents updates to a contract. |
+| Event Type | Subtype | Description |
+| --- | --- | --- |
+| **TokenEvent** | `mint` | Mints new tokens to a specified recipient. |
+| | `burn` | Burns (destroys) a specified amount of tokens. |
+| | `freeze` | Freezes a specific entity's tokens. |
+| | `unfreeze` | Unfreezes a specific entity's tokens. |
+| | `destroy_frozen_funds` | Destroys frozen funds for a specified entity. |
+| | `emergency_action` | Performs emergency actions like pausing or resuming the contract. |
+| | `token_config_update` | Updates token configuration settings. |
+| | `update_price` | Updates the token's direct purchase price (fixed or tiered). |
+| | `mint_to_pool` | **Added in 5.0.0.** Mints new tokens straight into the token's shielded pool. Protocol version 14+. |
+| | `burn_from_pool` | **Added in 5.0.0.** Burns notes held in the token's shielded pool. Protocol version 14+. |
+| **DocumentEvent** | `create` | Represents the creation of a document. |
+| **ContractEvent** | `update` | Represents updates to a contract. |
 
 **Response Object**
 
-| Name                | Type      | Description |
-|---------------------|----------|-------------|
-| `group_actions`    | Object   | Contains a list of group actions |
+| Name | Type | Description |
+| --- | --- | --- |
+| `group_actions` | Object | Contains a list of group actions |
 | `group_actions.group_actions` | Array of `GroupActionEntry` | A list of actions performed by the group |
-| `group_actions.group_actions[]`<br>`.action_id` | Bytes  | Unique identifier for the action |
-| `group_actions.group_actions[]`<br>`.event` | Object  | The event data associated with the action |
-| `group_actions.group_actions[]`<br>`.event.event_type` | Object  | The specific type of event |
-| `group_actions.group_actions[]`<br>`.event.event_type.token_event` | Object  | Token-related event details (if applicable). See [Token Event details](#token-event-fields) below for complete information. |
-| `group_actions.group_actions[]`<br>`.event.event_type.document_event` | Object  | Document-related event details |
-| `group_actions.group_actions[]`<br>`.event.event_type.document_event`<br>`.create` | Object  | Document creation event details |
+| `group_actions.group_actions[]`<br>`.action_id` | Bytes | Unique identifier for the action |
+| `group_actions.group_actions[]`<br>`.event` | Object | The event data associated with the action |
+| `group_actions.group_actions[]`<br>`.event.event_type` | Object | The specific type of event |
+| `group_actions.group_actions[]`<br>`.event.event_type.token_event` | Object | Token-related event details (if applicable). See [Token Event details](#token-event-fields) below for complete information. |
+| `group_actions.group_actions[]`<br>`.event.event_type.document_event` | Object | Document-related event details |
+| `group_actions.group_actions[]`<br>`.event.event_type.document_event`<br>`.create` | Object | Document creation event details |
 | `group_actions.group_actions[]`<br>`.event.event_type.document_event`<br>`.create.created_document` | Bytes | Created document data |
-| `group_actions.group_actions[]`<br>`.event.event_type.contract_event` | Object  | Contract-related event details |
-| `group_actions.group_actions[]`<br>`.event.event_type.contract_event`<br>`.update` | Object  | Contract update event details |
+| `group_actions.group_actions[]`<br>`.event.event_type.contract_event` | Object | Contract-related event details |
+| `group_actions.group_actions[]`<br>`.event.event_type.contract_event`<br>`.update` | Object | Contract update event details |
 | `group_actions.group_actions[]`<br>`.event.event_type.contract_event`<br>`.update.updated_contract` | Bytes | Updated contract data |
-| `metadata` | Object  | Metadata about the blockchain state. See [metadata details](#data-proofs-and-metadata) for complete information |
+| `metadata` | Object | Metadata about the blockchain state. See [metadata details](#data-proofs-and-metadata) for complete information |
 
-#### Token Event Fields
+#### Token event fields
 
 | Token Event Type | Field Name | Type | Description |
-|-----------------|------------|------|-------------|
-| `mint`   | `amount` | UInt64 | Amount of tokens to mint. |
-|          | `recipient_id` | Bytes | Identity ID of the recipient. |
-|          | `public_note` | String (Optional) | A public note for the mint event. |
-| `burn`   | `amount` | UInt64 | Amount of tokens to burn. |
-|          | `burn_from_id` | Bytes | Identity ID the tokens are burned from. |
-|          | `public_note` | String (Optional) | A public note for the burn event. |
+| --- | --- | --- | --- |
+| `mint` | `amount` | UInt64 | Amount of tokens to mint. |
+| | `recipient_id` | Bytes | Identity ID of the recipient. |
+| | `public_note` | String (Optional) | A public note for the mint event. |
+| `burn` | `amount` | UInt64 | Amount of tokens to burn. |
+| | `burn_from_id` | Bytes | Identity ID the tokens are burned from. |
+| | `public_note` | String (Optional) | A public note for the burn event. |
 | `freeze` | `frozen_id` | Bytes | Identifier of the entity being frozen. |
-|          | `public_note` | String (Optional) | A public note for the freeze event. |
+| | `public_note` | String (Optional) | A public note for the freeze event. |
 | `unfreeze` | `frozen_id` | Bytes | Identifier of the entity being unfrozen. |
-|          | `public_note` | String (Optional) | A public note for the unfreeze event. |
+| | `public_note` | String (Optional) | A public note for the unfreeze event. |
 | `destroy_frozen_funds` | `frozen_id` | Bytes | Identifier of the frozen entity. |
-|          | `amount` | UInt64 | Amount of frozen funds to destroy. |
-|          | `public_note` | String (Optional) | A public note for the destruction event. |
+| | `amount` | UInt64 | Amount of frozen funds to destroy. |
+| | `public_note` | String (Optional) | A public note for the destruction event. |
 | `emergency_action` | `action_type` | Enum (`PAUSE = 0`, `RESUME = 1`) | Type of emergency action performed. |
-|           | `public_note` | String (Optional) | A public note for the emergency action. |
+| | `public_note` | String (Optional) | A public note for the emergency action. |
 | `token_config_update` | `token_config_`<br>`update_item` | Bytes | Configuration update details. |
-|           | `public_note` | String (Optional) | A public note for the configuration update. |
+| | `public_note` | String (Optional) | A public note for the configuration update. |
 | `update_price` | `fixed_price` | UInt64 | Fixed direct purchase price (present when a fixed price is set). |
-|           | `variable_price` | Object | Tiered pricing schedule (`price_for_quantity` array of `{quantity, price}`), present when tiered pricing is set. |
-|           | `public_note` | String (Optional) | A public note for the price update event. |
+| | `variable_price` | Object | Tiered pricing schedule (`price_for_quantity` array of `{quantity, price}`), present when tiered pricing is set. |
+| | `public_note` | String (Optional) | A public note for the price update event. |
 | `mint_to_pool` | `amount` | UInt64 | Amount of tokens minted into the pool. |
-|           | `actions_digest` | Bytes | Digest of the Orchard actions every group signer commits to. |
-|           | `public_note` | String (Optional) | A public note for the mint event. |
+| | `actions_digest` | Bytes | Digest of the Orchard actions every group signer commits to. |
+| | `public_note` | String (Optional) | A public note for the mint event. |
 | `burn_from_pool` | `amount` | UInt64 | Amount of tokens destroyed. |
-|           | `actions_digest` | Bytes | Digest of the Orchard actions every group signer commits to. |
-|           | `public_note` | String (Optional) | A public note for the burn event. |
+| | `actions_digest` | Bytes | Digest of the Orchard actions every group signer commits to. |
+| | `public_note` | String (Optional) | A public note for the burn event. |
 
 **Example Request and Response**
 
@@ -4179,15 +4083,15 @@ Retrieves the signers for a specified group action within a contract, along with
 
 **Returns**: A list of group action signers or a cryptographic proof.
 
-**Parameters**
+**Parameters**:
 
-| Name                      | Type     | Required | Description |
-|---------------------------|---------|----------|-------------|
-| `contract_id`             | Bytes   | Yes      | The ID of the contract containing the group action. |
-| `group_contract_position` | UInt32  | Yes      | The position of the group within the contract. |
-| `status`                  | Enum    | No       | The status of the action (`ACTIVE = 0`, `CLOSED = 1`). Omitting the field selects `ACTIVE` |
-| `action_id`               | Bytes   | Yes      | The unique identifier of the action. |
-| `prove`                   | Boolean | No       | Set to `true` to receive a proof that contains the requested group action signers. |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `contract_id` | Bytes | Yes | The ID of the contract containing the group action. |
+| `group_contract_position` | UInt32 | Yes | The position of the group within the contract. |
+| `status` | Enum | No | The status of the action (`ACTIVE = 0`, `CLOSED = 1`). Omitting the field selects `ACTIVE` |
+| `action_id` | Bytes | Yes | The unique identifier of the action. |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested group action signers. |
 
 **Example Request and Response**
 
@@ -4241,41 +4145,27 @@ grpcurl -proto protos/platform/v0/platform.proto \
 :::
 ::::
 
-## Contract Group Endpoints
+## Contract group endpoints
 
 :::{versionadded} 5.0.0
 :::
 
-From protocol version 14, [contract groups](../explanations/platform-protocol-data-contract.md#contract-groups)
-organize data contracts, document types, and tokens into an identity-owned collection, which
-[authentication keys](../explanations/identity.md#keys) can be scoped to. A contract group is
-registered by a data contract create transition and has its own 32-byte ID, an owner identity,
-optional admins who may add members alongside the owner, and an optional name and description.
-Contracts created by the owner or an admin can add themselves, one of their document types, or one
-of their tokens to the group.
+From protocol version 14, [contract groups](../explanations/platform-protocol-data-contract.md#contract-groups) organize data contracts, document types, and tokens into an identity-owned collection, which [authentication keys](../explanations/identity.md#keys) can be scoped to. A contract group is registered by a data contract create transition and has its own 32-byte ID, an owner identity, optional admins who may add members alongside the owner, and an optional name and description. Contracts created by the owner or an admin can add themselves, one of their document types, or one of their tokens to the group.
 
-Contract groups are not the same as the token [security groups](#security-group-endpoints) returned
-by `getGroupInfo` and related endpoints. Security groups are defined inside a data contract at a
-numeric position, and their members are identities with voting power that jointly authorize token
-actions. Contract groups exist independently of any one contract, and their members are contracts,
-document types, and tokens.
+Contract groups are not the same as the token [security groups](#security-group-endpoints) returned by `getGroupInfo` and related endpoints. Security groups are defined inside a data contract at a numeric position, and their members are identities with voting power that jointly authorize token actions. Contract groups exist independently of any one contract, and their members are contracts, document types, and tokens.
 
 ### getContractGroupInfo
 
 Retrieves the stored information of a contract group: its owner, admins, name, and description.
 
-**Returns**: The group's information, or a cryptographic proof. The `contract_group_info` result
-contains the `owner_id`, the `admin_ids` (empty when the owner is the only identity that can add
-members), and the optional `name` and `description`. When no group has the requested ID, the
-response contains no result rather than a `NotFound` error. A proof covers the group's information
-or its absence.
+**Returns**: The group's information, or a cryptographic proof. The `contract_group_info` result contains the `owner_id`, the `admin_ids` (empty when the owner is the only identity that can add members), and the optional `name` and `description`. When no group has the requested ID, the response contains no result rather than a `NotFound` error. A proof covers the group's information or its absence.
 
 **Parameters**:
 
-| Name                | Type    | Required | Description |
-| ------------------- | ------- | -------- | ----------- |
-| `contract_group_id` | Bytes   | Yes      | The 32-byte ID of the contract group. An ID that is not 32 bytes is rejected with `INVALID_ARGUMENT` |
-| `prove`             | Boolean | No       | Set to `true` to receive a proof that contains the requested group information |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `contract_group_id` | Bytes | Yes | The 32-byte ID of the contract group. An ID that is not 32 bytes is rejected with `INVALID_ARGUMENT` |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested group information |
 
 **Example Request and Response**
 
@@ -4329,8 +4219,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 ### getContractGroupMembers
 
-Retrieves one page of a contract group's members of a single kind: member contracts, member document
-types, or member tokens.
+Retrieves one page of a contract group's members of a single kind: member contracts, member document types, or member tokens.
 
 **Returns**: One page of members of the requested kind, or a cryptographic proof:
 
@@ -4338,24 +4227,20 @@ types, or member tokens.
 - `document_types`: member document types (`contract_id` and `document_type_name`), in contract ID then document type name order
 - `tokens`: member tokens (`contract_id` and `token_position`), in contract ID then token position order
 
-A group that does not exist, or that has no members of the requested kind after the cursor, returns
-an empty page.
+A group that does not exist, or that has no members of the requested kind after the cursor, returns an empty page.
 
 **Parameters**:
 
-| Name                | Type    | Required | Description |
-| ------------------- | ------- | -------- | ----------- |
-| `contract_group_id` | Bytes   | Yes      | The 32-byte ID of the contract group. An ID that is not 32 bytes is rejected with `INVALID_ARGUMENT` |
-| `contracts`         | Object  | Yes      | Request member contracts. Optional `start_after`: a 32-byte contract ID; the page starts after it |
-| `document_types`    | Object  | Yes      | Request member document types. Optional `start_after`: a `{contract_id, document_type_name}` pair; the page starts after it |
-| `tokens`            | Object  | Yes      | Request member tokens. Optional `start_after`: a `{contract_id, token_position}` pair; the page starts after it. `token_position` must fit in 16 bits |
-| `limit`             | Integer | No       | Maximum number of members to return, from 1 to 100. Omit to return up to 100. `0` or a value above 100 is rejected with `InvalidLimit`. The default and maximum are protocol constants, not node settings |
-| `prove`             | Boolean | No       | Set to `true` to receive a proof that contains the requested page |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `contract_group_id` | Bytes | Yes | The 32-byte ID of the contract group. An ID that is not 32 bytes is rejected with `INVALID_ARGUMENT` |
+| `contracts` | Object | Yes | Request member contracts. Optional `start_after`: a 32-byte contract ID; the page starts after it |
+| `document_types` | Object | Yes | Request member document types. Optional `start_after`: a `{contract_id, document_type_name}` pair; the page starts after it |
+| `tokens` | Object | Yes | Request member tokens. Optional `start_after`: a `{contract_id, token_position}` pair; the page starts after it. `token_position` must fit in 16 bits |
+| `limit` | Integer | No | Maximum number of members to return, from 1 to 100. Omit to return up to 100. `0` or a value above 100 is rejected with `InvalidLimit`. The default and maximum are protocol constants, not node settings |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested page |
 
-Exactly one of `contracts`, `document_types`, or `tokens` must be set; a request with none is
-rejected with `INVALID_ARGUMENT`. An invalid cursor (a contract ID that is not 32 bytes or a token
-position above 65,535) is also rejected with `INVALID_ARGUMENT`. To fetch the next page, pass the last
-returned member as `start_after`.
+Exactly one of `contracts`, `document_types`, or `tokens` must be set; a request with none is rejected with `INVALID_ARGUMENT`. An invalid cursor (a contract ID that is not 32 bytes or a token position above 65,535) is also rejected with `INVALID_ARGUMENT`. To fetch the next page, pass the last returned member as `start_after`.
 
 **Example Request and Response**
 
@@ -4411,25 +4296,22 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 ### getContractGroupsForContract
 
-Retrieves the contract groups a data contract belongs to, whether as a whole contract, through its
-document types, or through its tokens.
+Retrieves the contract groups a data contract belongs to, whether as a whole contract, through its document types, or through its tokens.
 
-**Returns**: The contract's group memberships, or a cryptographic proof. The
-`contract_group_memberships` result contains:
+**Returns**: The contract's group memberships, or a cryptographic proof. The `contract_group_memberships` result contains:
 
 - `contract_group_ids`: the groups the whole contract belongs to
 - `document_types`: for each member document type, its `document_type_name` and the `contract_group_ids` it belongs to
 - `tokens`: for each member token, its `token_position` and the `contract_group_ids` it belongs to
 
-Every list is empty when the contract belongs to no group or does not exist. A proof covers the
-memberships or their absence.
+Every list is empty when the contract belongs to no group or does not exist. A proof covers the memberships or their absence.
 
 **Parameters**:
 
-| Name          | Type    | Required | Description |
-| ------------- | ------- | -------- | ----------- |
-| `contract_id` | Bytes   | Yes      | The 32-byte ID of the data contract. An ID that is not 32 bytes is rejected with `INVALID_ARGUMENT` |
-| `prove`       | Boolean | No       | Set to `true` to receive a proof that contains the requested memberships |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `contract_id` | Bytes | Yes | The 32-byte ID of the data contract. An ID that is not 32 bytes is rejected with `INVALID_ARGUMENT` |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested memberships |
 
 **Example Request and Response**
 
@@ -4483,11 +4365,11 @@ grpcurl -proto protos/platform/v0/platform.proto \
 :::
 ::::
 
-## State Transition Endpoints
+## State transition endpoints
 
 ### broadcastStateTransition
 
-Broadcasts a [state transition](../explanations/platform-protocol-state-transition.md) to the platform via DAPI to make a change to layer 2 data. The `broadcastStateTransition` call returns once the state transition has been accepted into the mempool.
+Broadcasts a [state transition](../explanations/platform-protocol-state-transition.md) to Platform via DAPI to make a change to layer 2 data. The `broadcastStateTransition` call returns once the state transition has been accepted into the mempool.
 
 **Returns**: Nothing or error
 
@@ -4497,9 +4379,9 @@ The [`waitForStateTransitionResult` endpoint](#waitforstatetransitionresult) sho
 
 **Parameters**:
 
-| Name               | Type           | Required | Description                                                          |
-| ------------------ | -------------- | -------- | -------------------------------------------------------------------- |
-| `state_transition` | Bytes (Base64) | Yes      | A [state transition](../explanations/platform-protocol-state-transition.md). Must be non-empty and no larger than the maximum state transition size (20 KiB at protocol version 13). |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `state_transition` | Bytes (Base64) | Yes | A [state transition](../explanations/platform-protocol-state-transition.md). Must be non-empty and no larger than the maximum state transition size (20 KiB at protocol version 13). |
 
 :::{versionadded} 4.1.0
 DAPI now rejects an oversized state transition with `INVALID_ARGUMENT` before attempting to broadcast it. An empty payload is rejected the same way. The DAPI-side check is a static upper bound; Drive enforces the active protocol version's limit authoritatively, so a state transition that passes this check can still be rejected later.
@@ -4526,22 +4408,22 @@ DAPI throttles shielded state transitions (those carrying Orchard actions) from 
 **Returns**: The state transition hash and either a proof that the state transition was confirmed in a block, the owner's credit balance (if requested without a proof), or an error.  
 **Parameters**:
 
-| Name                    | Type    | Required | Description                      |
-| ----------------------- | ------- | -------- | -------------------------------- |
-| `state_transition_hash` | Bytes   | Yes      | Hash of the state transition. Must be exactly 32 bytes (the SHA-256 of the serialized state transition). |
-| `prove`                 | Boolean | No       | Set to `true` to request a proof. The data requested will be encoded as part of the proof in the response. |
-| `request_user_balance`  | Boolean | No       | *Added in Dash Platform v5.0.0.* Set to `true` to receive, without a proof, the credit balance of the identity that owns the state transition after it executed. Ignored when `prove` is `true`. |
-
-:::{versionadded} 5.0.0
-When `request_user_balance` is `true` and `prove` is `false`, a successful result carries `success_with_owner_balance.owner_balance`: the owner identity's credit balance, read unproved from Drive's current state. If that state predates the block that executed the transition, the response carries only the metadata, with no result, so a caller can detect a lagging node by comparing `metadata.height` to the transition's block. Transitions without an owner identity (address-funded transitions and shielded transitions other than shield-from-identity), and a balance lookup that fails, return a plain success with no result, as before.
-
-From protocol version 14, the proof of an owned, fee-paying transition (document and token batches, contract creates and updates, identity updates, key limit updates, and contract moderation) carries the owner's balance itself, so a client requesting a proof does not need `request_user_balance`.
-:::
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `state_transition_hash` | Bytes | Yes | Hash of the state transition. Must be exactly 32 bytes (the SHA-256 of the serialized state transition). |
+| `prove` | Boolean | No | Set to `true` to request a proof. The data requested is encoded as part of the proof in the response. |
+| `request_user_balance` | Boolean | No | **Added in 5.0.0.** Set to `true` to receive, without a proof, the credit balance of the identity that owns the state transition after it executed. Ignored when `prove` is `true`. |
 
 :::{versionadded} 4.1.0
 A `state_transition_hash` of any length other than 32 bytes is now rejected with `INVALID_ARGUMENT`. Previously only an empty hash was rejected, so a truncated or differently derived hash was accepted and simply never matched, causing the call to wait until it timed out.
 
 A node also serves a bounded number of concurrent pending waits (1,024). Once saturated, further calls return `RESOURCE_EXHAUSTED`; clients should back off and retry, or connect to a different node.
+:::
+
+:::{versionadded} 5.0.0
+When `request_user_balance` is `true` and `prove` is `false`, a successful result carries `success_with_owner_balance.owner_balance`: the owner identity's credit balance, read unproved from Drive's current state. If that state predates the block that executed the transition, the response carries only the metadata, with no result, so a caller can detect a lagging node by comparing `metadata.height` to the transition's block. Transitions without an owner identity (address-funded transitions and shielded transitions other than shield-from-identity), and a balance lookup that fails, return a plain success with no result, as before.
+
+From protocol version 14, the proof of an owned, fee-paying transition (document and token batches, contract creates and updates, identity updates, key limit updates, and contract moderation) carries the owner's balance itself, so a client requesting a proof does not need `request_user_balance`.
 :::
 
 **Example Request**
@@ -4574,7 +4456,7 @@ client.platform.waitForStateTransitionResult(hash, { prove: true })
 ```
 :::
 
-:::{tab-item} Request (gRPCurl)
+:::{tab-item} gRPCurl
 :sync: grpcurl
 ```shell
 # Replace `your_state_transition_hash` with your own before running
@@ -4615,16 +4497,16 @@ Reports what the answering node knows of a state transition, by hash, without wa
 
 **Parameters**:
 
-| Name                    | Type  | Required | Description |
-| ----------------------- | ----- | -------- | ----------- |
-| `state_transition_hash` | Bytes | Yes      | Hash of the state transition. Must be exactly 32 bytes (the SHA-256 of the serialized state transition); any other length is rejected with `INVALID_ARGUMENT` |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `state_transition_hash` | Bytes | Yes | Hash of the state transition. Must be exactly 32 bytes (the SHA-256 of the serialized state transition); any other length is rejected with `INVALID_ARGUMENT` |
 
 **Response Object**
 
 Exactly one of `committed`, `pending`, or `unknown` is set.
 
 | Name | Type | Description |
-| ---- | ---- | ----------- |
+| --- | --- | --- |
 | `committed.height` | Integer | The state transition is in a block of this node's chain, at this height |
 | `committed.error` | Object | Set only when the committed state transition failed: its `code`, `message`, and `data`, as [`waitForStateTransitionResult`](#waitforstatetransitionresult) reports a committed transition's error |
 | `pending` | Object | The state transition is in this node's mempool |
@@ -4679,7 +4561,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 :::
 ::::
 
-## Block Endpoints
+## Block endpoints
 
 :::{versionadded} 5.1.0
 :::
@@ -4700,24 +4582,24 @@ This endpoint is for looking blocks up, not for syncing the chain. The gateway o
 
 **Parameters**:
 
-| Name           | Type    | Required | Description |
-| -------------- | ------- | -------- | ----------- |
-| `start_height` | Integer | Yes      | The height of the first block, from 1. It and the last height it implies with `count` must be below 2^63; otherwise the request is rejected with `INVALID_ARGUMENT` |
-| `count`        | Integer | Yes      | The number of blocks to return, from 1 to 10. Any other value is rejected with `INVALID_ARGUMENT` |
-| `prove`        | Boolean | No       | Set to `true` to receive a block proof with each block |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `start_height` | Integer | Yes | The height of the first block, from 1. It and the last height it implies with `count` must be below 2^63; otherwise the request is rejected with `INVALID_ARGUMENT` |
+| `count` | Integer | Yes | The number of blocks to return, from 1 to 10. Any other value is rejected with `INVALID_ARGUMENT` |
+| `prove` | Boolean | No | Set to `true` to receive a block proof with each block |
 
 The first available block is always returned, whatever its size. Each further block is added only if the response stays within about 4 MB, so the response can hold fewer blocks than `count` when the next block would pass that limit or the node's chain ends. To continue, request the height after the last returned block. If the node does not hold the first requested block, the request fails with `NOT_FOUND`.
 
 **Response Object**
 
 | Name | Type | Description |
-| ---- | ---- | ----------- |
+| --- | --- | --- |
 | `blocks` | Array | Consecutive blocks from `start_height`. See the block fields below |
 
 **Block fields**
 
 | Name | Type | Description |
-| ---- | ---- | ----------- |
+| --- | --- | --- |
 | `height` | Integer | The block height |
 | `hash` | Bytes | The block hash |
 | `time_ms` | Integer | The block time, in milliseconds since the Unix epoch |
@@ -4783,18 +4665,18 @@ Returns the state transitions of one owner identity in the block at a given heig
 
 **Parameters**:
 
-| Name       | Type    | Required | Description |
-| ---------- | ------- | -------- | ----------- |
-| `height`   | Integer | Yes      | The block height, from 1. A height of 2^63 or more is rejected with `INVALID_ARGUMENT` |
-| `owner_id` | Bytes   | Yes      | The 32-byte ID of the owner: the identity that a state transition reports as its owner. A recipient is not an owner, and state transitions funded from addresses or the shielded pool have no owner, so they never match. An ID that is not 32 bytes is rejected with `INVALID_ARGUMENT` |
-| `prove`    | Boolean | No       | Set to `true` to receive what proves the returned state transitions |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `height` | Integer | Yes | The block height, from 1. A height of 2^63 or more is rejected with `INVALID_ARGUMENT` |
+| `owner_id` | Bytes | Yes | The 32-byte ID of the owner: the identity that a state transition reports as its owner. A recipient is not an owner, and state transitions funded from addresses or the shielded pool have no owner, so they never match. An ID that is not 32 bytes is rejected with `INVALID_ARGUMENT` |
+| `prove` | Boolean | No | Set to `true` to receive what proves the returned state transitions |
 
 When a block holds so many of the owner's state transitions that the proved response would pass about 4 MB, a proved request fails with `FAILED_PRECONDITION`. Read the block with [`getBlocks`](#getblocks) instead.
 
 **Response Object**
 
 | Name | Type | Description |
-| ---- | ---- | ----------- |
+| --- | --- | --- |
 | `transactions` | Array | The owner's state transitions, in block order. Each has the same fields as a [`getBlocks`](#getblocks) transaction, plus a `proof` when `prove` is `true`: the transition's position in the block (`index`), the number of transitions the block holds (`total`), and its Merkle paths to the block's transaction root (`transaction_path`) and result root (`result_path`) |
 | `proof` | Object | Present only when `prove` is `true`. A Tenderdash block proof for the block |
 
@@ -4841,19 +4723,18 @@ grpcurl -proto protos/platform/v0/platform.proto \
 :::
 ::::
 
-## System Info Endpoints
+## System info endpoints
 
 ### getCurrentQuorumsInfo
 
 Retrieves current quorum details, including validator sets and metadata for each quorum.
 
-**Returns**: Information about current quorums, including quorum hashes, validator sets, and
-the last block proposer.
+**Returns**: Information about current quorums, including quorum hashes, validator sets, and the last block proposer.
 
 **Response Object**
 
 | Name | Type | Description |
-| ---- | ---- | ----------- |
+| --- | --- | --- |
 | `quorumHashes` | Array of Bytes | Hashes of all current quorums |
 | `currentQuorumHash` | Bytes | Hash of the quorum currently responsible for signing |
 | `validatorSets` | Array | One entry per quorum. Each has a `quorumHash`, a `coreHeight`, a `members` array, and a `thresholdPublicKey` |
@@ -4934,11 +4815,11 @@ Retrieves the number of blocks proposed by the specified evonodes in a certain e
 
 **Parameters**:
 
-| Name               | Type     | Required | Description |
-| ------------------ | -------- | -------- | ----------- |
-| `epoch`            | Integer  | No       | The epoch to query for. If not set, the current epoch will be used |
-| `ids`              | Array    | Yes    | An array of evonode IDs for which proposed blocks are retrieved. At most 100 IDs per call, each exactly 32 bytes<br>Note: masternode IDs are created uniquely as described in the [masternode identity IDs section](#masternode-identity-ids) |
-| `prove`            | Boolean  | No       | Set to `true` to receive a proof that contains the requested data |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `epoch` | Integer | No | The epoch to query for. If not set, the current epoch is used |
+| `ids` | Array | Yes | An array of evonode IDs for which proposed blocks are retrieved. At most 100 IDs per call, each exactly 32 bytes<br>Note: masternode IDs are created uniquely as described in the [masternode identity IDs section](#masternode-identity-ids) |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested data |
 
 **Example Request and Response**
 
@@ -4998,13 +4879,13 @@ Retrieves the number of blocks proposed by evonodes for a specified epoch.
 
 **Parameters**:
 
-| Name               | Type     | Required | Description |
-| ------------------ | -------- | -------- | ----------- |
-| `epoch`            | Integer  | No       | The epoch to query for. If not set, the current epoch will be used |
-| `limit`            | Integer  | No       | Maximum number of evonodes proposed epoch blocks to return. See [Result limits and pagination](#result-limits-and-pagination) |
-| `start_after`      | Bytes    | No       | Retrieve results starting after this document. Mutually exclusive with `start_at` |
-| `start_at`         | Bytes    | No       | Retrieve results starting at this document. Mutually exclusive with `start_after` |
-| `prove`            | Boolean  | No       | Set to `true` to receive a proof that contains the requested data |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `epoch` | Integer | No | The epoch to query for. If not set, the current epoch is used |
+| `limit` | Integer | No | Maximum number of evonodes proposed epoch blocks to return. See [Result limits and pagination](#result-limits-and-pagination) |
+| `start_after` | Bytes | No | Retrieve results starting after this document. Mutually exclusive with `start_at` |
+| `start_at` | Bytes | No | Retrieve results starting at this document. Mutually exclusive with `start_after` |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested data |
 
 **Example Request and Response**
 
@@ -5062,8 +4943,8 @@ A `count` of `0`, including an omitted `count`, is now rejected with `INVALID_AR
 
 **Parameters**:
 
-| Name    | Type    | Required | Description |
-| ------- | ------- | -------- | ----------- |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
 | `start_epoch` | Integer | No | First epoch being requested. Must be below 65535, and `start_epoch` plus `count` must also stay below 65535; otherwise the request is rejected with `InvalidArgument`
 | `count` | Integer | No | Number of records to request. The effective ceiling is 65534 minus `start_epoch`. A `count` of `0` (including an omitted `count`) is rejected with `INVALID_ARGUMENT` when `prove` is `true`; without a proof it returns an empty result
 | `ascending` | Boolean | No | Set to `true` to query in ascending order. Results are returned in descending order by default.
@@ -5136,13 +5017,13 @@ Retrieves finalized epoch information within a specified index range.
 
 **Parameters**:
 
-| Name                         | Type    | Required | Description |
-| ---------------------------- | ------- | -------- | ----------- |
-| `start_epoch_index`          | Integer | No       | Starting epoch index for the query. Must not exceed 65,279. |
-| `start_epoch_index_included` | Boolean | No       | Whether to include the `start_epoch_index` in the results |
-| `end_epoch_index`            | Integer | No       | Ending epoch index for the query. Must not exceed 65,279. |
-| `end_epoch_index_included`   | Boolean | No       | Whether to include the `end_epoch_index` in the results |
-| `prove`                      | Boolean | No       | Set to `true` to receive a cryptographic proof instead of epoch data |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `start_epoch_index` | Integer | No | Starting epoch index for the query. Must not exceed 65,279. |
+| `start_epoch_index_included` | Boolean | No | Whether to include the `start_epoch_index` in the results |
+| `end_epoch_index` | Integer | No | Ending epoch index for the query. Must not exceed 65,279. |
+| `end_epoch_index_included` | Boolean | No | Whether to include the `end_epoch_index` in the results |
+| `prove` | Boolean | No | Set to `true` to receive a cryptographic proof instead of epoch data |
 
 :::{versionadded} 4.1.0
 The requested range may contain at most 100 epochs, and each index must be no greater than 65,279. Exceeding either bound returns `InvalidArgument`. The `*_included` flags count toward the range size, so callers requesting a wider window must page through it in successive requests of at most 100 epochs each.
@@ -5289,17 +5170,17 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 ### getPathElements
 
-Retrieves elements for a specified path in the platform.
+Retrieves elements for a specified path in Platform.
 
 **Returns**: The elements or a cryptographic proof.
 
 **Parameters**:
 
-| Name    | Type     | Required | Description |
-| ------- | -------- | -------- | ----------- |
-| `path`  | Array    | Yes      | The path for which elements are being requested. At most 256 components, each no larger than 255 bytes. |
-| `keys`  | Array    | No       | The keys associated with the elements being requested. At most 100 entries, each no larger than 255 bytes. |
-| `prove` | Boolean  | No       | Set to `true` to receive a proof that contains the requested elements |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `path` | Array | Yes | The path for which elements are being requested. At most 256 components, each no larger than 255 bytes. |
+| `keys` | Array | No | The keys associated with the elements being requested. At most 100 entries, each no larger than 255 bytes. |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested elements |
 
 :::{versionadded} 4.1.0
 Requests are now bounded: at most 256 path components, at most 100 keys, at most 255 bytes per component, and at most 64 KiB for the combined byte length of all path and key components. Exceeding any of these returns `RESOURCE_EXHAUSTED`.
@@ -5352,10 +5233,10 @@ Retrieves the pre-funded specialized balance for a specific identity.
 
 **Parameters**:
 
-| Name    | Type     | Required | Description |
-| ------- | -------- | -------- | ----------- |
-| `id`    | Bytes    | Yes      | The ID of the identity whose balance is being requested |
-| `prove` | Boolean  | No       | Set to `true` to receive a proof that contains the requested balance |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `id` | Bytes | Yes | The ID of the identity whose balance is being requested |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested balance |
 
 **Example Request and Response**
 
@@ -5406,9 +5287,9 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 **Parameters**:
 
-| Name    | Type    | Required | Description |
-| ------- | ------- | -------- | ------------ |
-| `prove` | Boolean | No       | Set to `true` to receive a proof that contains the requested protocol version state
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested protocol version state 
 
 **Example Request and Response**
 
@@ -5464,11 +5345,11 @@ A `count` of `0`, including an omitted `count`, is now rejected with `INVALID_AR
 
 **Parameters**:
 
-| Name    | Type    | Required | Description |
-| ------- | ------- | -------- | ------------ |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
 | `start_pro_tx_hash` | Bytes | No | Protx hash of an evonode. Must be represented in base64 if present, and must be exactly 32 bytes; any other length is rejected with `InvalidArgument`
-| `count` | Integer | No       | Number of records to request. Must be below 65535. A `count` of `0`, including an omitted `count`, is rejected with `INVALID_ARGUMENT`, so set it explicitly
-| `prove` | Boolean | No       | Set to `true` to receive a proof that contains the requested protocol version vote status
+| `count` | Integer | No | Number of records to request. Must be below 65535. A `count` of `0`, including an omitted `count`, is rejected with `INVALID_ARGUMENT`, so set it explicitly 
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested protocol version vote status 
 
 **Example Request and Response**
 
@@ -5534,7 +5415,7 @@ Retrieves status information related to Dash Platform.
 **Response Object**
 
 | Name | Type | Description |
-| ---- | ---- | ----------- |
+| --- | --- | --- |
 | `version.software.dapi` | String | DAPI version |
 | `version.software.drive` | String | Drive version. Missing if Drive is not responding |
 | `version.software.tenderdash` | String | Tenderdash version. Missing if Tenderdash is not responding |
@@ -5638,15 +5519,15 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 ### getTotalCreditsInPlatform
 
-Retrieves the total credits in the platform.
+Retrieves the total credits in Platform.
 
 **Returns**: The total amount of credits or a cryptographic proof.
 
 **Parameters**:
 
-| Name    | Type     | Required | Description |
-| ------- | -------- | -------- | ----------- |
-| `prove` | Boolean  | No       | Set to `true` to receive a proof that contains the requested credit total |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested credit total |
 
 **Example Request and Response**
 
@@ -5683,7 +5564,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 :::
 ::::
 
-## Token Endpoints
+## Token endpoints
 
 :::{versionadded} 2.0.0
 :::
@@ -5696,11 +5577,11 @@ Retrieves token balances for a specified identity.
 
 **Parameters**:
 
-| Name         | Type     | Required | Description |
-|-------------|---------|----------|-------------|
-| `identity_id` | Bytes   | Yes      | The ID of the identity for which token balances are requested |
-| `token_ids`  | Array of Bytes | No | List of token IDs to filter the balances. At most 100 entries |
-| `prove`      | Boolean | No       | Set to `true` to receive a proof containing the requested token balances |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `identity_id` | Bytes | Yes | The ID of the identity for which token balances are requested |
+| `token_ids` | Array of Bytes | No | List of token IDs to filter the balances. At most 100 entries |
+| `prove` | Boolean | No | Set to `true` to receive a proof containing the requested token balances |
 
 **Example Request and Response**
 
@@ -5759,11 +5640,11 @@ Retrieves the token balances for a list of specified identities.
 
 **Parameters**:
 
-| Name         | Type     | Required | Description |
-|-------------|---------|----------|-------------|
-| `token_id`    | Bytes   | Yes      | The ID of the token whose balances are requested |
-| `identity_ids` | Array of Bytes | No      | A list of identity IDs to filter the balances. At most 100 entries |
-| `prove`        | Boolean | No      | Set to `true` to receive a proof that contains the requested token balances |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `token_id` | Bytes | Yes | The ID of the token whose balances are requested |
+| `identity_ids` | Array of Bytes | No | A list of identity IDs to filter the balances. At most 100 entries |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested token balances |
 
 **Example Request and Response**
 
@@ -5823,11 +5704,11 @@ Retrieves information about specified tokens for a given identity.
 
 **Parameters**:
 
-| Name         | Type     | Required | Description |
-|-------------|---------|----------|-------------|
-| `identity_id` | Bytes   | Yes      | The ID of the identity whose token information is requested |
-| `token_ids`   | Array of Bytes | No      | A list of token IDs to retrieve information for. At most 100 entries |
-| `prove`       | Boolean | No      | Set to `true` to receive a proof that contains the requested token information |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `identity_id` | Bytes | Yes | The ID of the identity whose token information is requested |
+| `token_ids` | Array of Bytes | No | A list of token IDs to retrieve information for. At most 100 entries |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested token information |
 
 **Example Request and Response**
 
@@ -5888,11 +5769,11 @@ Retrieves token information for a list of specified identities.
 
 **Parameters**:
 
-| Name         | Type     | Required | Description |
-|-------------|---------|----------|-------------|
-| `token_id`    | Bytes   | Yes      | The ID of the token whose information is requested |
-| `identity_ids` | Array of Bytes | No      | A list of identity IDs to retrieve token information for. At most 100 entries |
-| `prove`        | Boolean | No      | Set to `true` to receive a proof that contains the requested token information |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `token_id` | Bytes | Yes | The ID of the token whose information is requested |
+| `identity_ids` | Array of Bytes | No | A list of identity IDs to retrieve token information for. At most 100 entries |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested token information |
 
 **Example Request and Response**
 
@@ -5953,10 +5834,10 @@ Retrieves contract information for a specific token ID.
 
 **Parameters**:
 
-| Name       | Type    | Required | Description                                                                      |
-| ---------- | ------- | -------- | -------------------------------------------------------------------------------- |
-| `token_id` | Bytes   | Yes      | The 32-byte ID of the token whose contract information is being requested        |
-| `prove`    | Boolean | No       | Set to `true` to receive a proof that contains the requested token contract info |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `token_id` | Bytes | Yes | The 32-byte ID of the token whose contract information is being requested |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested token contract info |
 
 **Example Request and Response**
 
@@ -6010,10 +5891,10 @@ This endpoint provides pricing data for tokens that support direct purchases. Ea
 
 **Parameters**:
 
-| Name        | Type     | Required | Description |
-|-------------|----------|----------|-------------|
-| `token_ids` | Array    | Yes      | List of 32-byte token IDs to retrieve pricing for. Must be non-empty and contain at most 100 entries. |
-| `prove`     | Boolean  | No       | Set to `true` to receive a proof that contains the requested pricing data |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `token_ids` | Array | Yes | List of 32-byte token IDs to retrieve pricing for. Must be non-empty and contain at most 100 entries. |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested pricing data |
 
 **Example Request and Response**
 
@@ -6108,22 +5989,22 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 ### getTokenPerpetualDistributionLastClaim
 
-Retrieves the last-claim timestamp for a token’s perpetual distribution for a specific identity.
+Retrieves the last-claim timestamp for a token's perpetual distribution for a specific identity.
 
 **Returns**: A timestamp indicating the last successful claim, or a cryptographic proof.
 
-The returned `last_claim` value takes one of several forms depending on the token’s distribution interval: `timestamp_ms` (milliseconds since epoch), `block_height`, `epoch`, or `raw_bytes`.
+The returned `last_claim` value takes one of several forms depending on the token's distribution interval: `timestamp_ms` (milliseconds since epoch), `block_height`, `epoch`, or `raw_bytes`.
 
 **Parameters**:
 
-| Name                      | Type    | Required | Description |
-|---------------------------|---------|----------|-------------|
-| `token_id`                | Bytes   | Yes      | The unique 32-byte identifier of the token |
-| `contract_info`           | Object  | No       | Token contract info, used to disambiguate tokens with the same ID across contracts |
-| `contract_info.`<br>`contract_id`         | Bytes   | Yes (if `contract_info` is provided) | ID of the data contract where the token is defined |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `token_id` | Bytes | Yes | The unique 32-byte identifier of the token |
+| `contract_info` | Object | No | Token contract info, used to disambiguate tokens with the same ID across contracts |
+| `contract_info.`<br>`contract_id` | Bytes | Yes (if `contract_info` is provided) | ID of the data contract where the token is defined |
 | `contract_info.`<br>`token_contract_position` | Integer | Yes (if `contract_info` is provided) | Token position within the contract |
-| `identity_id`             | Bytes   | Yes      | Identity whose last-claim info is being requested |
-| `prove`                   | Boolean | No       | Set to `true` to receive a proof containing the requested last-claim data |
+| `identity_id` | Bytes | Yes | Identity whose last-claim info is being requested |
+| `prove` | Boolean | No | Set to `true` to receive a proof containing the requested last-claim data |
 
 **Example Request and Response**
 
@@ -6174,15 +6055,15 @@ Retrieves pre-programmed distributions of a specified token.
 
 **Parameters**:
 
-| Name                      | Type     | Required | Description |
-|---------------------------|---------|----------|-------------|
-| `token_id`                | Bytes   | Yes      | The ID of the token whose distributions are requested |
-| `start_at_info`           | Object  | No       | Filtering options for the distribution query |
-| `start_at_info.start_time_ms` | UInt64  | No       | Start timestamp (in milliseconds) for filtering distributions |
-| `start_at_info.start_recipient` | Bytes   | No       | The recipient ID to start retrieving distributions from |
-| `start_at_info.start_recipient_included` | Boolean | No       | Whether the start recipient should be included in the results |
-| `limit`                   | UInt32  | No       | Maximum number of results to return. See [Result limits and pagination](#result-limits-and-pagination) |
-| `prove`                   | Boolean | No       | Set to `true` to receive a proof that contains the requested token distributions |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `token_id` | Bytes | Yes | The ID of the token whose distributions are requested |
+| `start_at_info` | Object | No | Filtering options for the distribution query |
+| `start_at_info.start_time_ms` | UInt64 | No | Start timestamp (in milliseconds) for filtering distributions |
+| `start_at_info.start_recipient` | Bytes | No | The recipient ID to start retrieving distributions from |
+| `start_at_info.start_recipient_included` | Boolean | No | Whether the start recipient should be included in the results |
+| `limit` | UInt32 | No | Maximum number of results to return. See [Result limits and pagination](#result-limits-and-pagination) |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested token distributions |
 
 **Example Request and Response**
 
@@ -6261,10 +6142,10 @@ Retrieves the statuses of specified tokens.
 
 **Parameters**:
 
-| Name        | Type     | Required | Description |
-|------------|---------|----------|-------------|
-| `token_ids`  | Array of Bytes | Yes      | A list of token IDs to retrieve statuses for. At most 100 entries |
-| `prove`      | Boolean | No      | Set to `true` to receive a proof that contains the requested token statuses |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `token_ids` | Array of Bytes | Yes | A list of token IDs to retrieve statuses for. At most 100 entries |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested token statuses |
 
 **Example Request and Response**
 
@@ -6322,10 +6203,10 @@ Retrieves the total supply of a specified token, including aggregated user accou
 
 **Parameters**:
 
-| Name        | Type     | Required | Description |
-|------------|---------|----------|-------------|
-| `token_id`  | Bytes   | Yes      | The ID of the token whose total supply is requested |
-| `prove`      | Boolean | No      | Set to `true` to receive a proof that contains the requested token supply data |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `token_id` | Bytes | Yes | The ID of the token whose total supply is requested |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested token supply data |
 
 **Example Request and Response**
 
@@ -6369,7 +6250,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 :::
 ::::
 
-## Address System Endpoints
+## Address system endpoints
 
 :::{versionadded} 3.0.0
 :::
@@ -6382,10 +6263,10 @@ Returns balance and nonce information for a specified address.
 
 **Parameters**:
 
-| Name      | Type    | Required | Description |
-|-----------|---------|----------|-------------|
-| `address` | Bytes   | Yes      | The address to query |
-| `prove`   | Boolean | No       | Set to `true` to receive a proof that contains the requested address info |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `address` | Bytes | Yes | The address to query |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested address info |
 
 **Example Request and Response**
 
@@ -6439,10 +6320,10 @@ Returns balance and nonce information for multiple addresses.
 
 **Parameters**:
 
-| Name        | Type             | Required | Description |
-|-------------|------------------|----------|-------------|
-| `addresses` | Array of Bytes   | Yes      | The addresses to query. At most 100 addresses per request; exceeding this returns an invalid-limit error |
-| `prove`     | Boolean          | No       | Set to `true` to receive a proof that contains the requested address info |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `addresses` | Array of Bytes | Yes | The addresses to query. At most 100 addresses per request; exceeding this returns an invalid-limit error |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested address info |
 
 **Example Request and Response**
 
@@ -6503,8 +6384,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 ### getAddressesTrunkState
 
-Returns a cryptographic proof of the trunk state of the address balance tree. Used with [`getAddressesBranchState`](#getaddressesbranchstate) to perform incremental sync of address
-balances.
+Returns a cryptographic proof of the trunk state of the address balance tree. Used with [`getAddressesBranchState`](#getaddressesbranchstate) to perform incremental sync of address balances.
 
 The trunk proof is served from the latest available checkpoint rather than from current state, so the returned `metadata.height` is a checkpoint height that generally trails the chain tip. The quorum signature, `blockIdHash`, and round in the proof correspond to that checkpoint height as well, so verifiers must resolve the signing quorum at the checkpoint height rather than at the tip. Pass the returned height as `checkpoint_height` on follow-up [`getAddressesBranchState`](#getaddressesbranchstate) calls; branch proofs are served only from checkpoints, so a height that no longer has a checkpoint returns an error.
 
@@ -6561,11 +6441,11 @@ Returns a Merkle proof for a branch of the address balance tree. The `key` must 
 
 **Parameters**:
 
-| Name                | Type    | Required | Description |
-|---------------------|---------|----------|-------------|
-| `key`               | Bytes   | Yes      | A valid node key from the address tree (obtained by parsing a trunk proof) |
-| `depth`             | Integer | Yes      | The depth of the branch (valid range: 6–9) |
-| `checkpoint_height` | Integer | Yes      | Block height from a `getAddressesTrunkState` response `metadata.height`, for consistency |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `key` | Bytes | Yes | A valid node key from the address tree (obtained by parsing a trunk proof) |
+| `depth` | Integer | Yes | The depth of the branch (valid range: 6–9) |
+| `checkpoint_height` | Integer | Yes | Block height from a `getAddressesTrunkState` response `metadata.height`, for consistency |
 
 **Example Request and Response**
 
@@ -6598,26 +6478,23 @@ grpcurl -proto protos/platform/v0/platform.proto \
 :::
 ::::
 
-Use the `checkpoint_height` from the preceding `getAddressesTrunkState` response to ensure the
-branch proof corresponds to the same checkpoint.
+Use the `checkpoint_height` from the preceding `getAddressesTrunkState` response to ensure the branch proof corresponds to the same checkpoint.
 
 ### getRecentAddressBalanceChanges
 
 Returns address balance changes starting from a specified block height. Supports both inclusive and exclusive start heights for incremental sync.
 
-A single call returns changes for at most 100 blocks. If the response contains 100 blocks, more
-changes may remain: page forward by re-issuing the call with `start_height` set to the highest
-`blockHeight` returned and `start_height_exclusive` set to `true`.
+A single call returns changes for at most 100 blocks. If the response contains 100 blocks, more changes may remain: page forward by re-issuing the call with `start_height` set to the highest `blockHeight` returned and `start_height_exclusive` set to `true`.
 
 **Returns**: A list of address balance changes grouped by block, or a cryptographic proof.
 
 **Parameters**:
 
-| Name                     | Type    | Required | Description |
-|--------------------------|---------|----------|-------------|
-| `start_height`           | String (uint64) | Yes      | Block height to start from (as a string due to uint64 size) |
-| `prove`                  | Boolean | No       | Set to `true` to receive a proof that contains the requested changes |
-| `start_height_exclusive` | Boolean | No       | When `true`, use exclusive start (excludes the start height block); when `false` or omitted, the start height block is included |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `start_height` | String (uint64) | Yes | Block height to start from (as a string due to uint64 size) |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested changes |
+| `start_height_exclusive` | Boolean | No | When `true`, use exclusive start (excludes the start height block); when `false` or omitted, the start height block is included |
 
 **Example Request and Response**
 
@@ -6682,23 +6559,20 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 Returns compacted address balance changes from a specified block height. Compacted changes merge multiple operations per address into a single entry per block range, reducing response size for bulk sync.
 
-A single call returns at most 25 compacted block-range entries, a bound chosen to keep proofs within
-their size limit. If the response contains 25 entries, page forward by re-issuing the call with
-`start_block_height` set past the `endBlockHeight` of the last entry returned.
+A single call returns at most 25 compacted block-range entries, a bound chosen to keep proofs within their size limit. If the response contains 25 entries, page forward by re-issuing the call with `start_block_height` set past the `endBlockHeight` of the last entry returned.
 
 **Returns**: A list of compacted address balance changes grouped by block range, or a cryptographic proof.
 
 **Parameters**:
 
-| Name                 | Type    | Required | Description |
-|----------------------|---------|----------|-------------|
-| `start_block_height` | String (uint64) | Yes      | Block height to start from (as a string due to uint64 size) |
-| `prove`              | Boolean | No       | Set to `true` to receive a proof that contains the requested changes |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `start_block_height` | String (uint64) | Yes | Block height to start from (as a string due to uint64 size) |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested changes |
 
 **Example Request and Response**
 
-The example response below was captured at protocol version 11. At protocol version 13 and above,
-proof responses use the [compacted proof encoding described in Platform Proofs](platform-proofs.md#compacted-address-balance-proofs).
+The example response below was captured at protocol version 11. At protocol version 13 and above, proof responses use the [compacted proof encoding described in Platform Proofs](platform-proofs.md#compacted-address-balance-proofs).
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -6736,16 +6610,9 @@ grpcurl -proto protos/platform/v0/platform.proto \
 :::
 ::::
 
-The example above was captured for a range with no balance changes, so
-`compactedAddressBalanceUpdateEntries` is empty. When changes are present it contains a
-`compactedBlockChanges` array; each element has a `startBlockHeight`, an `endBlockHeight`, and a
-`changes` array. Each entry in `changes` carries an `address` plus exactly one of `setCredits` (the
-final balance for the range) or `addToCreditsOperations` (the individual adds, each tagged with its
-block height, so a client can apply only those above its own sync height). Note that these names
-differ from the `setBalance` and `addToBalance` fields used by
-[`getRecentAddressBalanceChanges`](#getrecentaddressbalancechanges).
+The example above was captured for a range with no balance changes, so `compactedAddressBalanceUpdateEntries` is empty. When changes are present it contains a `compactedBlockChanges` array; each element has a `startBlockHeight`, an `endBlockHeight`, and a `changes` array. Each entry in `changes` carries an `address` plus exactly one of `setCredits` (the final balance for the range) or `addToCreditsOperations` (the individual adds, each tagged with its block height, so a client can apply only those above its own sync height). Note that these names differ from the `setBalance` and `addToBalance` fields used by [`getRecentAddressBalanceChanges`](#getrecentaddressbalancechanges).
 
-## Shielded Transaction Endpoints
+## Shielded transaction endpoints
 
 :::{versionadded} 4.0.0
 :::
@@ -6762,18 +6629,16 @@ Returns encrypted notes from the shielded pool for a specified range. Clients us
 
 **Parameters**:
 
-| Name          | Type    | Required | Description |
-|---------------|---------|----------|-------------|
-| `start_index` | Integer | Yes      | The index of the first note to retrieve. Must be chunk-aligned: a multiple of the note commitment tree's MMR chunk size (2048). A non-aligned value is rejected with `InvalidArgument` |
-| `count`       | Integer | Yes      | The number of notes to retrieve, capped at 8,192 (4 MMR chunks of 2,048 notes each). A `count` of `0` or one above the cap is silently treated as a request for the maximum rather than rejected |
-| `prove`       | Boolean | No       | Set to `true` to receive a proof that contains the requested notes |
-| `token_id` | Bytes | No | *Added in Dash Platform v5.0.0.* The 32-byte ID of a token whose own shielded pool to query. Omit to query the credit shielded pool. See [token shielded pools](#shielded-transaction-endpoints) |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `start_index` | Integer | Yes | The index of the first note to retrieve. Must be chunk-aligned: a multiple of the note commitment tree's MMR chunk size (2048). A non-aligned value is rejected with `InvalidArgument` |
+| `count` | Integer | Yes | The number of notes to retrieve, capped at 8,192 (4 MMR chunks of 2,048 notes each). A `count` of `0` or one above the cap is silently treated as a request for the maximum rather than rejected |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested notes |
+| `token_id` | Bytes | No | **Added in 5.0.0.** The 32-byte ID of a token whose own shielded pool to query. Omit to query the credit shielded pool. See [token shielded pools](#shielded-transaction-endpoints) |
 
-Because `start_index` must land on an MMR chunk boundary, paginate by advancing `start_index` in
-multiples of the chunk size rather than by the number of notes actually returned.
+Because `start_index` must land on an MMR chunk boundary, paginate by advancing `start_index` in multiples of the chunk size rather than by the number of notes actually returned.
 
-A response containing fewer notes than requested means the end of the note commitment tree was
-reached, not that the response was truncated. Stop paginating when this occurs.
+A response containing fewer notes than requested means the end of the note commitment tree was reached, not that the response was truncated. Stop paginating when this occurs.
 
 **Example Request and Response**
 
@@ -6839,10 +6704,10 @@ Returns the commitment tree anchors currently retained by the node for the shiel
 
 **Parameters**:
 
-| Name    | Type    | Required | Description |
-|---------|---------|----------|-------------|
-| `prove` | Boolean | No       | Set to `true` to receive a proof that contains the requested anchors |
-| `token_id` | Bytes | No | *Added in Dash Platform v5.0.0.* The 32-byte ID of a token whose own shielded pool to query. Omit to query the credit shielded pool. See [token shielded pools](#shielded-transaction-endpoints) |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested anchors |
+| `token_id` | Bytes | No | **Added in 5.0.0.** The 32-byte ID of a token whose own shielded pool to query. Omit to query the credit shielded pool. See [token shielded pools](#shielded-transaction-endpoints) |
 
 The response covers the [node's retention window](../protocol-ref/shielded-pool.md#anchors) rather than the full history of the pool: older anchors are pruned, so the retained set is bounded by the retention and pruning policy.
 
@@ -6903,14 +6768,12 @@ Returns the most recent commitment tree anchor for the shielded pool.
 
 **Parameters**:
 
-| Name    | Type    | Required | Description |
-|---------|---------|----------|-------------|
-| `prove` | Boolean | No       | Set to `true` to receive a proof that contains the requested anchor |
-| `token_id` | Bytes | No | *Added in Dash Platform v5.0.0.* The 32-byte ID of a token whose own shielded pool to query. Omit to query the credit shielded pool. See [token shielded pools](#shielded-transaction-endpoints) |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested anchor |
+| `token_id` | Bytes | No | **Added in 5.0.0.** The 32-byte ID of a token whose own shielded pool to query. Omit to query the credit shielded pool. See [token shielded pools](#shielded-transaction-endpoints) |
 
-If no anchor has been recorded on the chain yet, the unproved response returns an all-zero 32-byte
-`anchor` as an "absent" sentinel rather than omitting the field or returning an error. Treat an
-all-zero anchor as "no anchor available" and do not use it for proof generation.
+If no anchor has been recorded on the chain yet, the unproved response returns an all-zero 32-byte `anchor` as an "absent" sentinel rather than omitting the field or returning an error. Treat an all-zero anchor as "no anchor available" and do not use it for proof generation.
 
 **Example Request and Response**
 
@@ -6959,10 +6822,10 @@ Returns the total balance held in the shielded pool.
 
 **Parameters**:
 
-| Name    | Type    | Required | Description |
-|---------|---------|----------|-------------|
-| `prove` | Boolean | No       | Set to `true` to receive a proof that contains the requested pool state |
-| `token_id` | Bytes | No | *Added in Dash Platform v5.0.0.* The 32-byte ID of a token whose own shielded pool to query. Omit to query the credit shielded pool. See [token shielded pools](#shielded-transaction-endpoints) |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested pool state |
+| `token_id` | Bytes | No | **Added in 5.0.0.** The 32-byte ID of a token whose own shielded pool to query. Omit to query the credit shielded pool. See [token shielded pools](#shielded-transaction-endpoints) |
 
 **Example Request and Response**
 
@@ -7011,10 +6874,10 @@ Returns the count of leaves in the shielded notes commitment tree. Wallets use t
 
 **Parameters**:
 
-| Name    | Type    | Required | Description |
-|---------|---------|----------|-------------|
-| `prove` | Boolean | No       | Set to `true` to receive a proof that contains the requested count |
-| `token_id` | Bytes | No | *Added in Dash Platform v5.0.0.* The 32-byte ID of a token whose own shielded pool to query. Omit to query the credit shielded pool. See [token shielded pools](#shielded-transaction-endpoints) |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested count |
+| `token_id` | Bytes | No | **Added in 5.0.0.** The 32-byte ID of a token whose own shielded pool to query. Omit to query the credit shielded pool. See [token shielded pools](#shielded-transaction-endpoints) |
 
 **Example Request and Response**
 
@@ -7063,11 +6926,11 @@ Returns the spent status of specified nullifiers. Clients use this to determine 
 
 **Parameters**:
 
-| Name         | Type           | Required | Description |
-|--------------|----------------|----------|-------------|
-| `nullifiers` | Array of Bytes | Yes      | The nullifiers to query. Must contain between 1 and 100 entries, each exactly 32 bytes. An empty list or a wrong-length entry is rejected with `InvalidArgument`; more than 100 entries is rejected as an invalid limit |
-| `prove`      | Boolean        | No       | Set to `true` to receive a proof that contains the requested nullifier statuses |
-| `token_id` | Bytes | No | *Added in Dash Platform v5.0.0.* The 32-byte ID of a token whose own shielded pool to query. Omit to query the credit shielded pool. See [token shielded pools](#shielded-transaction-endpoints) |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `nullifiers` | Array of Bytes | Yes | The nullifiers to query. Must contain between 1 and 100 entries, each exactly 32 bytes. An empty list or a wrong-length entry is rejected with `InvalidArgument`; more than 100 entries is rejected as an invalid limit |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested nullifier statuses |
+| `token_id` | Bytes | No | **Added in 5.0.0.** The 32-byte ID of a token whose own shielded pool to query. Omit to query the credit shielded pool. See [token shielded pools](#shielded-transaction-endpoints) |
 
 **Example Request and Response**
 
@@ -7120,11 +6983,11 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 A nullifier's `is_spent` field is omitted from the response when `false` (proto3 default), so an entry without `is_spent` indicates the nullifier has not been spent.
 
-## Deprecated Endpoints
+## Deprecated endpoints
 
 There are no recently deprecated endpoints. For older endpoints, see the [previous version of this documentation](https://docs.dash.org/projects/platform/en/5.0.0/docs/reference/dapi-endpoints-platform-endpoints.html).
 
-## Code Reference
+## Code reference
 
 Implementation details related to the information on this page can be found in:
 

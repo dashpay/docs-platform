@@ -1,8 +1,8 @@
 ```{eval-rst}
-.. tutorials-withdraw-identity-balance:
+.. _tutorials-withdraw-identity-balance:
 ```
 
-# Withdraw an Identity's balance
+# Withdraw an identity's balance
 
 The purpose of this tutorial is to walk through the steps necessary to withdraw part of an identity's balance from Platform to a Dash address.
 
@@ -12,7 +12,7 @@ Over time, users may want to convert some of their identity's [Platform credits]
 
 ## Prerequisites
 
-- [General prerequisites](../../tutorials/introduction.md#prerequisites) (Node.js / Dash SDK installed)
+- [General prerequisites](../../tutorials/introduction.md#prerequisites) (Node.js / Evo SDK installed)
 - A configured client: [Setup SDK Client](../setup-sdk-client.md)
 - A Dash Platform Identity with a credit balance: [Tutorial: Register an Identity](../../tutorials/identities-and-names/register-an-identity.md)
 - A Core chain address to receive the withdrawn credits as Dash
@@ -51,6 +51,6 @@ try {
 }
 ```
 
-## What's Happening
+## What's happening
 
 After connecting to the client, we get the transfer key signer using `keyManager.getTransfer()` and log the identity's current balance. We also convert the credit amount to Dash for display (1000 credits = 1 duff = 0.00000001 DASH). The withdrawal amount must cover the [minimum withdrawal](../../protocol-ref/protocol-constants.md#withdrawal-constants) plus the Core transaction fee, which is deducted from the withdrawn amount, so slightly less Dash arrives at the destination address. We then call `sdk.identities.creditWithdrawal()` with the identity, withdrawal amount in credits, the destination Core chain address, and the signer to authorize the withdrawal. The remaining credit balance is logged to confirm the withdrawal succeeded.
