@@ -110,6 +110,7 @@ For more detailed information, see the [Platform Protocol Reference - Data Contr
 The [DashPay contract](https://github.com/dashpay/platform/blob/v5.1.1/packages/dashpay-contract/schema/v3/dashpay.schema.json) is included below for reference. It defines `profile`, `contactInfo`, `contactRequest`, and `privateContactRequest` documents. Each of these documents then defines the properties and indices they require:
 
 :::{dropdown} DashPay contract
+
   ```json
   {
     "profile": {

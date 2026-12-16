@@ -52,6 +52,7 @@ try {
   console.error('Something went wrong:\n', e.message);
 }
 ```
+
 :::
 
 :::{tab-item} Add identity key
@@ -119,6 +120,7 @@ try {
   console.error('Something went wrong:\n', e.message);
 }
 ```
+
 :::
 ::::
 

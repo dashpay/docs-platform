@@ -35,6 +35,7 @@ Additional information may be found in the [JSON-RPC 2.0 specification](https://
 ::::{tab-set}
 :::{tab-item} Curl
 :sync: curl
+
 ```shell
 curl -k --request POST \
   --url https://seed-1.testnet.networks.dash.org:1443/ \
@@ -46,9 +47,11 @@ curl -k --request POST \
       "params":{}
     }'
 ```
+
 :::
 :::{tab-item} JavaScript
 :sync: javascript
+
 ```javascript
 var request = require("request");
 
@@ -65,8 +68,10 @@ request(options, function (error, response, body) {
   console.log(body);
 });
 ```
+
 :::
 :::{tab-item} Node.js
+
 ```javascript
 var XMLHttpRequest = require('xhr2');
 var data = '{"method":"getBestBlockHash","id":1,"jsonrpc":"2.0"}';
@@ -84,9 +89,11 @@ xhr.setRequestHeader("content-type", "application/json");
 
 xhr.send(data);
 ```
+
 :::
 :::{tab-item} Python
 :sync: python
+
 ```python
 import requests
 import json
@@ -105,9 +112,11 @@ response = requests.request("POST", url, data=json.dumps(payload_json), headers=
 
 print(response.text)
 ```
+
 :::
 :::{tab-item} Ruby
 :sync: ruby
+
 ```ruby
 require 'uri'
 require 'net/http'
@@ -128,6 +137,7 @@ request.body = '{
 response = http.request(request)
 puts response.read_body
 ```
+
 :::
 ::::
 
@@ -153,6 +163,7 @@ puts response.read_body
 ::::{tab-set}
 :::{tab-item} Curl
 :sync: curl
+
 ```shell
 curl -k --request POST \
   --url https://seed-1.testnet.networks.dash.org:1443/ \
@@ -166,9 +177,11 @@ curl -k --request POST \
        }
     }'
 ```
+
 :::
 :::{tab-item} Python
 :sync: python
+
 ```python
 import requests
 import json
@@ -189,9 +202,11 @@ response = requests.request("POST", url, data=json.dumps(payload_json), headers=
 
 print(response.text)
 ```
+
 :::
 :::{tab-item} Ruby
 :sync: ruby
+
 ```ruby
 require 'uri'
 require 'net/http'
@@ -214,6 +229,7 @@ request.body = '{
 response = http.request(request)
 puts response.read_body
 ```
+
 :::
 ::::
 
@@ -236,6 +252,7 @@ puts response.read_body
 ::::{tab-set}
 :::{tab-item} Curl
 :sync: curl
+
 ```shell
 curl -k --request POST \
   --url https://seed-1.testnet.networks.dash.org:1443/ \
@@ -247,6 +264,7 @@ curl -k --request POST \
       "params":{}
     }'
 ```
+
 :::
 ::::
 
@@ -277,6 +295,7 @@ The transaction is validated before broadcast: it must be non-empty, must not ex
 ::::{tab-set}
 :::{tab-item} Curl
 :sync: curl
+
 ```shell
 curl -k --request POST \
   --url https://seed-1.testnet.networks.dash.org:1443/ \
@@ -288,6 +307,7 @@ curl -k --request POST \
       "params": ["03000000019a2b1b2b...", false, false]
     }'
 ```
+
 :::
 ::::
 

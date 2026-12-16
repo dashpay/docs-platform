@@ -26,6 +26,7 @@ The following examples demonstrate updating an existing contract to add a new pr
 
 ::::{tab-set}
 :::{tab-item} Minimal contract
+
 ```javascript
 import { setupDashClient } from '../setupDashClient.mjs';
 
@@ -72,6 +73,7 @@ try {
   console.error('Something went wrong:\n', e.message);
 }
 ```
+
 :::
 
 :::{tab-item} Contract with history
@@ -132,6 +134,7 @@ try {
   console.error('Something went wrong:\n', e.message);
 }
 ```
+
 :::
 ::::
 

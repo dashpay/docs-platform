@@ -170,6 +170,7 @@ Use the contract ID from the published contract output, not the token ID printed
 ```text
 TOKEN_CONTRACT_ID=<contract-id-from-token-register-output>
 ```
+
 :::
 
 ## What's happening

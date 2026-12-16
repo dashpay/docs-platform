@@ -50,6 +50,7 @@ During development it may be necessary to obtain Dash to create and top up [iden
 
 ::::{tab-set}
 :::{tab-item} Mine to provided address
+
 ```shell
 # Stop the devnet first
 dashmate group stop
@@ -60,9 +61,11 @@ dashmate wallet mint 10 --address=<your address> --config=local_seed
 # Restart the devnet
 dashmate group start
 ```
+
 :::
 
 :::{tab-item} Mine to new address
+
 ```shell
 # Stop the devnet first
 dashmate group stop
@@ -74,6 +77,7 @@ dashmate wallet mint 10 --config=local_seed
 # Restart the devnet
 dashmate group start
 ```
+
 :::
 ::::
 

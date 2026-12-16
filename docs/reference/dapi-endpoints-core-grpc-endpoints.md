@@ -32,6 +32,7 @@ Two size checks were added. Raw transaction bytes exceeding the standard transac
 ::::{tab-set}
 :::{tab-item} JavaScript (dapi-client)
 :sync: js-dapi-client
+
 ```javascript
 const DAPIClient = require('@dashevo/dapi-client');
 const { Transaction } = require('@dashevo/dashcore-lib');
@@ -50,10 +51,12 @@ const tx = Transaction('02000000022fd1c4583099109524b8216d712373bd837d24a502414f
 client.core.broadcastTransaction(tx.toBuffer())
   .then((response) => console.log(response));
 ```
+
 :::
 
 :::{tab-item} JavaScript (dapi-grpc)
 :sync: js-dapi-gprc
+
 ```javascript
 const {
   v0: {
@@ -70,17 +73,20 @@ const tx = Transaction('02000000022fd1c4583099109524b8216d712373bd837d24a502414f
 corePromiseClient.client.broadcastTransaction({ transaction: tx.toBuffer() })
   .then((response) => console.log(response));
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (JavaScript)
 :sync: js-dapi-client
+
 ```json
 {
   "transactionId": "552eaf24a60014edcbbb253dbc4dd68766532cab3854b44face051cedcfd578f"
 }
 ```
+
 :::
 ::::
 
@@ -95,6 +101,7 @@ corePromiseClient.client.broadcastTransaction({ transaction: tx.toBuffer() })
 ::::{tab-set}
 :::{tab-item} JavaScript (dapi-client)
 :sync: js-dapi-client
+
 ```javascript
 const DAPIClient = require('@dashevo/dapi-client');
 
@@ -109,10 +116,12 @@ const client = new DAPIClient({
 client.core.getBestBlockHeight()
   .then((response) => console.log(response));
 ```
+
 :::
 
 :::{tab-item} JavaScript (dapi-grpc)
 :sync: js-dapi-gprc
+
 ```javascript
 const {
   v0: {
@@ -126,33 +135,40 @@ const corePromiseClient = new CorePromiseClient('https://seed-1.testnet.networks
 corePromiseClient.client.getBestBlockHeight(new GetBestBlockHeightRequest())
   .then((response) => console.log(response.height));
 ```
+
 :::
 
 :::{tab-item} gRPCurl
 :sync: grpcurl
+
 ```shell
 grpcurl -proto protos/core/v0/core.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Core/getBestBlockHeight
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (JavaScript)
 :sync: js-dapi-client
+
 ```text
 1017420
 ```
+
 :::
 
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
+
 ```json
 {
   "height": 1017420
 }
 ```
+
 :::
 ::::
 
@@ -175,6 +191,7 @@ One of `hash` or `height` must be provided; the request carries them as a `oneof
 ::::{tab-set}
 :::{tab-item} JavaScript (dapi-client)
 :sync: js-dapi-client
+
 ```javascript
 const DAPIClient = require('@dashevo/dapi-client');
 
@@ -189,10 +206,12 @@ const client = new DAPIClient({
 client.core.getBlockByHeight(1)
   .then((response) => console.log(response.toString('hex')));
 ```
+
 :::
 
 :::{tab-item} JavaScript (dapi-grpc, by height)
 :sync: js-dapi-gprc
+
 ```javascript
 const {
   v0: {
@@ -205,9 +224,11 @@ const corePromiseClient = new CorePromiseClient('https://seed-1.testnet.networks
 corePromiseClient.client.getBlock({ height: 1 })
   .then((response) => console.log(response.block.toString('hex')));
 ```
+
 :::
 
 :::{tab-item} JavaScript (dapi-grpc, by hash)
+
 ```javascript
 const {
   v0: {
@@ -223,10 +244,12 @@ corePromiseClient.client.getBlock({
   console.log(response.block.toString('hex'));
 });
 ```
+
 :::
 
 :::{tab-item} gRPCurl
 :sync: grpcurl
+
 ```shell
 grpcurl -proto protos/core/v0/core.proto \
   -d '{
@@ -235,15 +258,18 @@ grpcurl -proto protos/core/v0/core.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Core/getBlock
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (JavaScript)
 :sync: js-dapi-client
+
 ```shell
 020000002cbcf83b62913d56f605c0e581a48872839428c92e5eb76cd7ad94bcaf0b00007f11dcce14075520e8f74cc4ddf092b4e26ebd23b8d8665a1ae5bfc41b58fdb4c3a95e53ffff0f1ef37a00000101000000010000000000000000000000000000000000000000000000000000000000000000ffffffff0a510101062f503253482fffffffff0100743ba40b0000002321020131f38ae3eb0714531dbfc3f45491b4131d1211e3777177636388bb5a74c3e4ac00000000
 ```
+
 :::
 
 :::{tab-item} Response (gRPCurl)
@@ -256,6 +282,7 @@ Note: The gRPCurl response `block` data is Base64 encoded
   "block": "AgAAACy8+DtikT1W9gXA5YGkiHKDlCjJLl63bNetlLyvCwAAfxHczhQHVSDo90zE3fCStOJuvSO42GZaGuW/xBtY/bTDqV5T//8PHvN6AAABAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP////8KUQEBBi9QMlNIL/////8BAHQ7pAsAAAAjIQIBMfOK4+sHFFMdv8P0VJG0Ex0SEeN3cXdjY4i7WnTD5KwAAAAA"
 }
 ```
+
 :::
 ::::
 
@@ -271,6 +298,7 @@ The response `status` is one of `NOT_STARTED`, `SYNCING`, `READY`, or `ERROR`, d
 ::::{tab-set}
 :::{tab-item} JavaScript (dapi-client)
 :sync: js-dapi-client
+
 ```javascript
 const DAPIClient = require('@dashevo/dapi-client');
 
@@ -285,10 +313,12 @@ const client = new DAPIClient({
 client.core.getBlockchainStatus()
   .then((response) => console.log(response));
 ```
+
 :::
 
 :::{tab-item} JavaScript (dapi-grpc)
 :sync: js-dapi-gprc
+
 ```javascript
 const {
   v0: {
@@ -302,22 +332,26 @@ const corePromiseClient = new CorePromiseClient('https://seed-1.testnet.networks
 corePromiseClient.client.getBlockchainStatus(new GetBlockchainStatusRequest())
   .then((response) => console.log(response));
 ```
+
 :::
 
 :::{tab-item} gRPCurl
 :sync: grpcurl
+
 ```shell
 # Run in the platform repository's `packages/dapi-grpc/` directory
 grpcurl -proto protos/core/v0/core.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Core/getBlockchainStatus
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (JavaScript)
 :sync: js-dapi-client
+
 ```json
 {
   "version": {
@@ -351,6 +385,7 @@ grpcurl -proto protos/core/v0/core.proto \
   }
 }
 ```
+
 :::
 
 :::{tab-item} Response (gRPCurl)
@@ -389,6 +424,7 @@ Note: The gRPCurl response `bestBlockHash` and `chainWork` data is Base64 encode
   }
 }
 ```
+
 :::
 ::::
 
@@ -405,6 +441,7 @@ The response `status` is one of `UNKNOWN`, `WAITING_FOR_PROTX`, `POSE_BANNED`, `
 ::::{tab-set}
 :::{tab-item} JavaScript (dapi-client)
 :sync: js-dapi-client
+
 ```javascript
 const DAPIClient = require('@dashevo/dapi-client');
 
@@ -419,10 +456,12 @@ const client = new DAPIClient({
 client.core.getMasternodeStatus()
   .then((response) => console.log(response));
 ```
+
 :::
 
 :::{tab-item} JavaScript (dapi-grpc)
 :sync: js-dapi-gprc
+
 ```javascript
 const {
   v0: {
@@ -436,22 +475,26 @@ const corePromiseClient = new CorePromiseClient('https://seed-1.testnet.networks
 corePromiseClient.client.getMasternodeStatus(new GetMasternodeStatusRequest())
   .then((response) => console.log(response));
 ```
+
 :::
 
 :::{tab-item} gRPCurl
 :sync: grpcurl
+
 ```shell
 # Run in the platform repository's `packages/dapi-grpc/` directory
 grpcurl -proto protos/core/v0/core.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Core/getMasternodeStatus
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (JavaScript)
 :sync: js-dapi-client
+
 ```json
 {
   "status": "READY",
@@ -461,6 +504,7 @@ grpcurl -proto protos/core/v0/core.proto \
   "syncProgress": 1
 }
 ```
+
 :::
 
 :::{tab-item} Response (gRPCurl)
@@ -476,6 +520,7 @@ Note: The gRPCurl response `proTxHash` data is Base64 encoded.
   "syncProgress": 1
 }
 ```
+
 :::
 ::::
 
@@ -495,6 +540,7 @@ An empty or whitespace-only `id` returns `INVALID_ARGUMENT` ("id is not specifie
 ::::{tab-set}
 :::{tab-item} JavaScript (dapi-client)
 :sync: js-dapi-client
+
 ```javascript
 const DAPIClient = require('@dashevo/dapi-client');
 
@@ -510,10 +556,12 @@ const txid = '4004d3f9f1b688f2babb1f98ea48e1472be51e29712f942fc379c6e996cdd308';
 client.core.getTransaction(txid)
   .then((response) => console.dir(response, { length: 0 }));
 ```
+
 :::
 
 :::{tab-item} JavaScript (dapi-grpc)
 :sync: js-dapi-gprc
+
 ```javascript
 const {
   v0: {
@@ -528,10 +576,12 @@ const txid = '4004d3f9f1b688f2babb1f98ea48e1472be51e29712f942fc379c6e996cdd308';
 corePromiseClient.client.getTransaction({ id: txid })
   .then((response) => console.dir(response, { length: 0 }));
 ```
+
 :::
 
 :::{tab-item} gRPCurl
 :sync: grpcurl
+
 ```shell
 grpcurl -proto protos/core/v0/core.proto \
   -d '{
@@ -540,12 +590,14 @@ grpcurl -proto protos/core/v0/core.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Core/getTransaction
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (JavaScript)
 :sync: js-dapi-client
+
 ```text
 GetTransactionResponse {
   transaction: Buffer(196) [Uint8Array] [
@@ -572,6 +624,7 @@ GetTransactionResponse {
   isChainLocked: true
 }
 ```
+
 :::
 
 :::{tab-item} Response (gRPCurl)
@@ -588,6 +641,7 @@ Note: The gRPCurl response `transaction` and `blockHash` data are Base64 encoded
   "isChainLocked": true
 }
 ```
+
 :::
 ::::
 
@@ -622,6 +676,7 @@ A node accepts at most 64 concurrent streams on this endpoint. A subscribe attem
 ::::{tab-set}
 :::{tab-item} gRPCurl
 :sync: grpcurl
+
 ```shell
 grpcurl -proto protos/core/v0/core.proto \
   -d '{
@@ -631,6 +686,7 @@ grpcurl -proto protos/core/v0/core.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Core/subscribeToBlockHeadersWithChainLocks
 ```
+
 :::
 ::::
 
@@ -653,6 +709,7 @@ Note: The gRPCurl response `chainlock` and `headers` data is Base64 encoded
   }
 }
 ```
+
 :::
 ::::
 
@@ -673,11 +730,13 @@ A node accepts at most 64 concurrent streams on this endpoint. A subscribe attem
 ::::{tab-set}
 :::{tab-item} gRPCurl
 :sync: grpcurl
+
 ```shell
 grpcurl -proto protos/core/v0/core.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Core/subscribeToMasternodeList
 ```
+
 :::
 ::::
 
@@ -693,6 +752,7 @@ the update messages following a new block.
   "masternodeListDiff": "rGhuVmVyc2lvbgFtYmFzZUJsb2NrSGFzaHhAMDAwMDAwYmQ4OGRmYmIxYmVlNmYwNjNlYTUwZTE3MjEzYjU3M2NlMWEwZmQ4ZTU4YjY4ZWYyNDc3YWQ1ODhiOWlibG9ja0hhc2h4QDAwMDAwMTA3YmVkZGJiMjg0MWM1NzAxZmYzOWMwYjBiNWUwOGEzZTlmODFlY2MwZDk3MzVjNDhkNzRlZTE0YmVuY2JUeE1lcmtsZVRyZWV4TjAxMDAwMDAwMDFiOGNiMzBkMGRmZTYyNWJiOGQwN2QzMWMwNWQyNzI5Y2NlNjZjODNjMzJmMmRmZjJhZWRiZDIwOGIyYzMzNWUyMDEwMWRjYlR4eQJuMDMwMDA1MDAwMTAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBmZmZmZmZmZjA2MDM2YzhiMTAwMTAxZmZmZmZmZmYwMzdhNjgxZDA0MDAwMDAwMDAxOTc2YTkxNGM2OWEwYmRhN2RhYWFlNDgxYmU4ZGVmOTVlNWYzNDdhMWQwMGE0YjQ4OGFjODgxNWExMDQwMDAwMDAwMDAxNmFlNTIzYjcwNzAwMDAwMDAwMTk3NmE5MTQ2NGYyYjJiODRmNjJkNjhhMmNkN2Y3ZjVmYjJiNWFhNzVlZjcxNmQ3ODhhYzAwMDAwMDAwYWYwMzAwNmM4YjEwMDAxYzQxMWMzODk2YzAwNzIwZDkzYmViZDNmYzJkOTRkZjk4NTJjYmE5ZDVmYzVjNTk0MDE1NjZlM2MzYjVkNjIwZjhiYjE0MjIwMWM2MjFlYWRhMjliNTgyNjE4YmZiNzc4MTRiYTdjMzQzOGNjZjdkOWU0MTIyOTg5NWU1MzJkMjAwOGMyZTRhZTA1ZDU1NGNmYmVkNjllMWJjNjZmZmRkZDgwZTIwZDk4NmU0ODUzOGM2NjViM2QyN2IxZjM1NDJiM2VjOGJiNTMyNDlmZjI5NmNlNzYxMzc5Y2Y0MGZiNWQyMDJmYzdlZjIxYmEzNmE5MWQ0MWEwZmZiNDk0Y2Y3OTUwNTY5N2ZkMDllNmZjZWNhNzNiYWRmYjI2OWI2NjkwOGU0ZmZiNjExZDZkZjc3MzlkY2JkNTUwYjdlMzYyYmQ0MDY0ZjBhOWI5ODAxMDAwMGpkZWxldGVkTU5zgGZtbkxpc3SAbmRlbGV0ZWRRdW9ydW1zgGpuZXdRdW9ydW1zgHBtZXJrbGVSb290TU5MaXN0eEAyMGQ2YjVjM2UzNjYxNTQwNTk1Y2ZjZDVhOWNiNTI5OGRmOTQyZGZjZDNlYjNiZDkyMDA3YzA5NjM4MWM0MTFjcW1lcmtsZVJvb3RRdW9ydW1zeEBkMjMyZTU5NTk4MjI0MTllN2RjZjhjNDNjM2E3NGI4MTc3ZmI4YjYxODJiNTI5ZGFlYTIxYzYwMTIyMTRiYmY4bXF1b3J1bXNDTFNpZ3OA"
 }
 ```
+
 :::
 ::::
 
@@ -742,6 +802,7 @@ Set `count` to 0 to continuously stream new data.
 ::::{tab-set}
 :::{tab-item} JavaScript (dapi-client)
 :sync: js-dapi-client
+
 ```javascript
 const DAPIClient = require('@dashevo/dapi-client');
 
@@ -795,9 +856,11 @@ const DAPIClient = require('@dashevo/dapi-client');
   stream.on('close', () => console.log('Stream closed'));
 })();
 ```
+
 :::
 :::{tab-item} gRPCurl
 :sync: grpcurl
+
 ```shell
 grpcurl -proto protos/core/v0/core.proto \
   -d '{
@@ -813,12 +876,14 @@ grpcurl -proto protos/core/v0/core.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Core/subscribeToTransactionsWithProofs
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (JavaScript)
 :sync: js-dapi-client
+
 ```text
 Received Merkle block: 00000020384e6d494ba7ac426fe3f2bc990b1a1d46102ac0fc24e86a462653f32e0000002b848697ba771189baf8031fe52a4ef9b69d4259599104744271f53c4b3b3403895cfe67f4bb011ee0200f000200000002c0f0c91ad505b883996cc351e63976a7b0234d13547a8f7ace3c5776d051091f1a8e035c7f667bc21ad277ff50e25c11a99fc5e71a6f6ef5e96e720c4c9f47c40107
 Received 1 raw transaction(s)
@@ -826,6 +891,7 @@ Received 1 raw transaction(s)
 Received 1 InstantSend lock message(s)
         InstantSend Lock #1: 010202b72745ae5d7a8a2ef7b02f37e921d479cf3a27a899bc9fefbdc4a9558db34400000000345fbdad892f72f9a03d0bca6999d3dd9b310cf029816c19968d0ec59ae90caa00000000ca0921f521075ca588738264440890ee3734246ee73c32990a6b9ca41c53ff9941e8984fdf68edb10a39140e045580bc19a871d6c62c624588fad31f1c0000008028345007268bcd091b39c6da8609e60817beb137b5a5a4335ace2b86661a570ee9cfb9a400c35c2ce5471a8edc33ae04d822dccb59d40135c975dbf0246261fcf2def2aa10d73d32592cb0f320edf06e66d012fe5b96335766bfb4e203fbbd
 ```
+
 :::
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
@@ -845,6 +911,7 @@ Note: The gRPCurl response `transactions` and `rawMerkleBlock` data is Base64 en
   "rawMerkleBlock": "AAAAIDhObUlLp6xCb+PyvJkLGh1GECrA/CToakYmU/MuAAAAK4SGl7p3EYm6+AMf5SpO+badQllZkQR0QnH1PEs7NAOJXP5n9LsBHuAgDwACAAAAAsDwyRrVBbiDmWzDUeY5dqewI00TVHqPes48V3bQUQkfGo4DXH9me8Ia0nf/UOJcEamfxecab2716W5yDEyfR8QBBw=="
 }
 ```
+
 :::
 ::::
 

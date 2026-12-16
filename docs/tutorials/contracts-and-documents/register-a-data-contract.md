@@ -44,6 +44,7 @@ Since Platform v0.23, an index can [only use the ascending order](https://github
 ::::{tab-set}
 :::{tab-item} 1. Minimal contract
 :sync: minimal
+
 ```json
 {
   "note": {
@@ -58,10 +59,12 @@ Since Platform v0.23, an index can [only use the ascending order](https://github
   }
 }
 ```
+
 :::
 
 :::{tab-item} 2. Indexed
 :sync: indexed
+
 ```json
 {
   "note": {
@@ -88,10 +91,12 @@ An identity's documents are accessible via a query including a where clause like
 }
 */
 ```
+
 :::
 
 :::{tab-item} 3. Timestamps
 :sync: timestamp
+
 ```json
 {
   "note": {
@@ -115,10 +120,12 @@ when the document was created or modified.
 This information will be returned when the document is retrieved.
 */
 ```
+
 :::
 
 :::{tab-item} 4. Binary data
 :sync: binary
+
 ```json
 {
  "block": {
@@ -141,10 +148,12 @@ Setting `"byteArray": true` indicates that the provided data will be an
 array of bytes (e.g. a NodeJS Buffer).
 */
 ```
+
 :::
 
 :::{tab-item} 5. Contract with history
 :sync: history
+
 ```json
 // Identical to the minimal contract
 // Contract history configuration is done in code and
@@ -162,10 +171,12 @@ array of bytes (e.g. a NodeJS Buffer).
   }
 }
 ```
+
 :::
 
 :::{tab-item} 6. NFT Contract
 :sync: nft
+
 ```json
 // To use contract documents as NFTs, configure settings for modifying
 // deleting, transferring, trading, or restricting creation as needed
@@ -238,6 +249,7 @@ array of bytes (e.g. a NodeJS Buffer).
   }
 }
 ```
+
 :::
 ::::
 
@@ -252,6 +264,7 @@ The following examples demonstrate the details of creating contracts using the f
 ::::{tab-set}
 :::{tab-item} 1. Minimal contract
 :sync: minimal
+
 ```javascript
 import { DataContract } from '@dashevo/evo-sdk';
 import { setupDashClient } from '../setupDashClient.mjs';
@@ -297,10 +310,12 @@ try {
   console.error('Something went wrong:\n', e.message);
 }
 ```
+
 :::
 
 :::{tab-item} 2. Indexed
 :sync: indexed
+
 ```javascript
 import { DataContract } from '@dashevo/evo-sdk';
 import { setupDashClient } from '../setupDashClient.mjs';
@@ -353,10 +368,12 @@ try {
   console.error('Something went wrong:\n', e.message);
 }
 ```
+
 :::
 
 :::{tab-item} 3. Timestamps
 :sync: timestamp
+
 ```javascript
 import { DataContract } from '@dashevo/evo-sdk';
 import { setupDashClient } from '../setupDashClient.mjs';
@@ -403,10 +420,12 @@ try {
   console.error('Something went wrong:\n', e.message);
 }
 ```
+
 :::
 
 :::{tab-item} 4. Binary data
 :sync: binary
+
 ```javascript
 import { DataContract } from '@dashevo/evo-sdk';
 import { setupDashClient } from '../setupDashClient.mjs';
@@ -455,10 +474,12 @@ try {
   console.error('Something went wrong:\n', e.message);
 }
 ```
+
 :::
 
 :::{tab-item} 5. Contract with history
 :sync: history
+
 ```javascript
 import { DataContract } from '@dashevo/evo-sdk';
 import { setupDashClient } from '../setupDashClient.mjs';
@@ -513,10 +534,12 @@ try {
   console.error('Something went wrong:\n', e.message);
 }
 ```
+
 :::
 
 :::{tab-item} 6. NFT Contract
 :sync: nft
+
 ```javascript
 import { DataContract } from '@dashevo/evo-sdk';
 import { setupDashClient } from '../setupDashClient.mjs';
@@ -602,6 +625,7 @@ try {
   console.error('Something went wrong:\n', e.message);
 }
 ```
+
 :::
 ::::
 
