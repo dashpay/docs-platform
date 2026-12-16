@@ -522,7 +522,7 @@ Transfer hands ownership of an existing card to another identity without a price
  * Transfer a card (NFT document) to another identity.
  *
  * Gotcha (see tutorial/nft/CLAUDE.md): transfer uses the AUTHENTICATION
- * key, not the TRANSFER purpose key. The Platform rejects TRANSFER-purpose
+ * key, not the TRANSFER purpose key. Platform rejects TRANSFER-purpose
  * keys for document state transitions.
  *
  * SDK method: sdk.documents.transfer({ document, recipientId, identityKey, signer })
@@ -715,7 +715,7 @@ Burn permanently deletes the document from Platform. Unlike the other mutations,
 :emphasize-lines: 42-51
 
 /**
- * Burn a card — permanently delete the document from the Platform.
+ * Burn a card — permanently delete the document from Platform.
  *
  * Unlike the other mutations, burn does NOT need the full fetched Document:
  * the delete API only needs enough identifying fields to locate the target.
@@ -1076,7 +1076,7 @@ export async function registerContract({
 
 /**
  * Ensure a card data contract exists for this app. If a contract ID is
- * already persisted in localStorage (or passed in), we reuse it. Otherwise
+ * already persisted in localStorage (or passed in), reuse it. Otherwise
  * publish a fresh contract owned by the signed-in identity and persist its
  * ID for next time.
  */
