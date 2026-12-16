@@ -690,7 +690,6 @@ grpcurl -proto protos/core/v0/core.proto \
 :::
 ::::
 
-
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
@@ -924,7 +923,6 @@ Note: The gRPCurl response `transactions` and `rawMerkleBlock` data is Base64 en
   }
   [/block]
 ```
-
 
 ```{eval-rst}
 ..

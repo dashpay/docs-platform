@@ -542,7 +542,7 @@ It is not exhaustive. The [aggregate index flags](#aggregate-index-flags), and t
         "name": "<index name>",
         "properties": [
           { "<property name c>": "asc" },
-        ], 
+        ],
         "unique": true|false,
         "nullSearchable": true|false,
         "contested": {

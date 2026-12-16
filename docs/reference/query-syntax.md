@@ -21,7 +21,7 @@ The Where clause is an optional array of conditions. If omitted or empty, all do
 {
   where: [
     [<fieldName>, <operator>, <value>],
-    [<fieldName>, <array operator>, [<value1>, <value2>]] 
+    [<fieldName>, <array operator>, [<value1>, <value2>]]
   ]
 }
 :::

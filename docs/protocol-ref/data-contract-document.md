@@ -850,7 +850,7 @@ This example syntax shows the structure of a documents object that defines two d
       },
     },
     "additionalProperties": false
-  },    
+  },
 }
 :::
 
