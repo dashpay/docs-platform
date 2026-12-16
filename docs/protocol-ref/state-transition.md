@@ -134,7 +134,7 @@ The identity create and top-up state transition signatures are unique in that th
 2. **Calculate the double SHA-256 hash** of the encoded signable state transition.
 3. **Sign the computed hash** using the private key associated with the asset lock transaction.
 4. **Store the signature** in the state transition's `signature` field.
-5. **For _identity create_ only, sign any public keys** as described in the [signing public keys](#signing-public-keys) section.
+5. **For *identity create* only, sign any public keys** as described in the [signing public keys](#signing-public-keys) section.
 6. **Finalize the state transition** by re-encoding it with Bincode, including all previously excluded fields such as `signature`.
 
 ### Signing with identity
@@ -160,7 +160,7 @@ The process to sign state transitions using an identity consists of the followin
 2. **Calculate the double SHA-256 hash** of the encoded signable state transition.
 3. **Sign the computed hash** using the identity's relevant private key.
 4. **Store the signature** in the state transition's `signature` field
-5. **For _identity update_ only, sign any added public keys** as described in the [signing public keys](#signing-public-keys) section.
+5. **For *identity update* only, sign any added public keys** as described in the [signing public keys](#signing-public-keys) section.
 6. **Finalize the state transition** by re-encoding it with Bincode, including all previously excluded fields such as `signature`.
 
 ### Signing with address witness

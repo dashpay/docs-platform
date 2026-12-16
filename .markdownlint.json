@@ -7,6 +7,6 @@
   "MD036": false,
   "MD040": true,
   "MD041": false,
-  "MD049": true,
+  "MD049": { "style": "asterisk" },
   "MD060": { "style": "compact" }
 }

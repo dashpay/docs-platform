@@ -1625,7 +1625,7 @@ Returns matched documents.
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
 | `limit` | Integer | No | Maximum number of documents to return. A value of `0` or an omitted value uses the configured default of 100; the [maximum is also 100](query-syntax.md#query-modifiers) by default, and a larger value is rejected with `InvalidLimit`. |
-| `start_at` _or_ `start_after` | Bytes | No | Cursor — start at / after this document ID. |
+| `start_at` *or* `start_after` | Bytes | No | Cursor — start at / after this document ID. |
 
 For v1, `selects` may be omitted (defaults to `[Select{ function: DOCUMENTS }]`) or set explicitly.
 
