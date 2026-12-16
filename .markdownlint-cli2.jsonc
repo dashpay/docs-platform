@@ -1,0 +1,7 @@
+// Files checked by `npm run lint:md` and the Lint workflow. Rule settings
+// live in .markdownlint.json.
+{
+  "globs": ["**/*.md"],
+  "gitignore": true,
+  "ignores": ["venv/**", ".venv/**"]
+}
