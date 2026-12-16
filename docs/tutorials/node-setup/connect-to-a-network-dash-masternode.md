@@ -116,7 +116,7 @@ Running a masternode requires familiarity with Dash Platform services. Improper 
 
 When upgrading an existing node, check the [Platform release notes](https://github.com/dashpay/platform/releases) for per-release upgrade steps and breaking changes.
 
-To setup a testnet masternode, please refer to the comprehensive documentation of the process as described [here](https://docs.dash.org/en/stable/masternodes/setup-testnet.html#dashmate-installation). The following video also details how to complete the process.
+To set up a testnet masternode, follow the [testnet masternode setup guide](https://docs.dash.org/en/stable/masternodes/setup-testnet.html#dashmate-installation). The following video also details how to complete the process.
 
 ```{eval-rst}
 .. raw:: html
