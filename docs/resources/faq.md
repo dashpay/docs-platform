@@ -77,10 +77,10 @@ Some apps display the normalized name instead of the requested (display) name. T
 
 Once any iteration of the normalized name is registered, the alternatives cannot be registered. For example, once "Alice" is registered, none of the following will be available:
 
-* alice
-* a1ice
-* a11ce
-* al1ce
+- alice
+- a1ice
+- a11ce
+- al1ce
 
 :::
 
@@ -88,8 +88,8 @@ Once any iteration of the normalized name is registered, the alternatives cannot
 
 Any name meeting the following criteria is considered premium:
 
-* Between 3 and 19 characters long (i.e. "alice", "quantumexplorer") AND
-* Contain only letters, hyphens, and the digits 0 and 1 (i.e. "bob", "carol01", "quantum-explorer")
+- Between 3 and 19 characters long (i.e. "alice", "quantumexplorer") AND
+- Contain only letters, hyphens, and the digits 0 and 1 (i.e. "bob", "carol01", "quantum-explorer")
 
 These names require a two-week waiting period during which masternodes and evonodes vote to determine who (if anyone) receives the name. To pay for the voting, anyone requesting the name must pay a name request fee (see [conflict resolution](../explanations/dpns.md#conflict-resolution) for the current amount).
 :::
@@ -109,9 +109,9 @@ Masternode and evonode owners have not settled on a specific process; however, t
 
 Locked names are [contested (premium) names](../explanations/dpns.md#conflict-resolution) that were previously requested and voted on by masternodes and evonodes. The voters decided the name should not be awarded to the person requesting it. Some examples of names that may be locked are:
 
-* Businesses or brands (e.g., Coke, Google, IBM)
-* Potentially controversial names (political, religious, etc.)
-* Well-known community members or celebrities if the source of the request is unknown
+- Businesses or brands (e.g., Coke, Google, IBM)
+- Potentially controversial names (political, religious, etc.)
+- Well-known community members or celebrities if the source of the request is unknown
 :::
 
 :::{dropdown} Can locked names be requested by someone else later?

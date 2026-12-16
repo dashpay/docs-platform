@@ -65,6 +65,7 @@ See the [DashPay Dash Improvement Proposal (DIP)](https://github.com/dashpay/dip
   target="_blank">Contact Info details</a>
 
 :::{dropdown} DashPay data contract
+
 ```json
 {
   "profile": {

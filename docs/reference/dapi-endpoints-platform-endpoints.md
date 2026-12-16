@@ -157,6 +157,7 @@ Retrieves the contested resources for a specific contract, document type, and in
 ::::{tab-set}
 :::{tab-item} gRPCurl
 :sync: grpcurl
+
 ```shell
 # `contract_id` must be represented in base64
 grpcurl -proto protos/platform/v0/platform.proto \
@@ -170,12 +171,14 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getContestedResources
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
+
 ```json
 {
   "v0": {
@@ -195,6 +198,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -223,6 +227,7 @@ Retrieves the voting record of a specific identity.
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
+
 ```shell
 # `identity_id` must be represented in base64
 grpcurl -proto protos/platform/v0/platform.proto \
@@ -234,11 +239,13 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getContestedResourceIdentityVotes
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
+
 ```json
 {
   "v0": {
@@ -324,6 +331,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -353,6 +361,7 @@ Retrieves the voters for a specific contender associated with a contested resour
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
+
 ```shell
 # `contract_id` and `contestant_id` must be represented in base64
 grpcurl -proto protos/platform/v0/platform.proto \
@@ -368,11 +377,13 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getContestedResourceVotersForIdentity
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
+
 ```json
 {
   "v0": {
@@ -402,6 +413,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -449,6 +461,7 @@ When the contest has finished, `finishedVoteInfo` contains:
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
+
 ```shell
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
@@ -463,10 +476,12 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getContestedResourceVoteState
 ```
+
 :::
 ::::
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
+
 ```json
 {
   "v0": {
@@ -490,6 +505,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -525,6 +541,7 @@ Retrieves vote polls that will end within a specified date range.
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
+
 ```shell
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
@@ -537,11 +554,13 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getVotePollsByEndDate
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
+
 ```json
 {
   "v0": {
@@ -585,6 +604,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -647,6 +667,7 @@ When no poll was ever opened with the requested ID, `state` has neither `started
 ::::{tab-set}
 :::{tab-item} gRPCurl
 :sync: grpcurl
+
 ```shell
 # `vote_poll_id` must be represented in base64
 grpcurl -proto protos/platform/v0/platform.proto \
@@ -659,12 +680,14 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getYesNoVotePollState
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
+
 ```json
 {
   "v0": {
@@ -700,6 +723,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -733,6 +757,7 @@ Returns how a masternode voted on a yes/no vote poll and how many times it has v
 ::::{tab-set}
 :::{tab-item} gRPCurl
 :sync: grpcurl
+
 ```shell
 # `pro_tx_hash` and `vote_poll_id` must be represented in base64
 # The response omits `choice` because `YES` is the enum's default (zero) value
@@ -747,12 +772,14 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getMasternodeYesNoVote
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
+
 ```json
 {
   "v0": {
@@ -772,6 +799,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -792,6 +820,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 ::::{tab-set}
 :::{tab-item} JavaScript (dapi-client)
 :sync: js-dapi-client
+
 ```javascript
 const DAPIClient = require('@dashevo/dapi-client');
 const {
@@ -811,10 +840,12 @@ client.platform.getDataContract(contractId).then((response) => {
   });
 });
 ```
+
 :::
 
 :::{tab-item} JavaScript (dapi-grpc)
 :sync: js-dapi-grpc
+
 ```javascript
 const {
   v0: { PlatformPromiseClient, GetDataContractRequest },
@@ -839,10 +870,12 @@ platformPromiseClient
   })
   .catch((e) => console.error(e));
 ```
+
 :::
 
 :::{tab-item} gRPCurl
 :sync: grpcurl
+
 ```shell
 # `id` must be represented in base64
 grpcurl -proto protos/platform/v0/platform.proto \
@@ -854,12 +887,14 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getDataContract
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (JavaScript)
 :sync: js-dapi-client
+
 ```json
 {
   "$format_version":"0",
@@ -1044,10 +1079,12 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
+
 ```json
 {
   "v0": {
@@ -1063,6 +1100,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -1086,6 +1124,7 @@ An empty `ids` array is now rejected with `INVALID_ARGUMENT` on proved requests.
 ::::{tab-set}
 :::{tab-item} gRPCurl
 :sync: grpcurl
+
 ```shell
 # `id` must be represented in base64
 grpcurl -proto protos/platform/v0/platform.proto \
@@ -1099,12 +1138,14 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getDataContracts
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
+
 ```json
 {
   "v0": {
@@ -1127,6 +1168,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -1156,6 +1198,7 @@ A cursor that is not 32 bytes long is rejected with `INVALID_ARGUMENT`. When no 
 ::::{tab-set}
 :::{tab-item} gRPCurl
 :sync: grpcurl
+
 ```shell
 # TODO: Replace with a real example once Dash Platform v5.0 is deployed on
 # testnet. The response values below are illustrative only.
@@ -1169,12 +1212,14 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getDataContractsByRange
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
+
 ```json
 {
   "v0": {
@@ -1199,6 +1244,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -1226,6 +1272,7 @@ From protocol version 14, every contract has a small version record stored besid
 ::::{tab-set}
 :::{tab-item} gRPCurl
 :sync: grpcurl
+
 ```shell
 # TODO: Replace with a real example once Dash Platform v5.0 is deployed on
 # testnet. The response values below are illustrative only.
@@ -1244,12 +1291,14 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getDataContractsLatestVersions
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
+
 ```json
 {
   "v0": {
@@ -1275,6 +1324,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -1299,6 +1349,7 @@ Returns the two fee pots of a data contract. From protocol version 14, a documen
 ::::{tab-set}
 :::{tab-item} gRPCurl
 :sync: grpcurl
+
 ```shell
 # TODO: Replace with a real example once a contract charging action fees
 # is published on testnet. The response values below are illustrative only.
@@ -1313,12 +1364,14 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getContractFeePots
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
+
 ```json
 {
   "v0": {
@@ -1346,6 +1399,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -1371,6 +1425,7 @@ A `limit` outside 1 to 10 is now rejected with `INVALID_ARGUMENT`, and a non-zer
 ::::{tab-set}
 :::{tab-item} JavaScript (dapi-client)
 :sync: js-dapi-client
+
 ```javascript
 const DAPIClient = require('@dashevo/dapi-client');
 const {
@@ -1393,10 +1448,12 @@ client.platform.getDataContractHistory(contractId, 0, 2, 0).then((response) => {
   }
 });
 ```
+
 :::
 
 :::{tab-item} gRPCurl
 :sync: grpcurl
+
 ```shell
 # `id` must be represented in base64
 grpcurl -proto protos/platform/v0/platform.proto \
@@ -1412,12 +1469,14 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getDataContractHistory
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (JavaScript)
 :sync: js-dapi-client
+
 ```json
 {
   "$format_version":"0",
@@ -1482,10 +1541,12 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
+
 ```json
 {
   "v0": {
@@ -1512,6 +1573,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -1563,7 +1625,7 @@ Returns matched documents.
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
 | `limit` | Integer | No | Maximum number of documents to return. A value of `0` or an omitted value uses the configured default of 100; the [maximum is also 100](query-syntax.md#query-modifiers) by default, and a larger value is rejected with `InvalidLimit`. |
-| `start_at` _or_ `start_after` | Bytes | No | Cursor — start at / after this document ID. |
+| `start_at` *or* `start_after` | Bytes | No | Cursor — start at / after this document ID. |
 
 For v1, `selects` may be omitted (defaults to `[Select{ function: DOCUMENTS }]`) or set explicitly.
 
@@ -2067,7 +2129,7 @@ Revision filters require the retained history to hold every revision from 1 to t
 | `limit` | Integer | No | Maximum number of history entries to return, between 1 and 10. Omitting the field uses the maximum (10); an explicit `0` or a value above 10 is rejected with `INVALID_ARGUMENT`. |
 | `offset` | Integer | No | Number of history entries to skip. Omitted and explicit `0` both start at the first entry. A non-zero `offset` is rejected with `INVALID_ARGUMENT` when `prove` is `true`. |
 | `start_at_ms` | Integer | No | Only return results *after* this time in milliseconds; the bound is exclusive. |
-| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested document history. The data requested is encoded as part of the proof in the response.|
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested document history. The data requested is encoded as part of the proof in the response. |
 
 **Response Object (`v1`)**
 
@@ -2089,6 +2151,7 @@ Lifecycle fields at their proto3 default (an `ACTIVE` state or a zero timestamp)
 ::::{tab-set}
 :::{tab-item} v1 (gRPCurl)
 :sync: v1-grpcurl
+
 ```shell
 # `data_contract_id` and `document_id` must be represented in base64
 grpcurl -proto protos/platform/v0/platform.proto \
@@ -2105,10 +2168,12 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getDocumentHistory
 ```
+
 :::
 
 :::{tab-item} v0 (gRPCurl)
 :sync: v0-grpcurl
+
 ```shell
 # `data_contract_id` and `document_id` must be represented in base64
 # Nodes on protocol version 15 or later reject v0 requests
@@ -2127,12 +2192,14 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getDocumentHistory
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} v1 (gRPCurl)
 :sync: v1-grpcurl
+
 ```json
 {
   "v1": {
@@ -2164,10 +2231,12 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 
 :::{tab-item} v0 (gRPCurl)
 :sync: v0-grpcurl
+
 ```json
 {
   "v0": {
@@ -2194,6 +2263,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -2236,6 +2306,7 @@ Platform does not read an entry's `data`. The block height and time are written 
 ::::{tab-set}
 :::{tab-item} gRPCurl
 :sync: grpcurl
+
 ```shell
 # `data_contract_id` must be represented in base64
 grpcurl -proto protos/platform/v0/platform.proto \
@@ -2250,12 +2321,14 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getPrivateDocumentEntries
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
+
 ```json
 {
   "v0": {
@@ -2281,6 +2354,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -2340,6 +2414,7 @@ Every ban, suspension, warning, document removal, and team action carries a reas
 ::::{tab-set}
 :::{tab-item} gRPCurl
 :sync: grpcurl
+
 ```shell
 # TODO: Replace with a real example once a moderated contract is
 # published on testnet. The IDs and values below are illustrative only.
@@ -2360,12 +2435,14 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getContractModerationStatus
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
+
 ```json
 {
   "v0": {
@@ -2400,6 +2477,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -2437,6 +2515,7 @@ To read the next page, pass the last `identity_id` returned as `start_after`. A 
 ::::{tab-set}
 :::{tab-item} gRPCurl
 :sync: grpcurl
+
 ```shell
 # TODO: Replace with a real example once a moderated contract is
 # published on testnet. The IDs and values below are illustrative only.
@@ -2453,12 +2532,14 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getContractModerationEntries
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
+
 ```json
 {
   "v0": {
@@ -2495,6 +2576,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -2539,6 +2621,7 @@ Returns the removal records of documents that a contract's moderators deleted fr
 ::::{tab-set}
 :::{tab-item} gRPCurl
 :sync: grpcurl
+
 ```shell
 # TODO: Replace with a real example once a moderated contract is
 # published on testnet. The IDs and values below are illustrative only.
@@ -2557,12 +2640,14 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getContractDocumentRemovals
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
+
 ```json
 {
   "v0": {
@@ -2591,6 +2676,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -2636,6 +2722,7 @@ A request for a contract with no document type that sets `moderatorAbilities.del
 ::::{tab-set}
 :::{tab-item} gRPCurl
 :sync: grpcurl
+
 ```shell
 # TODO: Replace with a real example once an elected contract with a
 # seated moderation team is published on testnet. The IDs and values
@@ -2653,12 +2740,14 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getContractTeamActions
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
+
 ```json
 {
   "v0": {
@@ -2692,6 +2781,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -2717,6 +2807,7 @@ The response's `signers.signer_ids` lists the 32-byte IDs of the approving membe
 ::::{tab-set}
 :::{tab-item} gRPCurl
 :sync: grpcurl
+
 ```shell
 # TODO: Replace with a real example once an elected contract with a
 # seated moderation team is published on testnet. The IDs below are
@@ -2734,12 +2825,14 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getContractTeamActionSigners
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
+
 ```json
 {
   "v0": {
@@ -2760,6 +2853,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -2785,6 +2879,7 @@ The response's `counts.counts` lists one entry per member, in identity ID order,
 ::::{tab-set}
 :::{tab-item} gRPCurl
 :sync: grpcurl
+
 ```shell
 # TODO: Replace with a real example once an elected contract with a
 # seated moderation team is published on testnet. The IDs and values
@@ -2800,12 +2895,14 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getContractModerationActionCounts
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
+
 ```json
 {
   "v0": {
@@ -2832,6 +2929,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -2852,6 +2950,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 ::::{tab-set}
 :::{tab-item} JavaScript (dapi-client)
 :sync: js-dapi-client
+
 ```javascript
 const DAPIClient = require('@dashevo/dapi-client');
 const {
@@ -2870,10 +2969,12 @@ client.platform.getIdentity(identityId).then((response) => {
   console.log(identity.toJSON());
 });
 ```
+
 :::
 
 :::{tab-item} JavaScript (dapi-grpc)
 :sync: js-dapi-grpc
+
 ```javascript
 const {
   v0: { PlatformPromiseClient, GetIdentityRequest },
@@ -2904,10 +3005,12 @@ platformPromiseClient
   })
   .catch((e) => console.error(e));
 ```
+
 :::
 
 :::{tab-item} gRPCurl
 :sync: grpcurl
+
 ```shell
 # `id` must be represented in base64
 grpcurl -proto protos/platform/v0/platform.proto \
@@ -2919,12 +3022,14 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getIdentity
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (JavaScript)
 :sync: js-dapi-client
+
 ```json
 {
   "$version":"0",
@@ -2957,10 +3062,12 @@ grpcurl -proto protos/platform/v0/platform.proto \
   "revision":0
 }
 ```
+
 :::
 
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
+
 ```json
 {
   "v0": {
@@ -2987,14 +3094,15 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
-| `id` | Bytes | Yes | An identity ID<br>Note: masternode IDs are created uniquely as described in the [masternode identity IDs section](#masternode-identity-ids) 
-| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested identity 
+| `id` | Bytes | Yes | An identity ID<br>Note: masternode IDs are created uniquely as described in the [masternode identity IDs section](#masternode-identity-ids) |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested identity |
 
 **Example Request and Response**
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
 :sync: grpcurl
+
 ```shell
 # `id` must be represented in base64
 grpcurl -proto protos/platform/v0/platform.proto \
@@ -3006,12 +3114,14 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getIdentityBalance
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
+
 ```json
 {
   "v0": {
@@ -3027,6 +3137,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -3038,14 +3149,15 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
-| `id` | Bytes | Yes | An identity ID<br>Note: masternode IDs are created uniquely as described in the [masternode identity IDs section](#masternode-identity-ids) 
-| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested identity 
+| `id` | Bytes | Yes | An identity ID<br>Note: masternode IDs are created uniquely as described in the [masternode identity IDs section](#masternode-identity-ids) |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested identity |
 
 **Example Request and Response**
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
 :sync: grpcurl
+
 ```shell
 # `id` must be represented in base64
 grpcurl -proto protos/platform/v0/platform.proto \
@@ -3057,12 +3169,14 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getIdentityBalanceAndRevision
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
+
 ```json
 {
   "v0": {
@@ -3080,6 +3194,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -3113,6 +3228,7 @@ Unlike [`getIdentityByPublicKeyHash`](#getidentitybypublickeyhash), this endpoin
 ::::{tab-set}
 :::{tab-item} gRPCurl
 :sync: grpcurl
+
 ```shell
 # `public_key_hash` must be represented in base64
 grpcurl -proto protos/platform/v0/platform.proto \
@@ -3124,11 +3240,13 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getIdentityByNonUniquePublicKeyHash
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (identity)
+
 ```json
 {
   "v0": {
@@ -3146,6 +3264,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 
 ::::
@@ -3162,14 +3281,15 @@ This endpoint only works for unique keys. Since masternode keys do not have to b
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
-| `public_key_hash` | Bytes | Yes | Public key hash (sha256-ripemd160) of identity public key 
-| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested identity 
+| `public_key_hash` | Bytes | Yes | Public key hash (sha256-ripemd160) of identity public key |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested identity |
 
 **Example Request and Response**
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
 :sync: grpcurl
+
 ```shell
 # `id` must be represented in base64
 grpcurl -proto protos/platform/v0/platform.proto \
@@ -3181,12 +3301,14 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getIdentityByPublicKeyHash
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
+
 ```json
 {
   "v0": {
@@ -3202,6 +3324,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -3213,15 +3336,16 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
-| `identity_id` | Bytes | Yes | An identity ID<br>Note: masternode IDs are created uniquely as described in the [masternode identity IDs section](#masternode-identity-ids) 
-| `contract_id` | Bytes | Yes | A contract ID 
-| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested identity contract nonce 
+| `identity_id` | Bytes | Yes | An identity ID<br>Note: masternode IDs are created uniquely as described in the [masternode identity IDs section](#masternode-identity-ids) |
+| `contract_id` | Bytes | Yes | A contract ID |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested identity contract nonce |
 
 **Example Request and Response**
 
 ::::{tab-set}
 :::{tab-item} JavaScript (dapi-client)
 :sync: js-dapi-client
+
 ```javascript
 const DAPIClient = require('@dashevo/dapi-client');
 const {
@@ -3240,10 +3364,12 @@ client.platform.getIdentityContractNonce(identityId, contractId).then((response)
   console.log(`Current identity contract nonce: ${response.getIdentityContractNonce()}`);
 });
 ```
+
 :::
 
 :::{tab-item} gRPCurl
 :sync: grpcurl
+
 ```shell
 # `id` must be represented in base64
 grpcurl -proto protos/platform/v0/platform.proto \
@@ -3256,19 +3382,23 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getIdentityContractNonce
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (dapi-client)
 :sync: js-dapi-client
+
 ```text
 Current identity contract nonce: 0
 ```
+
 :::
 
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
+
 ```json
 {
   "v0": {
@@ -3284,6 +3414,7 @@ Current identity contract nonce: 0
   }
 }
 ```
+
 :::
 ::::
 
@@ -3295,11 +3426,11 @@ Current identity contract nonce: 0
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
-| `identity_id` | Bytes | Yes | An identity ID<br>Note: masternode IDs are created uniquely as described in the [masternode identity IDs section](#masternode-identity-ids) 
-| `request_type` | [KeyRequestType](#request-types) | Yes | Request all keys (`all_keys`), specific keys (`specific_keys`), search for keys (`search_key`)
+| `identity_id` | Bytes | Yes | An identity ID<br>Note: masternode IDs are created uniquely as described in the [masternode identity IDs section](#masternode-identity-ids) |
+| `request_type` | [KeyRequestType](#request-types) | Yes | Request all keys (`all_keys`), specific keys (`specific_keys`), search for keys (`search_key`) |
 | `limit` | Integer | No | The maximum number of keys to return. Values above 100 are rejected with `InvalidLimit` |
 | `offset` | Integer | No | The offset for pagination through the keys |
-| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested identity 
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested identity |
 
 :::{versionchanged} 5.0.0
 Request validation is stricter, and invalid requests are rejected with `INVALID_ARGUMENT`:
@@ -3370,6 +3501,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getIdentityKeys
 ```
+
 :::
 :::{tab-item} gRPCurl (Specific keys)
 
@@ -3395,6 +3527,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getIdentityKeys
 ```
+
 :::
 
 :::{tab-item} gRPCurl (Search keys)
@@ -3425,6 +3558,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getIdentityKeys
 ```
+
 :::
 ::::
 
@@ -3432,6 +3566,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
 All keys
+
 ```json
 {
   "v0": {
@@ -3454,6 +3589,7 @@ All keys
   }
 }
 ```
+
 :::
 ::::
 
@@ -3481,6 +3617,7 @@ Key budgets only exist from protocol version 14. On earlier protocol versions, t
 ::::{tab-set}
 :::{tab-item} gRPCurl
 :sync: grpcurl
+
 ```shell
 # TODO: Replace with a real example once Dash Platform v5.0 is deployed on
 # testnet. The response values below are illustrative only.
@@ -3496,12 +3633,14 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getIdentityKeysRemainingBudgets
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
+
 ```json
 {
   "v0": {
@@ -3527,6 +3666,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -3538,14 +3678,15 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
-| `identity_id` | Bytes | Yes | An identity ID<br>Note: masternode IDs are created uniquely as described in the [masternode identity IDs section](#masternode-identity-ids) 
-| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested identity nonce 
+| `identity_id` | Bytes | Yes | An identity ID<br>Note: masternode IDs are created uniquely as described in the [masternode identity IDs section](#masternode-identity-ids) |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested identity nonce |
 
 **Example Request and Response**
 
 ::::{tab-set}
 :::{tab-item} JavaScript (dapi-client)
 :sync: js-dapi-client
+
 ```javascript
 const DAPIClient = require('@dashevo/dapi-client');
 const {
@@ -3563,10 +3704,12 @@ client.platform.getIdentityNonce(identityId).then((response) => {
   console.log(`Current identity nonce: ${response.getIdentityNonce()}`);
 });
 ```
+
 :::
 
 :::{tab-item} gRPCurl
 :sync: grpcurl
+
 ```shell
 # `id` must be represented in base64
 grpcurl -proto protos/platform/v0/platform.proto \
@@ -3578,19 +3721,23 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getIdentityNonce
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (dapi-client)
 :sync: js-dapi-client
+
 ```text
 Current identity nonce: 0
 ```
+
 :::
 
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
+
 ```json
 {
   "v0": {
@@ -3606,6 +3753,7 @@ Current identity nonce: 0
   }
 }
 ```
+
 :::
 ::::
 
@@ -3630,6 +3778,7 @@ Retrieves the balances for a list of identities.
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
+
 ```shell
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
@@ -3643,11 +3792,13 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getIdentitiesBalances
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
+
 ```json
 {
   "v0": {
@@ -3674,6 +3825,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -3709,6 +3861,7 @@ On proved requests, an empty `identities_ids` array is now rejected with `INVALI
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
+
 ```shell
 # Request identity keys associated with the specified contract
 # `identities_ids` and `contract_id` must be represented in base64
@@ -3726,12 +3879,14 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getIdentitiesContractKeys
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
+
 ```json
 {
   "v0": {
@@ -3747,6 +3902,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -3775,6 +3931,7 @@ Retrieves information about a specific group within a contract, including its me
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
+
 ```shell
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
@@ -3787,11 +3944,13 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getGroupInfo
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
+
 ```json
 {
   "v0": {
@@ -3821,6 +3980,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -3845,6 +4005,7 @@ Retrieves information about multiple groups within a contract, including their m
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
+
 ```shell
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
@@ -3861,11 +4022,13 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getGroupInfos
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
+
 ```json
 {
   "v0": {
@@ -3912,6 +4075,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -4006,6 +4170,7 @@ Retrieves a list of actions performed by a specific group within a contract.
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
+
 ```shell
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
@@ -4024,11 +4189,13 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getGroupActions
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
+
 ```json
 {
   "v0": {
@@ -4074,6 +4241,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -4097,6 +4265,7 @@ Retrieves the signers for a specified group action within a contract, along with
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
+
 ```shell
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
@@ -4111,11 +4280,13 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getGroupActionSigners
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
+
 ```json
 {
   "v0": {
@@ -4142,6 +4313,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -4172,6 +4344,7 @@ Retrieves the stored information of a contract group: its owner, admins, name, a
 ::::{tab-set}
 :::{tab-item} gRPCurl
 :sync: grpcurl
+
 ```shell
 # TODO: Replace with a real example once a contract group is registered on
 # testnet. The request and response values below are illustrative only.
@@ -4186,12 +4359,14 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getContractGroupInfo
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
+
 ```json
 {
   "v0": {
@@ -4214,6 +4389,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -4247,6 +4423,7 @@ Exactly one of `contracts`, `document_types`, or `tokens` must be set; a request
 ::::{tab-set}
 :::{tab-item} gRPCurl
 :sync: grpcurl
+
 ```shell
 # TODO: Replace with a real example once a contract group is registered on
 # testnet. The request and response values below are illustrative only.
@@ -4263,12 +4440,14 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getContractGroupMembers
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
+
 ```json
 {
   "v0": {
@@ -4291,6 +4470,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -4318,6 +4498,7 @@ Every list is empty when the contract belongs to no group or does not exist. A p
 ::::{tab-set}
 :::{tab-item} gRPCurl
 :sync: grpcurl
+
 ```shell
 # TODO: Replace with a real example once a contract group is registered on
 # testnet. The response values below are illustrative only.
@@ -4332,12 +4513,14 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getContractGroupsForContract
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
+
 ```json
 {
   "v0": {
@@ -4362,6 +4545,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -4441,6 +4625,7 @@ From protocol version 14, the proof of an owned, fee-paying transition (document
 ::::{tab-set}
 :::{tab-item} JavaScript (dapi-client)
 :sync: js-dapi-client
+
 ```javascript
 const DAPIClient = require('@dashevo/dapi-client');
 
@@ -4454,10 +4639,12 @@ client.platform.waitForStateTransitionResult(hash, { prove: true })
   });
 
 ```
+
 :::
 
 :::{tab-item} gRPCurl
 :sync: grpcurl
+
 ```shell
 # Replace `your_state_transition_hash` with your own before running
 # `your_state_transition_hash` must be represented in base64
@@ -4472,6 +4659,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/waitForStateTransitionResult
 ```
+
 :::
 ::::
 
@@ -4524,6 +4712,7 @@ Shielded and private document clients should ask only the node they broadcast to
 ::::{tab-set}
 :::{tab-item} gRPCurl
 :sync: grpcurl
+
 ```shell
 # `state_transition_hash` must be represented in base64
 grpcurl -proto protos/platform/v0/platform.proto \
@@ -4535,12 +4724,14 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getRecentStateTransitionStatus
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
+
 ```json
 {
   "v0": {
@@ -4558,6 +4749,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -4614,6 +4806,7 @@ The first available block is always returned, whatever its size. Each further bl
 ::::{tab-set}
 :::{tab-item} gRPCurl
 :sync: grpcurl
+
 ```shell
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
@@ -4625,12 +4818,14 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getBlocks
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
+
 ```json
 {
   "v0": {
@@ -4654,6 +4849,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -4689,6 +4885,7 @@ A proof shows that each returned state transition is in the block. It does not s
 ::::{tab-set}
 :::{tab-item} gRPCurl
 :sync: grpcurl
+
 ```shell
 # `owner_id` must be represented in base64
 grpcurl -proto protos/platform/v0/platform.proto \
@@ -4701,12 +4898,14 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getOwnerTransactionsInBlock
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
+
 ```json
 {
   "v0": {
@@ -4720,6 +4919,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -4751,6 +4951,7 @@ This endpoint does not require any parameters.
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
+
 ```shell
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
@@ -4759,11 +4960,13 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getCurrentQuorumsInfo
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
+
 ```json
 {
   "v0": {
@@ -4804,6 +5007,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -4825,6 +5029,7 @@ Retrieves the number of blocks proposed by the specified evonodes in a certain e
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
+
 ```shell
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
@@ -4838,11 +5043,13 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getEvonodesProposedEpochBlocksByIds
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
+
 ```json
 {
   "v0": {
@@ -4868,6 +5075,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -4891,6 +5099,7 @@ Retrieves the number of blocks proposed by evonodes for a specified epoch.
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
+
 ```shell
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
@@ -4903,11 +5112,13 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getEvonodesProposedEpochBlocksByRange
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
+
 ```json
 {
   "v0": {
@@ -4930,6 +5141,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -4945,16 +5157,17 @@ A `count` of `0`, including an omitted `count`, is now rejected with `INVALID_AR
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
-| `start_epoch` | Integer | No | First epoch being requested. Must be below 65535, and `start_epoch` plus `count` must also stay below 65535; otherwise the request is rejected with `InvalidArgument`
-| `count` | Integer | No | Number of records to request. The effective ceiling is 65534 minus `start_epoch`. A `count` of `0` (including an omitted `count`) is rejected with `INVALID_ARGUMENT` when `prove` is `true`; without a proof it returns an empty result
-| `ascending` | Boolean | No | Set to `true` to query in ascending order. Results are returned in descending order by default.
-| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested data contracts
+| `start_epoch` | Integer | No | First epoch being requested. Must be below 65535, and `start_epoch` plus `count` must also stay below 65535; otherwise the request is rejected with `InvalidArgument` |
+| `count` | Integer | No | Number of records to request. The effective ceiling is 65534 minus `start_epoch`. A `count` of `0` (including an omitted `count`) is rejected with `INVALID_ARGUMENT` when `prove` is `true`; without a proof it returns an empty result |
+| `ascending` | Boolean | No | Set to `true` to query in ascending order. Results are returned in descending order by default. |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested data contracts |
 
 **Example Request and Response**
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
 :sync: grpcurl
+
 ```shell
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
@@ -4965,12 +5178,14 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getEpochsInfo
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
+
 ```json
 {
   "v0": {
@@ -5006,6 +5221,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 }
 
 ```
+
 :::
 ::::
 
@@ -5056,6 +5272,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
+
 ```json
 {
   "v0": {
@@ -5165,6 +5382,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -5190,6 +5408,7 @@ Requests are now bounded: at most 256 path components, at most 100 keys, at most
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
+
 ```shell
 # `path` array values be represented in base64
 grpcurl -proto protos/platform/v0/platform.proto \
@@ -5202,11 +5421,13 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getPathElements
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
+
 ```json
 {
   "v0": {
@@ -5222,6 +5443,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -5242,6 +5464,7 @@ Retrieves the pre-funded specialized balance for a specific identity.
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
+
 ```shell
 # `id` must be represented in base64
 grpcurl -proto protos/platform/v0/platform.proto \
@@ -5253,11 +5476,13 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getPrefundedSpecializedBalance
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
+
 ```json
 {
   "v0": {
@@ -5273,6 +5498,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -5289,13 +5515,14 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
-| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested protocol version state 
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested protocol version state |
 
 **Example Request and Response**
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
 :sync: grpcurl
+
 ```shell
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
@@ -5304,12 +5531,14 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getProtocolVersionUpgradeState
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
+
 ```json
 {
   "v0": {
@@ -5332,6 +5561,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -5347,15 +5577,16 @@ A `count` of `0`, including an omitted `count`, is now rejected with `INVALID_AR
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
-| `start_pro_tx_hash` | Bytes | No | Protx hash of an evonode. Must be represented in base64 if present, and must be exactly 32 bytes; any other length is rejected with `InvalidArgument`
-| `count` | Integer | No | Number of records to request. Must be below 65535. A `count` of `0`, including an omitted `count`, is rejected with `INVALID_ARGUMENT`, so set it explicitly 
-| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested protocol version vote status 
+| `start_pro_tx_hash` | Bytes | No | Protx hash of an evonode. Must be represented in base64 if present, and must be exactly 32 bytes; any other length is rejected with `InvalidArgument` |
+| `count` | Integer | No | Number of records to request. Must be below 65535. A `count` of `0`, including an omitted `count`, is rejected with `INVALID_ARGUMENT`, so set it explicitly |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested protocol version vote status |
 
 **Example Request and Response**
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
 :sync: grpcurl
+
 ```shell
 # `start_pro_tx_hash` must be represented in base64 if present
 grpcurl -proto protos/platform/v0/platform.proto \
@@ -5367,12 +5598,14 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getProtocolVersionUpgradeVoteStatus
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
+
 ```json
 {
   "v0": {
@@ -5399,6 +5632,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -5452,6 +5686,7 @@ This endpoint does not require any parameters.
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
+
 ```shell
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
@@ -5460,11 +5695,13 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getStatus
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
+
 ```json
 {
   "v0": {
@@ -5514,6 +5751,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -5533,6 +5771,7 @@ Retrieves the total credits in Platform.
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
+
 ```shell
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
@@ -5541,11 +5780,13 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getTotalCreditsInPlatform
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
+
 ```json
 {
   "v0": {
@@ -5561,6 +5802,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -5587,6 +5829,7 @@ Retrieves token balances for a specified identity.
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
+
 ```shell
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
@@ -5599,11 +5842,13 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getIdentityTokenBalances
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
+
 ```json
 {
   "v0": {
@@ -5629,6 +5874,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -5650,6 +5896,7 @@ Retrieves the token balances for a list of specified identities.
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
+
 ```shell
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
@@ -5662,11 +5909,13 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getIdentitiesTokenBalances
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
+
 ```json
 {
   "v0": {
@@ -5693,6 +5942,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -5714,6 +5964,7 @@ Retrieves information about specified tokens for a given identity.
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
+
 ```shell
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
@@ -5726,11 +5977,13 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getIdentityTokenInfos
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
+
 ```json
 {
   "v0": {
@@ -5758,6 +6011,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -5779,6 +6033,7 @@ Retrieves token information for a list of specified identities.
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
+
 ```shell
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
@@ -5791,11 +6046,13 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getIdentitiesTokenInfos
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
+
 ```json
 {
   "v0": {
@@ -5823,6 +6080,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -5855,11 +6113,13 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getTokenContractInfo
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
+
 ```json
 {
   "v0": {
@@ -5878,6 +6138,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -5900,6 +6161,7 @@ This endpoint provides pricing data for tokens that support direct purchases. Ea
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
+
 ```shell
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
@@ -5911,11 +6173,13 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getTokenDirectPurchasePrices
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (Fixed Price)
+
 ```json
 {
   "v0": {
@@ -5941,9 +6205,11 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 
 :::{tab-item} Response (Tiered Pricing)
+
 ```json
 {
   "v0": {
@@ -5984,6 +6250,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -6010,6 +6277,7 @@ The returned `last_claim` value takes one of several forms depending on the toke
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
+
 ```shell
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
@@ -6022,11 +6290,13 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getTokenPerpetualDistributionLastClaim
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
+
 ```json
 {
   "v0": {
@@ -6044,6 +6314,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -6069,6 +6340,7 @@ Retrieves pre-programmed distributions of a specified token.
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
+
 ```shell
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
@@ -6081,11 +6353,13 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getTokenPreProgrammedDistributions
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
+
 ```json
 {
   "v0": {
@@ -6131,6 +6405,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -6151,6 +6426,7 @@ Retrieves the statuses of specified tokens.
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
+
 ```shell
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
@@ -6162,11 +6438,13 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getTokenStatuses
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
+
 ```json
 {
   "v0": {
@@ -6192,6 +6470,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -6212,6 +6491,7 @@ Retrieves the total supply of a specified token, including aggregated user accou
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
+
 ```shell
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
@@ -6223,11 +6503,13 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getTokenTotalSupply
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
+
 ```json
 {
   "v0": {
@@ -6247,6 +6529,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -6272,6 +6555,7 @@ Returns balance and nonce information for a specified address.
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
+
 ```shell
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
@@ -6283,11 +6567,13 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getAddressInfo
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
+
 ```json
 {
   "v0": {
@@ -6309,6 +6595,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -6329,6 +6616,7 @@ Returns balance and nonce information for multiple addresses.
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
+
 ```shell
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
@@ -6343,11 +6631,13 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getAddressesInfos
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
+
 ```json
 {
   "v0": {
@@ -6379,6 +6669,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -6398,17 +6689,20 @@ None.
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
+
 ```shell
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{ "v0": {} }' \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getAddressesTrunkState
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
+
 ```json
 {
   "v0": {
@@ -6430,6 +6724,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -6451,6 +6746,7 @@ Returns a Merkle proof for a branch of the address balance tree. The `key` must 
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
+
 ```shell
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
@@ -6463,11 +6759,13 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getAddressesBranchState
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
+
 ```json
 {
   "v0": {
@@ -6475,6 +6773,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -6500,6 +6799,7 @@ A single call returns changes for at most 100 blocks. If the response contains 1
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
+
 ```shell
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
@@ -6511,11 +6811,13 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getRecentAddressBalanceChanges
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
+
 ```json
 {
   "v0": {
@@ -6552,6 +6854,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -6576,6 +6879,7 @@ The example response below was captured at protocol version 11. At protocol vers
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
+
 ```shell
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
@@ -6587,11 +6891,13 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getRecentCompactedAddressBalanceChanges
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
+
 ```json
 {
   "v0": {
@@ -6607,6 +6913,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -6645,6 +6952,7 @@ A response containing fewer notes than requested means the end of the note commi
 ::::{tab-set}
 :::{tab-item} gRPCurl
 :sync: grpcurl
+
 ```shell
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
@@ -6657,12 +6965,14 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getShieldedEncryptedNotes
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
+
 ```json
 {
   "v0": {
@@ -6693,6 +7003,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -6720,6 +7031,7 @@ If the retained anchor set exceeds what this unpaginated response can enumerate,
 ::::{tab-set}
 :::{tab-item} gRPCurl
 :sync: grpcurl
+
 ```shell
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
@@ -6730,12 +7042,14 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getShieldedAnchors
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
+
 ```json
 {
   "v0": {
@@ -6757,6 +7071,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -6780,6 +7095,7 @@ If no anchor has been recorded on the chain yet, the unproved response returns a
 ::::{tab-set}
 :::{tab-item} gRPCurl
 :sync: grpcurl
+
 ```shell
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
@@ -6790,12 +7106,14 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getMostRecentShieldedAnchor
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
+
 ```json
 {
   "v0": {
@@ -6811,6 +7129,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -6832,6 +7151,7 @@ Returns the total balance held in the shielded pool.
 ::::{tab-set}
 :::{tab-item} gRPCurl
 :sync: grpcurl
+
 ```shell
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
@@ -6842,12 +7162,14 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getShieldedPoolState
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
+
 ```json
 {
   "v0": {
@@ -6863,6 +7185,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -6884,6 +7207,7 @@ Returns the count of leaves in the shielded notes commitment tree. Wallets use t
 ::::{tab-set}
 :::{tab-item} gRPCurl
 :sync: grpcurl
+
 ```shell
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
@@ -6894,12 +7218,14 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getShieldedNotesCount
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
+
 ```json
 {
   "v0": {
@@ -6915,6 +7241,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -6937,6 +7264,7 @@ Returns the spent status of specified nullifiers. Clients use this to determine 
 ::::{tab-set}
 :::{tab-item} gRPCurl
 :sync: grpcurl
+
 ```shell
 # Each nullifier must be represented in base64
 grpcurl -proto protos/platform/v0/platform.proto \
@@ -6951,12 +7279,14 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getShieldedNullifiers
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
+
 ```json
 {
   "v0": {
@@ -6978,6 +7308,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 
@@ -6991,5 +7322,5 @@ There are no recently deprecated endpoints. For older endpoints, see the [previo
 
 Implementation details related to the information on this page can be found in:
 
-* The [Platform repository](https://github.com/dashpay/platform/tree/master/packages/rs-dapi/src/services) `packages/rs-dapi/src/services` folder, which contains the DAPI implementation deployed by dashmate
-* The [Platform repository](https://github.com/dashpay/platform/tree/master/packages/dapi-grpc) `packages/dapi-grpc/protos` folder
+- The [Platform repository](https://github.com/dashpay/platform/tree/master/packages/rs-dapi/src/services) `packages/rs-dapi/src/services` folder, which contains the DAPI implementation deployed by dashmate
+- The [Platform repository](https://github.com/dashpay/platform/tree/master/packages/dapi-grpc) `packages/dapi-grpc/protos` folder

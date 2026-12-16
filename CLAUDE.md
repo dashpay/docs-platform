@@ -15,12 +15,20 @@ source venv/bin/activate  # or venv\Scripts\activate on Windows
 pip install -r requirements.txt
 
 # Install JavaScript build dependencies (once, on a fresh checkout; needed to
-# bundle the Evo SDK for the interactive tutorial runners)
+# bundle the Evo SDK for the interactive tutorial runners and to run
+# markdownlint)
 make sdk-install
 
 # Build documentation (also regenerates the gitignored SDK bundle via the
 # `sdk` target)
 make html
+
+# Lint Markdown (the same check CI runs on pull requests; rules are in
+# .markdownlint.json, file globs in .markdownlint-cli2.jsonc)
+npm run lint:md
+
+# Fix the issues markdownlint can fix by itself
+npm run lint:md -- --fix
 
 # Clean build
 make clean

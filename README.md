@@ -10,8 +10,8 @@ Dash Platform Documentation
 Welcome to the Dash Platform developer documentation. You’ll find sections for reference
 information, API details, tutorials, and library information to help you start working with Dash as
 quickly as possible. This Platform developer documentation is available at
-https://docs.dash.org/projects/platform, while user documentation is maintained at
-https://docs.dash.org/ and Core developer documentation at https://docs.dash.org/projects/core.
+<https://docs.dash.org/projects/platform>, while user documentation is maintained at
+<https://docs.dash.org/> and Core developer documentation at <https://docs.dash.org/projects/core>.
 
 ## Contributing
 

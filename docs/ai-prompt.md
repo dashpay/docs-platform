@@ -62,7 +62,6 @@ grpcurl -proto protos/platform/v0/platform.proto \
 ::::
 ````
 
-
 Create documentation for the following new endpoint using the style of previously provided endpoint documentation as a template:
 
 ```text

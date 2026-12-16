@@ -46,9 +46,9 @@ Tokens may also define [distribution rules](#token-distribution-rules), [history
 
 Token creation incurs specific fees based on which token features are used:
 
-| Operation | Fee (DASH)| Description |
+| Operation | Fee (DASH) | Description |
 | --- | --- | --- |
-| Token registration | [0.1](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/data_contract_registration/v2.rs#L11)| Base fee for adding a token to a contract |
+| Token registration | [0.1](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/data_contract_registration/v2.rs#L11) | Base fee for adding a token to a contract |
 | Perpetual distribution | [0.1](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/data_contract_registration/v2.rs#L12) | Fee for enabling perpetual distribution |
 | Pre-programmed distribution | [0.1](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/data_contract_registration/v2.rs#L13) | Fee for enabling pre-programmed distribution |
 | Once-per-identity distribution | [0.1](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/data_contract_registration/v3.rs#L8) | **Added in 5.0.0.** Fee for enabling a [once-per-identity distribution](#once-per-identity-distribution) |
@@ -267,9 +267,9 @@ Tokens support the following change control rules:
 | `conventionsChangeRules` | Controls who can modify token conventions (localization) |
 | `maxSupplyChangeRules` | Controls who can modify the maximum supply limit |
 | `perpetualDistributionRules` | Controls who can modify perpetual distribution settings (subset of `distributionRules`) |
-| `newTokensDestinationIdentityRules` | Controls who can change where new tokens are sent  (subset of `distributionRules`)|
-| `mintingAllowChoosingDestinationRules` | Controls who can modify minting destination rules  (subset of `distributionRules`)|
-| `changeDirectPurchasePricingRules` | Controls who can set direct purchase pricing  (subset of `distributionRules`)|
+| `newTokensDestinationIdentityRules` | Controls who can change where new tokens are sent  (subset of `distributionRules`) |
+| `mintingAllowChoosingDestinationRules` | Controls who can modify minting destination rules  (subset of `distributionRules`) |
+| `changeDirectPurchasePricingRules` | Controls who can set direct purchase pricing  (subset of `distributionRules`) |
 | `tradeModeChangeRules` | Controls who can modify trade mode rules (subset of `marketplaceRules`) |
 | `manualMintingRules` | Controls who can manually mint tokens |
 | `manualBurningRules` | Controls who can manually burn tokens |

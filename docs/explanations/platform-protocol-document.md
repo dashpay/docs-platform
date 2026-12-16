@@ -132,7 +132,7 @@ The sections below describe the fields each action adds on top of this shared ba
 
 The document create transition is used to create a new document on Dash Platform. The document create transition extends the [transition base](#document-transition-base) to include the following additional fields:
 
-| Field | Type | Description|
+| Field | Type | Description |
 | - | - | - |
 | `$entropy` | array (32 bytes) | Entropy used in creating the document ID |
 | `$prefundedVotingBalance` | object | (Optional) Credits set aside to fund masternode voting when the document contests a unique index |
@@ -145,7 +145,7 @@ Creating a document on a contested unique index requires setting aside a prefund
 
 The document replace transition is used to update the data in an existing Dash Platform document. The document replace transition extends the [transition base](#document-transition-base) to include the following additional fields:
 
-| Field | Type | Description|
+| Field | Type | Description |
 | - | - | - |
 | `$revision` | integer | Document revision (=> 1) |
 

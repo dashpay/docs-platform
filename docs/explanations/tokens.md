@@ -127,7 +127,7 @@ When creating a token, you define its configuration using the following paramete
 | :--- | :--- | :--- |
 | Description | **No** | None |
 | [Conventions](#display-conventions) | Yes | Required; must include English |
-| [Decimal precision](#display-conventions)| Yes | [8](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/associated_token/token_configuration_convention/v0/mod.rs#L57) |
+| [Decimal precision](#display-conventions) | Yes | [8](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/associated_token/token_configuration_convention/v0/mod.rs#L57) |
 | [Base supply](#token-supply) | **No** | [0](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/associated_token/token_configuration/v0/mod.rs#L56) |
 | [Maximum supply](#token-supply) | Yes | None |
 | [Keep history](#history) | **No** | True (all history types) |
@@ -136,10 +136,10 @@ When creating a token, you define its configuration using the following paramete
 | [Transferable](#transferability) | **No** | True |
 | [Shielded pool](#shielded-pool) | **No** | False |
 | [Minimum pool notes for outgoing](#shielded-pool) | Yes | None |
-| [Main control group](#main-control-group)| Yes | None |
+| [Main control group](#main-control-group) | Yes | None |
 | Main control group can be modified | **No** | `NoOne` |
 | Marketplace rules | Yes | `NotTradeable` |
-| [Distribution rules](#distribution-rules)| Yes (pre-programmed schedule excluded) | None |
+| [Distribution rules](#distribution-rules) | Yes (pre-programmed schedule excluded) | None |
 
 #### Display conventions
 

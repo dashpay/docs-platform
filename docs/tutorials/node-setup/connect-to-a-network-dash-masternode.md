@@ -50,6 +50,7 @@ During development it may be necessary to obtain Dash to create and top up [iden
 
 ::::{tab-set}
 :::{tab-item} Mine to provided address
+
 ```shell
 # Stop the devnet first
 dashmate group stop
@@ -60,9 +61,11 @@ dashmate wallet mint 10 --address=<your address> --config=local_seed
 # Restart the devnet
 dashmate group start
 ```
+
 :::
 
 :::{tab-item} Mine to new address
+
 ```shell
 # Stop the devnet first
 dashmate group stop
@@ -74,6 +77,7 @@ dashmate wallet mint 10 --config=local_seed
 # Restart the devnet
 dashmate group start
 ```
+
 :::
 ::::
 
@@ -112,7 +116,7 @@ Running a masternode requires familiarity with Dash Platform services. Improper 
 
 When upgrading an existing node, check the [Platform release notes](https://github.com/dashpay/platform/releases) for per-release upgrade steps and breaking changes.
 
-To setup a testnet masternode, please refer to the comprehensive documentation of the process as described [here](https://docs.dash.org/en/stable/masternodes/setup-testnet.html#dashmate-installation). The following video also details how to complete the process.
+To set up a testnet masternode, follow the [testnet masternode setup guide](https://docs.dash.org/en/stable/masternodes/setup-testnet.html#dashmate-installation). The following video also details how to complete the process.
 
 ```{eval-rst}
 .. raw:: html

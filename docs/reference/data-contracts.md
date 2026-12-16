@@ -160,6 +160,7 @@ Document types can opt into aggregate queries with the flags `documentsCountable
   | [`documentsAverageable`](../protocol-ref/data-contract-document.md#aggregate-query-flags) | string | Doctype-wide averages of the named integer property. See [Aggregate Query Flags](../protocol-ref/data-contract-document.md#aggregate-query-flags). |
   | [`rangeAverageable`](../protocol-ref/data-contract-document.md#aggregate-query-flags) | boolean | Per-index range averages. See [Aggregate Query Flags](../protocol-ref/data-contract-document.md#aggregate-query-flags). |
   | [`additionalProperties`](#additional-properties) | boolean | Specifies whether additional properties are allowed. Must be set to false, meaning no additional properties are allowed beyond those defined. |
+
 :::
 
 **Example**
@@ -384,7 +385,7 @@ A two week contest begins when a match occurs. For the first week, additional co
 The table below describes the properties used to configure a contested index:
 
 | Property Name | Type | Description |
-|-|-|-|
+| --- | --- | --- |
 | `fieldMatches` | array | Array containing conditions to check |
 | `fieldMatches.field` | string | Name of the field to check for matches |
 | `fieldMatches.regexPattern` | string | Regex used to check for matches |
@@ -414,7 +415,7 @@ This example (from the [DPNS contract's `domain` document](https://github.com/da
 An index can carry aggregate flags so the node answers `COUNT`, `SUM`, and `AVG` queries from the index itself rather than by walking every matching document. See [Aggregate Queries](../reference/query-syntax.md#aggregate-queries) for the query side.
 
 | Keyword | Type | Description |
-|-|-|-|
+| --- | --- | --- |
 | `countable` | string or boolean | Whether and how the index supports count fast paths - `notCountable`, `countable`, or `countableAllowingOffset`. Legacy booleans are accepted (`true` means `countable`). Adds storage cost for non-default values. |
 | `rangeCountable` | boolean | Makes range-count queries on the indexed property O(log n). Requires `countable`. |
 | `summable` | string | Names an integer document property whose values are aggregated into a sum at the index. The property must exist on the document type, be listed in `required`, and have a signed-or-unsigned integer type other than `u64` - values above `i64::MAX` cannot be represented in the sum tree. Every `summable` declaration on a document type must name the same property. |
@@ -433,7 +434,7 @@ Requires protocol version 14.
 Ranking axes let an index answer "top / bottom K groups by aggregate" queries with proofs. Each axis adds its own ordered secondary tree keyed by the group's aggregate, and each is opted into separately - none implies another. See [Ranked aggregate queries](../reference/query-syntax.md#ranked-aggregate-queries).
 
 | Keyword | Type | Description |
-|-|-|-|
+| --- | --- | --- |
 | `rankedCountable` | boolean or object | Adds the Count ranking axis. Requires `rangeCountable: true`. The level-addressed form, `{"at": "<property>"}` or `{"at": ["<property>", ...]}`, places rankings at the named properties' levels instead of the terminal one; it cannot combine with `rankedSummable` or `rankedAverageable` when a non-terminal level is named. |
 | `rankedSummable` | boolean | Adds the Sum ranking axis. Requires `rangeSummable: true`. |
 | `rankedAverageable` | boolean | Adds the Avg ranking axis. Requires `rangeAverageable: true`. |
@@ -441,7 +442,7 @@ Ranking axes let an index answer "top / bottom K groups by aggregate" queries wi
 An index may also declare a `timeRange` transform, which buckets the first index property's timestamp into fixed-length, regularly spaced (possibly overlapping) windows:
 
 | Property | Type | Required | Description |
-|-|-|-|-|
+| --- | --- | --- | --- |
 | `on` | string | Yes | The timestamp property to bucket. Must be the index's first property and name one of `$createdAt`, `$updatedAt`, or `$transferredAt`. |
 | `range` | integer | Yes | Window length in seconds. Must be an exact multiple of `step`. |
 | `step` | integer | Yes | Spacing between consecutive window starts, in seconds. When `range` is greater than `step` the windows overlap. |
@@ -465,7 +466,7 @@ Requires protocol version 14.
 `terminal` and `preallocated` apply only to [`indexOnly` document types](#document-configuration), which also add rules to `skipIfAbsent`. See [Index-Only Options](../protocol-ref/data-contract-document.md#index-only-options) for details.
 
 | Keyword | Type | Description |
-|-|-|-|
+| --- | --- | --- |
 | `skipIfAbsent` | boolean or array | The skip set must hold every optional property of the index, and every optional property needs a skip index whose skip set is that property alone and that has no `timeRange`. This is the only way an `indexOnly` property may be optional. |
 | `terminal` | string or array | The property, or ordered list of up to 10 properties, whose values key each index entry - the analog of a document ID. Each component is `$ownerId` (the default) or a schema property an index could hold (no arrays or objects); every component but the last must be fixed width, and the whole key is at most 255 bytes. Must not repeat one of the index's properties. |
 | `preallocated` | boolean | When true, creating a referenced document also creates this index's trees for entries referencing it, paid by that document's creator, so every entry insert costs the same as the first. Every index property must be either the referring property of a same-contract `permanentDocument` or `moderatedDocument` reference or a referring value of that reference's `where`. |
@@ -541,7 +542,7 @@ It is not exhaustive. The [aggregate index flags](#aggregate-index-flags), and t
         "name": "<index name>",
         "properties": [
           { "<property name c>": "asc" },
-        ], 
+        ],
         "unique": true|false,
         "nullSearchable": true|false,
         "contested": {

@@ -21,7 +21,7 @@ The Where clause is an optional array of conditions. If omitted or empty, all do
 {
   where: [
     [<fieldName>, <operator>, <value>],
-    [<fieldName>, <array operator>, [<value1>, <value2>]] 
+    [<fieldName>, <array operator>, [<value1>, <value2>]]
   ]
 }
 :::
@@ -447,6 +447,7 @@ The following query combines both a where clause and query modifiers.
 
 ::::{tab-set}
 :::{tab-item} Query object
+
 ```javascript
 const query = {
   limit: 5,
@@ -460,9 +461,11 @@ const query = {
   ],
 }
 ```
+
 :::
 
 :::{tab-item} Evo SDK example
+
 ```javascript
 import { EvoSDK } from '@dashevo/evo-sdk';
 
@@ -487,6 +490,7 @@ for (const [id, doc] of results) {
   console.log(id.toString(), doc?.toJSON());
 }
 ```
+
 :::
 
 :::{tab-item} Evo SDK aggregate example
