@@ -3094,8 +3094,8 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
-| `id` | Bytes | Yes | An identity ID<br>Note: masternode IDs are created uniquely as described in the [masternode identity IDs section](#masternode-identity-ids) 
-| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested identity 
+| `id` | Bytes | Yes | An identity ID<br>Note: masternode IDs are created uniquely as described in the [masternode identity IDs section](#masternode-identity-ids) |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested identity |
 
 **Example Request and Response**
 
@@ -3149,8 +3149,8 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
-| `id` | Bytes | Yes | An identity ID<br>Note: masternode IDs are created uniquely as described in the [masternode identity IDs section](#masternode-identity-ids) 
-| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested identity 
+| `id` | Bytes | Yes | An identity ID<br>Note: masternode IDs are created uniquely as described in the [masternode identity IDs section](#masternode-identity-ids) |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested identity |
 
 **Example Request and Response**
 
@@ -3281,8 +3281,8 @@ This endpoint only works for unique keys. Since masternode keys do not have to b
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
-| `public_key_hash` | Bytes | Yes | Public key hash (sha256-ripemd160) of identity public key 
-| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested identity 
+| `public_key_hash` | Bytes | Yes | Public key hash (sha256-ripemd160) of identity public key |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested identity |
 
 **Example Request and Response**
 
@@ -3336,9 +3336,9 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
-| `identity_id` | Bytes | Yes | An identity ID<br>Note: masternode IDs are created uniquely as described in the [masternode identity IDs section](#masternode-identity-ids) 
-| `contract_id` | Bytes | Yes | A contract ID 
-| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested identity contract nonce 
+| `identity_id` | Bytes | Yes | An identity ID<br>Note: masternode IDs are created uniquely as described in the [masternode identity IDs section](#masternode-identity-ids) |
+| `contract_id` | Bytes | Yes | A contract ID |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested identity contract nonce |
 
 **Example Request and Response**
 
@@ -3426,11 +3426,11 @@ Current identity contract nonce: 0
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
-| `identity_id` | Bytes | Yes | An identity ID<br>Note: masternode IDs are created uniquely as described in the [masternode identity IDs section](#masternode-identity-ids) 
-| `request_type` | [KeyRequestType](#request-types) | Yes | Request all keys (`all_keys`), specific keys (`specific_keys`), search for keys (`search_key`)
+| `identity_id` | Bytes | Yes | An identity ID<br>Note: masternode IDs are created uniquely as described in the [masternode identity IDs section](#masternode-identity-ids) |
+| `request_type` | [KeyRequestType](#request-types) | Yes | Request all keys (`all_keys`), specific keys (`specific_keys`), search for keys (`search_key`) |
 | `limit` | Integer | No | The maximum number of keys to return. Values above 100 are rejected with `InvalidLimit` |
 | `offset` | Integer | No | The offset for pagination through the keys |
-| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested identity 
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested identity |
 
 :::{versionchanged} 5.0.0
 Request validation is stricter, and invalid requests are rejected with `INVALID_ARGUMENT`:
@@ -3678,8 +3678,8 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
-| `identity_id` | Bytes | Yes | An identity ID<br>Note: masternode IDs are created uniquely as described in the [masternode identity IDs section](#masternode-identity-ids) 
-| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested identity nonce 
+| `identity_id` | Bytes | Yes | An identity ID<br>Note: masternode IDs are created uniquely as described in the [masternode identity IDs section](#masternode-identity-ids) |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested identity nonce |
 
 **Example Request and Response**
 
@@ -5157,10 +5157,10 @@ A `count` of `0`, including an omitted `count`, is now rejected with `INVALID_AR
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
-| `start_epoch` | Integer | No | First epoch being requested. Must be below 65535, and `start_epoch` plus `count` must also stay below 65535; otherwise the request is rejected with `InvalidArgument`
-| `count` | Integer | No | Number of records to request. The effective ceiling is 65534 minus `start_epoch`. A `count` of `0` (including an omitted `count`) is rejected with `INVALID_ARGUMENT` when `prove` is `true`; without a proof it returns an empty result
-| `ascending` | Boolean | No | Set to `true` to query in ascending order. Results are returned in descending order by default.
-| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested data contracts
+| `start_epoch` | Integer | No | First epoch being requested. Must be below 65535, and `start_epoch` plus `count` must also stay below 65535; otherwise the request is rejected with `InvalidArgument` |
+| `count` | Integer | No | Number of records to request. The effective ceiling is 65534 minus `start_epoch`. A `count` of `0` (including an omitted `count`) is rejected with `INVALID_ARGUMENT` when `prove` is `true`; without a proof it returns an empty result |
+| `ascending` | Boolean | No | Set to `true` to query in ascending order. Results are returned in descending order by default. |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested data contracts |
 
 **Example Request and Response**
 
@@ -5515,7 +5515,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
-| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested protocol version state 
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested protocol version state |
 
 **Example Request and Response**
 
@@ -5577,9 +5577,9 @@ A `count` of `0`, including an omitted `count`, is now rejected with `INVALID_AR
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
-| `start_pro_tx_hash` | Bytes | No | Protx hash of an evonode. Must be represented in base64 if present, and must be exactly 32 bytes; any other length is rejected with `InvalidArgument`
-| `count` | Integer | No | Number of records to request. Must be below 65535. A `count` of `0`, including an omitted `count`, is rejected with `INVALID_ARGUMENT`, so set it explicitly 
-| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested protocol version vote status 
+| `start_pro_tx_hash` | Bytes | No | Protx hash of an evonode. Must be represented in base64 if present, and must be exactly 32 bytes; any other length is rejected with `InvalidArgument` |
+| `count` | Integer | No | Number of records to request. Must be below 65535. A `count` of `0`, including an omitted `count`, is rejected with `INVALID_ARGUMENT`, so set it explicitly |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested protocol version vote status |
 
 **Example Request and Response**
 
