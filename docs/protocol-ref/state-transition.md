@@ -6,7 +6,7 @@
 
 ## State transition overview
 
- State transitions are the means for submitting data that creates, updates, or deletes Platform data and results in a change to a new state. Each one must contain:
+ State transitions are the means for submitting data that creates, updates, or deletes Dash Platform data and results in a change to a new state. Each one must contain:
 
 - [Common fields](#common-fields) present in all state transitions
 - Additional fields specific to the type of action the state transition provides (e.g., [creating an identity](../protocol-ref/identity.md#identity-create))

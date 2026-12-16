@@ -767,7 +767,7 @@ The setup is split across two files so the same code can run under Node and in t
 
 - **`IdentityKeyManager`**: derives 5 standard identity keys from your mnemonic using DIP-9 key paths. Each key serves a specific purpose (authentication, transfers, encryption). Call methods like `getAuth()` to get `{ identity, identityKey, signer }` — everything the SDK needs to sign and submit a transaction.
 
-- **`AddressKeyManager`**: derives Platform address keys from your mnemonic using BIP44 paths. These addresses hold credits on the L2 Platform layer and are used for identity creation, top-ups, and credit transfers between addresses.
+- **`AddressKeyManager`**: derives Platform address keys from your mnemonic using BIP44 paths. These addresses hold credits on Dash Platform (layer 2) and are used for identity creation, top-ups, and credit transfers between addresses.
 
 - **`dip13KeyPath()`** / **`KEY_SPECS`**: the DIP-13 path helper and the 5-entry spec table used to build identity public keys.
 

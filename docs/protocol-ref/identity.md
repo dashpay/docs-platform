@@ -6,7 +6,7 @@
 
 ## Identity overview
 
-Identities are a low-level construct that provide the foundation for user-facing functionality on Platform. An identity is a public key (or set of public keys) recorded on the Platform chain that can be used to prove ownership of data. See the [Identity DIP](https://github.com/dashpay/dips/blob/master/dip-0011.md) for additional information.
+Identities are a low-level construct that provide the foundation for user-facing functionality on Dash Platform. An identity is a public key (or set of public keys) recorded on the Platform chain that can be used to prove ownership of data. See the [Identity DIP](https://github.com/dashpay/dips/blob/master/dip-0011.md) for additional information.
 
 Identities consist of multiple objects that are described in the following sections and listed in this summary table:
 

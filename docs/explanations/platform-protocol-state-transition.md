@@ -6,7 +6,7 @@
 
 ## Overview
 
-At any given point in time, the data stored by each application (and more broadly, the entire Platform) is in a specific state. State transitions are the means for submitting data that creates, updates, or deletes Platform data and results in a change to a new state.
+At any given point in time, the data stored by each application (and more broadly, the entire Dash Platform) is in a specific state. State transitions are the means for submitting data that creates, updates, or deletes Platform data and results in a change to a new state.
 
 For example, Alice may have already added Bob and Carol as friends in [DashPay](../explanations/dashpay.md) while also having a pending friend request to Dan. If Dan declines the friend request, the state will transition to a new one where Alice and Bob remain in Alice's friend list while Dan moves to the declined list.
 
