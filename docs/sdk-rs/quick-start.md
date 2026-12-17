@@ -155,16 +155,8 @@ Identity balance: 932523994
 
 ## SDK documentation
 
-<<<<<<< ours
-:::{seealso}
-For the current code, examples, and package layout, refer to the [Dash Platform monorepo](https://github.com/dashpay/platform) and the [Dash Platform Book](https://dashpay.github.io/platform/). Hosted API docs may lag behind the latest source changes.
-=======
 :::{note}
-For the current code, examples, and package layout, refer to the
-[Dash Platform monorepo](https://github.com/dashpay/platform) and the
-[Dash Platform Book](https://dashpay.github.io/platform/). Hosted API docs may lag behind the
-latest source changes.
->>>>>>> theirs
+For the current code, examples, and package layout, refer to the [Dash Platform monorepo](https://github.com/dashpay/platform) and the [Dash Platform Book](https://dashpay.github.io/platform/). Hosted API docs may lag behind the latest source changes.
 :::
 
 ## DAPI client example
