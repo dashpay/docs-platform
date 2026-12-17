@@ -3,7 +3,9 @@
   "private": true,
   "scripts": {
     "build:sdk": "esbuild scripts/evo-sdk-entry.js --bundle --format=esm --platform=browser --target=es2022 --minify --outfile=_static/vendor/evo-sdk.js",
-    "lint:md": "markdownlint-cli2"
+    "lint:md": "markdownlint-cli2",
+    "lint:style": "node scripts/lint/check-style.mjs",
+    "lint:dapi": "node scripts/lint/check-dapi-sync.mjs"
   },
   "dependencies": {
     "@dashevo/evo-sdk": "5.1.1"
