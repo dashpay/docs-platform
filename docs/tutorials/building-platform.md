@@ -34,7 +34,7 @@ nvm install 24
 
 ### Docker
 
-:::{attention}
+:::{warning}
 Only complete the following steps if you do not already have Docker installed. Otherwise, just make sure you have a version that meets the requirements in the [Platform book's Getting Started section](https://github.com/dashpay/platform/blob/v5.1.1/book/src/getting-started.md).
 :::
 

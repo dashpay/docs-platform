@@ -24,7 +24,7 @@ dash-sdk = { git="https://github.com/dashpay/platform", tag="v5.1.1" }
 
 You can inspect tests in the [`tests/`](https://github.com/dashpay/platform/tree/master/packages/rs-sdk/tests/) folder for detailed examples or see a simple example in the [`examples/`](https://github.com/dashpay/platform/tree/master/packages/rs-sdk/examples) folder. See the [Platform Terminal User Interface (TUI)](https://github.com/dashpay/platform-tui/) for an application that uses the SDK to execute various state transitions.
 
-:::{seealso}
+:::{note}
 If you need the latest usage details, examples, or implementation references, prefer the [Dash Platform monorepo](https://github.com/dashpay/platform) and the [Dash Platform Book](https://dashpay.github.io/platform/) over older hosted snapshots.
 :::
 

@@ -98,7 +98,7 @@ To connect to a remote devnet, use `EvoSDK.devnetTrusted('<devnet name>')`, whic
 
 ## Connect directly to DAPI (optional)
 
-:::{tip}
+:::{attention}
 Normally, the Evo SDK or another library should be used to interact with DAPI. Connecting directly may be helpful for debugging in some cases, but generally is not required.
 :::
 
