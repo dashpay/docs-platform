@@ -605,7 +605,7 @@ There are a variety of constraints currently defined for performance and securit
 
 ### Data size
 
-**Note:** These constraints are defined in the Dash Platform Protocol logic (not in JSON Schema).
+**Note**: These constraints are defined in the Dash Platform Protocol logic (not in JSON Schema).
 
 A state transition is limited to a maximum size of [20 KiB](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L163) (`max_state_transition_size`). Oversized transitions are rejected.
 

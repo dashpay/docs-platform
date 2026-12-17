@@ -3459,7 +3459,7 @@ object](#data-contract-object) in a data contract update state transition consis
 | --- | --- | --- | --- |
 | `$formatVersion` | unsigned integer | 16 bits | The state transition format version (currently `0`) |
 | `type` | unsigned integer | 8 bits | State transition type (`4` for data contract update) |
-| `dataContract` | [data contract object](#data-contract-object) | Varies | Object containing the updated data contract details<br>**Note:** the data contract's [`version` property](#data-contract-version) must be incremented with each update |
+| `dataContract` | [data contract object](#data-contract-object) | Varies | Object containing the updated data contract details<br>**Note**: the data contract's [`version` property](#data-contract-version) must be incremented with each update |
 | `identityContractNonce` | unsigned integer | 64 bits | Identity contract nonce for replay protection |
 | `userFeeIncrease` | unsigned integer | 16 bits | Extra fee to prioritize processing if the mempool is full. Typically set to zero. |
 | `signaturePublicKeyId` | unsigned integer | 32 bits | The `id` of the [identity public key](../protocol-ref/identity.md#identity-publickeys) that signed the state transition (`=> 0`) |

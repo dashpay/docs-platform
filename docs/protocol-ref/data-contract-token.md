@@ -152,7 +152,7 @@ From protocol version 14, a token added to an existing contract by a [contract u
 | `mainControlGroup` | unsigned integer | Position assigned to the main control group |
 | `mainControlGroupCanBeModified` | object | Who is authorized to modify the main control group, given as a `$type` map. Valid values are listed in the [authorized parties table](#authorized-parties). |
 
-**Example:**
+**Example**:
 
 ```json
 {
@@ -188,7 +188,7 @@ In every format version `1` configuration, with or without a pool, `minimumPoolN
 
 The `minimumPoolNotesForOutgoing` threshold items can only be applied to a token that has a shielded pool. Both configuration format versions reject unknown keys ([version 0](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/associated_token/token_configuration/v0/mod.rs#L36-L45), [version 1](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/associated_token/token_configuration/v1/mod.rs#L31-L36)), so a key such as `hasShieldedPool` next to `"$formatVersion": "0"` is rejected rather than ignored. See the [token configuration version 1 in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/associated_token/token_configuration/v1/mod.rs#L37-L72).
 
-**Example:**
+**Example**:
 
 ```json
 {
@@ -279,7 +279,7 @@ Tokens support the following change control rules:
 | `emergencyActionRules` | Controls who can execute emergency actions |
 | `minimumPoolNotesForOutgoingChangeRules` | **Added in 5.0.0.** Controls who can change the [shielded pool](#shielded-pool) outgoing notes threshold |
 
-**Example:**
+**Example**:
 
 ```json
 "manualMintingRules": {
@@ -629,7 +629,7 @@ The properties below are token-level and are nested under the token's `keepsHist
 | `keepsDirectPricingHistory` | boolean | true | Record direct purchase price changes |
 | `keepsDirectPurchaseHistory` | boolean | true | Record direct purchase transactions |
 
-**Example:**
+**Example**:
 
 ```json
 "keepsHistory": {
@@ -653,7 +653,7 @@ Marketplace rules define whether a token can be traded on a Platform marketplace
 | --- | --- |
 | `NotTradeable` | Token cannot be traded on the marketplace |
 
-**Example:**
+**Example**:
 
 ```json
 "marketplaceRules": {

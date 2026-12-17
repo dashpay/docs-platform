@@ -116,7 +116,7 @@ Layer 2 Platform storage
 
 An epoch is a fixed time period used to organize and manage blockchain operations. Dash Platform epochs are exactly 9.125 days (219 hours), resulting in 40 epochs (one [era](#era)) per year. Evonode reward payouts happen at the end of each epoch based on an evonode's validator set participation. The first epoch began at the genesis of Dash Platform.
 
-**Note:** Epochs are not determined by a certain number of blocks, but by a certain unix timestamp.
+**Note**: Epochs are not determined by a certain number of blocks, but by a certain unix timestamp.
 
 ## Era
 
