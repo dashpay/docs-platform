@@ -4,7 +4,7 @@ Dash Platform is a Layer 2 cryptocurrency technology that builds upon the Dash l
 Rust SDK provides an abstraction layer to simplify usage of the Dash Platform along with data models
 based on the Dash Platform Protocol (DPP).
 
-See the [Quick Start page](quick-start.md) for example setup and use of the SDK.
+See the [Quick start page](quick-start.md) for example setup and use of the SDK.
 
 :::{note}
 For the current monorepo layout and lower-level implementation details, see the

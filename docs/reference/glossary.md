@@ -32,7 +32,7 @@ Standard Dash transactions moving Dash on the core blockchain ledger
 
 The first transaction in a block. Always created by a miner, it includes a single coinbase.
 
-## Core Chain
+## Core chain
 
 Layer 1 blockchain used for payments, governance, and providing the foundation for tier 2 masternode infrastructure (LLMQs, DML, PoSe, etc.)
 
@@ -184,7 +184,7 @@ Layer 2 blockchain that propagates Platform data among masternodes, propagates P
 
 All Platform data including contracts, documents (user data), [tokens](#token), groups, [contract groups](../explanations/platform-protocol-data-contract.md#contract-groups), credit balance, [identity](#identity) (username), [address](#platform-address) balances, [shielded pool](#shielded-pool) state, and masternode voting/contested resource state. Platform state also includes protocol bookkeeping such as fee and epoch pools, pre-funded specialized balances, spent asset lock transactions, saved block transactions, withdrawal transactions, and proposer-desired protocol versions.
 
-## practical Byzantine Fault Tolerance (pBFT)
+## Practical Byzantine fault tolerance (pBFT)
 
 A consensus algorithm designed to work efficiently in asynchronous environments while assuming the presence of adversarial actors. Advantages of pBFT include energy efficiency, transaction finality, and low reward variance.
 
@@ -244,7 +244,7 @@ Dash fork of [Tendermint](https://tendermint.com/core) modified for use in Dash 
 
 A global testing environment in which developers can obtain and spend Dash that has no real-world value on a network that is very similar to the Dash [mainnet](#mainnet). See the <a href="https://docs.dash.org/en/stable/docs/core/examples/testing-applications.html" target="_blank">Testing Applications page</a> for a more detailed description of network types.
 
-See: [Intro to Testnet](../intro/testnet.md) for more information
+See: [Intro to testnet](../intro/testnet.md) for more information
 
 ## Time-range index
 
