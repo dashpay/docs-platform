@@ -79,6 +79,7 @@ The site uses a hierarchical structure with:
 - Work for an upcoming release branches from `develop` and targets `develop`. Fixes to the docs for the current release target that release's branch (for example, `5.1.0`), which is later merged back into `develop`. Release branches are split off `develop` only when the docs go live; see [RELEASE.md](RELEASE.md).
 - Uses MyST parser for enhanced Markdown features with reStructuredText compatibility
 - Custom sidebar template requires syncing via `scripts/sync_sidebar.py` after structural changes
+- Tutorial code blocks in `docs/tutorials/` are synced from the [platform-tutorials](https://github.com/dashpay/platform-tutorials) repository, as mapped in `scripts/tutorial-sync/tutorial-code-map.yml`. Don't edit synced code directly in the documentation. Make changes in platform-tutorials, then run `scripts/tutorial-sync/sync_tutorial_code.py`. CI checks for drift on pull requests that touch `docs/tutorials/`.
 - Intersphinx links to related Dash documentation (user and core docs)
 - GitHub integration for edit links and source references
 - Google Analytics tracking configured
@@ -87,17 +88,7 @@ The site uses a hierarchical structure with:
 
 ## Style guide
 
-Follow [STYLE.md](STYLE.md) for all content under `docs/`. It supplements the Google developer documentation style guide. These are the rules most often missed:
-
-- Use sentence case for headings at every level.
-- Call the JavaScript SDK "Evo SDK", never "Dash SDK".
-- Introduce the product as "Dash Platform", then use "Dash Platform" or "Platform" as context and clarity need. Use lowercase "platform" only for the generic word.
-- Don't put version labels in `docs/explanations/`. Keep explanations conceptual, leave most edge cases to reference or protocol-ref, and don't mention removed features.
-- Put stacked `versionadded`/`versionchanged` notes oldest first. Inline labels use `**Added in X.Y.Z.**`, except on the DAPI endpoint overview page (see "DAPI endpoint reference" in STYLE.md).
-- Don't pad table columns. Put each paragraph on one line.
-- Use straight quotes and apostrophes, not curly ones. Don't insert non-breaking or zero-width spaces.
-- Apply STYLE.md to the text you add or change. Avoid unrelated style changes unless performing a dedicated style cleanup.
-- Where STYLE.md doesn't cover something, follow the Google guide. Where neither does, match the conventions of the section you're editing.
+Read and follow [STYLE.md](STYLE.md) before editing documentation. It defines project-specific conventions, their scope, and the fallback style authorities.
 
 ## Editing Guidelines
 
@@ -120,10 +111,12 @@ Tutorials and the TUI section use nested `index.md` files with their own toctree
 
 The DAPI endpoint reference is split between an overview page (`docs/reference/dapi-endpoints.md`) and per-section detail pages (`docs/reference/dapi-endpoints-*.md`). The authoritative list of endpoints lives in the platform proto at `https://github.com/dashpay/platform/tree/<branch>/packages/dapi-grpc/protos` — check the proto when adding or modifying entries.
 
-When you add or materially update an entry on a detail page, also update the matching row on `dapi-endpoints.md`:
+When you add or change an entry on a detail page, also update the matching row on `dapi-endpoints.md`:
 
-- Keep the description in sync between the two pages.
-- Add or update the row's version label, and for a whole new endpoint group its `versionadded` admonition. The formats are in the "DAPI endpoint reference" section of [STYLE.md](STYLE.md).
+- Keep the description in sync between the two pages, including after wording or style-only changes.
+- For a new endpoint or a material change, add or update the row's version label, and for a whole new endpoint group its `versionadded` admonition. The formats are in the "DAPI endpoint reference" section of [STYLE.md](STYLE.md).
+
+[docs/ai-prompt.md](docs/ai-prompt.md) is the template for new endpoint entries. Update it when the endpoint format changes.
 
 For the full per-release endpoint review process (proto diff, example refresh, demoting annotations to italics), see [RELEASE.md](RELEASE.md).
 

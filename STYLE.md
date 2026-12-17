@@ -8,6 +8,8 @@ This guide supplements the [Google developer documentation style guide](https://
 
 Existing pages don't all follow this guide yet. Apply this guide to the text you add or change. Avoid unrelated style changes unless performing a dedicated style cleanup.
 
+Apply these conventions with editorial judgment. Preserve technical meaning, clarity, readability, and functionality, including links, anchors, and synced code. If applying a rule would compromise any of these, rephrase or leave the text as it is. Avoid unnecessary changes, recognizing that consistency and maintainability are valid improvements.
+
 The guide applies to the Markdown pages under `docs/` that the site builds. Files excluded from the build in `conf.py`, such as `docs/other/`, aren't covered. Build steps, page registration, and the release process are in [CLAUDE.md](CLAUDE.md) and [RELEASE.md](RELEASE.md).
 
 ## Dash terms and voice
@@ -45,7 +47,7 @@ The word list governs ordinary prose. Capitalize a term normally when it starts 
 ### Section roles
 
 - **Tutorials** guide the reader through tasks. Code walkthroughs commonly use `## Prerequisites`, `## Code`, and `## What's happening`.
-- **Explanations** stay conceptual and describe how Platform works now. Don't use release or protocol version labels. Exact rules, edge cases, and tie-breaks usually belong in reference or protocol-ref, but an explanation can keep the detail a reader needs to understand the concept. When a feature is removed, stop mentioning it rather than noting its absence.
+- **Explanations** stay conceptual and describe how Platform works now. Don't use release or protocol version annotations to describe the history of Platform behavior. Include version information when it is necessary to explain current requirements, dependencies, or compatibility. Exact rules, edge cases, and tie-breaks usually belong in reference or protocol-ref, but an explanation can keep the detail a reader needs to understand the concept. When a feature is removed, stop mentioning it rather than noting its absence.
 - **Reference and protocol-ref** carry exact behavior, version history, and error details. For DAPI endpoint pages, see [DAPI endpoint reference](#dapi-endpoint-reference).
 
 ### Version annotations
@@ -71,7 +73,7 @@ Heading anchors are generated from the heading text, for example `## What's happ
 
 ### Bold text and headings
 
-Use standard headings for document sections and `{rubric}` directives for recurring subsection labels, such as "Parameters" or "Example request and response" on DAPI pages. Rubrics don't add entries to the table of contents or generate section anchors. Don't use bold text as a substitute for structural headings. Bold labels within tabs, list items, and table cells, and short example labels that don't introduce a section, are fine.
+Use standard headings for document sections and `{rubric}` directives for local subsection labels that don't belong in the page's table of contents, such as "Parameters" or "Example request and response" on DAPI pages. Rubrics don't add entries to the table of contents or generate section anchors. Don't use bold text as a substitute for structural headings. Bold labels within tabs, list items, and table cells, and short example labels that don't introduce a section, are fine.
 
 ### Markdown and MyST
 
@@ -80,23 +82,23 @@ Use standard headings for document sections and `{rubric}` directives for recurr
   - `note`: supplementary information
   - `tip`: optional advice
   - `seealso`: related documentation
-  - `attention`: requirements, limitations, and steps the reader must not miss, including deprecations
+  - `attention`: important requirements, limitations, and instructions that the reader must not overlook, including deprecations
   - `warning`: actions or conditions with harmful consequences
 - Give every literal code block the language of its content, such as `json`, `ini`, or `rust`, or `text` for output, formulas, and plain-text diagrams. Where two names mean the same language, use `shell` (not `bash`) and `javascript` (not `js`). To show a title on a code block, use `{code-block}` with `:caption:`. Words after the language, such as ` ```ini dash-testnet.conf `, are allowed as a note to editors, but they don't render.
-- For gRPCurl examples in the DAPI reference, label the tabs `gRPCurl` and `Response (gRPCurl)`.
+- For gRPCurl examples in the DAPI reference, use `gRPCurl` and `Response (gRPCurl)` as the default tab titles. Adapt the titles as needed to distinguish example variants.
 - Tutorial code blocks synced from the platform-tutorials repository are matched by their `:caption:`, `:sync:` option, or tab title. Don't change those without also updating [scripts/tutorial-sync/tutorial-code-map.yml](scripts/tutorial-sync/tutorial-code-map.yml). Don't nest a directive, such as a note, inside a synced tab: nesting needs a four-colon `tab-item` fence, which the sync script doesn't match.
 - Format field, property, method, and enum names, file names, and commands as code.
 - Use asterisks for bold and italic formatting (`**bold**`, `*italic*`), not underscores.
 - Format lead-in labels as `**Term**: text`, with the colon outside the bold.
 - End a list item with a period only when the item is a complete sentence. Where you can, make all items in a list complete sentences or all fragments.
-- Write tables with single spaces around the pipes and no column padding (`| --- | --- |`). An edit to a padded table forces every row to be re-padded, which makes noisy diffs and extra work for every editor, human or AI. Without padding, an edit touches only the rows that changed. Separate multiple values in one cell with `<br>`.
+- Write tables with single spaces around the pipes and no column padding (`| --- | --- |`). An edit to a padded table forces every row to be re-padded, which makes noisy diffs and extra work for every editor, human or AI. Without padding, an edit touches only the rows that changed. Use `<br>` to separate multiple values in a cell or to wrap long identifiers where necessary for table readability.
 - A table body row whose cells contain only dashes, such as `| ---- | ---- |`, is an intentional divider between groups of rows in one table. Keep it.
 - Give every image alt text.
 - Use straight quotes and apostrophes (`'` and `"`), not curly ones (`’`, `“`, `”`). Don't use invisible characters, such as non-breaking or zero-width spaces.
 
 ### Links and labels
 
-- Link to other pages in these docs with relative `.md` links, and to headings with `#anchor` links. Use `{ref}` with a label only when the target is a label rather than a heading, or when the link is inside reStructuredText, such as an `eval-rst` block or a grid card.
+- When adding internal links, prefer relative `.md` links to pages and `#anchor` links to headings. Use `{ref}` when linking to an explicit label or from within reStructuredText, such as an `eval-rst` block or a grid card. Don't change existing valid links solely to standardize their syntax.
 - Don't link to other pages in these docs with absolute `docs.dash.org` URLs. They send readers of every docs version to one version, and Sphinx can't check them. The exceptions are links to a previous version of these docs and links to other Dash documentation, such as the User and Core docs.
 - Pin source code links into the Platform repository to a release tag appropriate to the documented version, and keep the `[value](url#Lnn)` markup. To check line anchors, follow the "Editing Guidelines" in [CLAUDE.md](CLAUDE.md). For other repositories, link to the revision or branch that best matches the documented content. Links to a repository, directory, or README as a whole may point at `master`.
 - Links to living specifications, such as DIPs and BIPs, may point to the default branch. When referring to a specific historical revision, link to that revision.
