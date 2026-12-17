@@ -159,7 +159,7 @@ The process to sign state transitions using an identity consists of the followin
    - Certain fields must excluded before signing. See the [non-signable fields table](#non-signable-fields) for details.
 2. **Calculate the double SHA-256 hash** of the encoded signable state transition.
 3. **Sign the computed hash** using the identity's relevant private key.
-4. **Store the signature** in the state transition's `signature` field.
+4. **Store the signature** in the state transition's `signature` field
 5. **For *identity update* only, sign any added public keys** as described in the [signing public keys](#signing-public-keys) section.
 6. **Finalize the state transition** by re-encoding it with Bincode, including all previously excluded fields such as `signature`.
 

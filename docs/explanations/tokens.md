@@ -13,9 +13,9 @@ Dash Platform lets developers create and manage tokens (similar to ERC-20 style 
 Dash Platform's token functionality provides a straightforward, account-based approach to creating and managing tokens that is much simpler than writing custom smart contracts. Features include:
 
 - **Flexible [Configuration](#configuration)**: Localization, supply limits, admin rules, freeze/pause rules, etc.
-- **Access Control [Groups](#groups)**: Multi-party groups with user-defined thresholds that support complex authorization schemes for token management
+- **Access Control [Groups](#groups)**: Multi-party groups with user-defined thresholds support complex authorization schemes for token management
 - **Built-in [Distribution](#distribution-rules)**: Manual minting or scheduled release over time
-- **Seamless Integration**: Tokens that live alongside documents in a single data contract, enabling additional use cases (e.g., ticketing, digital assets, stablecoins)
+- **Seamless Integration**: Tokens live alongside documents in a single data contract, enabling additional use cases (e.g., ticketing, digital assets, stablecoins)
 - **Token-Based Document [Fees](#token-based-fees)**: Charge tokens for an application's document actions (e.g., create, transfer), with options to burn tokens or reward the contract owner
 - **Optional [Shielded Pool](#shielded-pool)**: Let holders keep and move token balances privately in a pool dedicated to the token
 
@@ -63,21 +63,21 @@ The initial token implementation includes all actions required to create, use, a
 
 #### Freeze and thaw
 
-- Freeze prevents an identity from transferring tokens. This is typically used by regulated tokens (e.g., stablecoins).
-- Unfreeze (thaw) removes the restriction and enables transfers for the previously frozen identity.
+- Freeze prevents an identity from transferring tokens. This is typically used by regulated tokens (e.g., stablecoins)
+- Unfreeze (thaw) removes the restriction and enables transfers for the previously frozen identity
 - Not available for tokens with a [shielded pool](#shielded-pool)
 
 #### Destroy frozen
 
-- Destroys tokens from a frozen identity's balance (e.g., blacklisting stolen tokens in stablecoin systems)
+- Destroy tokens from a frozen identity's balance (e.g., blacklisting stolen tokens in stablecoin systems).
 - Not available for tokens with a [shielded pool](#shielded-pool)
 
 #### Claim
 
 - Claim tokens that have been allocated to an identity by a [distribution rule](#distribution-rules) but not yet credited to its balance. Claim covers:
-  - **Perpetual distributions**: tokens continuously emitted on a block, time, or epoch schedule that recipients must pull in order to take ownership
-  - **Pre-programmed distributions**: tokens scheduled for specific recipients at specific times that recipients must claim to receive
-  - **Once-per-identity distributions**: a fixed amount that any identity may claim exactly once, for example for an airdrop
+  - **Perpetual distributions**: tokens continuously emitted on a block, time, or epoch schedule that recipients must pull in order to take ownership.
+  - **Pre-programmed distributions**: tokens scheduled for specific recipients at specific times that recipients must claim to receive.
+  - **Once-per-identity distributions**: a fixed amount that any identity may claim exactly once, for example for an airdrop.
 - Each claim collects a bounded number of unclaimed perpetual distribution intervals (128 for variable-rate distribution functions), so recipients with a long backlog may need to claim more than once to collect everything owed.
 
 #### Emergency action
@@ -99,10 +99,10 @@ A configuration update can point the token at a different [group](#groups), but 
 
 #### Set purchase price
 
-- Sets or updates the price for direct token purchases
-  - Can be a single entry (for a fixed price) or multiple entries for tiered pricing
-- Disables direct token purchases when the price is set to empty
-- Records changes to the token history if direct pricing history is enabled
+- Sets or updates the price for direct token purchases.
+  - Can be a single entry (for a fixed price) or multiple entries for tiered pricing.
+- Setting an empty price disables direct token purchases.
+- Records changes to the token history if direct pricing history is enabled.
 
 #### Purchase
 
@@ -151,8 +151,8 @@ When creating a token, you define its configuration using the following paramete
 
 - Initial supply at launch (base supply)
 - Maximum supply
-  - Minting is rejected if it would push the current supply above the maximum supply, so a token that starts at its maximum cannot be minted until some of it is burned.
-  - Token can be configured to allow authorized parties to change the maximum supply.
+  - Minting is rejected if it would push the current supply above the maximum supply, so a token that starts at its maximum cannot be minted until some of it is burned
+  - Token can be configured to allow authorized parties to change the maximum supply
 
 #### History
 
@@ -188,7 +188,7 @@ When creating a token, you define its configuration using the following paramete
 
 #### Main control group
 
-- A group that can be referenced in other fields to control multiple aspects of the token with the same group
+- A group that can be referenced in other fields to control multiple aspects of the token with the same group.
 
 #### Rules
 

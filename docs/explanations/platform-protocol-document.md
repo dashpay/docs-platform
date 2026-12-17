@@ -123,7 +123,7 @@ State transitions are versioned through their serialized enum representation rat
 
 Every document transition in a batch shares a common base, regardless of the action it performs. The base identifies which document the transition targets - the document ID, its type, and the data contract that defines it - and adds two further elements:
 
-- A per-identity, per-contract nonce that orders an identity's transitions against a given contract and prevents a transition from being replayed
+- A per-identity, per-contract nonce that orders an identity's transitions against a given contract and prevents a transition from being replayed.
 - Optional token payment information, used when the contract charges one of its tokens for the action rather than charging the submitter in credits. See the [Tokens](../explanations/tokens.md#token-based-fees) explanation for how token-based document fees are configured.
 
 The sections below describe the fields each action adds on top of this shared base.

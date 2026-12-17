@@ -52,19 +52,19 @@ The `$type` discriminator and camelCase `redeemScript` field name apply to the J
 :::{rubric} P2PKH verification
 :::
 
-1. Double-SHA256 hash the signable bytes.
-2. Recover public key from recoverable signature.
-3. Hash160 the recovered pubkey.
-4. Compare with address hash.
-5. Starting in protocol version 15, reject a signature whose S value is in the upper half of the curve order or whose header names an uncompressed key (only the low-S, compressed-key form a standard signer produces is accepted).
+1. Double-SHA256 hash the signable bytes
+2. Recover public key from recoverable signature
+3. Hash160 the recovered pubkey
+4. Compare with address hash
+5. Starting in protocol version 15, reject a signature whose S value is in the upper half of the curve order or whose header names an uncompressed key (only the low-S, compressed-key form a standard signer produces is accepted)
 
 :::{rubric} P2SH multisig verification
 :::
 
-1. Verify redeem script hashes to address.
-2. Parse script for threshold (M) and public keys (N).
-3. Double-SHA256 hash the signable bytes (reused for all signatures).
-4. Match M signatures to N public keys in order.
+1. Verify redeem script hashes to address
+2. Parse script for threshold (M) and public keys (N)
+3. Double-SHA256 hash the signable bytes (reused for all signatures)
+4. Match M signatures to N public keys in order
 
 See the [witness implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/address_funds/witness.rs).
 

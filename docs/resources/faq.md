@@ -10,8 +10,8 @@
 
 Dash Platform has numerous significant advantages, including:
 
-- Simple onboarding: You don't need to write Solidity or deploy custom contracts.
-- Document-based schema design: [Data contracts](../explanations/platform-protocol-data-contract.md) use a familiar JSON-based approach with built-in data validation instead of low-level smart contracts.
+- Simple onboarding: No need to write Solidity or deploy custom contracts.
+- Document-based schema design: Familiar JSON-based approach for [data contracts](../explanations/platform-protocol-data-contract.md) with built-in data validation instead of low-level smart contracts.
 - Decentralized API: Query data directly from the network through the [Evonode-hosted API](../explanations/dapi.md).
 - Verifiable data: Efficient [GroveDB proofs](https://www.grovedb.org/) for query responses provide transparent data integrity.
 - Open development: Core Platform components, SDKs, and tooling are developed in public repos and can be inspected directly.

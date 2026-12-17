@@ -16,9 +16,9 @@ Shielded transitions cost more than transparent ones — they carry a zero-knowl
 
 The pool is well-suited to:
 
-- Payments where the amount or counterparty should not be public
-- Holding balances privately before unshielding to spend transparently
-- Moving credits between identities or addresses you control without linking them
+- Payments where the amount or counterparty should not be public.
+- Holding balances privately before unshielding to spend transparently.
+- Moving credits between identities or addresses you control without linking them.
 
 ## Core concepts
 
