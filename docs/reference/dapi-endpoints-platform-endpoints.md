@@ -3936,7 +3936,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 On proved requests, an empty `identities_ids` array is now rejected with `INVALID_ARGUMENT`, and `purposes` is now required and must not be empty.
 :::
 
-**Returns**: Keys associated to a specific contract for multiple [Identities](../explanations/identity.md).
+**Returns**: Keys associated to a specific contract for multiple [identities](../explanations/identity.md).
 
 :::{rubric} Parameters
 :::
