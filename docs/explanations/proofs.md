@@ -63,8 +63,7 @@ The complete verification process follows these steps:
 
 Dash Platform supports proofs for all core data types:
 
-:::{rubric} Identities
-:::
+**Identities**
 
 - Identity existence and full details
 - Identity balance and revision
@@ -72,15 +71,13 @@ Dash Platform supports proofs for all core data types:
 - Remaining credit budget of identity keys that carry one
 - Identity nonces (for replay protection)
 
-:::{rubric} Data contracts
-:::
+**Data Contracts**
 
 - Contract existence and contents
 - Contract history (for contracts that track changes)
 - Contract version on its own, without the contract contents, so a client can check whether a cached contract is current
 
-:::{rubric} Documents
-:::
+**Documents**
 
 - Document existence within a contract
 - Document queries with multiple results
@@ -91,51 +88,43 @@ Dash Platform supports proofs for all core data types:
 - Composed results of dependent queries answered together — see [Composed Proofs](#composed-proofs) below
 - Pages of a [private document type's](../explanations/platform-protocol-document.md#private-documents) encrypted entries
 
-:::{rubric} Tokens
-:::
+**Tokens**
 
 - Token balances for identities
 - Token total supply
 - Token status and configuration
 
-:::{rubric} Groups
-:::
+**Groups**
 
 - Group state and member powers
 - Group action status and the votes recorded against it
 
-:::{rubric} Contract groups
-:::
+**Contract Groups**
 
 - Contract group owner, admins, name, and description
 - The contracts, document types, and tokens in a contract group, and the contract groups a contract belongs to
 
-:::{rubric} Contract moderation
-:::
+**Contract Moderation**
 
 - An identity's status on a [moderated contract's](../explanations/platform-protocol-data-contract.md#contract-moderation) banlist, suspension list, and warning list, and pages of those lists
 - Removal records of documents deleted by moderators, or the absence of a record
 - The actions an elected moderation team has proposed or carried out, who approved them, and the moderation action counts of its members
 - A contract's owner and moderators fee pots
 
-:::{rubric} Address system
-:::
+**Address System**
 
 - [Platform address](../protocol-ref/address-system.md) balances
 - Address system state
 
-:::{rubric} Shielded transactions
-:::
+**Shielded Transactions**
 
 - [Shielded pool](../explanations/shielded-pool.md) state, including anchors and nullifiers
 
-:::{rubric} Blocks
-:::
+**Blocks**
 
 - Blocks and the state transitions they hold, with their execution results, proven by the signed block header and the validator quorum's signature rather than a GroveDB proof — see [Tenderdash block proofs](../reference/platform-proofs.md#tenderdash-block-proofs)
 
-:::{rubric} System state
-:::
+**System State**
 
 - Current epoch information
 - Protocol version and upgrade status

@@ -198,13 +198,11 @@ Token rules assign permissions for various token control and configuration actio
 For more details, see [Change Rule Structure](../protocol-ref/data-contract-token.md#change-rule-structure) section in the protocol reference.
 :::
 
-:::{rubric} Admin
-:::
+**Admin**
 
 Admin level rule settings are used to manage who has permission to perform actions by modifying which user or [group](#groups) is authorized to complete an action. An admin group can also modify who has admin authorization if the data contract has enabled that option.
 
-:::{rubric} Control
-:::
+**Control**
 
 Control level rule settings define who can perform token actions. This includes actions like [mint](#mint) or [burn](#burn), as well as [token distribution](#distribution-rules).
 

@@ -36,8 +36,7 @@ Starting in protocol version 13, the `TRANSFER`, `PURCHASE` and `UPDATE_PRICE` a
 
 Starting in protocol version 15, DPNS uses its v3 data contract and the `domain` `CREATE` trigger keeps only the checks on the domain's place in the name hierarchy. The DPNS v3 schema checks the rest of a create with document type keywords: it generates the normalized names from their counterparts (`generatedFrom`), requires and consumes the creator's own preorder (`creatorRefersTo`), and holds `records.identity` to the owner of a new name (`propertyConstraints`). A name's owner may delete the `domain` document, which frees the name to be registered again under the usual hierarchy and preorder rules, unless the name is contested. A contested name can only be tombstoned. `REPLACE` is still refused, by the contract's `documentsMutable: false` before any trigger runs.
 
-:::{rubric} DPNS trigger constraints
-:::
+**DPNS Trigger Constraints**
 
 The following table details the DPNS constraints applied via data triggers. These constraints are in addition to the ones applied directly by the DPNS data contract.
 
@@ -71,8 +70,7 @@ Starting in protocol version 13, when a DPNS `domain` document is transferred or
 
 In addition to DPNS, the following system contracts have registered data triggers:
 
-:::{rubric} DashPay
-:::
+**DashPay**
 
 | Document | Action | Trigger Description |
 | --- | --- | --- |
@@ -82,8 +80,7 @@ In addition to DPNS, the following system contracts have registered data trigger
 
 Starting in protocol version 15, DashPay has no data triggers. The DashPay v3 data contract declares the same checks with document type keywords: a contact request's `toUserId` must refer to an identity (`refersTo`) other than the sender (`distinctFrom`), and `profile` rules (`propertyConstraints`) hold each payment address's type byte to `0x00` or `0x01`.
 
-:::{rubric} Masternode rewards
-:::
+**Masternode Rewards**
 
 | Document | Action | Trigger Description |
 | --- | --- | --- |
@@ -91,8 +88,7 @@ Starting in protocol version 15, DashPay has no data triggers. The DashPay v3 da
 | `rewardShare` | `REPLACE` | Rejected unconditionally (masternodes manage reward shares via internal Platform operations) |
 | `rewardShare` | `DELETE` | Rejected unconditionally (masternodes manage reward shares via internal Platform operations) |
 
-:::{rubric} Withdrawals
-:::
+**Withdrawals**
 
 | Document | Action | Trigger Description |
 | --- | --- | --- |
