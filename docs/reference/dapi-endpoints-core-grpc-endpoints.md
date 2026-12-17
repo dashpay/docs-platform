@@ -751,8 +751,7 @@ grpcurl -proto protos/core/v0/core.proto \
 :::{tab-item} Response (gRPCurl)
 :sync: grpcurl
 
-Note: The gRPCurl response `masternodeListDiff` data is Base64 encoded. This example shows one of
-the update messages following a new block.
+Note: The gRPCurl response `masternodeListDiff` data is Base64 encoded. This example shows one of the update messages following a new block.
 
 ```json
 {

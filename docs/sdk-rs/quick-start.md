@@ -16,16 +16,13 @@ sudo unzip protoc-*-linux-x86_64.zip -d /usr/local
 
 ### Install Rustup
 
-Rustup is the [recommended tool](https://www.rust-lang.org/tools/install) to install Rust and keep
-it updated. To download Rustup and install Rust, run the following in your terminal, then follow the
-on-screen instructions:
+Rustup is the [recommended tool](https://www.rust-lang.org/tools/install) to install Rust and keep it updated. To download Rustup and install Rust, run the following in your terminal, then follow the on-screen instructions:
   
 ```shell
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 ```
 
-After installation, ensure that your system's environment variables are updated. Restart your
-terminal or run:
+After installation, ensure that your system's environment variables are updated. Restart your terminal or run:
 
 ```shell
 . "$HOME/.cargo/env"
@@ -37,25 +34,16 @@ Check if Rust is installed correctly by running:
 rustc --version
 ```
 
-You should see the installed version of Rust. The Rust SDK requires Rust 1.98 or newer. If an older
-version is installed, update it by running `rustup update`.
+You should see the installed version of Rust. The Rust SDK requires Rust 1.98 or newer. If an older version is installed, update it by running `rustup update`.
 
 ### Install Dash Core
 
-The Rust SDK is the best fit when you want proof-aware Platform access and tighter integration with
-the current Rust codebase. It requests and verifies proofs by default, which requires a source of
-quorum public keys. The example below gets them from a local Dash Core node, so follow the
-instructions below to install Dash Core and run it on testnet. To verify proofs without running
-Dash Core, see [Using Dash Platform without Dash Core](#using-dash-platform-without-dash-core).
-**Note**: it is possible, although not recommended, to retrieve data from Dash Platform without
-proof verification.
+The Rust SDK is the best fit when you want proof-aware Platform access and tighter integration with the current Rust codebase. It requests and verifies proofs by default, which requires a source of quorum public keys. The example below gets them from a local Dash Core node, so follow the instructions below to install Dash Core and run it on testnet. To verify proofs without running Dash Core, see [Using Dash Platform without Dash Core](#using-dash-platform-without-dash-core). **Note**: it is possible, although not recommended, to retrieve data from Dash Platform without proof verification.
 
 - [Dash Core installation instructions](inv:user:std#dashcore-installation)
 - [Running Dash Core on testnet](inv:user:std#dashcore-testnet)
 
-Locate the `dash.conf` file by right-clicking the Dash Core icon and selecting `Open Wallet
-Configuration File`. Configure it as shown below (replace `<username>` and `<password>` with values
-of your choice):
+Locate the `dash.conf` file by right-clicking the Dash Core icon and selecting `Open Wallet Configuration File`. Configure it as shown below (replace `<username>` and `<password>` with values of your choice):
 
 ```ini
 testnet=1
@@ -72,25 +60,13 @@ Restart Dash Core to apply the changes.
 
 ### Using Dash Platform without Dash Core
 
-`SdkBuilder::with_core()` is intended for development. Instead of a Dash Core node, the SDK can
-get quorum public keys from Dash's quorum service by passing a `TrustedHttpContextProvider` (from
-the `rs-sdk-trusted-context-provider` crate) to `SdkBuilder::with_context_provider()`. Proofs are
-still verified, but the quorum keys come from that service rather than from your own node. To prove
-the quorum keys instead of trusting the service, use the crate's `VerifiedHttpContextProvider`,
-which checks each key with Dash Core quorum proofs starting from a checkpoint built into the crate
-(see its
-[README](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-sdk-trusted-context-provider/README.md#verified-quorum-keys-opt-in)). See the
-[SDK examples](https://github.com/dashpay/platform/tree/v5.1.1/packages/rs-sdk/examples) for usage.
-The [Evo SDK for JavaScript](../tutorials/introduction.md) uses the same approach and also verifies proofs.
+`SdkBuilder::with_core()` is intended for development. Instead of a Dash Core node, the SDK can get quorum public keys from Dash's quorum service by passing a `TrustedHttpContextProvider` (from the `rs-sdk-trusted-context-provider` crate) to `SdkBuilder::with_context_provider()`. Proofs are still verified, but the quorum keys come from that service rather than from your own node. To prove the quorum keys instead of trusting the service, use the crate's `VerifiedHttpContextProvider`, which checks each key with Dash Core quorum proofs starting from a checkpoint built into the crate (see its [README](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-sdk-trusted-context-provider/README.md#verified-quorum-keys-opt-in)). See the [SDK examples](https://github.com/dashpay/platform/tree/v5.1.1/packages/rs-sdk/examples) for usage. The [Evo SDK for JavaScript](../tutorials/introduction.md) uses the same approach and also verifies proofs.
 
-The Rust DAPI client can also perform read operations without a full node if proofs are not
-requested. See the [DAPI client example](#dapi-client-example) below for details.
+The Rust DAPI client can also perform read operations without a full node if proofs are not requested. See the [DAPI client example](#dapi-client-example) below for details.
 
 ## Create a new project
 
-Rust comes with a build tool and package manager called Cargo. Use it to create a new project by
-running the following command in your terminal. Replacing `dash_project` with your desired project
-name:
+Rust comes with a build tool and package manager called Cargo. Use it to create a new project by running the following command in your terminal. Replacing `dash_project` with your desired project name:
 
 ```shell
 cargo new dash_project
@@ -180,17 +156,12 @@ Identity balance: 932523994
 ## SDK documentation
 
 :::{seealso}
-For the current code, examples, and package layout, refer to the
-[Dash Platform monorepo](https://github.com/dashpay/platform) and the
-[Dash Platform Book](https://dashpay.github.io/platform/). Hosted API docs may lag behind the
-latest source changes.
+For the current code, examples, and package layout, refer to the [Dash Platform monorepo](https://github.com/dashpay/platform) and the [Dash Platform Book](https://dashpay.github.io/platform/). Hosted API docs may lag behind the latest source changes.
 :::
 
 ## DAPI client example
 
-This example demonstrates how to retrieve an identity from Dash Platform using the Rust DAPI client.
-It does not request or check proofs for the retrieved data, but it does not require a connection to
-a Dash Core full node.
+This example demonstrates how to retrieve an identity from Dash Platform using the Rust DAPI client. It does not request or check proofs for the retrieved data, but it does not require a connection to a Dash Core full node.
 
 Add the following dependencies to `Cargo.toml`:
 

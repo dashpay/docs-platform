@@ -50,8 +50,7 @@ A contact request can instead be sent as a private contact request, so that the 
 
 ### Implementation
 
-DashPay has many constraints as defined in the [DashPay data contract](https://github.com/dashpay/platform/blob/v5.1.1/packages/dashpay-contract/schema/v3/dashpay.schema.json).
-Note: as a system data contract, the version active on a network is determined by that network's active protocol version.
+DashPay has many constraints as defined in the [DashPay data contract](https://github.com/dashpay/platform/blob/v5.1.1/packages/dashpay-contract/schema/v3/dashpay.schema.json). Note: as a system data contract, the version active on a network is determined by that network's active protocol version.
 
 :::{seealso}
 See the [DashPay Dash Improvement Proposal (DIP)](https://github.com/dashpay/dips/blob/master/dip-0015.md) for more extensive background information and complete details about the data contract.
