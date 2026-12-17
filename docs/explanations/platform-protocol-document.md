@@ -65,7 +65,7 @@ Each application defines its own fields via document definitions in its data con
 | `domain` | `normalizedLabel` | string |
 | `domain` | `parentDomainName` | string |
 | `domain` | `normalizedParentDomainName` | string |
-| `domain` | `preorderSalt` | array (32 bytes), [transient](../reference/data-contracts.md#transient-properties). No longer used; kept so that older domain documents can still be read |
+| `domain` | `preorderSalt` | array (32 bytes), [transient](../reference/data-contracts.md#transient-properties). Unused; kept so that older domain documents can still be read |
 | `domain` | `records` | object |
 | `domain` | `records.identity` | array (32 bytes) |
 | `domain` | `subdomainRules` | object |
