@@ -14,7 +14,7 @@ For the current monorepo layout and lower-level implementation details, see the
 
 ## Usage
 
-### Cargo.toml
+### `Cargo.toml`
 
 To use this crate, define it as a dependency in your `Cargo.toml`. The SDK requires Rust 1.98 or
 newer.
@@ -46,6 +46,6 @@ The Dash Platform SDK supports mocking through the `mocks` feature which provide
 to define mock expectations and use the SDK without a connection to Platform.
 
 You can see examples of mocking in
-[mock_fetch.rs](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-sdk/tests/fetch/mock_fetch.rs)
+[`mock_fetch.rs`](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-sdk/tests/fetch/mock_fetch.rs)
 and
-[mock_fetch_many.rs](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-sdk/tests/fetch/mock_fetch_many.rs).
+[`mock_fetch_many.rs`](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-sdk/tests/fetch/mock_fetch_many.rs).

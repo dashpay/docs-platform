@@ -112,7 +112,7 @@ Documents support the following configuration options to provide flexibility in 
 | `keepsTransferHistory` | boolean | If true, transfers of these documents are recorded in the document history system contract. Default: false. |
 | `keepsPurchaseHistory` | boolean | If true, purchases of these documents are recorded in the document history system contract. Default: false. |
 | `keepsPricingHistory` | boolean | If true, price updates on these documents are recorded in the document history system contract. Default: false. |
-| `indexOnly` | boolean | If true, documents are never written to primary storage - the index entries are the rows. Requires protocol version 14; see [indexOnly document types](#indexonly-document-types). Default: false. |
+| `indexOnly` | boolean | If true, documents are never written to primary storage - the index entries are the rows. Requires protocol version 14; see [`indexOnly` document types](#indexonly-document-types). Default: false. |
 | `canBeErased` | boolean | If true, the retained revisions of a deleted document can be erased. Requires protocol version 15, `documentsKeepHistory: true`, and `canBeDeleted: true`. See [Document Removal](../protocol-ref/data-contract-document.md#document-removal). Default: false. |
 | `private` | object | `{"entrySize": <bytes>}` makes the type hold fixed-size encrypted entries, appended from the shielded pool, instead of documents. Requires protocol version 15; see [Private Document Types](../protocol-ref/data-contract-document.md#private-document-types). |
 
@@ -182,7 +182,7 @@ The following example (from the [DPNS contract's `domain` document](https://gith
 }
 ```
 
-#### indexOnly document types
+#### `indexOnly` document types
 
 :::{versionadded} 5.0.0
 Requires protocol version 14.
@@ -327,7 +327,7 @@ The `indices` array consists of one or more objects that each contain:
 * An optional `nullSearchable` element that indicates whether the index allows searching for NULL values. If `nullSearchable` is false (default: true) and all properties of the index are null then no reference is added.
 * An optional `contested` element that configures a masternode-voting contest over documents whose field values match a defined pattern (see [Contested indices](#contested-indices)). It is an object composed of `fieldMatches` (field and `regexPattern` conditions) and a `resolution` method.
 * Optional aggregate flags that let the index answer `COUNT` / `SUM` / `AVG` queries without walking every document (see [Aggregate index flags](#aggregate-index-flags)).
-* Optional ranked, time-range, `skipIfAbsent`, and `indexOnly` keywords added at protocol version 14 (see [Ranked index flags](#ranked-index-flags) and [indexOnly index keywords](#indexonly-index-keywords)).
+* Optional ranked, time-range, `skipIfAbsent`, and `indexOnly` keywords added at protocol version 14 (see [Ranked index flags](#ranked-index-flags) and [`indexOnly` index keywords](#indexonly-index-keywords)).
 
 :::{code-block} json
 :force:
@@ -457,7 +457,7 @@ Indices may also declare `integerRange`, which buckets the first index property'
 
 An index may declare `skipIfAbsent`, so that a document omitting a property of the index's skip set writes no entry and the index holds only documents carrying every skip property. `true` makes the skip set every optional property of the index; an array names the skip set explicitly. A skip property may sit at any position in the index and must not be listed in `required`. An absent property is distinct from an empty value: absence skips the index, while any present value indexes normally. On a stored type, a skip index cannot be contested or set `nullSearchable: false`; `indexOnly` types add the [rules below](#indexonly-index-keywords).
 
-#### indexOnly index keywords
+#### `indexOnly` index keywords
 
 :::{versionadded} 5.0.0
 Requires protocol version 14.

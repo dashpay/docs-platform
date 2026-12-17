@@ -148,7 +148,7 @@ A Platform entity identified by a 32-byte identifier. An identity holds a set of
 
 ## Index-only document type
 
-A [document](#document) type whose documents are never written to primary storage - its index entries are the rows. Only what the indices hold exists and is recoverable, which makes the type cheaper to store but queryable only along its declared indices. Introduced at protocol version 14. See [indexOnly document types](../reference/data-contracts.md#indexonly-document-types).
+A [document](#document) type whose documents are never written to primary storage - its index entries are the rows. Only what the indices hold exists and is recoverable, which makes the type cheaper to store but queryable only along its declared indices. Introduced at protocol version 14. See [`indexOnly` document types](../reference/data-contracts.md#indexonly-document-types).
 
 ## Layer (1, 2, 3)  
 

@@ -418,10 +418,10 @@ The table below describes the properties used to configure a contested index:
 | Property Name | Type | Description |
 | --- | --- | --- |
 | `fieldMatches` | array | (Optional) Array containing conditions to check. Without it, every document entered for the index values contends |
-| fieldMatches.field | string | Name of the field to check for matches (1-256 characters) |
-| fieldMatches.regexPattern | string | Regex used to check for matches (1-256 characters) |
-| resolution | integer | Method to resolve the contest:<br>`0` - masternode voting<br>`1` - Masternode voting without a Lock choice. The contest ends with a winner unless it is left open (see above), a tie goes to the earliest contender, and a contest that still has a single contender when the join window ends is awarded without a vote. **Added in 5.0.0.**<br>`2` - Masternode voting among documents. Each document entered for the index values is a contender of its own, so an identity may enter several. Votes name a document ID, and the result names the winning document. **Added in 5.1.0.** |
-| description | string | Optional free-text note (1-256 characters) |
+| `fieldMatches.field` | string | Name of the field to check for matches (1-256 characters) |
+| `fieldMatches.regexPattern` | string | Regex used to check for matches (1-256 characters) |
+| `resolution` | integer | Method to resolve the contest:<br>`0` - masternode voting<br>`1` - Masternode voting without a Lock choice. The contest ends with a winner unless it is left open (see above), a tie goes to the earliest contender, and a contest that still has a single contender when the join window ends is awarded without a vote. **Added in 5.0.0.**<br>`2` - Masternode voting among documents. Each document entered for the index values is a contender of its own, so an identity may enter several. Votes name a document ID, and the result names the winning document. **Added in 5.1.0.** |
+| `description` | string | Optional free-text note (1-256 characters) |
 
 From protocol version 15, registration also rejects a contested index that its index values cannot decide or key:
 
@@ -511,7 +511,7 @@ From protocol version 15, a document type with `documentsKeepHistory: true` may 
 
 ### Token costs
 
-The `tokenCost` option allows document types to require token payment for operations. When configured, users must pay a specified amount of tokens to perform each operation type. Each operation cost is defined as a [documentActionTokenCost](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L1980-L2027) object with the following properties:
+The `tokenCost` option allows document types to require token payment for operations. When configured, users must pay a specified amount of tokens to perform each operation type. Each operation cost is defined as a [`documentActionTokenCost`](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L1980-L2027) object with the following properties:
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
