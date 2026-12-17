@@ -4,7 +4,7 @@
 
 ### Install dependencies
 
-Several packages are required to use the Dash SDK. Install them by running:
+Several packages are required to use the Rust SDK. Install them by running:
 
 ```shell
 # Install required packages
@@ -37,7 +37,7 @@ Check if Rust is installed correctly by running:
 rustc --version
 ```
 
-You should see the installed version of Rust. The Dash SDK requires Rust 1.98 or newer. If an older
+You should see the installed version of Rust. The Rust SDK requires Rust 1.98 or newer. If an older
 version is installed, update it by running `rustup update`.
 
 ### Install Dash Core

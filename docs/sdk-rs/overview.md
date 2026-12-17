@@ -42,7 +42,7 @@ If you need the latest usage details, examples, or implementation references, pr
 
 ### Mocking
 
-The Dash Platform SDK supports mocking through the `mocks` feature which provides a convenient way
+The Rust SDK supports mocking through the `mocks` feature which provides a convenient way
 to define mock expectations and use the SDK without a connection to Platform.
 
 You can see examples of mocking in
