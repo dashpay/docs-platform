@@ -1,6 +1,6 @@
 # Release Checklist
 
-Per-release tasks for the docs. For editing conventions, see [CLAUDE.md](CLAUDE.md).
+Per-release tasks for the docs. For style and formatting rules, see [STYLE.md](STYLE.md). For editing conventions, see [CLAUDE.md](CLAUDE.md).
 
 ## Branching and pull requests
 
@@ -11,10 +11,10 @@ Per-release tasks for the docs. For editing conventions, see [CLAUDE.md](CLAUDE.
 ## DAPI endpoint review
 
 1. Diff the platform proto between the previous release tag and the current release branch — that's the source of truth for what changed. Proto source: `https://github.com/dashpay/platform/tree/<branch>/packages/dapi-grpc/protos`.
-2. For each affected endpoint, update both the detail page (`docs/reference/dapi-endpoints-*.md`) and the matching row on the overview page (`docs/reference/dapi-endpoints.md`), with the bold version annotation on the overview row.
+2. For each affected endpoint, update both the detail page (`docs/reference/dapi-endpoints-*.md`) and the matching row on the overview page (`docs/reference/dapi-endpoints.md`), with a bold version annotation on the overview row. The annotation format is in the "DAPI endpoint reference" section of [STYLE.md](STYLE.md).
 3. Bold and italic annotations follow the major release. On a new major release, demote the previous major release's bold annotations on the overview page to italics. On a minor release, leave the current major release's bold annotations as they are and add the new ones in bold.
 4. Re-run example requests against testnet and refresh response examples if necessary. Testnet state may have been wiped, so even unchanged endpoints may have stale data.
-5. Keep a `## Deprecated endpoints` section (just before `## Code reference`) on each endpoint detail page. List endpoints deprecated or removed in this release, each with an `attention` admonition naming the release and any replacement. Drop endpoints carried over from earlier releases; the previous-version docs still cover them. When nothing was deprecated, use: "There are no recently deprecated endpoints. For older endpoints, see the [previous version of this documentation](<previous-version link>)." Use descriptive link text, not "here".
+5. Update the `## Deprecated endpoints` section on each endpoint detail page, following the layout in [STYLE.md](STYLE.md). Add the endpoints deprecated or removed in this release, and drop endpoints carried over from earlier releases; the previous-version docs still cover them.
 
 ## Update "Previous version" links
 

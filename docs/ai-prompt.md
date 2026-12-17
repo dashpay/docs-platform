@@ -1,6 +1,6 @@
 # Create documentation for a new endpoint
 
-Use this endpoint documentation as a template to create documentation for new platform endpoints:
+Use this endpoint documentation as a template to create documentation for new Platform endpoints. Follow [STYLE.md](../STYLE.md), including its "DAPI endpoint reference" section, and update the overview page as described in [CLAUDE.md](../CLAUDE.md):
 
 ````markdown
 ### getVotePollsByEndDate
@@ -9,7 +9,8 @@ Retrieves vote polls that will end within a specified date range.
 
 **Returns**: A list of vote polls or a cryptographic proof.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -20,10 +21,12 @@ Retrieves vote polls that will end within a specified date range.
 | `ascending` | Boolean | No | Sort order for results |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested vote polls |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
+
 ```shell
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
@@ -36,11 +39,13 @@ grpcurl -proto protos/platform/v0/platform.proto \
   seed-1.testnet.networks.dash.org:1443 \
   org.dash.platform.dapi.v0.Platform/getVotePollsByEndDate
 ```
+
 :::
 ::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)
+
 ```json
 {
   "v0": {
@@ -58,6 +63,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
   }
 }
 ```
+
 :::
 ::::
 ````
