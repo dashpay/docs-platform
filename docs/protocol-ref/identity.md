@@ -19,7 +19,7 @@ Identities consist of multiple objects that are described in the following secti
 
 See the [identity implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/identity/v0/mod.rs#L41-L47) for more details.
 
-**Example Identity**
+**Example identity**
 
 ```json
 {
@@ -46,7 +46,7 @@ The identity `id` is a unique identifier created from the double sha256 hash of 
 `id = base58(sha256(sha256(<identity create funding outpoint>)))`
 
 :::{note}
-The identity `id` uses the Dash Platform specific `application/x.dash.dpp.identifier` content media type. For additional information, see the [js-dpp PR 252](https://github.com/dashevo/js-dpp/pull/252) that introduced it and [identifier.rs](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-value/src/types/identifier.rs).
+The identity `id` uses the Dash Platform specific `application/x.dash.dpp.identifier` content media type. For additional information, see the [js-dpp PR 252](https://github.com/dashevo/js-dpp/pull/252) that introduced it and [`identifier.rs`](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-value/src/types/identifier.rs).
 :::
 
 See rs-dpp for examples of using [InstantSend](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/identity/state_transition/asset_lock_proof/instant/instant_asset_lock_proof.rs#L142) or [ChainLocks](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/identity/state_transition/asset_lock_proof/chain/chain_asset_lock_proof.rs#L47) to create the identity ID.
@@ -388,4 +388,4 @@ The process to sign an identity create state transition consists of the followin
 2. Calculate the double SHA-256 hash of the encoded signable state transition
 3. Sign the hash from the previous step using the private key associated with the asset lock transaction, then add the result to the state transition's `signature` field
 4. For each public key of type `0` or `1` being added to the identity, sign the hash from step 2 using the respective private key and add the result to the public key's `signature` field. Keys of type `2`, `3`, or `4` must have an empty `signature`.
-5. Use Bincode to re-encode the state transition with all signatures and the identity id included
+5. Use Bincode to re-encode the state transition with all signatures and the identity ID included

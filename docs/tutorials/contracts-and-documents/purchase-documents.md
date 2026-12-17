@@ -10,7 +10,7 @@ In this tutorial, you purchase a document that its owner listed for sale. The ex
 
 - [General prerequisites](../../tutorials/introduction.md#prerequisites) (Node.js / Evo SDK installed)
 - A configured client: [Setup SDK Client](../setup-sdk-client.md)
-- A second identity for the buyer with enough credits to cover the price: [Tutorial: Register an Identity](../../tutorials/identities-and-names/register-an-identity.md)
+- A second identity for the buyer with enough credits to cover the price: [Tutorial: Register an identity](../../tutorials/identities-and-names/register-an-identity.md)
 - A document listed for sale by its owner: [Set a document price](set-a-document-price.md)
 
 ## Switch from the seller to the buyer

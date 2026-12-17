@@ -39,11 +39,11 @@ The following fields are included in all token transitions:
 
 | Field | Type | Size | Description |
 | --- | --- | --- | --- |
-| $identity-contract-nonce | unsigned integer | 64 bits | Identity contract nonce |
+| `$identity-contract-nonce` | unsigned integer | 64 bits | Identity contract nonce |
 | `$tokenContractPosition` | unsigned integer | 16 bits | Position of the token within the contract |
 | `$dataContractId` | array | 32 bytes | Data contract ID [generated](../protocol-ref/data-contract.md#data-contract-id) from the data contract's `ownerId` and `entropy` |
 | [`$tokenId`](#token-id) | array | 32 bytes | Token ID generated from the data contract ID and the token position |
-| $groupContractPosition<br>$groupActionId<br>$groupActionIsProposer | unsigned integer<br>array<br>boolean | 16 bits<br>32 bytes<br>- | Optional group multi-party authentication info, flattened from [GroupStateTransitionInfo](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/group/mod.rs#L49-L57) so the three fields appear at the top level of the transition. All three are present together or absent together. Since protocol version 13, a transition confirming an existing group action must carry the same `$dataContractId` and `$tokenContractPosition` as the original proposal. |
+| `$groupContractPosition`<br>`$groupActionId`<br>`$groupActionIsProposer` | unsigned integer<br>array<br>boolean | 16 bits<br>32 bytes<br>- | Optional group multi-party authentication info, flattened from [GroupStateTransitionInfo](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/group/mod.rs#L49-L57) so the three fields appear at the top level of the transition. All three are present together or absent together. Since protocol version 13, a transition confirming an existing group action must carry the same `$dataContractId` and `$tokenContractPosition` as the original proposal. |
 
 Each token transition must comply with the [token base transition defined in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/document/batch_transition/batched_transition/token_base_transition/v0/mod.rs#L45-L63).
 
@@ -224,7 +224,7 @@ This transition extends the [base transition](#token-base-transition) to include
 
 | Field | Type | Size | Description |
 | --- | --- | --- | --- |
-| `price` | Optional [TokenPricingSchedule](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/tokens/token_pricing_schedule.rs#L41-L57) | Variable | (Optional) Set the fixed price or tiered price. Tiered pricing entries consists of a *minimum token amount* (unsigned 64-bit) and a *price in credits* (unsigned 64-bit) applicable for purchases of that size or greater. The smallest amount tier also defines the *minimum purchasable amount*. If the lowest tier has amount > 1, users cannot buy less than that amount in a single purchase.  If multiple tiers are provided, they should be ordered by ascending minimum amount.<br>**Note:** Setting price to null disables direct purchases for the token. |
+| `price` | Optional [TokenPricingSchedule](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/tokens/token_pricing_schedule.rs#L41-L57) | Variable | (Optional) Set the fixed price or tiered price. Tiered pricing entries consists of a *minimum token amount* (unsigned 64-bit) and a *price in credits* (unsigned 64-bit) applicable for purchases of that size or greater. The smallest amount tier also defines the *minimum purchasable amount*. If the lowest tier has amount > 1, users cannot buy less than that amount in a single purchase.  If multiple tiers are provided, they should be ordered by ascending minimum amount.<br>**Note**: Setting price to null disables direct purchases for the token. |
 | `publicNote` | string | [<= 2048 bytes](#token-notes) | Optional public note |
 
 The pricing schedule is tagged by a `$type` field naming the form. A single fixed price uses `singlePrice`:

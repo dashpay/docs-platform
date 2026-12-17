@@ -42,7 +42,7 @@ Currently, names can be registered using the [DashPay Android wallet](https://pl
 ::::{dropdown} Can I register multiple names?
 
 :::{note}
-**Note**: the mobile apps do not currently support registering more than one name under the same mnemonic.
+The mobile apps do not currently support registering more than one name under the same mnemonic.
 :::
 
 Yes, each [identity](../explanations/identity.md) can have multiple names.

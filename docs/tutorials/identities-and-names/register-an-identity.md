@@ -8,7 +8,7 @@ The purpose of this tutorial is to walk through the steps necessary to register 
 
 ## Overview
 
-Identities serve as the basis for interactions with Dash Platform. They consist primarily of a public key used to register a unique entity on the network. Additional details regarding identities can be found in the [Identity description](../../explanations/identity.md).
+Identities serve as the basis for interactions with Dash Platform. They consist primarily of a public key used to register a unique entity on the network. Additional details regarding identities can be found in the [identity description](../../explanations/identity.md).
 
 ## Prerequisites
 

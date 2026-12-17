@@ -200,10 +200,10 @@ yarn dashmate config get core.rpc.users.dashmate --config=local_seed
 ### Remove broken build
 
 :::{warning}
-Only use these commands if you are certain your system is not running other Dashmate nodes or Docker services. The commands delete the dashmate configuration and all unused Docker containers, networks, and volumes.
+Only use these commands if you are certain your system is not running other dashmate nodes or Docker services. The commands delete the dashmate configuration and all unused Docker containers, networks, and volumes.
 :::
 
-For broken builds that cannot be repaired using `yarn reset`, the following commands will remove Docker and Dashmate data and may allow you to start over with `yarn setup`:
+For broken builds that cannot be repaired using `yarn reset`, the following commands will remove Docker and dashmate data and may allow you to start over with `yarn setup`:
 
 ```shell
 docker kill $(docker ps -q) # Stop all running containers
@@ -214,7 +214,7 @@ rm -rf ~/.dashmate          # Deletes the Dashmate configuration
 
 ### Use the Evo SDK
 
-To connect to the local network with the [Evo SDK for JavaScript](https://www.npmjs.com/package/@dashevo/evo-sdk), use the `localTrusted()` factory method. It connects to the local network's DAPI and uses the quorum sidecar that `yarn setup` enables on the seed node. See [Connect to a Local Devnet](./connecting-to-testnet.md#connect-to-a-local-devnet) for more detail. Install the SDK with `npm install @dashevo/evo-sdk` and save the example as an `.mjs` file, since it uses ES modules and top-level `await`.
+To connect to the local network with the [Evo SDK for JavaScript](https://www.npmjs.com/package/@dashevo/evo-sdk), use the `localTrusted()` factory method. It connects to the local network's DAPI and uses the quorum sidecar that `yarn setup` enables on the seed node. See [Connect to a local devnet](./connecting-to-testnet.md#connect-to-a-local-devnet) for more detail. Install the SDK with `npm install @dashevo/evo-sdk` and save the example as an `.mjs` file, since it uses ES modules and top-level `await`.
 
 ```javascript
 import { EvoSDK } from '@dashevo/evo-sdk';

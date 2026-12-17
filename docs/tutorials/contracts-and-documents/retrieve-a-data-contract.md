@@ -4,13 +4,13 @@
 
 # Retrieve a data contract
 
-In this tutorial, you retrieve the data contract created in the [Register a Data Contract tutorial](../../tutorials/contracts-and-documents/register-a-data-contract.md).
+In this tutorial, you retrieve the data contract created in the [Register a data contract tutorial](../../tutorials/contracts-and-documents/register-a-data-contract.md).
 
 ## Prerequisites
 
 - [General prerequisites](../../tutorials/introduction.md#prerequisites) (Node.js / Evo SDK installed)
 - A configured client: [Setup SDK Client](../setup-sdk-client.md)
-- A Dash Platform Contract ID: [Tutorial: Register a Data Contract](../../tutorials/contracts-and-documents/register-a-data-contract.md)
+- A Dash Platform Contract ID: [Tutorial: Register a data contract](../../tutorials/contracts-and-documents/register-a-data-contract.md)
 
 ## Code
 

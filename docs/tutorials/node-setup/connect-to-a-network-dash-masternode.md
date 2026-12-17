@@ -106,7 +106,7 @@ const sdk = EvoSDK.localTrusted();
 await sdk.connect();
 ```
 
-See [Connect to a Local Devnet](../connecting-to-testnet.md#connect-to-a-local-devnet) for more detail.
+See [Connect to a local devnet](../connecting-to-testnet.md#connect-to-a-local-devnet) for more detail.
 
 ## Testnet masternode setup
 
@@ -135,4 +135,4 @@ dashmate start
 
 ## Remote development network
 
-For development we recommend using either a local network created via dashmate as [described above](#local-network) or using Testnet. While configuring a remote development network is possible using the Dash network deployment tool, it is beyond the scope of this documentation. For details regarding this tool, please refer to the [GitHub repository](https://github.com/dashpay/dash-network-deploy).
+For development we recommend using either a local network created via dashmate as [described above](#local-network) or using testnet. While configuring a remote development network is possible using the Dash network deployment tool, it is beyond the scope of this documentation. For details regarding this tool, please refer to the [GitHub repository](https://github.com/dashpay/dash-network-deploy).

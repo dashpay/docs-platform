@@ -32,7 +32,7 @@ Standard Dash transactions moving Dash on the core blockchain ledger
 
 The first transaction in a block. Always created by a miner, it includes a single coinbase.
 
-## Core Chain
+## Core chain
 
 Layer 1 blockchain used for payments, governance, and providing the foundation for tier 2 masternode infrastructure (LLMQs, DML, PoSe, etc.)
 
@@ -78,11 +78,11 @@ A client application that leverages Dash Platform services
 
 ## Dash Platform Name Service (DPNS)
 
-A service used to register names on the Dash Platform. Can be extended to work in a DNS-like mode. Implemented as an application on top of Platform that leverages Platform capabilities
+A service used to register names on Dash Platform. Can be extended to work in a DNS-like mode. Implemented as an application on top of Platform that leverages Platform capabilities
 
 ## Dash Platform Protocol (DPP)
 
-Describes data structures and validation rules for the data structures used by Platform (e.g. Data Contract, Document, and State Transition). Data structures are defined using JSON-Schema based format
+Describes data structures and validation rules for the data structures used by Platform (e.g. data contract, document, and state transition). Data structures are defined using JSON-Schema based format
 
 ## Decentralized autonomous organization (DAO)
 
@@ -116,7 +116,7 @@ Layer 2 Platform storage
 
 An epoch is a fixed time period used to organize and manage blockchain operations. Dash Platform epochs are exactly 9.125 days (219 hours), resulting in 40 epochs (one [era](#era)) per year. Evonode reward payouts happen at the end of each epoch based on an evonode's validator set participation. The first epoch began at the genesis of Dash Platform.
 
-**Note:** Epochs are not determined by a certain number of blocks, but by a certain unix timestamp.
+**Note**: Epochs are not determined by a certain number of blocks, but by a certain unix timestamp.
 
 ## Era
 
@@ -148,7 +148,7 @@ A Platform entity identified by a 32-byte identifier. An identity holds a set of
 
 ## Index-only document type
 
-A [document](#document) type whose documents are never written to primary storage - its index entries are the rows. Only what the indices hold exists and is recoverable, which makes the type cheaper to store but queryable only along its declared indices. Introduced at protocol version 14. See [indexOnly document types](../reference/data-contracts.md#indexonly-document-types).
+A [document](#document) type whose documents are never written to primary storage - its index entries are the rows. Only what the indices hold exists and is recoverable, which makes the type cheaper to store but queryable only along its declared indices. Introduced at protocol version 14. See [`indexOnly` document types](../reference/data-contracts.md#indexonly-document-types).
 
 ## Layer (1, 2, 3)  
 
@@ -244,7 +244,7 @@ Dash fork of [Tendermint](https://tendermint.com/core) modified for use in Dash 
 
 A global testing environment in which developers can obtain and spend Dash that has no real-world value on a network that is very similar to the Dash [mainnet](#mainnet). See the <a href="https://docs.dash.org/en/stable/docs/core/examples/testing-applications.html" target="_blank">Testing Applications page</a> for a more detailed description of network types.
 
-See: [Intro to Testnet](../intro/testnet.md) for more information
+See: [Intro to testnet](../intro/testnet.md) for more information
 
 ## Time-range index
 

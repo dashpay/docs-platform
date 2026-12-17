@@ -14,7 +14,7 @@ Since all application data is submitted in the form of documents, data triggers 
 
 When document state transitions are received, DPP checks if there is a trigger associated with the document transition type and action. If there is, it then executes the trigger logic.
 
-**Note:** Successful execution of the trigger logic is necessary for the document to be accepted and applied to Platform state.
+**Note**: Successful execution of the trigger logic is necessary for the document to be accepted and applied to Platform state.
 
 ### Example
 

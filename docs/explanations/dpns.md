@@ -14,7 +14,7 @@ The [DPNS Dash Improvement Proposal (DIP)](https://github.com/dashpay/dips/blob/
 
 ### Relationship to identities
 
-DPNS names and [Identities](../explanations/identity.md) are tightly integrated. Identities provide a foundation that DPNS builds on to enable name-based interactions -- a user experience similar to what is found in non-cryptocurrency applications. With DPNS, users or application developers register a name and associate it with an identity. Once linked, the identity's private keys allow them to prove ownership of the name to establish trust when they interact with other users and applications.
+DPNS names and [identities](../explanations/identity.md) are tightly integrated. Identities provide a foundation that DPNS builds on to enable name-based interactions -- a user experience similar to what is found in non-cryptocurrency applications. With DPNS, users or application developers register a name and associate it with an identity. Once linked, the identity's private keys allow them to prove ownership of the name to establish trust when they interact with other users and applications.
 
 ## Details
 
@@ -78,7 +78,7 @@ The name record itself cannot be edited. A name's transfer, purchase, and listin
 
 ### Giving up a name
 
-A name's owner can give the name up in one of two ways:
+A name's owner can give the name up in one of the following ways:
 
 * **Delete** the name. The name becomes available again, and anyone can register it. Names that meet the [conflict resolution](#conflict-resolution) criteria were awarded through a masternode vote and cannot be deleted. They can only be tombstoned.
 * **Tombstone** the name by creating a tombstone document for it. Creating the tombstone removes the owner's name record, and nobody can register the name while the tombstone exists. Any name can be tombstoned, including one awarded through a masternode vote. A tombstone cannot be changed, deleted, or transferred, even by the identity that created it.
