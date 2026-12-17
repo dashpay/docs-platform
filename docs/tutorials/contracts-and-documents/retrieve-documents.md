@@ -4,13 +4,13 @@
 
 # Retrieve documents
 
-In this tutorial, you retrieve some of the current data from a data contract. Data is stored in the form of documents as described in the Dash Platform Protocol [Document explanation](../../explanations/platform-protocol-document.md).
+In this tutorial, you retrieve some of the current data from a data contract. Data is stored in the form of documents as described in the Dash Platform Protocol [document explanation](../../explanations/platform-protocol-document.md).
 
 ## Prerequisites
 
 - [General prerequisites](../../tutorials/introduction.md#prerequisites) (Node.js / Evo SDK installed)
 - A configured client: [Setup SDK Client](../setup-sdk-client.md)
-- (Optional) A Dash Platform Contract ID: [Tutorial: Register a Data Contract](../../tutorials/contracts-and-documents/register-a-data-contract.md) — a default testnet tutorial contract is provided
+- (Optional) A Dash Platform Contract ID: [Tutorial: Register a data contract](../../tutorials/contracts-and-documents/register-a-data-contract.md) — a default testnet tutorial contract is provided
 
 ## Code
 

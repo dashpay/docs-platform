@@ -4,13 +4,13 @@
 
 # Retrieve an identity
 
-In this tutorial, you retrieve the identity created in the [Register an Identity tutorial](../../tutorials/identities-and-names/register-an-identity.md).
+In this tutorial, you retrieve the identity created in the [Register an identity tutorial](../../tutorials/identities-and-names/register-an-identity.md).
 
 ## Prerequisites
 
 - [General prerequisites](../../tutorials/introduction.md#prerequisites) (Node.js / Evo SDK installed)
 - A configured client: [Setup SDK Client](../setup-sdk-client.md)
-- A Dash Platform Identity: [Tutorial: Register an Identity](../../tutorials/identities-and-names/register-an-identity.md)
+- A Dash Platform identity: [Tutorial: Register an identity](../../tutorials/identities-and-names/register-an-identity.md)
 
 ## Code
 

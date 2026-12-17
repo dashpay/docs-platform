@@ -49,7 +49,7 @@ Data contracts may also define the following top-level fields:
 | Contract field | Type | Description |
 | --- | --- | --- |
 | `tokens` | object | (Optional) Token definitions keyed by token contract position. Each entry configures base supply, maximum supply, minting and burning rules, and change control. See [Contract Tokens](../protocol-ref/data-contract-token.md). |
-| `groups` | object | (Optional) Groups that allow for specific multiparty actions on the contract. See [Data Contract groups](../protocol-ref/data-contract.md#data-contract-groups). |
+| `groups` | object | (Optional) Groups that allow for specific multiparty actions on the contract. See [Data contract groups](../protocol-ref/data-contract.md#data-contract-groups). |
 | `keywords` | array of strings | (Optional) Keywords associated with the contract to improve searchability via the `search` system contract. Maximum of 50 unique keywords. |
 | `description` | string | (Optional) Brief human-readable description of the contract (3-100 characters). Also added to the `search` system contract. |
 

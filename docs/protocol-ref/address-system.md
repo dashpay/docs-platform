@@ -99,7 +99,7 @@ Transfer credits from an existing identity to one or more Platform addresses.
 
 | Field | Type | Size | Description |
 | --- | --- | --- | --- |
-| `identityId` | array of bytes | 32 bytes | An [Identity ID](identity.md#identity-id) for the identity sending credits |
+| `identityId` | array of bytes | 32 bytes | An [identity ID](identity.md#identity-id) for the identity sending credits |
 | `recipientAddresses` | map | Varies | Map of destination [Platform addresses](#platform-address) to credit amounts |
 | `nonce` | unsigned integer | 64 bits | Identity nonce for this transition to prevent replay attacks |
 | `userFeeIncrease` | unsigned integer | 16 bits | Extra fee to prioritize processing if the mempool is full |
@@ -139,7 +139,7 @@ Add credits to an existing identity from Platform address balances.
 
 | Field | Type | Size | Description |
 | --- | --- | --- | --- |
-| `identityId` | array of bytes | 32 bytes | An [Identity ID](identity.md#identity-id) for the identity receiving the top-up |
+| `identityId` | array of bytes | 32 bytes | An [identity ID](identity.md#identity-id) for the identity receiving the top-up |
 | `inputs` | map | Varies | Map of source [Platform addresses](#platform-address) to (nonce, credits) pairs |
 | `output` | tuple | Varies | (Optional) Change output as (Platform address, credits) |
 | `feeStrategy` | array | Varies | [Fee deduction strategy](#fee-strategy) |

@@ -93,7 +93,7 @@ More detailed information about the `transitions` array can be found in the [doc
 | Field | Type | Size | Description |
 | --- | --- | --- | --- |
 | `proTxHash` | array of bytes | 32 bytes | An identifier based on a masternode or evonode's [provider registration transaction](inv:user:std#ref-txs-proregtx) hash |
-| `voterIdentityId` | array of bytes | 32 bytes | The voter's [Identity ID](../protocol-ref/identity.md#identity-id). This is a masternode identity based on the protx hash. |
+| `voterIdentityId` | array of bytes | 32 bytes | The voter's [identity ID](../protocol-ref/identity.md#identity-id). This is a masternode identity based on the protx hash. |
 | `vote` | [Vote](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/voting/votes/mod.rs#L45-L50) | Varies | Vote information |
 | `nonce` | unsigned integer | 64 bits | Identity nonce for this transition to prevent replay attacks |
 

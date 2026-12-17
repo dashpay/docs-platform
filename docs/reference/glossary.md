@@ -82,7 +82,7 @@ A service used to register names on Dash Platform. Can be extended to work in a 
 
 ## Dash Platform Protocol (DPP)
 
-Describes data structures and validation rules for the data structures used by Platform (e.g. Data Contract, Document, and State Transition). Data structures are defined using JSON-Schema based format
+Describes data structures and validation rules for the data structures used by Platform (e.g. data contract, document, and state transition). Data structures are defined using JSON-Schema based format
 
 ## Decentralized autonomous organization (DAO)
 

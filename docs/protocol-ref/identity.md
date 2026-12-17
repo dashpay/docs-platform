@@ -19,7 +19,7 @@ Identities consist of multiple objects that are described in the following secti
 
 See the [identity implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/identity/v0/mod.rs#L41-L47) for more details.
 
-**Example Identity**
+**Example identity**
 
 ```json
 {

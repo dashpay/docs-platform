@@ -14,7 +14,7 @@ Over time, users may want to convert some of their identity's [Platform credits]
 
 - [General prerequisites](../../tutorials/introduction.md#prerequisites) (Node.js / Evo SDK installed)
 - A configured client: [Setup SDK Client](../setup-sdk-client.md)
-- A Dash Platform Identity with a credit balance: [Tutorial: Register an Identity](../../tutorials/identities-and-names/register-an-identity.md)
+- A Dash Platform identity with a credit balance: [Tutorial: Register an identity](../../tutorials/identities-and-names/register-an-identity.md)
 - A Core chain address to receive the withdrawn credits as Dash
 
 ## Code

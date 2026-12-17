@@ -6,7 +6,7 @@
 
 The tutorials in this section walk through the steps necessary to begin building on Dash Platform using the Evo SDK for JavaScript. As all communication happens via the masternode hosted decentralized API (DAPI), you can begin using Dash Platform immediately without running a local blockchain node.
 
-Building on Dash Platform requires first registering an Identity and then registering a Data Contract describing the schema of data to be stored. Once that is done, data can be stored and updated by submitting Documents that comply with the Data Contract.
+Building on Dash Platform requires first registering an identity and then registering a data contract describing the schema of data to be stored. Once that is done, data can be stored and updated by submitting documents that comply with the data contract.
 
 ## Prerequisites
 
@@ -26,8 +26,8 @@ While going through each tutorial is advantageous, the subset of tutorials liste
 
 - [Obtaining test funds](../tutorials/create-and-fund-a-wallet.md)
 - [Setting up the SDK client](../tutorials/setup-sdk-client.md)
-- [Registering an Identity](../tutorials/identities-and-names/register-an-identity.md)
-- [Registering a Data Contract](../tutorials/contracts-and-documents/register-a-data-contract.md)
+- [Registering an identity](../tutorials/identities-and-names/register-an-identity.md)
+- [Registering a data contract](../tutorials/contracts-and-documents/register-a-data-contract.md)
 - [Submitting data](../tutorials/contracts-and-documents/submit-documents.md)
 
 ## Try it in the browser
