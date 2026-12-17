@@ -14,8 +14,10 @@ See the [gRPC Overview](../reference/dapi-endpoints-grpc-overview.md) for detail
 DAPI decodes Dash Core v24 blocks and transactions, including version 3 provider transactions (ProRegTx and ProUpServTx) and blocks whose coinbase special transaction is version 4. Version 3 provider transactions, previously refused with `INVALID_ARGUMENT`, are now accepted.
 :::
 
-**Returns**: The transaction ID (TXID) if successful  
-**Parameters**:
+**Returns**: The transaction ID (TXID) if successful
+
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -27,7 +29,8 @@ DAPI decodes Dash Core v24 blocks and transactions, including version 3 provider
 Two size checks were added. Raw transaction bytes exceeding the standard transaction weight limit are rejected with `RESOURCE_EXHAUSTED` before parsing, and a transaction whose computed weight exceeds that limit once parsed is rejected with `INVALID_ARGUMENT`. An empty or malformed transaction is also rejected with `INVALID_ARGUMENT`.
 :::
 
-#### Example request and response
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} JavaScript (dapi-client)
@@ -94,9 +97,13 @@ corePromiseClient.client.broadcastTransaction({ transaction: tx.toBuffer() })
 
 **Returns**: The height of the best block in the chain
 
-**Parameters**: None
+:::{rubric} Parameters
+:::
 
-#### Example request and response
+None.
+
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} JavaScript (dapi-client)
@@ -176,7 +183,8 @@ grpcurl -proto protos/core/v0/core.proto \
 
 **Returns**: A raw block
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -186,7 +194,8 @@ grpcurl -proto protos/core/v0/core.proto \
 
 One of `hash` or `height` must be provided; the request carries them as a `oneof`, so supplying both is not possible on the wire. Omitting both, or sending a blank `hash`, returns `INVALID_ARGUMENT`. A `height` above the chain tip also returns `INVALID_ARGUMENT`, passing through Core's own message, while a correctly formatted but unknown `hash` returns `NOT_FOUND` ("Block not found").
 
-#### Example request and response
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} JavaScript (dapi-client)
@@ -288,12 +297,17 @@ Note: The gRPCurl response `block` data is Base64 encoded
 
 ### getBlockchainStatus
 
-**Returns**: Blockchain status information from the Core chain  
-**Parameters**: None
+**Returns**: Blockchain status information from the Core chain
+
+:::{rubric} Parameters
+:::
+
+None.
 
 The response `status` is one of `NOT_STARTED`, `SYNCING`, `READY`, or `ERROR`, derived from Core: `ERROR` when Core reports any warning, `READY` when verification progress reaches at least 0.9999, and `SYNCING` otherwise. `NOT_STARTED` is defined on the wire but is not currently emitted, and `status` falls back to `ERROR` if the Core query itself fails. `chain.is_synced` is simply `status == READY`.
 
-#### Example request and response
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} JavaScript (dapi-client)
@@ -432,11 +446,15 @@ Note: The gRPCurl response `bestBlockHash` and `chainWork` data is Base64 encode
 
 **Returns**: Masternode status information from the Core chain
 
-**Parameters**: None
+:::{rubric} Parameters
+:::
+
+None.
 
 The response `status` is one of `UNKNOWN`, `WAITING_FOR_PROTX`, `POSE_BANNED`, `REMOVED`, `OPERATOR_KEY_CHANGED`, `PROTX_IP_CHANGED`, `READY`, or `ERROR`. Note two caveats: `pose_penalty` returns `0` both when there is no penalty and when the lookup fails, and `sync_progress` here is quantized to `0`, `1/3`, `2/3`, or `1`, unlike the continuous [`getBlockchainStatus`](#getblockchainstatus) `sync_progress`.
 
-#### Example request and response
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} JavaScript (dapi-client)
@@ -526,8 +544,10 @@ Note: The gRPCurl response `proTxHash` data is Base64 encoded.
 
 ### getTransaction
 
-**Returns**: A raw transaction  
-**Parameters**:
+**Returns**: A raw transaction
+
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -535,7 +555,8 @@ Note: The gRPCurl response `proTxHash` data is Base64 encoded.
 
 An empty or whitespace-only `id` returns `INVALID_ARGUMENT` ("id is not specified"). An unknown transaction returns `NOT_FOUND` ("Transaction not found").
 
-#### Example request and response
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} JavaScript (dapi-client)
@@ -653,8 +674,10 @@ DAPI decodes Dash Core v24 blocks and transactions, including version 3 provider
 
 This endpoint helps support simplified payment verification ([SPV](https://docs.dash.org/en/stable/docs/core/guide/operating-modes-simplified-payment-verification-spv.html)) via DAPI by providing access to block headers which can then be used to verify transactions and simplified masternode lists.
 
-**Returns**: streams the requested block header information  
-**Parameters**:
+**Returns**: streams the requested block header information
+
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -671,7 +694,8 @@ This endpoint helps support simplified payment verification ([SPV](https://docs.
 A node accepts at most 64 concurrent streams on this endpoint. A subscribe attempt beyond that returns `RESOURCE_EXHAUSTED` — back off and retry, or connect to a different node. An established stream can also be terminated with `RESOURCE_EXHAUSTED`; see [stream termination and backpressure](dapi-endpoints-grpc-overview.md#stream-termination-and-backpressure).
 :::
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -718,13 +742,17 @@ This endpoint returns the full masternode list from the genesis block to the cha
 
 **Returns**: Streams the requested masternode list updates
 
-**Parameters**: None
+:::{rubric} Parameters
+:::
+
+None.
 
 :::{versionadded} 4.1.0
 A node accepts at most 64 concurrent streams on this endpoint. A subscribe attempt beyond that returns `RESOURCE_EXHAUSTED` — back off and retry, or connect to a different node.
 :::
 
-#### Example request and response
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -765,8 +793,10 @@ DAPI decodes Dash Core v24 blocks and transactions, including version 3 provider
 The stream can deliver more than one transaction with the same txid. Platform re-signs an asset unlock transaction (payload version 2 or later) when it expires, and the txid leaves out the quorum signing information, so every re-signed instance shares one txid. Core relays each instance, and the stream now delivers every distinct instance instead of only the first. Clients that deduplicate by txid should compare the full transaction instead. An instance already delivered during the historical replay is not sent again when it arrives live.
 :::
 
-**Returns**: streams the requested transaction information  
-**Parameters**:
+**Returns**: streams the requested transaction information
+
+:::{rubric} Parameters
+:::
 
 The `bloom_filter` message is optional. Omitting it streams all transactions. When it is supplied, `v_data` must be non-empty and `n_hash_funcs` must be between 1 and 50.
 
@@ -792,7 +822,8 @@ An interrupted mempool snapshot has no equivalent cursor because the request spe
 A node accepts at most 64 concurrent streams on this endpoint. A subscribe attempt beyond that returns `RESOURCE_EXHAUSTED` — back off and retry, or connect to a different node. An established stream can also be terminated with `RESOURCE_EXHAUSTED`; see [stream termination and backpressure](dapi-endpoints-grpc-overview.md#stream-termination-and-backpressure).
 :::
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 :::{note}
 Set `count` to 0 to continuously stream new data.

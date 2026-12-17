@@ -238,7 +238,7 @@ The query modifiers described here determine how query results are sorted and wh
 
 ### Ordering compound indexes
 
-For indices composed of multiple fields ([example from the DPNS data contract](https://github.com/dashpay/platform/blob/master/packages/dpns-contract/schema/v2/dpns-contract-documents.json)), the sort order in an `orderBy` must either match the order defined in the data contract OR be the inverse order.
+For indices composed of multiple fields ([example from the DPNS data contract](https://github.com/dashpay/platform/blob/v5.1.1/packages/dpns-contract/schema/v2/dpns-contract-documents.json)), the sort order in an `orderBy` must either match the order defined in the data contract OR be the inverse order.
 
 ### Combining a cursor with a range operator
 

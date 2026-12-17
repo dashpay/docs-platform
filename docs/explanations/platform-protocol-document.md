@@ -16,7 +16,7 @@ Most document types store each document as a JSON body with the base fields desc
 
 ### Base fields
 
-Dash Platform Protocol (DPP) defines a set of base fields that may appear on documents. For the [reference implementation](https://github.com/dashpay/platform/tree/master/packages/rs-dpp), the base fields shown below are defined in the [document base fields](https://github.com/dashpay/platform/blob/master/packages/rs-dpp/src/document/fields.rs).
+Dash Platform Protocol (DPP) defines a set of base fields that may appear on documents. For the [reference implementation](https://github.com/dashpay/platform/tree/master/packages/rs-dpp), the base fields shown below are defined in the [document base fields](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/document/fields.rs).
 
 | Field Name | Description |
 | - | - |

@@ -78,7 +78,7 @@ Contract moderation, introduced in protocol version 14, lets a data contract kee
 | [`getIdentityKeysRemainingBudgets`](../reference/dapi-endpoints-platform-endpoints.md#getidentitykeysremainingbudgets) | **Added in Dash Platform v5.0.0**<br>Returns what is left of the credit budgets of an identity's keys. |
 | [`getIdentityNonce`](../reference/dapi-endpoints-platform-endpoints.md#getidentitynonce) | Returns the current identity nonce |
 | [`getIdentitiesBalances`](../reference/dapi-endpoints-platform-endpoints.md#getidentitiesbalances) | **Updated in Dash Platform v5.0.0**<br>Retrieves the balances for a list of identities. Rejects an empty ID list when a proof is requested. |
-| [`getIdentitiesContractKeys`](../reference/dapi-endpoints-platform-endpoints.md#getidentitiescontractkeys) | **Updated in Dash Platform v5.0.0**<br>Returns keys associated to a specific contract for multiple Identities. Rejects an empty ID list when a proof is requested. |
+| [`getIdentitiesContractKeys`](../reference/dapi-endpoints-platform-endpoints.md#getidentitiescontractkeys) | **Updated in Dash Platform v5.0.0**<br>Returns keys associated to a specific contract for multiple identities. Rejects an empty ID list when a proof is requested. |
 
 ### Security groups
 

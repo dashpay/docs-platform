@@ -138,7 +138,8 @@ Retrieves the contested resources for a specific contract, document type, and in
 
 **Returns**: A list of contested resource values or a cryptographic proof.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -152,7 +153,8 @@ Retrieves the contested resources for a specific contract, document type, and in
 | `order_ascending` | Boolean | No | Sort order for results |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested contested resources |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -212,7 +214,8 @@ Retrieves the voting record of a specific identity.
 
 **Returns**: A list of contested resource votes or a cryptographic proof.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -223,7 +226,8 @@ Retrieves the voting record of a specific identity.
 | `start_at_vote_poll_id_info` | Object | No | Start poll ID information for pagination |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested identity votes |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -343,7 +347,8 @@ Retrieves the voters for a specific contender associated with a contested resour
 
 **Returns**: A list of voters or a cryptographic proof.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -357,7 +362,8 @@ Retrieves the voters for a specific contender associated with a contested resour
 | `order_ascending` | Boolean | No | Sort order for results |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested voters |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -423,7 +429,8 @@ Retrieves the state of a vote for a specific contested resource.
 
 **Returns**: The state of the contested resource vote, including the current contenders and the tally of votes.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -437,7 +444,8 @@ Retrieves the state of a vote for a specific contested resource.
 | `count` | Integer | No | Number of results to return. See [Result limits and pagination](#result-limits-and-pagination) |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested vote state |
 
-**Response Object** (`contestedResourceContenders`)
+:::{rubric} Response object (`contestedResourceContenders`)
+:::
 
 | Name | Type | Description |
 | --- | --- | --- |
@@ -457,7 +465,8 @@ When the contest has finished, `finishedVoteInfo` contains:
 | `finishedAtBlockTimeMs` | String (uint64) | Block time in milliseconds at which the contest concluded |
 | `finishedAtEpoch` | Integer | Epoch in which the contest concluded |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -519,7 +528,8 @@ Retrieves vote polls that will end within a specified date range.
 
 **Returns**: A list of vote polls or a cryptographic proof.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -530,14 +540,16 @@ Retrieves vote polls that will end within a specified date range.
 | `ascending` | Boolean | No | Sort order for results |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested vote polls |
 
-**Response Object**
+:::{rubric} Response object
+:::
 
 | Name | Type | Description |
 | --- | --- | --- |
 | `votePollsByTimestamps` | Array | Vote polls grouped by end timestamp. Each entry has a `timestamp` and a `serializedVotePolls` array holding the serialized vote polls ending at that time, contested resource and yes/no alike |
 | `finishedResults` | Boolean | `true` when the returned page is the last one for the requested range |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -624,14 +636,16 @@ Returns the state of a yes/no vote poll: whether it is open or finished, its res
 
 **Returns**: The poll's state, or a cryptographic proof.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
 | `vote_poll_id` | Bytes | Yes | The poll's 32-byte ID |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the poll's state |
 
-**Response Object**
+:::{rubric} Response object
+:::
 
 When no poll was ever opened with the requested ID, `state` has neither `started` nor `finished` set.
 
@@ -644,7 +658,8 @@ When no poll was ever opened with the requested ID, `state` has neither `started
 | `proof` | Object | Returned instead of `state` when `prove` is `true` |
 | `metadata` | Object | Metadata about the blockchain state. See [metadata details](#data-proofs-and-metadata) for complete information |
 
-**Block fields** (`started`, `start_block`, and `finalization_block`)
+:::{rubric} Block fields (`started`, `start_block`, and `finalization_block`)
+:::
 
 | Name | Type | Description |
 | --- | --- | --- |
@@ -653,7 +668,8 @@ When no poll was ever opened with the requested ID, `state` has neither `started
 | `time_ms` | Integer | The block time, in milliseconds |
 | `epoch` | Integer | The epoch of the block |
 
-**Poll fields** (`vote_poll`)
+:::{rubric} Poll fields (`vote_poll`)
+:::
 
 | Name | Type | Description |
 | --- | --- | --- |
@@ -662,7 +678,8 @@ When no poll was ever opened with the requested ID, `state` has neither `started
 | `absolute` | Integer | Set when the minimum is a fixed voting power: the least yes plus no voting power the poll needs to pass |
 | `fraction_of_total` | Object | Set when the minimum is a share of the total voting power of the masternode list in the block that closes the poll, PoSe-banned masternodes left out: a `numerator`, a `denominator`, and a `rounding` mode (`DOWN`, `UP`, `DOWN_PLUS_ONE`, or `UP_MINUS_ONE`) that turns the share into a whole voting power |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -733,7 +750,8 @@ Returns how a masternode voted on a yes/no vote poll and how many times it has v
 
 **Returns**: The masternode's vote, or a cryptographic proof.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -741,7 +759,8 @@ Returns how a masternode voted on a yes/no vote poll and how many times it has v
 | `vote_poll_id` | Bytes | Yes | The poll's 32-byte ID |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the masternode's vote |
 
-**Response Object**
+:::{rubric} Response object
+:::
 
 | Name | Type | Description |
 | --- | --- | --- |
@@ -752,7 +771,8 @@ Returns how a masternode voted on a yes/no vote poll and how many times it has v
 
 `entry.vote` is not set when the masternode has not voted on the poll, or when its votes were removed because the poll finished.
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -807,15 +827,18 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 ### getDataContract
 
-**Returns**: [Data Contract](../explanations/platform-protocol-data-contract.md) information for the requested data contract  
-**Parameters**:
+**Returns**: [Data Contract](../explanations/platform-protocol-data-contract.md) information for the requested data contract
+
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
 | `id` | Bytes | Yes | A data contract `id` |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested data contract. The data requested is encoded as part of the proof in the response. |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} JavaScript (dapi-client)
@@ -1112,14 +1135,16 @@ An empty `ids` array is now rejected with `INVALID_ARGUMENT` on proved requests.
 
 **Returns**: [Data Contract](../explanations/platform-protocol-data-contract.md) information for the requested data contracts
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
 | `ids` | Array | Yes | An array of data contract IDs. An empty array is rejected with `INVALID_ARGUMENT` when `prove` is `true`; without a proof it returns an empty result |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested data contracts |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -1181,7 +1206,8 @@ Enumerates every data contract on Platform, one page at a time, in ascending con
 
 **Returns**: A page of [Data Contract](../explanations/platform-protocol-data-contract.md) entries, each with the contract ID and (unless `ids_only` is set) the serialized contract, or a cryptographic proof. The response uses the same `GetDataContractsResponse` message as [`getDataContracts`](#getdatacontracts).
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -1193,7 +1219,8 @@ Enumerates every data contract on Platform, one page at a time, in ascending con
 
 A cursor that is not 32 bytes long is rejected with `INVALID_ARGUMENT`. When no contracts remain, the response contains an empty `data_contract_entries` list rather than a `NotFound` error. A page with fewer entries than `limit` is the last page; otherwise pass the last entry's `identifier` as `start_after` to fetch the next page.
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -1257,7 +1284,8 @@ Returns the current version number of each requested data contract. Clients can 
 
 **Returns**: One entry per distinct requested contract ID, in contract ID order, or a cryptographic proof. Each entry contains the contract `identifier`, its current `version` (absent when no contract has that ID), and the serialized `data_contract` when `include_contracts` is set and the contract exists.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -1267,7 +1295,8 @@ Returns the current version number of each requested data contract. Clients can 
 
 From protocol version 14, every contract has a small version record stored beside it. When `include_contracts` is not set, the response is read from that record and a proof covers only the version records (a few hundred bytes per contract) rather than the full contracts. When `include_contracts` is set, or on protocol versions before 14, the proof is the same multi-contract proof that [`getDataContracts`](#getdatacontracts) returns.
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -1337,14 +1366,16 @@ Returns the two fee pots of a data contract. From protocol version 14, a documen
 
 **Returns**: The `owner` and `moderators` pots, or a cryptographic proof. Each pot contains the `credits` it holds and, if the pot has ever been claimed, its `last_claim`: the `epoch` and block time (`time_ms`) of the most recent claim and the `claimant_id` of the identity that signed it. `last_claim` is unset for a pot that has never been claimed.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
 | `contract_id` | Bytes | Yes | The 32-byte ID of the data contract. An ID that is not 32 bytes is rejected with `INVALID_ARGUMENT`, and an ID with no contract returns `NotFound` |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains both pots and their last claims |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -1409,8 +1440,10 @@ grpcurl -proto protos/platform/v0/platform.proto \
 A `limit` outside 1 to 10 is now rejected with `INVALID_ARGUMENT`, and a non-zero `offset` is rejected with `INVALID_ARGUMENT` on proved requests.
 :::
 
-**Returns**: [Data Contract](../explanations/platform-protocol-data-contract.md) information for the requested data contract  
-**Parameters**:
+**Returns**: [Data Contract](../explanations/platform-protocol-data-contract.md) information for the requested data contract
+
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -1420,7 +1453,8 @@ A `limit` outside 1 to 10 is now rejected with `INVALID_ARGUMENT`, and a non-zer
 | `offset` | Integer | No | The offset of the first revision to return. A non-zero `offset` is rejected with `INVALID_ARGUMENT` when `prove` is `true` |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested data contract. The data requested is encoded as part of the proof in the response. |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} JavaScript (dapi-client)
@@ -1602,7 +1636,8 @@ The request envelope is `oneof version { v0; v1; }`. Pick a version per call:
 - **v1** (default for new code, v4.0+) — typed request fields and aggregate `select` modes.
 - **v0** (legacy) — CBOR-encoded `where` / `order_by` byte strings. Fetch only.
 
-**Common request fields** (apply to every variant below)
+:::{rubric} Common request fields (apply to every variant below)
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -1620,7 +1655,8 @@ For v1, see also the [doctype-level aggregate flags](../protocol-ref/data-contra
 
 Returns matched documents.
 
-**Mode-specific request fields**
+:::{rubric} Mode-specific request fields
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -1629,7 +1665,8 @@ Returns matched documents.
 
 For v1, `selects` may be omitted (defaults to `[Select{ function: DOCUMENTS }]`) or set explicitly.
 
-**Example Request**
+:::{rubric} Example request
+:::
 
 ::::{tab-set}
 :::{tab-item} v1 (gRPCurl)
@@ -1714,7 +1751,8 @@ client.platform.getDataContract(contractId).then((contractResponse) => {
 :::
 ::::
 
-**Example Response**
+:::{rubric} Example response
+:::
 
 ::::{tab-set}
 :::{tab-item} v1 (gRPCurl)
@@ -1799,7 +1837,8 @@ client.platform.getDataContract(contractId).then((contractResponse) => {
 
 Returns one aggregate count, or per-group counts when `group_by` is set. Requires the doctype to set `documentsCountable: true` (and `rangeCountable: true` for range-grouped queries). See [aggregate query flags](../protocol-ref/data-contract-document.md#aggregate-query-flags).
 
-**Mode-specific request fields**
+:::{rubric} Mode-specific request fields
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -1808,14 +1847,16 @@ Returns one aggregate count, or per-group counts when `group_by` is set. Require
 
 `limit` is rejected for `group_by=[]` and `group_by=[in_field]` (the result is bounded by construction). `limit: 0` is rejected with `InvalidLimit` in every mode — omit the field to request the server default (SDK bindings that require a numeric argument use `-1`). `start_at` / `start_after` are not valid in this mode — paginate by narrowing the where clause. See [aggregate query limits](query-syntax.md#aggregate-query-limits) for the full per-mode contract.
 
-**Response shape**
+:::{rubric} Response shape
+:::
 
 - `group_by = []` → `counts.aggregate_count` (single integer).
 - `group_by = [...]` → `counts.entries[]` of `{ in_key?, key, count }`.
 
 `IN` values that match no documents are omitted from `counts.entries` rather than returned with `count: 0`. Comparing the request's `IN` array against the returned `key` values detects "queried but absent."
 
-**Example Request**
+:::{rubric} Example request
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -1843,7 +1884,8 @@ grpcurl -proto protos/platform/v0/platform.proto \
 :::
 ::::
 
-**Example Response**
+:::{rubric} Example response
+:::
 
 ```json
 {
@@ -1867,7 +1909,8 @@ Count values use `[jstype = JS_STRING]` on the proto, so JavaScript clients rece
 
 Returns the sum of an integer field across matched documents, or per-group sums when `group_by` is set. Requires the doctype to set `documentsSummable: "<property>"` (and `rangeSummable: true` for range-grouped queries). See [aggregate query flags](../protocol-ref/data-contract-document.md#aggregate-query-flags).
 
-**Mode-specific request fields**
+:::{rubric} Mode-specific request fields
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -1876,12 +1919,14 @@ Returns the sum of an integer field across matched documents, or per-group sums 
 
 `limit` follows the same rules as Count: rejected for `group_by=[]` and `group_by=[in_field]`, and `limit: 0` is rejected with `InvalidLimit` in every mode. `start_at` / `start_after` are not valid. See [aggregate query limits](query-syntax.md#aggregate-query-limits).
 
-**Response shape**
+:::{rubric} Response shape
+:::
 
 - `group_by = []` → `sums.aggregate_sum` (signed integer).
 - `group_by = [...]` → `sums.entries[]` of `{ in_key?, key, sum }`.
 
-**Example Request**
+:::{rubric} Example request
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -1909,7 +1954,8 @@ grpcurl -proto protos/platform/v0/platform.proto \
 :::
 ::::
 
-**Example Response**
+:::{rubric} Example response
+:::
 
 ```json
 {
@@ -1933,7 +1979,8 @@ Returns a `(count, sum)` pair the client divides to compute the average, or per-
 
 Why `(count, sum)` instead of a single `average`? Returning the pair preserves full precision and lets the client pick how to represent the result (integer division, floating-point, decimal).
 
-**Mode-specific request fields**
+:::{rubric} Mode-specific request fields
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -1942,12 +1989,14 @@ Why `(count, sum)` instead of a single `average`? Returning the pair preserves f
 
 `limit` follows the same rules as Count: rejected for `group_by=[]` and `group_by=[in_field]`, and `limit: 0` is rejected with `InvalidLimit` in every mode. `start_at` / `start_after` are not valid. See [aggregate query limits](query-syntax.md#aggregate-query-limits).
 
-**Response shape**
+:::{rubric} Response shape
+:::
 
 - `group_by = []` → `averages.aggregate_average` of `{ count, sum }`.
 - `group_by = [...]` → `averages.entries[]` of `{ in_key?, key, count, sum }`.
 
-**Example Request**
+:::{rubric} Example request
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -1975,7 +2024,8 @@ grpcurl -proto protos/platform/v0/platform.proto \
 :::
 ::::
 
-**Example Response**
+:::{rubric} Example response
+:::
 
 ```json
 {
@@ -2003,7 +2053,8 @@ Requires protocol version 14.
 
 Returns the top or bottom groups by their aggregate value. A request routes here when it carries an aggregate `selects` projection, exactly one `group_by` property, and exactly one `order_by` clause naming the selected aggregate - the reserved `$count` sentinel for `COUNT(*)`, otherwise the aggregated field.
 
-**Mode-specific request fields**
+:::{rubric} Mode-specific request fields
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -2034,7 +2085,8 @@ No protocol-version gate of its own, but depends in practice on protocol version
 
 Performs a provable semi-join. Presence of the `chained` message selects this mode: the request's own `document_type`, `where_clauses`, `order_by`, and `limit` describe the **inner** query, and the outer half is derived from the proven inner results rather than sent.
 
-**Mode-specific request fields**
+:::{rubric} Mode-specific request fields
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -2061,7 +2113,8 @@ A node predating this field ignores it and serves the plain inner query, which f
 
 Returns a page plus sub-queries derived from it, answered as one merged proof over a single state root. Presence of any `sub_queries` selects this mode: the request's own contract, document type, clauses, and `limit` describe the **page**, and each sub-query's `IN` clause is derived by the node from the page's - or an earlier sub-query's - proven documents.
 
-**Sub-query fields**
+:::{rubric} Sub-query fields
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -2073,7 +2126,8 @@ Returns a page plus sub-queries derived from it, answered as one merged proof ov
 | `kind` | Enum | Yes | `DOCUMENTS` (the matching documents) or `COUNT` (one count per derived value). |
 | `bind` | Typed | No | Where the derived values come from. Absent makes the sub-query a sibling: an independent query proven under the same root. |
 
-**Binding fields**
+:::{rubric} Binding fields
+:::
 
 | Name | Type | Description |
 | --- | --- | --- |
@@ -2099,7 +2153,8 @@ Adds a `v1` request and response. From protocol version 15, nodes serve only `v1
 
 A request naming a private document type is rejected with `INVALID_ARGUMENT`. A `v1` request naming a document type that does not keep history is also rejected with `INVALID_ARGUMENT`; a `v0` request does not check this.
 
-**Parameters (`v1`)**:
+:::{rubric} Parameters (`v1`)
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -2117,7 +2172,8 @@ A request naming a private document type is rejected with `INVALID_ARGUMENT`. A 
 
 Revision filters require the retained history to hold every revision from 1 to the latest. If it has a gap, the request is rejected with `INVALID_ARGUMENT`; use `start_at_ms` and `start_after` instead.
 
-**Parameters (`v0`)**:
+:::{rubric} Parameters (`v0`)
+:::
 
 `v0` is served only before protocol version 15.
 
@@ -2131,7 +2187,8 @@ Revision filters require the retained history to hold every revision from 1 to t
 | `start_at_ms` | Integer | No | Only return results *after* this time in milliseconds; the bound is exclusive. |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested document history. The data requested is encoded as part of the proof in the response. |
 
-**Response Object (`v1`)**
+:::{rubric} Response object (`v1`)
+:::
 
 | Name | Type | Description |
 | --- | --- | --- |
@@ -2146,7 +2203,8 @@ Revision filters require the retained history to hold every revision from 1 to t
 
 Lifecycle fields at their proto3 default (an `ACTIVE` state or a zero timestamp) are omitted from the response.
 
-**Example Request**
+:::{rubric} Example request
+:::
 
 ::::{tab-set}
 :::{tab-item} v1 (gRPCurl)
@@ -2277,7 +2335,8 @@ Returns a page of the entries of a [private document type](../protocol-ref/data-
 
 **Returns**: A page of the store's entries and the number of entries it holds, or a cryptographic proof.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -2290,7 +2349,8 @@ The request has no `count` or `limit`. A store is divided into chunks of a fixed
 
 A request is rejected with `INVALID_ARGUMENT` before protocol version 15, or if the document type is not private. A data contract or document type that does not exist returns `NOT_FOUND`.
 
-**Response Object**
+:::{rubric} Response object
+:::
 
 | Name | Type | Description |
 | --- | --- | --- |
@@ -2301,7 +2361,8 @@ A request is rejected with `INVALID_ARGUMENT` before protocol version 15, or if 
 
 Platform does not read an entry's `data`. The block height and time are written by Platform when the entry is appended, so a recipient can rely on them once they come from a verified proof. In an unproved response, they are the node's word.
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -2373,7 +2434,8 @@ Returns an identity's status on one or more moderation lists of a moderated data
 
 **Returns**: The identity's status on the requested lists, or a cryptographic proof.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -2384,7 +2446,8 @@ Returns an identity's status on one or more moderation lists of a moderated data
 
 A request is rejected with `INVALID_ARGUMENT` if `lists` is empty, names a list twice, or names a list the contract doesn't keep, or if the contract isn't moderated.
 
-**Response Object**
+:::{rubric} Response object
+:::
 
 The status covers only the lists named in the request. Fields for a list that wasn't read are left unset rather than reported as empty.
 
@@ -2409,7 +2472,8 @@ Every ban, suspension, warning, document removal, and team action carries a reas
 | `documents` | Array | Up to 16 documents on the moderated contract that the reason is about, each with a `document_type_name` and a 32-byte `document_id`. No document is listed twice |
 | `reason_document_id` | Bytes (optional) | The 32-byte ID of a `reason` document in the moderation charters system contract. For an action by a seated elected team, it must be a reason listed by the team's proposal; otherwise it isn't checked |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -2487,7 +2551,8 @@ Returns one page of a moderated contract's banlist, suspension list, or warning 
 
 **Returns**: A page of list entries, or a cryptographic proof.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -2499,7 +2564,8 @@ Returns one page of a moderated contract's banlist, suspension list, or warning 
 
 To read the next page, pass the last `identity_id` returned as `start_after`. A page with fewer entries than the limit is the last one.
 
-**Response Object**
+:::{rubric} Response object
+:::
 
 | Name | Type | Description |
 | --- | --- | --- |
@@ -2510,7 +2576,8 @@ To read the next page, pass the last `identity_id` returned as `start_after`. A 
 | `entries.entries[]`<br>`.warnings` | Array | Warning list only: every warning the identity carries, oldest first, each with `warned_at` and `reason`. The latest warning is why the identity is on the list |
 | `metadata` | Object | Metadata about the blockchain state. See [metadata details](#data-proofs-and-metadata) for complete information |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -2586,7 +2653,8 @@ Returns the removal records of documents that a contract's moderators deleted fr
 
 **Returns**: A list of document removal records, or a cryptographic proof.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -2601,7 +2669,8 @@ Returns the removal records of documents that a contract's moderators deleted fr
 
 \* Exactly one of `document_ids` or `page` must be set. A request with neither is rejected with `INVALID_ARGUMENT`, as is a request for a document type that doesn't exist or doesn't keep removal records.
 
-**Response Object**
+:::{rubric} Response object
+:::
 
 | Name | Type | Description |
 | --- | --- | --- |
@@ -2616,7 +2685,8 @@ Returns the removal records of documents that a contract's moderators deleted fr
 | `removals.removals[]`<br>`.kept_fields` | Bytes | The values the record keeps for the paths listed in the document type's `moderatorAbilities.deleteKeepsFields`, in that order. Each path is encoded as `0` when the document held no value there, or `1` followed by the value encoded the way the document encodes its properties. Decode it using the contract's document type. Empty when the type keeps no fields |
 | `metadata` | Object | Metadata about the blockchain state. See [metadata details](#data-proofs-and-metadata) for complete information |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -2686,7 +2756,8 @@ Returns one page of the actions that an elected contract's seated moderation tea
 
 **Returns**: A list of team actions, or a cryptographic proof.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -2700,7 +2771,8 @@ Returns one page of the actions that an elected contract's seated moderation tea
 
 A request for a contract with no document type that sets `moderatorAbilities.deleteSettled` is rejected with `INVALID_ARGUMENT`.
 
-**Response Object**
+:::{rubric} Response object
+:::
 
 | Name | Type | Description |
 | --- | --- | --- |
@@ -2717,7 +2789,8 @@ A request for a contract with no document type that sets `moderatorAbilities.del
 | `actions.actions[]`<br>`.approval_count` | UInt32 | The number of approvals the action holds, including the proposer's. For an active action this is an upper bound: an approval from a member who has since left the team is only dropped when a later approval is processed. For the exact figure, get the action's signers with [`getContractTeamActionSigners`](#getcontractteamactionsigners) and count those still on the team |
 | `metadata` | Object | Metadata about the blockchain state. See [metadata details](#data-proofs-and-metadata) for complete information |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -2791,7 +2864,8 @@ Returns the team members that approved one of the actions an elected contract's 
 
 **Returns**: The IDs of the members that approved the action, or a cryptographic proof.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -2802,7 +2876,8 @@ Returns the team members that approved one of the actions an elected contract's 
 
 The response's `signers.signer_ids` lists the 32-byte IDs of the approving members in ID order. The proposer is included unless it has left the team and its approval was dropped. The list is empty when there is no action with that ID and status.
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -2863,7 +2938,8 @@ Returns how many counted moderation actions (bans, suspensions, warnings, and do
 
 **Returns**: The action count of each member, or a cryptographic proof.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -2874,7 +2950,8 @@ The response isn't paginated: it returns every count, which the team's size boun
 
 The response's `counts.counts` lists one entry per member, in identity ID order, each with the member's `identity_id` and `count` (UInt32). A member that hasn't signed a counted action since the last payout has no entry.
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -2937,15 +3014,18 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 ### getIdentity
 
-**Returns**: [Identity](../explanations/identity.md) information for the requested identity  
-**Parameters**:
+**Returns**: [Identity](../explanations/identity.md) information for the requested identity
+
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
 | `id` | Bytes | Yes | An identity `id`<br>Note: masternode IDs are created uniquely as described in the [masternode identity IDs section](#masternode-identity-ids) |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested identity. The data requested is encoded as part of the proof in the response. |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} JavaScript (dapi-client)
@@ -3090,14 +3170,16 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 **Returns**: Credit balance for the requested [Identity](../explanations/identity.md)
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
 | `id` | Bytes | Yes | An identity ID<br>Note: masternode IDs are created uniquely as described in the [masternode identity IDs section](#masternode-identity-ids) |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested identity |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -3145,14 +3227,16 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 **Returns**: Credit balance and identity revision for the requested [Identity](../explanations/identity.md)
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
 | `id` | Bytes | Yes | An identity ID<br>Note: masternode IDs are created uniquely as described in the [masternode identity IDs section](#masternode-identity-ids) |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested identity |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -3215,7 +3299,8 @@ Adds a `v1` request and response. A proved `v1` response is one proof covering b
 Unlike [`getIdentityByPublicKeyHash`](#getidentitybypublickeyhash), this endpoint supports public key hashes that may be associated with multiple identities, such as masternode voting keys. Use the `start_after` parameter to paginate through results.
 :::
 
-**Parameters** (identical for `v0` and `v1`):
+:::{rubric} Parameters (identical for `v0` and `v1`)
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -3223,7 +3308,8 @@ Unlike [`getIdentityByPublicKeyHash`](#getidentitybypublickeyhash), this endpoin
 | `start_after` | Bytes | No | Identity ID to start after (for pagination) |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested identity |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -3277,14 +3363,16 @@ grpcurl -proto protos/platform/v0/platform.proto \
 This endpoint only works for unique keys. Since masternode keys do not have to be unique (e.g., voting keys), some masternode identities cannot be retrieved using this endpoint. See [`getIdentityByNonUniquePublicKeyHash`](#getidentitybynonuniquepublickeyhash) for masternode identities.
 :::
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
 | `public_key_hash` | Bytes | Yes | Public key hash (sha256-ripemd160) of identity public key |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested identity |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -3332,7 +3420,8 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 **Returns**: Current contract nonce for the requested [Identity](../explanations/identity.md)
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -3340,7 +3429,8 @@ grpcurl -proto protos/platform/v0/platform.proto \
 | `contract_id` | Bytes | Yes | A contract ID |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested identity contract nonce |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} JavaScript (dapi-client)
@@ -3422,7 +3512,8 @@ Current identity contract nonce: 0
 
 **Returns**: Keys for an [Identity](../explanations/identity.md).
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -3443,7 +3534,8 @@ Request validation is stricter, and invalid requests are rejected with `INVALID_
 
 #### Request types
 
-**All keys**
+:::{rubric} All keys
+:::
 
 To request all keys for an identity, use the `all_keys` request type:
 
@@ -3451,7 +3543,8 @@ To request all keys for an identity, use the `all_keys` request type:
 "all_keys": {}
 ```
 
-**Specific keys**
+:::{rubric} Specific keys
+:::
 
 To request specific keys for an identity, use the `specific_keys` request type where `key_ids` is an array containing the key IDs to request:
 
@@ -3463,7 +3556,8 @@ To request specific keys for an identity, use the `specific_keys` request type w
 }
 ```
 
-**Search keys**
+:::{rubric} Search keys
+:::
 
 To search for identity keys, use the `search_key` request type. The options for `security_level_map` are "CURRENT_KEY_OF_KIND_REQUEST" and "ALL_KEYS_OF_KIND_REQUEST":
 
@@ -3479,7 +3573,8 @@ To search for identity keys, use the `search_key` request type. The options for 
 }
 ```
 
-#### Example request and response
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl (All keys)
@@ -3602,7 +3697,8 @@ Returns what is left of the credit budgets of an identity's keys. From protocol 
 
 **Returns**: One entry per requested key, in key ID order, or a cryptographic proof. Each entry contains the `key_id` and its `remaining_budget` in credits. `remaining_budget` is absent when the key has no budget, or when the key or identity does not exist. A `remaining_budget` of `0` means the key can no longer sign transitions.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -3612,7 +3708,8 @@ Returns what is left of the credit budgets of an identity's keys. From protocol 
 
 Key budgets only exist from protocol version 14. On earlier protocol versions, the endpoint returns `UNKNOWN` instead of a result.
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -3674,14 +3771,16 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 **Returns**: Current nonce for the requested [Identity](../explanations/identity.md)
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
 | `identity_id` | Bytes | Yes | An identity ID<br>Note: masternode IDs are created uniquely as described in the [masternode identity IDs section](#masternode-identity-ids) |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested identity nonce |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} JavaScript (dapi-client)
@@ -3767,14 +3866,16 @@ Retrieves the balances for a list of identities.
 
 **Returns**: A list of identities with their corresponding balances or a cryptographic proof.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
 | `ids` | Array | No | An array of identity IDs for which balances are requested. At most 100 IDs per call; more returns `InvalidLimit`. An empty array is rejected with `INVALID_ARGUMENT` when `prove` is `true`<br>Note: masternode IDs are created uniquely as described in the [masternode identity IDs section](#masternode-identity-ids) |
 | `prove` | Boolean | No | Set to `true` to receive a proof containing the requested balances |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -3835,9 +3936,10 @@ grpcurl -proto protos/platform/v0/platform.proto \
 On proved requests, an empty `identities_ids` array is now rejected with `INVALID_ARGUMENT`, and `purposes` is now required and must not be empty.
 :::
 
-**Returns**: Keys associated to a specific contract for multiple [Identities](../explanations/identity.md).
+**Returns**: Keys associated to a specific contract for multiple [identities](../explanations/identity.md).
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -3857,7 +3959,8 @@ On proved requests, an empty `identities_ids` array is now rejected with `INVALI
 - `TRANSFER` - Keys used for transferring assets.
 - `VOTING` - Keys used for voting mechanisms.
 
-#### Example request and response
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -3919,7 +4022,8 @@ Retrieves information about a specific group within a contract, including its me
 
 **Returns**: Group information containing member details and required power, or a cryptographic proof.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -3927,7 +4031,8 @@ Retrieves information about a specific group within a contract, including its me
 | `group_contract_position` | UInt32 | Yes | The position of the group within the contract |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested group information |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -3990,7 +4095,8 @@ Retrieves information about multiple groups within a contract, including their m
 
 **Returns**: A list of group information entries or a cryptographic proof.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -4001,7 +4107,8 @@ Retrieves information about multiple groups within a contract, including their m
 | `count` | UInt32 | No | The maximum number of groups to retrieve. See [Result limits and pagination](#result-limits-and-pagination) |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested group information |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -4087,7 +4194,8 @@ Adds the `mint_to_pool` and `burn_from_pool` token events for group actions on a
 
 Retrieves a list of actions performed by a specific group within a contract.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -4117,7 +4225,8 @@ Retrieves a list of actions performed by a specific group within a contract.
 | **DocumentEvent** | `create` | Represents the creation of a document. |
 | **ContractEvent** | `update` | Represents updates to a contract. |
 
-**Response Object**
+:::{rubric} Response object
+:::
 
 | Name | Type | Description |
 | --- | --- | --- |
@@ -4166,7 +4275,8 @@ Retrieves a list of actions performed by a specific group within a contract.
 | | `actions_digest` | Bytes | Digest of the Orchard actions every group signer commits to. |
 | | `public_note` | String (Optional) | A public note for the burn event. |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -4251,7 +4361,8 @@ Retrieves the signers for a specified group action within a contract, along with
 
 **Returns**: A list of group action signers or a cryptographic proof.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -4261,7 +4372,8 @@ Retrieves the signers for a specified group action within a contract, along with
 | `action_id` | Bytes | Yes | The unique identifier of the action. |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested group action signers. |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -4332,14 +4444,16 @@ Retrieves the stored information of a contract group: its owner, admins, name, a
 
 **Returns**: The group's information, or a cryptographic proof. The `contract_group_info` result contains the `owner_id`, the `admin_ids` (empty when the owner is the only identity that can add members), and the optional `name` and `description`. When no group has the requested ID, the response contains no result rather than a `NotFound` error. A proof covers the group's information or its absence.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
 | `contract_group_id` | Bytes | Yes | The 32-byte ID of the contract group. An ID that is not 32 bytes is rejected with `INVALID_ARGUMENT` |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested group information |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -4405,7 +4519,8 @@ Retrieves one page of a contract group's members of a single kind: member contra
 
 A group that does not exist, or that has no members of the requested kind after the cursor, returns an empty page.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -4418,7 +4533,8 @@ A group that does not exist, or that has no members of the requested kind after 
 
 Exactly one of `contracts`, `document_types`, or `tokens` must be set; a request with none is rejected with `INVALID_ARGUMENT`. An invalid cursor (a contract ID that is not 32 bytes or a token position above 65,535) is also rejected with `INVALID_ARGUMENT`. To fetch the next page, pass the last returned member as `start_after`.
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -4486,14 +4602,16 @@ Retrieves the contract groups a data contract belongs to, whether as a whole con
 
 Every list is empty when the contract belongs to no group or does not exist. A proof covers the memberships or their absence.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
 | `contract_id` | Bytes | Yes | The 32-byte ID of the data contract. An ID that is not 32 bytes is rejected with `INVALID_ARGUMENT` |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested memberships |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -4561,7 +4679,8 @@ Broadcasts a [state transition](../explanations/platform-protocol-state-transiti
 The [`waitForStateTransitionResult` endpoint](#waitforstatetransitionresult) should be used after `broadcastStateTransition` if proof of block confirmation is required.
 :::
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -4589,8 +4708,10 @@ DAPI throttles shielded state transitions (those carrying Orchard actions) from 
 
 ### waitForStateTransitionResult
 
-**Returns**: The state transition hash and either a proof that the state transition was confirmed in a block, the owner's credit balance (if requested without a proof), or an error.  
-**Parameters**:
+**Returns**: The state transition hash and either a proof that the state transition was confirmed in a block, the owner's credit balance (if requested without a proof), or an error.
+
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -4610,7 +4731,8 @@ When `request_user_balance` is `true` and `prove` is `false`, a successful resul
 From protocol version 14, the proof of an owned, fee-paying transition (document and token batches, contract creates and updates, identity updates, key limit updates, and contract moderation) carries the owner's balance itself, so a client requesting a proof does not need `request_user_balance`.
 :::
 
-**Example Request**
+:::{rubric} Example request
+:::
 
 ```{eval-rst}
 ..
@@ -4683,13 +4805,15 @@ Reports what the answering node knows of a state transition, by hash, without wa
 
 **Returns**: The state transition's status as this node sees it. The answer is never proved.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
 | `state_transition_hash` | Bytes | Yes | Hash of the state transition. Must be exactly 32 bytes (the SHA-256 of the serialized state transition); any other length is rejected with `INVALID_ARGUMENT` |
 
-**Response Object**
+:::{rubric} Response object
+:::
 
 Exactly one of `committed`, `pending`, or `unknown` is set.
 
@@ -4707,7 +4831,8 @@ Mempools differ between nodes, anyone who has seen a signed state transition can
 Shielded and private document clients should ask only the node they broadcast to. Asking several nodes about one state transition spreads the link between the client's address and the transition.
 :::
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -4772,7 +4897,8 @@ This endpoint is for looking blocks up, not for syncing the chain. The gateway o
 
 **Returns**: The requested blocks, each with a proof when `prove` is `true`.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -4782,13 +4908,15 @@ This endpoint is for looking blocks up, not for syncing the chain. The gateway o
 
 The first available block is always returned, whatever its size. Each further block is added only if the response stays within about 4 MB, so the response can hold fewer blocks than `count` when the next block would pass that limit or the node's chain ends. To continue, request the height after the last returned block. If the node does not hold the first requested block, the request fails with `NOT_FOUND`.
 
-**Response Object**
+:::{rubric} Response object
+:::
 
 | Name | Type | Description |
 | --- | --- | --- |
 | `blocks` | Array | Consecutive blocks from `start_height`. See the block fields below |
 
-**Block fields**
+:::{rubric} Block fields
+:::
 
 | Name | Type | Description |
 | --- | --- | --- |
@@ -4801,7 +4929,8 @@ The first available block is always returned, whatever its size. Each further bl
 | `transactions` | Array | The block's state transitions, in block order. Each has the serialized `state_transition`, its `hash` (the SHA-256 that Tenderdash knows it by), its result `code` (`0` if it executed, otherwise the code of the error it paid for), and its execution result's `result_data` and `gas_used` |
 | `proof` | Object | Present only when `prove` is `true`. A Tenderdash block proof for this block. Only the block header is signed, so a verifier recomputes the transaction and result Merkle roots from `transactions` and compares the block fields above with the proof's header |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -4859,7 +4988,8 @@ Returns the state transitions of one owner identity in the block at a given heig
 
 **Returns**: The owner's state transitions in block order, and a block proof with a Merkle proof for each transition when `prove` is `true`.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -4869,7 +4999,8 @@ Returns the state transitions of one owner identity in the block at a given heig
 
 When a block holds so many of the owner's state transitions that the proved response would pass about 4 MB, a proved request fails with `FAILED_PRECONDITION`. Read the block with [`getBlocks`](#getblocks) instead.
 
-**Response Object**
+:::{rubric} Response object
+:::
 
 | Name | Type | Description |
 | --- | --- | --- |
@@ -4880,7 +5011,8 @@ When a block holds so many of the owner's state transitions that the proved resp
 A proof shows that each returned state transition is in the block. It does not show that the list is complete. A verifier must also check that the proof is for the requested height and that each returned transition names the requested owner, not only that its Merkle paths lead to the block header. To be sure no transition of the owner was left out, verify the whole block with [`getBlocks`](#getblocks) and filter its transitions locally.
 :::
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -4931,7 +5063,8 @@ Retrieves current quorum details, including validator sets and metadata for each
 
 **Returns**: Information about current quorums, including quorum hashes, validator sets, and the last block proposer.
 
-**Response Object**
+:::{rubric} Response object
+:::
 
 | Name | Type | Description |
 | --- | --- | --- |
@@ -4943,11 +5076,13 @@ Retrieves current quorum details, including validator sets and metadata for each
 | `validatorSets[].members[].isBanned` | Boolean | Whether the validator is banned. Omitted from JSON output when `false` |
 | `lastBlockProposer` | Bytes | ProTx hash of the validator that proposed the most recent block |
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 This endpoint does not require any parameters.
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -5017,7 +5152,8 @@ Retrieves the number of blocks proposed by the specified evonodes in a certain e
 
 **Returns**: A list of evonodes and their proposed block counts or a cryptographic proof.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -5025,7 +5161,8 @@ Retrieves the number of blocks proposed by the specified evonodes in a certain e
 | `ids` | Array | Yes | An array of evonode IDs for which proposed blocks are retrieved. At most 100 IDs per call, each exactly 32 bytes<br>Note: masternode IDs are created uniquely as described in the [masternode identity IDs section](#masternode-identity-ids) |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested data |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -5085,7 +5222,8 @@ Retrieves the number of blocks proposed by evonodes for a specified epoch.
 
 **Returns**: A list of evonodes and their proposed block counts or a cryptographic proof.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -5095,7 +5233,8 @@ Retrieves the number of blocks proposed by evonodes for a specified epoch.
 | `start_at` | Bytes | No | Retrieve results starting at this document. Mutually exclusive with `start_after` |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested data |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -5153,7 +5292,8 @@ A `count` of `0`, including an omitted `count`, is now rejected with `INVALID_AR
 
 **Returns**: Information for the requested epoch(s)
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -5162,7 +5302,8 @@ A `count` of `0`, including an omitted `count`, is now rejected with `INVALID_AR
 | `ascending` | Boolean | No | Set to `true` to query in ascending order. Results are returned in descending order by default. |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested data contracts |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -5231,7 +5372,8 @@ Retrieves finalized epoch information within a specified index range.
 
 **Returns**: A list of finalized epoch information entries or a cryptographic proof.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -5247,7 +5389,8 @@ The requested range may contain at most 100 epochs, and each index must be no gr
 When `start_epoch_index` and `end_epoch_index` are equal, both boundaries must be included or the request is rejected, since the range would otherwise be empty.
 :::
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -5392,7 +5535,8 @@ Retrieves elements for a specified path in Platform.
 
 **Returns**: The elements or a cryptographic proof.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -5404,7 +5548,8 @@ Retrieves elements for a specified path in Platform.
 Requests are now bounded: at most 256 path components, at most 100 keys, at most 255 bytes per component, and at most 64 KiB for the combined byte length of all path and key components. Exceeding any of these returns `RESOURCE_EXHAUSTED`.
 :::
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -5453,14 +5598,16 @@ Retrieves the pre-funded specialized balance for a specific identity.
 
 **Returns**: The balance or a cryptographic proof.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
 | `id` | Bytes | Yes | The ID of the identity whose balance is being requested |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested balance |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -5511,13 +5658,15 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 **Returns**: The number of votes cast for each protocol version.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested protocol version state |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -5573,7 +5722,8 @@ A `count` of `0`, including an omitted `count`, is now rejected with `INVALID_AR
 
 **Returns**: Protocol version upgrade status.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -5581,7 +5731,8 @@ A `count` of `0`, including an omitted `count`, is now rejected with `INVALID_AR
 | `count` | Integer | No | Number of records to request. Must be below 65535. A `count` of `0`, including an omitted `count`, is rejected with `INVALID_ARGUMENT`, so set it explicitly |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested protocol version vote status |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -5646,7 +5797,8 @@ Retrieves status information related to Dash Platform.
 
 **Returns**: Status details including version, node, chain, network, and state sync information.
 
-**Response Object**
+:::{rubric} Response object
+:::
 
 | Name | Type | Description |
 | --- | --- | --- |
@@ -5678,11 +5830,13 @@ Retrieves status information related to Dash Platform.
 | `time.genesis` | String (uint64) | Genesis time. Missing if Drive is not responding |
 | `time.epoch` | Integer | Current epoch. Missing if Drive is not responding |
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 This endpoint does not require any parameters.
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -5761,13 +5915,15 @@ Retrieves the total credits in Platform.
 
 **Returns**: The total amount of credits or a cryptographic proof.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested credit total |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -5817,7 +5973,8 @@ Retrieves token balances for a specified identity.
 
 **Returns**: A list of token balances or a cryptographic proof.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -5825,7 +5982,8 @@ Retrieves token balances for a specified identity.
 | `token_ids` | Array of Bytes | No | List of token IDs to filter the balances. At most 100 entries |
 | `prove` | Boolean | No | Set to `true` to receive a proof containing the requested token balances |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -5884,7 +6042,8 @@ Retrieves the token balances for a list of specified identities.
 
 **Returns**: A list of identity token balances or a cryptographic proof.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -5892,7 +6051,8 @@ Retrieves the token balances for a list of specified identities.
 | `identity_ids` | Array of Bytes | No | A list of identity IDs to filter the balances. At most 100 entries |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested token balances |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -5952,7 +6112,8 @@ Retrieves information about specified tokens for a given identity.
 
 **Returns**: A list of token information entries or a cryptographic proof.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -5960,7 +6121,8 @@ Retrieves information about specified tokens for a given identity.
 | `token_ids` | Array of Bytes | No | A list of token IDs to retrieve information for. At most 100 entries |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested token information |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -6021,7 +6183,8 @@ Retrieves token information for a list of specified identities.
 
 **Returns**: A list of token information entries for the provided identities or a cryptographic proof.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -6029,7 +6192,8 @@ Retrieves token information for a list of specified identities.
 | `identity_ids` | Array of Bytes | No | A list of identity IDs to retrieve token information for. At most 100 entries |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested token information |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -6090,14 +6254,16 @@ Retrieves contract information for a specific token ID.
 
 **Returns**: Token contract info or a cryptographic proof.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
 | `token_id` | Bytes | Yes | The 32-byte ID of the token whose contract information is being requested |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested token contract info |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -6150,14 +6316,16 @@ This endpoint provides pricing data for tokens that support direct purchases. Ea
 
 **Returns**: A list of token price entries or a cryptographic proof containing the requested data.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
 | `token_ids` | Array | Yes | List of 32-byte token IDs to retrieve pricing for. Must be non-empty and contain at most 100 entries. |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested pricing data |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -6262,7 +6430,8 @@ Retrieves the last-claim timestamp for a token's perpetual distribution for a sp
 
 The returned `last_claim` value takes one of several forms depending on the token's distribution interval: `timestamp_ms` (milliseconds since epoch), `block_height`, `epoch`, or `raw_bytes`.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -6273,7 +6442,8 @@ The returned `last_claim` value takes one of several forms depending on the toke
 | `identity_id` | Bytes | Yes | Identity whose last-claim info is being requested |
 | `prove` | Boolean | No | Set to `true` to receive a proof containing the requested last-claim data |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -6324,7 +6494,8 @@ Retrieves pre-programmed distributions of a specified token.
 
 **Returns**: A list of token distributions scheduled over time or a cryptographic proof.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -6336,7 +6507,8 @@ Retrieves pre-programmed distributions of a specified token.
 | `limit` | UInt32 | No | Maximum number of results to return. See [Result limits and pagination](#result-limits-and-pagination) |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested token distributions |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -6415,14 +6587,16 @@ Retrieves the statuses of specified tokens.
 
 **Returns**: A list of token statuses or a cryptographic proof.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
 | `token_ids` | Array of Bytes | Yes | A list of token IDs to retrieve statuses for. At most 100 entries |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested token statuses |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -6480,14 +6654,16 @@ Retrieves the total supply of a specified token, including aggregated user accou
 
 **Returns**: The total supply of a token or a cryptographic proof.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
 | `token_id` | Bytes | Yes | The ID of the token whose total supply is requested |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested token supply data |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -6544,14 +6720,16 @@ Returns balance and nonce information for a specified address.
 
 **Returns**: An address info entry or a cryptographic proof.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
 | `address` | Bytes | Yes | The address to query |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested address info |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -6605,14 +6783,16 @@ Returns balance and nonce information for multiple addresses.
 
 **Returns**: A list of address info entries or a cryptographic proof.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
 | `addresses` | Array of Bytes | Yes | The addresses to query. At most 100 addresses per request; exceeding this returns an invalid-limit error |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested address info |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -6681,11 +6861,13 @@ The trunk proof is served from the latest available checkpoint rather than from 
 
 **Returns**: A cryptographic proof of the address tree trunk state.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 None.
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -6734,7 +6916,8 @@ Returns a Merkle proof for a branch of the address balance tree. The `key` must 
 
 **Returns**: A Merkle proof for the specified branch.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -6742,7 +6925,8 @@ Returns a Merkle proof for a branch of the address balance tree. The `key` must 
 | `depth` | Integer | Yes | The depth of the branch (valid range: 6–9) |
 | `checkpoint_height` | Integer | Yes | Block height from a `getAddressesTrunkState` response `metadata.height`, for consistency |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -6787,7 +6971,8 @@ A single call returns changes for at most 100 blocks. If the response contains 1
 
 **Returns**: A list of address balance changes grouped by block, or a cryptographic proof.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -6795,7 +6980,8 @@ A single call returns changes for at most 100 blocks. If the response contains 1
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested changes |
 | `start_height_exclusive` | Boolean | No | When `true`, use exclusive start (excludes the start height block); when `false` or omitted, the start height block is included |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -6866,14 +7052,16 @@ A single call returns at most 25 compacted block-range entries, a bound chosen t
 
 **Returns**: A list of compacted address balance changes grouped by block range, or a cryptographic proof.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
 | `start_block_height` | String (uint64) | Yes | Block height to start from (as a string due to uint64 size) |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested changes |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 The example response below was captured at protocol version 11. At protocol version 13 and above, proof responses use the [compacted proof encoding described in Platform Proofs](platform-proofs.md#compacted-address-balance-proofs).
 
@@ -6934,7 +7122,8 @@ Returns encrypted notes from the shielded pool for a specified range. Clients us
 
 **Returns**: A list of encrypted notes or a cryptographic proof.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -6947,7 +7136,8 @@ Because `start_index` must land on an MMR chunk boundary, paginate by advancing 
 
 A response containing fewer notes than requested means the end of the note commitment tree was reached, not that the response was truncated. Stop paginating when this occurs.
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -7013,7 +7203,8 @@ Returns the commitment tree anchors currently retained by the node for the shiel
 
 **Returns**: A list of commitment tree anchors or a cryptographic proof.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -7026,7 +7217,8 @@ The response covers the [node's retention window](../protocol-ref/shielded-pool.
 If the retained anchor set exceeds what this unpaginated response can enumerate, the call returns `RESOURCE_EXHAUSTED` instead of doing unbounded work. Retry with backoff; if the condition persists, try another node rather than repeatedly retrying the same one.
 :::
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -7081,7 +7273,8 @@ Returns the most recent commitment tree anchor for the shielded pool.
 
 **Returns**: The most recent anchor or a cryptographic proof.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -7090,7 +7283,8 @@ Returns the most recent commitment tree anchor for the shielded pool.
 
 If no anchor has been recorded on the chain yet, the unproved response returns an all-zero 32-byte `anchor` as an "absent" sentinel rather than omitting the field or returning an error. Treat an all-zero anchor as "no anchor available" and do not use it for proof generation.
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -7139,14 +7333,16 @@ Returns the total balance held in the shielded pool.
 
 **Returns**: The total shielded pool balance or a cryptographic proof. For the credit pool the balance is in credits; for a token's pool it is the amount of that token currently shielded.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested pool state |
 | `token_id` | Bytes | No | **Added in 5.0.0.** The 32-byte ID of a token whose own shielded pool to query. Omit to query the credit shielded pool. See [token shielded pools](#shielded-transaction-endpoints) |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -7195,14 +7391,16 @@ Returns the count of leaves in the shielded notes commitment tree. Wallets use t
 
 **Returns**: The total shielded notes count or a cryptographic proof.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested count |
 | `token_id` | Bytes | No | **Added in 5.0.0.** The 32-byte ID of a token whose own shielded pool to query. Omit to query the credit shielded pool. See [token shielded pools](#shielded-transaction-endpoints) |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
@@ -7251,7 +7449,8 @@ Returns the spent status of specified nullifiers. Clients use this to determine 
 
 **Returns**: A list of nullifier statuses or a cryptographic proof.
 
-**Parameters**:
+:::{rubric} Parameters
+:::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -7259,7 +7458,8 @@ Returns the spent status of specified nullifiers. Clients use this to determine 
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested nullifier statuses |
 | `token_id` | Bytes | No | **Added in 5.0.0.** The 32-byte ID of a token whose own shielded pool to query. Omit to query the credit shielded pool. See [token shielded pools](#shielded-transaction-endpoints) |
 
-**Example Request and Response**
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
