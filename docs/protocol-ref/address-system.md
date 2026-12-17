@@ -49,7 +49,8 @@ Witnesses provide cryptographic proof of address ownership. Each input in an add
 
 The `$type` discriminator and camelCase `redeemScript` field name apply to the JSON representation. Bincode instead encodes the variants with numeric discriminants (`0` for `P2pkh`, `1` for `P2sh`) and does not contain the `$type` string.
 
-**P2PKH Verification:**
+:::{rubric} P2PKH verification
+:::
 
 1. Double-SHA256 hash the signable bytes
 2. Recover public key from recoverable signature
@@ -57,7 +58,8 @@ The `$type` discriminator and camelCase `redeemScript` field name apply to the J
 4. Compare with address hash
 5. Starting in protocol version 15, reject a signature whose S value is in the upper half of the curve order or whose header names an uncompressed key (only the low-S, compressed-key form a standard signer produces is accepted)
 
-**P2SH Multisig Verification:**
+:::{rubric} P2SH multisig verification
+:::
 
 1. Verify redeem script hashes to address
 2. Parse script for threshold (M) and public keys (N)

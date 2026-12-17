@@ -432,3 +432,9 @@ sphinx search extension interface.
     gap: 0.2rem;
   }
 }
+
+/* The theme lays out rubrics as a flex column, which stacks each inline code
+   span in a rubric title on its own line. Keep rubric titles on one line. */
+.bd-article p.rubric {
+  display: block;
+}
