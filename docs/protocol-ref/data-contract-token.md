@@ -331,7 +331,7 @@ Perpetual distribution enables ongoing token allocation. The following configura
 
 #### Distribution types
 
-The `distributionType` field accepts one of three schedule types:
+The `distributionType` field accepts one of the following schedule types:
 
 | Type | JSON `$type` value | Interval Unit | Description |
 | - | - | - | - |

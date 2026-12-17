@@ -274,7 +274,7 @@ Document indices may be defined if indexing on document fields is required. The 
 
 ### Required index fields
 
-Each object in the `indices` array requires two fields:
+Each object in the `indices` array requires the following fields:
 
 | Field | Description |
 | --- | --- |

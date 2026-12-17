@@ -8,7 +8,7 @@
 
 Since Dash Platform is a decentralized system with inherent costs to its functionality, an adequate fee system is necessary in order to incentive the hosts (masternodes) to maintain it.
 
-Fees on Dash Platform are divided into two main categories:
+Fees on Dash Platform are divided into the following main categories:
 
 * Storage fees
 * Processing fees

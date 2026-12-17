@@ -50,7 +50,7 @@ The initial token implementation includes all actions required to create, use, a
 
 #### Transfer
 
-- Moves a given amount of tokens from the sender to a recipient identity. Three types of optional notes can be provided:
+- Moves a given amount of tokens from the sender to a recipient identity. The following types of optional notes can be provided:
   - Public note (visible to everyone)  
   - Shared encrypted note (only sender & recipient can decrypt)  
   - Private encrypted note (only sender can decrypt)
