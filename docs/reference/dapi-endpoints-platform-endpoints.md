@@ -3573,7 +3573,8 @@ To search for identity keys, use the `search_key` request type. The options for 
 }
 ```
 
-#### Example request and response
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl (All keys)
@@ -3958,7 +3959,8 @@ On proved requests, an empty `identities_ids` array is now rejected with `INVALI
 - `TRANSFER` - Keys used for transferring assets.
 - `VOTING` - Keys used for voting mechanisms.
 
-#### Example request and response
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl

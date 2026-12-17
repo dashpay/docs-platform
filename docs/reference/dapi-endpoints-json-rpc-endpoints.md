@@ -27,10 +27,15 @@ Additional information may be found in the [JSON-RPC 2.0 specification](https://
 
 ### getBestBlockHash
 
-**Returns**: the block hash of the chaintip  
-**Parameters**: none
+**Returns**: the block hash of the chaintip
 
-#### Example request and response
+:::{rubric} Parameters
+:::
+
+None.
+
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} Curl
@@ -160,7 +165,8 @@ puts response.read_body
 | --- | --- | --- | --- |
 | `height` | Integer | Yes | Block height |
 
-#### Example request and response
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} Curl
@@ -247,9 +253,13 @@ puts response.read_body
 
 **Returns**: Platform status information. This is the JSON-RPC equivalent of the Platform [`getStatus`](../reference/dapi-endpoints-platform-endpoints.md#getstatus) gRPC endpoint, and returns the same response object.
 
-**Parameters**: none
+:::{rubric} Parameters
+:::
 
-#### Example request and response
+None.
+
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} Curl
@@ -293,7 +303,8 @@ Positional parameters have no names on the wire; the names below are for referen
 
 The transaction is validated before broadcast: it must be non-empty, must not exceed the standard transaction weight limit as a raw byte count on the wire, and must not exceed that same weight limit once parsed. All three are reported as `-32602` over JSON-RPC; the [gRPC equivalent](../reference/dapi-endpoints-core-grpc-endpoints.md#broadcasttransaction) returns `RESOURCE_EXHAUSTED` for the wire-size check and `INVALID_ARGUMENT` for the other two.
 
-#### Example request and response
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} Curl

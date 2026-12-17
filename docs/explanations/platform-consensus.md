@@ -49,7 +49,7 @@ Rather than reinventing the wheel, Dash chose to fork the Tendermint code and in
 
 ## Tenderdash
 
-As with Tendermint, Tenderdash provides Byzantine Fault Tolerant (BFT) State Machine Replication via blocks containing transactions. Additionally, it has been updated to integrate some improvements that leverage Dash's LLMQs. Key mechanisms of the Tenderdash algorithm include:
+As with Tendermint, Tenderdash provides Byzantine fault-tolerant (BFT) state machine replication via blocks containing transactions. Additionally, it has been updated to integrate some improvements that leverage Dash's LLMQs. Key mechanisms of the Tenderdash algorithm include:
 
 - If enough members have signed the same message, a valid recovered threshold signature can be created and propagated to the rest of the network.
 - Quorums are formed and rotated from time to time through distributed key generation (DKG) sessions.

@@ -243,7 +243,7 @@ Platform address balances do not change only through the address transitions abo
 
 - An [Unshield](shielded-pool.md#unshield) net output
 - A [Shield from Asset Lock](shielded-pool.md#shield-from-asset-lock) surplus
-- The [Identity Create From Shielded Pool](shielded-pool.md#identity-create-from-shielded-pool) fallback credit, paid to `sendToAddressOnCreationFailure` when identity creation fails a stateful check
+- The [Identity Create from Shielded Pool](shielded-pool.md#identity-create-from-shielded-pool) fallback credit, paid to `sendToAddressOnCreationFailure` when identity creation fails a stateful check
 
 Since protocol version 13, these shielded-origin credits, along with the balance effects of paid-but-invalid state transitions, are recorded in the recent per-block address balance change set that incremental client sync reads. Because the recorded set feeds the committed state root, the expansion was not in effect before protocol version 13.
 

@@ -20,7 +20,7 @@ In order to support Dash Platform's performance requirements, the Platform chain
 
 - Secured by evonode quorums anchored to the Core chain rather than by mining (Proof of Work)
 - Hosted exclusively on evonodes (the high-performance masternode tier)
-- Uses a [practical Byzantine Fault Tolerance (pBFT)](../reference/glossary.md#practical-byzantine-fault-tolerance-pbft) consensus algorithm
+- Uses a [practical Byzantine fault tolerance (pBFT)](../reference/glossary.md#practical-byzantine-fault-tolerance-pbft) consensus algorithm
 - Has a deterministic fee structure
 - Provides fast (~5 second target block spacing) and absolute block finality (no reorgs)
 

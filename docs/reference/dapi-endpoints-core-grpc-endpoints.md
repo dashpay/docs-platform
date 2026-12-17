@@ -29,7 +29,8 @@ DAPI decodes Dash Core v24 blocks and transactions, including version 3 provider
 Two size checks were added. Raw transaction bytes exceeding the standard transaction weight limit are rejected with `RESOURCE_EXHAUSTED` before parsing, and a transaction whose computed weight exceeds that limit once parsed is rejected with `INVALID_ARGUMENT`. An empty or malformed transaction is also rejected with `INVALID_ARGUMENT`.
 :::
 
-#### Example request and response
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} JavaScript (dapi-client)
@@ -96,9 +97,13 @@ corePromiseClient.client.broadcastTransaction({ transaction: tx.toBuffer() })
 
 **Returns**: The height of the best block in the chain
 
-**Parameters**: None
+:::{rubric} Parameters
+:::
 
-#### Example request and response
+None.
+
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} JavaScript (dapi-client)
@@ -189,7 +194,8 @@ grpcurl -proto protos/core/v0/core.proto \
 
 One of `hash` or `height` must be provided; the request carries them as a `oneof`, so supplying both is not possible on the wire. Omitting both, or sending a blank `hash`, returns `INVALID_ARGUMENT`. A `height` above the chain tip also returns `INVALID_ARGUMENT`, passing through Core's own message, while a correctly formatted but unknown `hash` returns `NOT_FOUND` ("Block not found").
 
-#### Example request and response
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} JavaScript (dapi-client)
@@ -291,12 +297,17 @@ Note: The gRPCurl response `block` data is Base64 encoded
 
 ### getBlockchainStatus
 
-**Returns**: Blockchain status information from the Core chain  
-**Parameters**: None
+**Returns**: Blockchain status information from the Core chain
+
+:::{rubric} Parameters
+:::
+
+None.
 
 The response `status` is one of `NOT_STARTED`, `SYNCING`, `READY`, or `ERROR`, derived from Core: `ERROR` when Core reports any warning, `READY` when verification progress reaches at least 0.9999, and `SYNCING` otherwise. `NOT_STARTED` is defined on the wire but is not currently emitted, and `status` falls back to `ERROR` if the Core query itself fails. `chain.is_synced` is simply `status == READY`.
 
-#### Example request and response
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} JavaScript (dapi-client)
@@ -435,11 +446,15 @@ Note: The gRPCurl response `bestBlockHash` and `chainWork` data is Base64 encode
 
 **Returns**: Masternode status information from the Core chain
 
-**Parameters**: None
+:::{rubric} Parameters
+:::
+
+None.
 
 The response `status` is one of `UNKNOWN`, `WAITING_FOR_PROTX`, `POSE_BANNED`, `REMOVED`, `OPERATOR_KEY_CHANGED`, `PROTX_IP_CHANGED`, `READY`, or `ERROR`. Note two caveats: `pose_penalty` returns `0` both when there is no penalty and when the lookup fails, and `sync_progress` here is quantized to `0`, `1/3`, `2/3`, or `1`, unlike the continuous [`getBlockchainStatus`](#getblockchainstatus) `sync_progress`.
 
-#### Example request and response
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} JavaScript (dapi-client)
@@ -540,7 +555,8 @@ Note: The gRPCurl response `proTxHash` data is Base64 encoded.
 
 An empty or whitespace-only `id` returns `INVALID_ARGUMENT` ("id is not specified"). An unknown transaction returns `NOT_FOUND` ("Transaction not found").
 
-#### Example request and response
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} JavaScript (dapi-client)
@@ -726,13 +742,17 @@ This endpoint returns the full masternode list from the genesis block to the cha
 
 **Returns**: Streams the requested masternode list updates
 
-**Parameters**: None
+:::{rubric} Parameters
+:::
+
+None.
 
 :::{versionadded} 4.1.0
 A node accepts at most 64 concurrent streams on this endpoint. A subscribe attempt beyond that returns `RESOURCE_EXHAUSTED` — back off and retry, or connect to a different node.
 :::
 
-#### Example request and response
+:::{rubric} Example request and response
+:::
 
 ::::{tab-set}
 :::{tab-item} gRPCurl
