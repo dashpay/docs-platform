@@ -220,9 +220,7 @@ Fees related to contested document voting and decision proposals.
 | Decision proposal fund | 50,000,000,000 | 0.5 | **Added in 5.1.0.** Stated by each decision proposal create as its [`$prefundedVotingBalance`](document.md#document-create-transition). It prefunds the masternode votes on the yes/no poll the proposal opens. [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/vote_resolution_fund_fees/v3.rs#L8) |
 | Multiple-choice proposal processing fee | 20,000,000,000 | 0.2 | **Added in 5.1.0.** Paid by each multiple-choice proposal create, which opens no poll and prefunds no votes. [rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/vote_resolution_fund_fees/v3.rs#L11) |
 
-:::{versionadded} 5.0.0
-Starting in protocol version 14, the first [250 contenders](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/vote_resolution_fund_fees/v2.rs#L14) of a contest pay the vote resolution fund, and the fund then doubles for every [50 additional contenders](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/vote_resolution_fund_fees/v2.rs#L15) (twice the fund for the 251st to 300th contender, up to 32,768 times the fund for the 951st to 1,000th).
-:::
+**Added in 5.0.0.** Starting in protocol version 14, the first [250 contenders](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/vote_resolution_fund_fees/v2.rs#L14) of a contest pay the vote resolution fund, and the fund then doubles for every [50 additional contenders](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/vote_resolution_fund_fees/v2.rs#L15) (twice the fund for the 251st to 300th contender, up to 32,768 times the fund for the 951st to 1,000th).
 
 ## Identity model
 
