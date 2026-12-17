@@ -81,7 +81,7 @@ which checks each key with Dash Core quorum proofs starting from a checkpoint bu
 (see its
 [README](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-sdk-trusted-context-provider/README.md#verified-quorum-keys-opt-in)). See the
 [SDK examples](https://github.com/dashpay/platform/tree/v5.1.1/packages/rs-sdk/examples) for usage.
-The [JavaScript SDK](../tutorials/introduction.md) uses the same approach and also verifies proofs.
+The [Evo SDK for JavaScript](../tutorials/introduction.md) uses the same approach and also verifies proofs.
 
 The Rust DAPI client can also perform read operations without a full node if proofs are not
 requested. See the [DAPI client example](#dapi-client-example) below for details.

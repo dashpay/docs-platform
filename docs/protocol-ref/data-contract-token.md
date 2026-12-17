@@ -5,7 +5,7 @@
 The `tokens` object defines each type of token in the data contract. At a minimum, a token must define [conventions](#token-conventions). All other fields have sensible defaults. Each token must be assigned a unique [position](#assigning-position) within the contract and follow the [token constraints](#token-constraints).
 
 :::{note}
-The protocol only requires `conventions`. However, some SDKs (e.g., the JavaScript SDK) may require [change control rules](#token-change-control-rules) to be provided explicitly.
+The protocol only requires `conventions`. However, some SDKs (e.g., the Evo SDK for JavaScript) may require [change control rules](#token-change-control-rules) to be provided explicitly.
 :::
 
 The following example shows a minimal `tokens` object defining a single token with basic conventions:
