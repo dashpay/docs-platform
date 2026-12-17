@@ -20,7 +20,7 @@ Dash Platform names make cryptographic identities easy to remember and communica
 
 ## Code
 
-:::{tip}
+:::{attention}
 Pass only the label (e.g., `myname`), not the full domain name. The `.dash` suffix is handled by the SDK. Currently, only the `dash` top-level domain may be used.
 :::
 

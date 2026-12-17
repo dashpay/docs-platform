@@ -91,7 +91,7 @@ The example code uses a very basic query to return only two results. More extens
 The following examples show the structure of a `note` document returned from the SDK. The values returned by `.toJSON()` include the base document properties (prefixed with `$`) present in all documents along with the data contract defined properties (the `message` propoerty in the example document).
 
 :::{note}
-Note: When using `.toJSON()`, binary data is displayed as a base64 string (since JSON is a text-based format).
+When using `.toJSON()`, binary data is displayed as a base64 string (since JSON is a text-based format).
 :::
 
 ```json

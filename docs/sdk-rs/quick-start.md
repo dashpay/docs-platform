@@ -179,7 +179,7 @@ Identity balance: 932523994
 
 ## SDK documentation
 
-:::{note}
+:::{seealso}
 For the current code, examples, and package layout, refer to the
 [Dash Platform monorepo](https://github.com/dashpay/platform) and the
 [Dash Platform Book](https://dashpay.github.io/platform/). Hosted API docs may lag behind the

@@ -6,7 +6,7 @@ based on the Dash Platform Protocol (DPP).
 
 See the [Quick start page](quick-start.md) for example setup and use of the SDK.
 
-:::{note}
+:::{seealso}
 For the current monorepo layout and lower-level implementation details, see the
 [Dash Platform repository](https://github.com/dashpay/platform) and the
 [Dash Platform Book](https://dashpay.github.io/platform/).
@@ -34,7 +34,7 @@ detailed examples or see a simple example in the
 See the [Platform Terminal User Interface (TUI)](https://github.com/dashpay/platform-tui/) for an
 application that uses the SDK to execute various state transitions.
 
-:::{note}
+:::{seealso}
 If you need the latest usage details, examples, or implementation references, prefer the
 [Dash Platform monorepo](https://github.com/dashpay/platform) and the
 [Dash Platform Book](https://dashpay.github.io/platform/) over older hosted snapshots.
