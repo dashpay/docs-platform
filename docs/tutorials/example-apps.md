@@ -13,6 +13,7 @@ Each app is a stand-alone project in the [`platform-tutorials/example-apps/`](ht
 
 :::{grid-item-card} DashMint Lab
 :img-top: example-apps/img/dashmint-collection.png
+:img-alt: DashMint Lab card collection screen
 :class-card: example-app-card
 
 Explore a live NFT marketplace that demonstrates minting, transfers, pricing, purchases, burns, and token-powered document creation.
@@ -29,6 +30,7 @@ Try DashMint Lab live
 
 :::{grid-item-card} Dashnote
 :img-top: example-apps/img/dashnote.png
+:img-alt: Dashnote notes screen
 :class-card: example-app-card
 
 Try a complete mutable-document workflow with note creation, queries, editing, deletion, and read-only browsing.
