@@ -4,7 +4,7 @@ Dash Platform is a Layer 2 cryptocurrency technology that builds upon the Dash l
 
 See the [Quick start page](quick-start.md) for example setup and use of the SDK.
 
-:::{seealso}
+:::{note}
 For the current monorepo layout and lower-level implementation details, see the [Dash Platform repository](https://github.com/dashpay/platform) and the [Dash Platform Book](https://dashpay.github.io/platform/).
 :::
 
