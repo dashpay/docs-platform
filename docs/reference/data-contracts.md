@@ -28,7 +28,7 @@ The following sections provide details that developers need to configure and con
 
 ## Contract configuration
 
-Data contracts support several categories of configuration options to provide flexibility in contract design. It is only necessary to include them in a data contract when non-default values are used. The default values for these configuration options are defined in the [Rust DPP implementation](https://github.com/dashpay/platform/blob/master/packages/rs-dpp/src/data_contract/config/fields.rs).
+Data contracts support several categories of configuration options to provide flexibility in contract design. It is only necessary to include them in a data contract when non-default values are used. The default values for these configuration options are defined in the [Rust DPP implementation](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/config/fields.rs).
 
 | Contract option | Default | Description |
 | --- | --- | --- |
@@ -130,7 +130,7 @@ Document types can opt into aggregate queries with the flags `documentsCountable
 
 :::{dropdown} List of all usable document properties
 
-  This list of properties is defined in the [Rust DPP implementation](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/mod.rs#L71) and the [document meta-schema](https://github.com/dashpay/platform/blob/master/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json).
+  This list of properties is defined in the [Rust DPP implementation](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/mod.rs#L71) and the [document meta-schema](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json).
 
   | Property Name | Type | Description |
   | --- | --- | --- |
@@ -506,7 +506,7 @@ The following example (excerpt from the [DPNS contract's `preorder` document](ht
 
 This example syntax shows the structure of a document object including the most commonly used optional properties.
 
-It is not exhaustive. The [aggregate index flags](#aggregate-index-flags), and the keywords added at protocol version 14 - [`indexOnly`](#indexonly-document-types), the [ranked and time-range index flags](#ranked-index-flags), the [`indexOnly` index keywords](#indexonly-index-keywords), and the [`refersTo` and `requiredSince`](#platform-specific-property-keywords) property keywords - are documented in their own sections above. For the authoritative set, see the [document meta-schema](https://github.com/dashpay/platform/blob/master/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json).
+It is not exhaustive. The [aggregate index flags](#aggregate-index-flags), and the keywords added at protocol version 14 - [`indexOnly`](#indexonly-document-types), the [ranked and time-range index flags](#ranked-index-flags), the [`indexOnly` index keywords](#indexonly-index-keywords), and the [`refersTo` and `requiredSince`](#platform-specific-property-keywords) property keywords - are documented in their own sections above. For the authoritative set, see the [document meta-schema](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json).
 
 ::::{dropdown} Document schema
 :open:
@@ -584,7 +584,7 @@ It is not exhaustive. The [aggregate index flags](#aggregate-index-flags), and t
 
 ## General constraints
 
-There are a variety of constraints currently defined for performance and security reasons. The following constraints are applicable to all aspects of data contracts. Unless otherwise noted, these constraints are defined in Platform's JSON Schema rules (e.g. [rs-dpp document meta schema](https://github.com/dashpay/platform/blob/master/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json)).
+There are a variety of constraints currently defined for performance and security reasons. The following constraints are applicable to all aspects of data contracts. Unless otherwise noted, these constraints are defined in Platform's JSON Schema rules (e.g. [rs-dpp document meta schema](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json)).
 
 ### Keyword
 
