@@ -10,7 +10,7 @@ Once a [data contract](./data-contract.md) has been created, data can be stored 
 
 On a [moderated contract](./data-contract.md#contract-moderation), the contract's moderators act on documents with the [contract user moderation](./data-contract.md#contract-user-moderation) state transition rather than with document transitions.
 
-Starting in protocol version 15, a batch rejects every document transition on a [private document type](./data-contract-document.md#private-document-types). Entries of a private type are appended with the [Private Document Create from Shielded Pool](./shielded-pool.md#private-document-create-from-shielded-pool) state transition instead.
+Starting in protocol version 15, a batch rejects every document transition on a [private document type](./data-contract-document.md#private-document-types). Entries of a private type are appended with the [Private Document Create From Shielded Pool](./shielded-pool.md#private-document-create-from-shielded-pool) state transition instead.
 
 ## Document state transition details
 

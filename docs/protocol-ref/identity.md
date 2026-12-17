@@ -209,7 +209,7 @@ The following state transitions create, fund, update, or transfer credits to or 
 | 22 | [Identity Top-Up from Shielded Pool](shielded-pool.md#identity-top-up-from-shielded-pool) | ≥ 14 |
 | 23 | [Identity Key Limits Update](#identity-key-limits-update) | ≥ 14 |
 
-### Identity Create
+### Identity create
 
 Identities are created on Platform by submitting the identity information in an identity create state transition.
 
@@ -227,7 +227,7 @@ Starting in protocol version 15, an identity create whose `identityId` does not 
 
 See the [identity create implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/identity/identity_create_transition/v0/mod.rs#L43-L54) for more details.
 
-### Identity Top-Up
+### Identity top-up
 
 Identity credit balances are increased by submitting the top-up information in an identity top-up state transition.
 
@@ -242,7 +242,7 @@ Identity credit balances are increased by submitting the top-up information in a
 
 See the [identity top-up implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/identity/identity_topup_transition/v0/mod.rs#L39-L46) for more details.
 
-### Identity Update
+### Identity update
 
 Identities are updated on Platform by submitting the identity information in an identity update state transition. This state transition requires either a set of one or more new public keys to add to the identity or a list of existing keys to disable.
 
@@ -261,7 +261,7 @@ Identities are updated on Platform by submitting the identity information in an 
 
 See the [identity update implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/identity/identity_update_transition/v0/mod.rs#L39-L68) for more details.
 
-### Identity Key Limits Update
+### Identity key limits update
 
 :::{versionadded} 5.0.0
 :::
@@ -296,7 +296,7 @@ To give an application less, disable its key with an [identity update](#identity
 
 See the [identity key limits update implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/identity/identity_key_limits_update_transition/v0/mod.rs#L32-L67) and the [state validation in rs-drive-abci](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-drive-abci/src/execution/validation/state_transition/state_transitions/identity_key_limits_update/state/v0/mod.rs#L113-L175) for more details.
 
-### Identity Credit Transfer
+### Identity credit transfer
 
 Identities can transfer credits on Platform by submitting an identity credit transfer state transition. This state transition requires specifying the sender identity, recipient identity, transfer amount, and a signature for verification.
 
@@ -318,7 +318,7 @@ The `recipientId` must differ from `identityId`; transfers to the sending identi
 
 See the [identity credit transfer implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/identity/identity_credit_transfer_transition/v0/mod.rs#L42-L53) for more details.
 
-### Identity Credit Withdrawal
+### Identity credit withdrawal
 
 Credits can be withdrawn from an identity to an external Core wallet using an identity credit withdrawal state transition. This transition allows specifying the withdrawal amount, output script, and signing details.
 
