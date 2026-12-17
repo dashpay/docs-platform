@@ -200,10 +200,10 @@ yarn dashmate config get core.rpc.users.dashmate --config=local_seed
 ### Remove broken build
 
 :::{warning}
-Only use these commands if you are certain your system is not running other Dashmate nodes or Docker services. The commands delete the dashmate configuration and all unused Docker containers, networks, and volumes.
+Only use these commands if you are certain your system is not running other dashmate nodes or Docker services. The commands delete the dashmate configuration and all unused Docker containers, networks, and volumes.
 :::
 
-For broken builds that cannot be repaired using `yarn reset`, the following commands will remove Docker and Dashmate data and may allow you to start over with `yarn setup`:
+For broken builds that cannot be repaired using `yarn reset`, the following commands will remove Docker and dashmate data and may allow you to start over with `yarn setup`:
 
 ```shell
 docker kill $(docker ps -q) # Stop all running containers
