@@ -74,7 +74,7 @@ When a rotation is triggered, the validator set moves to the next quorum in the 
 Advantages to this dynamic rotation approach include:
 
 - The validator set is less predictable, which reduces the window for attacks like DoS.
-- The process balances the performance and security of the Platform chain, like InstantSend and ChainLock quorum changes on the Core chain.
+- The process balances the performance and security of platform chains like InstantSend and ChainLock quorum changes on the Core chain.
 
 ## How does Tenderdash differ from Tendermint?
 

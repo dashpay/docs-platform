@@ -38,7 +38,7 @@ Layer 1 blockchain used for payments, governance, and providing the foundation f
 
 ## Credits
 
-Means of paying fees on Dash Platform, Dash's layer 2. Credits are the smallest unit of account on Platform: 1 duff = 1,000 credits, and 1 Dash = 100,000,000,000 credits. See [Protocol constants](../protocol-ref/protocol-constants.md#credit-system) for the full conversion table.
+Means of paying fees on the layer 2 platform. Credits are the smallest unit of account on Platform: 1 duff = 1,000 credits, and 1 Dash = 100,000,000,000 credits. See [Protocol constants](../protocol-ref/protocol-constants.md#credit-system) for the full conversion table.
 
 ## DAPI  
 
