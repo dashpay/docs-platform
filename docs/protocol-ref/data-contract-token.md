@@ -365,8 +365,8 @@ Emits a constant (fixed) number of tokens for every period.
 
 - **Formula**: `f(x) = n`
 - **Use Case**:
-  - When a predictable, unchanging reward is desired.
-  - Simplicity and stable emissions.
+  - When a predictable, unchanging reward is desired
+  - Simplicity and stable emissions
 - **Example**: If `n = 5` tokens per block, then after 3 blocks the total emission is 15 tokens.
 
 ##### Random
@@ -386,8 +386,8 @@ The Random distribution function is not supported in the current release. Contra
   - The value is drawn **uniformly** between the bounds.
   - The randomness uses a Pseudo Random Function (PRF) from x.
 - **Use Case**
-  - **Stochastic Rewards**: Introduces randomness into rewards to incentivize unpredictability.
-  - **Lottery-Based Systems**: Used for randomized emissions, such as block rewards with probabilistic payouts.
+  - **Stochastic Rewards**: Introduces randomness into rewards to incentivize unpredictability
+  - **Lottery-Based Systems**: Used for randomized emissions, such as block rewards with probabilistic payouts
 - **Example**
 
   Suppose a system emits **between 10 and 100 tokens per period**.
@@ -411,7 +411,7 @@ The Random distribution function is not supported in the current release. Contra
 Emits tokens that decrease in discrete steps at fixed intervals.
 
 - **Formula**: `f(x) = distribution_start_amount * (1 - (decrease_per_interval_numerator / decrease_per_interval_denominator))^((x - start_decreasing_offset) / step_count)`
-- **Description**: Reduces token emissions by a fixed percentage at regular intervals.
+- **Description**: Reduces token emissions by a fixed percentage at regular intervals
   - `step_count` (u32): number of periods between each step
   - `decrease_per_interval_numerator` (u16): reduction factor numerator
   - `decrease_per_interval_denominator` (u16): reduction factor denominator
@@ -539,7 +539,7 @@ Emits tokens following an inverted logarithmic decay curve.
 
 Emits tokens in fixed amounts for specific intervals.
 
-- **Description**: Emissions remain constant within each step
+- **Description**: Emissions remain constant within each step.
 - **Use Case**: Adjust rewards at specific milestones
 - **Example**: 100 tokens per block for first 1000 blocks, then 50 tokens thereafter
 

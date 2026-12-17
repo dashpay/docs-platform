@@ -1850,8 +1850,8 @@ Returns one aggregate count, or per-group counts when `group_by` is set. Require
 :::{rubric} Response shape
 :::
 
-- `group_by = []` → `counts.aggregate_count` (single integer).
-- `group_by = [...]` → `counts.entries[]` of `{ in_key?, key, count }`.
+- `group_by = []` → `counts.aggregate_count` (single integer)
+- `group_by = [...]` → `counts.entries[]` of `{ in_key?, key, count }`
 
 `IN` values that match no documents are omitted from `counts.entries` rather than returned with `count: 0`. Comparing the request's `IN` array against the returned `key` values detects "queried but absent."
 
@@ -1922,8 +1922,8 @@ Returns the sum of an integer field across matched documents, or per-group sums 
 :::{rubric} Response shape
 :::
 
-- `group_by = []` → `sums.aggregate_sum` (signed integer).
-- `group_by = [...]` → `sums.entries[]` of `{ in_key?, key, sum }`.
+- `group_by = []` → `sums.aggregate_sum` (signed integer)
+- `group_by = [...]` → `sums.entries[]` of `{ in_key?, key, sum }`
 
 :::{rubric} Example request
 :::
@@ -1992,8 +1992,8 @@ Why `(count, sum)` instead of a single `average`? Returning the pair preserves f
 :::{rubric} Response shape
 :::
 
-- `group_by = []` → `averages.aggregate_average` of `{ count, sum }`.
-- `group_by = [...]` → `averages.entries[]` of `{ in_key?, key, count, sum }`.
+- `group_by = []` → `averages.aggregate_average` of `{ count, sum }`
+- `group_by = [...]` → `averages.entries[]` of `{ in_key?, key, count, sum }`
 
 :::{rubric} Example request
 :::
@@ -3952,11 +3952,11 @@ On proved requests, an empty `identities_ids` array is now rejected with `INVALI
 
 **Key Purposes** define the intent of usage for each key. Here are the available purposes:
 
-- `AUTHENTICATION` - Keys used for authentication purposes.
-- `ENCRYPTION` - Keys used for encrypting data.
-- `DECRYPTION` - Keys used for decrypting data.
-- `TRANSFER` - Keys used for transferring assets.
-- `VOTING` - Keys used for voting mechanisms.
+- `AUTHENTICATION` - Keys used for authentication purposes
+- `ENCRYPTION` - Keys used for encrypting data
+- `DECRYPTION` - Keys used for decrypting data
+- `TRANSFER` - Keys used for transferring assets
+- `VOTING` - Keys used for voting mechanisms
 
 #### Example request and response
 

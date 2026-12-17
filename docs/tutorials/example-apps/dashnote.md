@@ -75,7 +75,7 @@ Every Evo SDK call lives in its own file under `src/dash/`:
 
 These supporting files glue the operations together:
 
-- `src/dash/types.ts` — shared SDK types (`DashSdk`, `DashKeyManager`, query result shapes) wired through every dash helper.
+- `src/dash/types.ts` — shared SDK types (`DashSdk`, `DashKeyManager`, query result shapes) wired through every dash helper
 - `src/lib/logger.ts` — `Logger` function type plus `errorMessage(err)`. Plumbed through every dash call so progress streams to the activity log; `level: "success" | "error"` raises sonner toasts.
 - `src/lib/notesCache.ts` — `localStorage`-backed note list keyed by `identityId + contractId + network`. Powers optimistic paint on reload before background revalidation completes.
 

@@ -385,7 +385,7 @@ The process to sign an identity create state transition consists of the followin
    - `identityId`
    - `signature` for all [public keys](#identity-publickeys)
    - `signature` for the overall state transition
-2. Calculate the double SHA-256 hash of the encoded signable state transition
-3. Sign the hash from the previous step using the private key associated with the asset lock transaction, then add the result to the state transition's `signature` field
+2. Calculate the double SHA-256 hash of the encoded signable state transition.
+3. Sign the hash from the previous step using the private key associated with the asset lock transaction, then add the result to the state transition's `signature` field.
 4. For each public key of type `0` or `1` being added to the identity, sign the hash from step 2 using the respective private key and add the result to the public key's `signature` field. Keys of type `2`, `3`, or `4` must have an empty `signature`.
-5. Use Bincode to re-encode the state transition with all signatures and the identity ID included
+5. Use Bincode to re-encode the state transition with all signatures and the identity ID included.

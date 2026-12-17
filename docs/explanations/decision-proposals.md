@@ -25,7 +25,7 @@ Any identity can create a yes/no proposal. A proposal holds a title, a descripti
 
 * **Pass threshold**: the proposal passes only if yes votes are strictly more than this percentage of the yes and no votes combined. The proposer chooses a value from 50% (a simple majority) to 80%. Abstain votes are not counted on either side.
 * **Minimum turnout**: the yes and no votes together must reach this percentage of the total voting power of the masternode list when voting closes, or the proposal fails. The proposer chooses a value from 0% to 50%. Masternodes banned by Proof of Service (PoSe) are left out of the total.
-* **End date**: when voting closes, between one and four weeks after the proposal is created.
+* **End date**: when voting closes. The proposer chooses a date between one and four weeks after the proposal is created.
 
 Creating a proposal opens the masternode vote on it. The proposer prefunds the vote with 0.5 DASH from their identity balance to pay for the masternodes' votes. Whatever the votes do not use is released as processing fees when voting closes.
 
