@@ -56,11 +56,11 @@ Consensus gates every transition that moves credits *out of* the pool on the poo
 
 Moves credits *into* the pool from one or more [Platform addresses](../protocol-ref/address-system.md#platform-address) the sender controls. The total contributed across address inputs must cover the value being shielded plus the transition fee. Excess credits remain in the source addresses.
 
-### Shield from asset lock
+### Shield from Asset Lock
 
 Moves credits *into* the pool directly from a Dash Core (L1) asset-lock transaction. This avoids first funding a Platform address and lets users enter the pool in a single Platform transition tied to an L1 lock proof. Any asset-lock value beyond the shielded amount and fee is credited to a Platform address the sender designates. If no surplus address is given, the remainder is donated to the fee pools, but only up to a small cap; a transition that would forfeit more than the cap is rejected so users cannot donate a large remainder by accident.
 
-### Shielded transfer
+### Shielded Transfer
 
 Moves credits *within* the pool — between notes — without any transparent surface. To an outside observer, only the actions, anchor, proof, and binding signature are visible; the sender, recipient, and amount remain private.
 
@@ -68,11 +68,11 @@ Moves credits *within* the pool — between notes — without any transparent su
 
 Moves credits *out of* the pool to a [Platform address](../protocol-ref/address-system.md#platform-address) the sender designates. The unshielded amount becomes spendable through normal address-based transitions.
 
-### Shielded withdrawal
+### Shielded Withdrawal
 
 Moves credits *out of* the pool back to Dash Core (L1) via Platform's withdrawal mechanism. Like an unshield, it reveals an amount and an L1 destination, but the funds leave Platform entirely rather than landing in a Platform address.
 
-### Identity create from shielded pool
+### Identity Create from Shielded Pool
 
 Creates a new identity funded directly from the pool by spending one or more notes. Like an unshield, this moves credits *out of* the pool — here into a freshly created identity rather than a Platform address. The new identity's ID is derived from the sorted set of spend nullifiers, making it unique and single-use.
 
@@ -82,15 +82,15 @@ The notes being spent do not have to add up to the chosen denomination exactly -
 
 Keys with a budget, an expiry, or a contract group binding cannot be registered when creating an identity from the pool. Add these keys afterward through an identity update.
 
-### Shield from identity
+### Shield from Identity
 
 Moves credits *into* the pool from an identity's balance, without first moving them to a Platform address.
 
-### Identity top-up from shielded pool
+### Identity Top-Up from Shielded Pool
 
 Moves credits *out of* the pool into the balance of an identity that already exists. Like an unshield, the amount and the destination identity are visible; only the source notes stay private.
 
-### Private document create from shielded pool
+### Private Document Create from Shielded Pool
 
 Adds one or more entries to a [private document type](./platform-protocol-document.md#private-documents), paying a fixed fee from the pool. No identity signs the transition, so nothing on-chain names who added the entries. Observers can see which contract and document type received entries, how many there were, and their size, but not who sent them. Platform stores entries as submitted, so clients encrypt each one before submitting it to keep its content private. The fee is the usual fee for the shielded spend, plus storage for each entry and a flat per-entry charge. Any change returns to the pool as a new note.
 

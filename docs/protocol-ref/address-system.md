@@ -93,7 +93,7 @@ See the [fee strategy implementation in rs-dpp](https://github.com/dashpay/platf
 
 ## Platform address state transition details
 
-### Identity credit transfer to addresses
+### Identity Credit Transfer to Addresses
 
 Transfer credits from an existing identity to one or more Platform addresses.
 
@@ -112,7 +112,7 @@ Minimum recipients: 1. Maximum recipients: `max_address_outputs`. Minimum per re
 
 See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/identity/identity_credit_transfer_to_addresses_transition/).
 
-### Identity create from addresses
+### Identity Create from Addresses
 
 Create a new identity funded from Platform address balances.
 
@@ -133,7 +133,7 @@ Create a new identity funded from Platform address balances.
 
 See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/identity/identity_create_from_addresses_transition/).
 
-### Identity top-up from addresses
+### Identity Top-Up from Addresses
 
 Add credits to an existing identity from Platform address balances.
 
@@ -154,7 +154,7 @@ Add credits to an existing identity from Platform address balances.
 
 See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/identity/identity_topup_from_addresses_transition/).
 
-### Address funds transfer
+### Address Funds Transfer
 
 Transfer credits between Platform addresses.
 
@@ -178,7 +178,7 @@ Unlike other address transitions, fund transfers enforce strict balance preserva
 
 See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/address_funds/address_funds_transfer_transition/).
 
-### Address funding from asset lock
+### Address Funding from Asset Lock
 
 Fund Platform addresses from a Core chain asset lock special transaction.
 
@@ -206,7 +206,7 @@ Exactly one output must have a `None` value. This remainder output receives what
 
 See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/address_funds/address_funding_from_asset_lock_transition/).
 
-### Address credit withdrawal
+### Address Credit Withdrawal
 
 Withdraw credits from Platform addresses back to the Core chain.
 
@@ -245,7 +245,7 @@ Platform address balances do not change only through the address transitions abo
 
 - An [Unshield](shielded-pool.md#unshield) net output
 - A [Shield from Asset Lock](shielded-pool.md#shield-from-asset-lock) surplus
-- The [Identity Create From Shielded Pool](shielded-pool.md#identity-create-from-shielded-pool) fallback credit, paid to `sendToAddressOnCreationFailure` when identity creation fails a stateful check
+- The [Identity Create from Shielded Pool](shielded-pool.md#identity-create-from-shielded-pool) fallback credit, paid to `sendToAddressOnCreationFailure` when identity creation fails a stateful check
 
 Since protocol version 13, these shielded-origin credits, along with the balance effects of paid-but-invalid state transitions, are recorded in the recent per-block address balance change set that incremental client sync reads. Because the recorded set feeds the committed state root, the expansion was not in effect before protocol version 13.
 

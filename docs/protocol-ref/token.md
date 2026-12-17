@@ -285,7 +285,7 @@ The following rules apply to every token shielded pool transition:
 - The token must have a shielded pool and must not be paused. Pausing blocks every pool operation, including transitions that move tokens into the pool.
 - A bundle that spends notes must use an anchor recorded for the token pool, and its nullifiers must be unspent. An outputs-only bundle's dummy nullifiers must not repeat or already be recorded in the pool.
 - The proof verification fee is charged before the proof is checked, so a batch whose proof fails is still charged and its nonce advances.
-- Transitions that move tokens out of the pool to a visible destination (Unshield and Burn From Pool) require the pool to hold at least the token's [`minimumPoolNotesForOutgoing`](data-contract-token.md#shielded-pool) notes. The same minimum applies to a document [token cost](data-contract-document.md#token-costs) paid from the token's pool ([`$tokenPaymentInfo.shieldedPayment`](document.md#token-payment-info)) and to [Token Unshield With Shielded Fee](shielded-pool.md#token-unshield-with-shielded-fee) (type 27). Transfers inside the pool are not limited.
+- Transitions that move tokens out of the pool to a visible destination (Unshield and Burn From Pool) require the pool to hold at least the token's [`minimumPoolNotesForOutgoing`](data-contract-token.md#shielded-pool) notes. The same minimum applies to a document [token cost](data-contract-document.md#token-costs) paid from the token's pool ([`$tokenPaymentInfo.shieldedPayment`](document.md#token-payment-info)) and to [Token Unshield with Shielded Fee](shielded-pool.md#token-unshield-with-shielded-fee) (type 27). Transfers inside the pool are not limited.
 
 #### Token shield transition
 

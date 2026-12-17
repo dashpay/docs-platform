@@ -3395,7 +3395,7 @@ See the [contract schema in rs-dpp](https://github.com/dashpay/platform/blob/v5.
 
 There are four data contract-related state transitions: [data contract create](#data-contract-create), [data contract update](#data-contract-update), [contract user moderation](#contract-user-moderation), and [contract fee claim](#contract-fee-claim). Details are provided in this section.
 
-### Data contract create
+### Data Contract Create
 
 Data contracts are created on Platform by submitting the [data contract object](#data-contract-object) in a data contract create state transition consisting of:
 
@@ -3430,7 +3430,7 @@ The `contractGroup` object ([rs-dpp](https://github.com/dashpay/platform/blob/v5
 
 Each entry of `contractGroupMemberships` ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/contract_group/mod.rs#L121-L153)) names a `contractGroupId` and a `member`: the whole created contract (`contract`), one of its document types (`documentType`), or one of its tokens by position (`token`). A transition may declare at most [16](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L179) memberships. The signer must be the owner or an admin of each group it joins, or the group must be the one the same transition registers.
 
-### Data contract update
+### Data Contract Update
 
 Existing data contracts can be updated in certain backwards-compatible ways. The following aspects of a data contract can be updated:
 
@@ -3467,7 +3467,7 @@ object](#data-contract-object) in a data contract update state transition consis
 
 See the [data contract update implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/contract/data_contract_update_transition/v0/mod.rs#L39-L55) for more details.
 
-### Contract user moderation
+### Contract User Moderation
 
 :::{versionadded} 5.0.0
 :::
@@ -3537,7 +3537,7 @@ A moderator's document deletion leaves a removal record under the contract, unle
 | `restoration` | (Optional) `moderatorId` and `restoredAt` of the restore, once the document is restored |
 | `keptFields` | (Optional) Serialized values of the properties the type lists in `moderatorAbilities.deleteKeepsFields` |
 
-### Contract fee claim
+### Contract Fee Claim
 
 :::{versionadded} 5.0.0
 :::
