@@ -51,7 +51,7 @@ Dash Core, see [Using Dash Platform without Dash Core](#using-dash-platform-with
 proof verification.
 
 - [Dash Core installation instructions](inv:user:std#dashcore-installation)
-- [Running Dash Core on Testnet](inv:user:std#dashcore-testnet)
+- [Running Dash Core on testnet](inv:user:std#dashcore-testnet)
 
 Locate the `dash.conf` file by right-clicking the Dash Core icon and selecting `Open Wallet
 Configuration File`. Configure it as shown below (replace `<username>` and `<password>` with values

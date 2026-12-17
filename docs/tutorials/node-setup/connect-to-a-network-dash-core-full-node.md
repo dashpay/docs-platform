@@ -8,7 +8,7 @@ Since Dash Platform is fully accessible via DAPI, running a full node is unneces
 
 ## Config file
 
- The config file shown below may be used to connect a Dash Core node to Testnet.
+ The config file shown below may be used to connect a Dash Core node to testnet.
 
 ```ini dash-testnet.conf
 # dash-testnet.conf
@@ -20,7 +20,7 @@ addnode=seed-1.testnet.networks.dash.org:19999
 
 ## Starting Dash Core
 
-To start Dash Core and connect to Testnet, simply run `dashd` or `dash-qt` with the `conf` parameter set to the configuration file created above: `<path to binary> -conf=<path to configuration file>`
+To start Dash Core and connect to testnet, simply run `dashd` or `dash-qt` with the `conf` parameter set to the configuration file created above: `<path to binary> -conf=<path to configuration file>`
 
 ```shell Start dashd on Testnet
 dashd -conf=/home/dash/.dashcore/dash-testnet.conf
