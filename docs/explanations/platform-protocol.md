@@ -14,7 +14,7 @@ To ensure the consistency and integrity of data stored on Layer 2, all data is g
 
 An identity is the actor that owns data and authorizes changes on Platform. It holds the public keys used to sign state transitions, a credit balance used to pay fees, and the nonces that order an owner's submissions. Most other structures are anchored to an identity: data contracts and documents record an owner, and identity keys are what authorize the transitions that modify them.
 
-For additional detail, see the [Identity](../explanations/identity.md) explanation.
+For additional detail, see the [identity](../explanations/identity.md) explanation.
 
 ### Data contract
 
@@ -24,13 +24,13 @@ A data contract is a database schema that a developer needs to register with Pla
 Dash's data contracts support backwards-compatible modifications after their initial deployment unlike many smart contract based systems. This provides developers with additional flexibility when designing applications.
 :::
 
-For additional detail, see the [Data Contract](../explanations/platform-protocol-data-contract.md) explanation.
+For additional detail, see the [data contract](../explanations/platform-protocol-data-contract.md) explanation.
 
 ### Document
 
 A document is an atomic entity used by Platform to store user-submitted data. It resembles the documents stored in a [document-oriented DB](https://en.wikipedia.org/wiki/Document-oriented_database) (e.g. [MongoDB](https://www.mongodb.com/document-databases)). All documents must follow some specific rules that are defined by a generic document schema. Additionally, documents are always related to a particular application, so they must comply with the rules defined by the application's data contract. Documents are submitted to the Platform API ([DAPI](../explanations/dapi.md)) by clients during their use of the application.
 
-For additional detail, see the [Document](../explanations/platform-protocol-document.md) explanation.
+For additional detail, see the [document](../explanations/platform-protocol-document.md) explanation.
 
 ### State transition
 
@@ -55,7 +55,7 @@ In addition to documents, a data contract may declare:
 * **Keywords**: contract-level discovery terms that allow contracts to be searched and surfaced by clients
 * **Description**: an optional human-readable summary of the contract, used alongside keywords when contracts are surfaced to users
 
-For additional detail, see the [Data Contract](../explanations/platform-protocol-data-contract.md) explanation.
+For additional detail, see the [data contract](../explanations/platform-protocol-data-contract.md) explanation.
 
 ## Versions
 

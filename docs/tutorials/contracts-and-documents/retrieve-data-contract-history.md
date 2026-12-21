@@ -4,7 +4,7 @@
 
 # Retrieve data contract history
 
-In this tutorial, you retrieve the history of a data contract created in the [Register a Data Contract tutorial](../../tutorials/contracts-and-documents/register-a-data-contract.md). Only contracts that have enabled the `keepsHistory` option during contract creation will store revision information.
+In this tutorial, you retrieve the history of a data contract created in the [Register a data contract tutorial](../../tutorials/contracts-and-documents/register-a-data-contract.md). Only contracts that have enabled the `keepsHistory` option during contract creation will store revision information.
 
 :::{note}
 This retrieves revisions of the contract definition. It does not return the revision history of individual documents (see [`getDocumentHistory`](../../reference/dapi-endpoints-platform-endpoints.md#getdocumenthistory)) or records of document transfers and sales (see [document ownership and pricing history](../../reference/glossary.md#history-document-ownership-and-pricing)).
@@ -14,7 +14,7 @@ This retrieves revisions of the contract definition. It does not return the revi
 
 * [General prerequisites](../../tutorials/introduction.md#prerequisites) (Node.js / Evo SDK installed)
 * A configured client: [Setup SDK Client](../setup-sdk-client.md)
-* A Dash Platform contract ID for a contract configured to keep history: [Tutorial: Register a Data Contract](../../tutorials/contracts-and-documents/register-a-data-contract.md)
+* A Dash Platform contract ID for a contract configured to keep history: [Tutorial: Register a data contract](../../tutorials/contracts-and-documents/register-a-data-contract.md)
 
 ## Code
 

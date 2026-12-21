@@ -36,7 +36,7 @@ The current cost schedule is outlined in the table below:
 Processing fees vary by operation. The value shown is a representative base cost; the total processing fee for a state transition is the sum of the individual per-operation costs incurred while validating and applying it. See the [protocol constants reference](../protocol-ref/protocol-constants.md) for the full cost schedule.
 
 :::{seealso}
-Refer to the [Identity explanation](../explanations/identity.md) section for information regarding how credits are created.
+Refer to the [identity explanation](../explanations/identity.md) section for information regarding how credits are created.
 :::
 
 ## Fee multiplier

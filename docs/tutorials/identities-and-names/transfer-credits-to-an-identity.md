@@ -10,7 +10,7 @@ The purpose of this tutorial is to walk through the steps necessary to transfer 
 
 - [General prerequisites](../../tutorials/introduction.md#prerequisites) (Node.js / Evo SDK installed)
 - A configured client: [Setup SDK Client](../setup-sdk-client.md)
-- Two Dash Platform Identities: [Tutorial: Register an Identity](../../tutorials/identities-and-names/register-an-identity.md)
+- Two Dash Platform identities: [Tutorial: Register an identity](../../tutorials/identities-and-names/register-an-identity.md)
 
 ## Code
 

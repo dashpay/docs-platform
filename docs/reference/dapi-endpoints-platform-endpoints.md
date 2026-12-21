@@ -1204,7 +1204,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 Enumerates every data contract on Platform, one page at a time, in ascending contract ID order.
 
-**Returns**: A page of [Data Contract](../explanations/platform-protocol-data-contract.md) entries, each with the contract ID and (unless `ids_only` is set) the serialized contract, or a cryptographic proof. The response uses the same `GetDataContractsResponse` message as [`getDataContracts`](#getdatacontracts).
+**Returns**: A page of [data contract](../explanations/platform-protocol-data-contract.md) entries, each with the contract ID and (unless `ids_only` is set) the serialized contract, or a cryptographic proof. The response uses the same `GetDataContractsResponse` message as [`getDataContracts`](#getdatacontracts).
 
 :::{rubric} Parameters
 :::
@@ -3168,7 +3168,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 ### getIdentityBalance
 
-**Returns**: Credit balance for the requested [Identity](../explanations/identity.md)
+**Returns**: Credit balance for the requested [identity](../explanations/identity.md)
 
 :::{rubric} Parameters
 :::
@@ -3225,7 +3225,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 ### getIdentityBalanceAndRevision
 
-**Returns**: Credit balance and identity revision for the requested [Identity](../explanations/identity.md)
+**Returns**: Credit balance and identity revision for the requested [identity](../explanations/identity.md)
 
 :::{rubric} Parameters
 :::
@@ -3418,7 +3418,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 ### getIdentityContractNonce
 
-**Returns**: Current contract nonce for the requested [Identity](../explanations/identity.md)
+**Returns**: Current contract nonce for the requested [identity](../explanations/identity.md)
 
 :::{rubric} Parameters
 :::
@@ -3510,7 +3510,7 @@ Current identity contract nonce: 0
 
 ### getIdentityKeys
 
-**Returns**: Keys for an [Identity](../explanations/identity.md).
+**Returns**: Keys for an [identity](../explanations/identity.md).
 
 :::{rubric} Parameters
 :::
@@ -3769,7 +3769,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 ### getIdentityNonce
 
-**Returns**: Current nonce for the requested [Identity](../explanations/identity.md)
+**Returns**: Current nonce for the requested [identity](../explanations/identity.md)
 
 :::{rubric} Parameters
 :::

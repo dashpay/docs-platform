@@ -49,7 +49,7 @@ When registering a contract, the creation transition can also register a contrac
 
 A data contract can declare moderation when it is registered. Moderation gives an application a consensus-enforced way to keep abusive identities out and to take down content, rather than relying on client-side blocklists that bind only the clients that keep them.
 
-A moderated contract can keep any of three lists of identities:
+A moderated contract can keep any of the following lists of identities:
 
 * **Banlist**: a banned identity cannot submit document transitions for the contract until it is unbanned.
 * **Suspension list**: a suspended identity is barred in the same way until a block time set by the moderator.
