@@ -54,7 +54,10 @@ The word list governs ordinary prose. Capitalize a term normally when it starts 
 
 - Use `:::{versionadded}` and `:::{versionchanged}` only in reference and protocol-ref. The argument is a bare version number, such as `5.1.0`.
 - When notes are stacked together, put them in chronological order, oldest first. A note placed next to the content it describes stays there, even if a newer note appears above it elsewhere in the section.
-- Inline labels in tables and lists use `**Added in X.Y.Z.**` or `**Updated in X.Y.Z.**`. The exception is the DAPI endpoint overview page; see [DAPI endpoint reference](#dapi-endpoint-reference). Place each label next to the content it applies to, where its scope is clear and it doesn't interrupt readability. When a label follows a sentence, end the sentence with a period before the label.
+- Inline labels in tables and lists use `**Added in X.Y.Z.**` or `**Updated in X.Y.Z.**`. The exception is the DAPI endpoint overview page; see [DAPI endpoint reference](#dapi-endpoint-reference).
+  - In a table, give a row at most one label, at the start of its description cell. When a row added in an earlier release changes, replace its Added label with the Updated one. Write any detail, such as the protocol version a change applies from, in plain text after the label. In a table without a description column, put the label after the row's name.
+  - In a list, place the label next to the content it applies to, where its scope is clear and it doesn't interrupt readability. When a label follows a sentence, end the sentence with a period before the label.
+- Don't put inline labels in paragraphs. Describe the change in the text, or use a version note.
 
 ### DAPI endpoint reference
 
