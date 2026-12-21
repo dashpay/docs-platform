@@ -1227,8 +1227,6 @@ A cursor that is not 32 bytes long is rejected with `INVALID_ARGUMENT`. When no 
 :sync: grpcurl
 
 ```shell
-# TODO: Replace with a real example once Dash Platform v5.0 is deployed on
-# testnet. The response values below are illustrative only.
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
     "v0": {
@@ -1253,19 +1251,19 @@ grpcurl -proto protos/platform/v0/platform.proto \
     "dataContracts": {
       "dataContractEntries": [
         {
-          "identifier": "AAJ1jKe+lMQ0w2eRyEWOrfiQXjxgPzVZf9hxVhfq/bM="
+          "identifier": "AABCBNxwaeIWz56nfOU66lwVAZ2WQ48ENsPhcbYfeBA="
         },
         {
-          "identifier": "5mjGWa9mruHnLBht3ntbfgodcSoJxA1XIfYiv1PFMVU="
+          "identifier": "AAngyesFqovLOaZrK8GIpG9eaNMcqPMPYRvk5ec8kHI="
         }
       ]
     },
     "metadata": {
-      "height": "412345",
-      "coreChainLockedHeight": 1520000,
-      "epoch": 18000,
-      "timeMs": "1793000000000",
-      "protocolVersion": 14,
+      "height": "819118",
+      "coreChainLockedHeight": 1614935,
+      "epoch": 21260,
+      "timeMs": "1797890309729",
+      "protocolVersion": 15,
       "chainId": "dash-testnet-51"
     }
   }
@@ -1303,8 +1301,6 @@ From protocol version 14, every contract has a small version record stored besid
 :sync: grpcurl
 
 ```shell
-# TODO: Replace with a real example once Dash Platform v5.0 is deployed on
-# testnet. The response values below are illustrative only.
 # `ids` must be represented in base64
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
@@ -1338,16 +1334,16 @@ grpcurl -proto protos/platform/v0/platform.proto \
         },
         {
           "identifier": "5mjGWa9mruHnLBht3ntbfgodcSoJxA1XIfYiv1PFMVU=",
-          "version": 1
+          "version": 3
         }
       ]
     },
     "metadata": {
-      "height": "412345",
-      "coreChainLockedHeight": 1520000,
-      "epoch": 18000,
-      "timeMs": "1793000000000",
-      "protocolVersion": 14,
+      "height": "819118",
+      "coreChainLockedHeight": 1614935,
+      "epoch": 21260,
+      "timeMs": "1797890309729",
+      "protocolVersion": 15,
       "chainId": "dash-testnet-51"
     }
   }
@@ -3716,14 +3712,12 @@ Key budgets only exist from protocol version 14. On earlier protocol versions, t
 :sync: grpcurl
 
 ```shell
-# TODO: Replace with a real example once Dash Platform v5.0 is deployed on
-# testnet. The response values below are illustrative only.
 # `identity_id` must be represented in base64
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
     "v0": {
-      "identity_id": "HxUSbKaFxbuvTUprfr5a0yU6u4EasTdSWvSxOwKjmxw=",
-      "key_ids": [2, 5],
+      "identity_id": "GI9VeEKQTui32lqjK81omFtne8hjPrSur5SB2Nl/XBg=",
+      "key_ids": [2, 6],
       "prove": false
     }
   }' \
@@ -3747,17 +3741,17 @@ grpcurl -proto protos/platform/v0/platform.proto \
           "keyId": 2
         },
         {
-          "keyId": 5,
-          "remainingBudget": "750000"
+          "keyId": 6,
+          "remainingBudget": "11000000000"
         }
       ]
     },
     "metadata": {
-      "height": "412345",
-      "coreChainLockedHeight": 1520000,
-      "epoch": 18000,
-      "timeMs": "1793000000000",
-      "protocolVersion": 14,
+      "height": "819118",
+      "coreChainLockedHeight": 1614935,
+      "epoch": 21260,
+      "timeMs": "1797890309729",
+      "protocolVersion": 15,
       "chainId": "dash-testnet-51"
     }
   }
