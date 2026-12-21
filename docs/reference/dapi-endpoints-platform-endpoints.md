@@ -1827,7 +1827,7 @@ client.platform.getDataContract(contractId).then((contractResponse) => {
 :::{versionadded} 4.0.0
 :::
 
-Returns one aggregate count, or per-group counts when `group_by` is set. A count over every document of the type requires the doctype to set `documentsCountable: true`. A count with `where_clauses` or `group_by` instead requires an index covering the queried fields that is `countable` (directly or through `averageable`), plus `rangeCountable: true` for range-grouped queries. See [aggregate query flags](../protocol-ref/data-contract-document.md#aggregate-query-flags).
+Returns one aggregate count, or per-group counts when `group_by` is set. A count over every document of the type requires the doctype to set `documentsCountable: true`. A count with `where_clauses` or `group_by` instead requires an index covering the queried fields that is `countable` (directly or through `averageable`), plus `rangeCountable: true` when the query filters or groups by a range. See [aggregate query flags](../protocol-ref/data-contract-document.md#aggregate-query-flags).
 
 :::{rubric} Mode-specific request fields
 :::
@@ -1904,7 +1904,7 @@ Count values use `[jstype = JS_STRING]` on the proto, so JavaScript clients rece
 :::{versionadded} 4.0.0
 :::
 
-Returns the sum of an integer field across matched documents, or per-group sums when `group_by` is set. A sum over every document of the type requires the doctype to set `documentsSummable: "<property>"`. A sum with `where_clauses` or `group_by` instead requires an index covering the queried fields that is `summable` on the property (directly or through `averageable`), plus `rangeSummable: true` for range-grouped queries. See [aggregate query flags](../protocol-ref/data-contract-document.md#aggregate-query-flags).
+Returns the sum of an integer field across matched documents, or per-group sums when `group_by` is set. A sum over every document of the type requires the doctype to set `documentsSummable: "<property>"`. A sum with `where_clauses` or `group_by` instead requires an index covering the queried fields that is `summable` on the property (directly or through `averageable`), plus `rangeSummable: true` when the query filters or groups by a range. See [aggregate query flags](../protocol-ref/data-contract-document.md#aggregate-query-flags).
 
 :::{rubric} Mode-specific request fields
 :::
@@ -1977,7 +1977,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 :::{versionadded} 4.0.0
 :::
 
-Returns a `(count, sum)` pair the client divides to compute the average, or per-group `(count, sum)` pairs when `group_by` is set. An average over every document of the type requires the doctype to set `documentsAverageable: "<property>"`. An average with `where_clauses` or `group_by` instead requires an index covering the queried fields that is `averageable` on the property, plus `rangeAverageable: true` for range-grouped queries. See [aggregate query flags](../protocol-ref/data-contract-document.md#aggregate-query-flags).
+Returns a `(count, sum)` pair the client divides to compute the average, or per-group `(count, sum)` pairs when `group_by` is set. An average over every document of the type requires the doctype to set `documentsAverageable: "<property>"` (or both `documentsCountable` and `documentsSummable`). An average with `where_clauses` or `group_by` instead requires an index covering the queried fields that is `averageable` on the property (or both `countable` and `summable`), plus `rangeAverageable: true` (or both range flags) when the query filters or groups by a range. See [aggregate query flags](../protocol-ref/data-contract-document.md#aggregate-query-flags).
 
 Why `(count, sum)` instead of a single `average`? Returning the pair preserves full precision and lets the client pick how to represent the result (integer division, floating-point, decimal).
 
@@ -2664,7 +2664,7 @@ Returns the removal records of documents that a contract's moderators deleted fr
 | `removals.removals[]`<br>`.reason` | Object | Why the moderator removed it. See [Moderation reason fields](#moderation-reason-fields) |
 | `removals.removals[]`<br>`.document_hash` | Bytes | A 32-byte double SHA-256 of the document as serialized under its document type when it was removed. A restore must supply a document that matches it byte for byte |
 | `removals.removals[]`<br>`.restoration` | Object (optional) | Set once a moderator has restored the document, which is then live again. Contains `moderator_id` (who restored it) and `restored_at` (the block time of the restore, in milliseconds). Absent while the removal stands |
-| `removals.removals[]`<br>`.kept_fields` | Bytes | The values the record keeps for the paths listed in the document type's `moderatorAbilities.deleteKeepsFields`, in sorted path order rather than the order the type lists them. Each path is encoded as `0` when the document held no value there, or `1` followed by the value encoded the way the document encodes its properties. Decode it using the contract's document type. Empty when the type keeps no fields |
+| `removals.removals[]`<br>`.kept_fields` | Bytes | The values the record keeps for the paths listed in the document type's `moderatorAbilities.deleteKeepsFields`, in byte-wise sorted path order rather than the order the type lists them. Each path is encoded as `0` when the document held no value there, or `1` followed by the value encoded the way the document encodes its properties. Decode it using the contract's document type. Empty when the type keeps no fields |
 | `metadata` | Object | Metadata about the blockchain state. See [metadata details](#data-proofs-and-metadata) for complete information |
 
 :::{rubric} Example request and response
