@@ -3123,7 +3123,7 @@ The data contract config defines configuration options for data contracts, contr
 | `canBeDeleted` | `false` | Determines if the data contract itself can be deleted. Note: documents have a separate `canBeDeleted` option (default: `true`) defined per document type in [data-contract-document.md](./data-contract-document.md). |
 | `readonly` | `false` | Determines if the contract is read-only. Read-only contracts cannot be updated. |
 | `keepsHistory` | `false` | Determines if changes to the contract itself are tracked, maintaining a historical record of contract modifications. |
-| `sizedIntegerTypes` | `true` | Enables sized integer types for the contract. **Updated in 5.2.0.** From protocol version 16, integer properties [name their stored type](./data-contract-document.md#integer-types), and this option is not read for a contract held as typed definitions. |
+| `sizedIntegerTypes` | `true` | **Updated in 5.2.0.** Enables sized integer types for the contract. From protocol version 16, integer properties [name their stored type](./data-contract-document.md#integer-types), and this option is not read for a contract held as typed definitions. |
 | [`moderation`](#contract-moderation) | None | **Added in 5.0.0.** (Optional) Declares the contract's [moderation](#contract-moderation) lists and moderators. |
 
 | Document default option | Default | Description |

@@ -35,7 +35,7 @@ Data contracts support several categories of configuration options to provide fl
 | `canBeDeleted` | `false` | Determines if the contract can be deleted |
 | `readonly` | `false` | Determines if the contract is read-only. Read-only contracts cannot be updated. |
 | `keepsHistory` | `false` | Enables or disables the storing of contract update history |
-| `sized_integer_types` | `true` | Use sized integer types for `integer` properties based on their validation rules. Note that this key is snake_case, unlike the other contract configuration keys. **Updated in 5.2.0.** From protocol version 16, integer properties [name their stored type](../protocol-ref/data-contract-document.md#integer-types) (`u8`, `u16`, `u32`, `u64`, `i8`, `i16`, `i32`, or `i64`), and this option is not read for a contract held as typed definitions. |
+| `sized_integer_types` | `true` | **Updated in 5.2.0.** Use sized integer types for `integer` properties based on their validation rules. Note that this key is snake_case, unlike the other contract configuration keys. From protocol version 16, integer properties [name their stored type](../protocol-ref/data-contract-document.md#integer-types) (`u8`, `u16`, `u32`, `u64`, `i8`, `i16`, `i32`, or `i64`), and this option is not read for a contract held as typed definitions. |
 | `moderation` | None | (Optional) Declares the contract's moderation lists and moderators. Requires protocol version 14. See [Contract Moderation](../protocol-ref/data-contract.md#contract-moderation). |
 
 | Document default option | Default | Description |
