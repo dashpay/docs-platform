@@ -884,7 +884,7 @@ Returns where each emergency switch stands: how many evonodes have it flipped, u
 | `switch_id` | Integer | The switch's ID |
 | `flipped_evonodes` | Integer | The number of evonodes that were not banned and had the switch flipped when a block last advanced the switch |
 | `total_evonodes` | Integer | The number of evonodes that were not banned at that block |
-| `pause_tiers_fired` | Integer | How many of the pause tiers have fired. A tier that has fired never fires again |
+| `pause_tiers_fired` | Integer | How many of the pause tiers are spent. A spent tier never fires again. When the feature is turned off, this is set to the total number of tiers, including any that didn't fire |
 | `paused_until_ms` | Integer | The block time, in milliseconds, at which the current or last pause ends. Not set when no pause has ever fired |
 | `off_since_ms` | Integer | The time, in milliseconds, of the block that turned the feature off. Not set while the feature is not off |
 
@@ -7270,7 +7270,7 @@ Requires protocol version 16. Earlier protocol versions reject the request with 
 
 Returns the public key that each of the specified Platform addresses has stored, so that a spend from the address can carry a short witness. Only a P2PQKH address stores a public key. An address of another type, or a P2PQKH address that has not stored its key, is returned without a key.
 
-**Returns**: One entry per requested address, or a cryptographic proof.
+**Returns**: One entry per distinct requested address, or a cryptographic proof.
 
 :::{rubric} Parameters
 :::
