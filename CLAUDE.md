@@ -60,7 +60,6 @@ python -m http.server 8000 -d _build/html
   - `explanations/`: Feature descriptions and concepts
   - `reference/`: API documentation and technical specs
   - `protocol-ref/`: Platform protocol reference
-  - `sdk-js/`, `sdk-rs/`: SDK documentation
 - **_templates/**: Custom Jinja2 templates for sidebar and layout
 - **_static/**: CSS, JavaScript, and image assets
 - **scripts/**: Utility scripts including sidebar synchronization

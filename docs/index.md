@@ -185,13 +185,3 @@ Evo SDK Playground <https://evo-sdk.dash.org/playground>
 Dash Platform Book <https://dashpay.github.io/platform/>
 Previous Version of Docs <https://docs.dash.org/projects/platform/en/5.0.0/docs/>
 ```
-
-```{toctree}
-:maxdepth: 2
-:titlesonly:
-:caption: Rust SDK
-:hidden:
-
-sdk-rs/overview
-sdk-rs/quick-start
-```
