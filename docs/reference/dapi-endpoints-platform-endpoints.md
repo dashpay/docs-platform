@@ -1378,13 +1378,11 @@ Returns the two fee pots of a data contract. From protocol version 14, a documen
 :sync: grpcurl
 
 ```shell
-# TODO: Replace with a real example once a contract charging action fees
-# is published on testnet. The response values below are illustrative only.
 # `contract_id` must be represented in base64
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
     "v0": {
-      "contract_id": "5mjGWa9mruHnLBht3ntbfgodcSoJxA1XIfYiv1PFMVU=",
+      "contract_id": "fxUreVVEs8niuJqEGlWttyALrbn9BM9CDLItMQlcPbU=",
       "prove": false
     }
   }' \
@@ -1403,24 +1401,22 @@ grpcurl -proto protos/platform/v0/platform.proto \
 {
   "v0": {
     "pots": {
-      "owner": {
-        "credits": "1500000",
-        "lastClaim": {
-          "epoch": 17950,
-          "timeMs": "1792500000000",
-          "claimantId": "HxUSbKaFxbuvTUprfr5a0yU6u4EasTdSWvSxOwKjmxw="
-        }
-      },
+      "owner": {},
       "moderators": {
-        "credits": "500000"
+        "credits": "5664000000",
+        "lastClaim": {
+          "epoch": 19723,
+          "timeMs": "1792358366721",
+          "claimantId": "zidGsLM+5u4MSlCqup0OdUiwZXa/T1IjWaVOZb0zYEA="
+        }
       }
     },
     "metadata": {
-      "height": "412345",
-      "coreChainLockedHeight": 1520000,
-      "epoch": 18000,
-      "timeMs": "1793000000000",
-      "protocolVersion": 14,
+      "height": "819128",
+      "coreChainLockedHeight": 1614947,
+      "epoch": 21260,
+      "timeMs": "1797891180441",
+      "protocolVersion": 15,
       "chainId": "dash-testnet-51"
     }
   }
@@ -1859,17 +1855,15 @@ Returns one aggregate count, or per-group counts when `group_by` is set. Require
 :sync: grpcurl
 
 ```shell
-# TODO: Replace with a real example once a contract using
-# `documentsCountable` is published on testnet. The contract id,
-# document type, and field name below are illustrative only.
+# `data_contract_id` must be represented in base64
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
     "v1": {
-      "data_contract_id": "<base64-of-countable-contract-id>",
-      "document_type": "shipments",
+      "data_contract_id": "xZVcLDcv6EaG+MKPXeJPVZCbCJHx8d78Kb6k4i4pzKc=",
+      "document_type": "review",
       "selects": [{ "function": "COUNT" }],
       "where_clauses": [
-        { "field": "status", "operator": "EQUAL", "value": { "text": "delivered" } }
+        { "field": "resourceId", "operator": "EQUAL", "value": { "text": "dashnote" } }
       ]
     }
   }' \
@@ -1888,10 +1882,17 @@ grpcurl -proto protos/platform/v0/platform.proto \
   "v1": {
     "data": {
       "counts": {
-        "aggregateCount": "1234"
+        "aggregateCount": "5"
       }
     },
-    "metadata": { "height": "5991", "coreChainLockedHeight": 1097384 }
+    "metadata": {
+      "height": "819128",
+      "coreChainLockedHeight": 1614947,
+      "epoch": 21260,
+      "timeMs": "1797891180441",
+      "protocolVersion": 15,
+      "chainId": "dash-testnet-51"
+    }
   }
 }
 ```
@@ -1929,17 +1930,15 @@ Returns the sum of an integer field across matched documents, or per-group sums 
 :sync: grpcurl
 
 ```shell
-# TODO: Replace with a real example once a contract using
-# `documentsSummable` is published on testnet. The contract id,
-# document type, and field name below are illustrative only.
+# `data_contract_id` must be represented in base64
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
     "v1": {
-      "data_contract_id": "<base64-of-summable-contract-id>",
-      "document_type": "inventory",
-      "selects": [{ "function": "SUM", "field": "quantity" }],
+      "data_contract_id": "xZVcLDcv6EaG+MKPXeJPVZCbCJHx8d78Kb6k4i4pzKc=",
+      "document_type": "review",
+      "selects": [{ "function": "SUM", "field": "rating" }],
       "where_clauses": [
-        { "field": "warehouse", "operator": "EQUAL", "value": { "text": "north" } }
+        { "field": "resourceId", "operator": "EQUAL", "value": { "text": "dashnote" } }
       ]
     }
   }' \
@@ -1958,10 +1957,17 @@ grpcurl -proto protos/platform/v0/platform.proto \
   "v1": {
     "data": {
       "sums": {
-        "aggregateSum": "42000"
+        "aggregateSum": "21"
       }
     },
-    "metadata": { "height": "5991", "coreChainLockedHeight": 1097384 }
+    "metadata": {
+      "height": "819128",
+      "coreChainLockedHeight": 1614947,
+      "epoch": 21260,
+      "timeMs": "1797891180441",
+      "protocolVersion": 15,
+      "chainId": "dash-testnet-51"
+    }
   }
 }
 ```
@@ -1999,17 +2005,15 @@ Why `(count, sum)` instead of a single `average`? Returning the pair preserves f
 :sync: grpcurl
 
 ```shell
-# TODO: Replace with a real example once a contract using
-# `documentsAverageable` is published on testnet. The contract id,
-# document type, and field name below are illustrative only.
+# `data_contract_id` must be represented in base64
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
     "v1": {
-      "data_contract_id": "<base64-of-averageable-contract-id>",
-      "document_type": "ratings",
-      "selects": [{ "function": "AVG", "field": "score" }],
+      "data_contract_id": "xZVcLDcv6EaG+MKPXeJPVZCbCJHx8d78Kb6k4i4pzKc=",
+      "document_type": "review",
+      "selects": [{ "function": "AVG", "field": "rating" }],
       "where_clauses": [
-        { "field": "productId", "operator": "EQUAL", "value": { "text": "abc123" } }
+        { "field": "resourceId", "operator": "EQUAL", "value": { "text": "dashnote" } }
       ]
     }
   }' \
@@ -2029,17 +2033,24 @@ grpcurl -proto protos/platform/v0/platform.proto \
     "data": {
       "averages": {
         "aggregateAverage": {
-          "count": "50",
-          "sum": "215"
+          "count": "5",
+          "sum": "21"
         }
       }
     },
-    "metadata": { "height": "5991", "coreChainLockedHeight": 1097384 }
+    "metadata": {
+      "height": "819128",
+      "coreChainLockedHeight": 1614947,
+      "epoch": 21260,
+      "timeMs": "1797891180441",
+      "protocolVersion": 15,
+      "chainId": "dash-testnet-51"
+    }
   }
 }
 ```
 
-Client computes `avg = 215 / 50 = 4.3`.
+Client computes `avg = 21 / 5 = 4.2`.
 
 #### Ranked documents
 
@@ -2476,14 +2487,12 @@ Every ban, suspension, warning, document removal, and team action carries a reas
 :sync: grpcurl
 
 ```shell
-# TODO: Replace with a real example once a moderated contract is
-# published on testnet. The IDs and values below are illustrative only.
 # `contract_id` and `identity_id` must be represented in base64
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
     "v0": {
-      "contract_id": "<base64-of-moderated-contract-id>",
-      "identity_id": "<base64-of-identity-id>",
+      "contract_id": "Djq3Yzzg7ovfFEXoVWddgyq6cs/dl6GG8GW6AdYIN9w=",
+      "identity_id": "QiFPYqpJ3zwXhjMhrGrE7QZK1NGZrmzgx/FbGsEzL/4=",
       "lists": [
         "CONTRACT_MODERATION_LIST_BANLIST",
         "CONTRACT_MODERATION_LIST_SUSPENSIONS",
@@ -2507,31 +2516,22 @@ grpcurl -proto protos/platform/v0/platform.proto \
 {
   "v0": {
     "status": {
-      "banned": false,
-      "suspendedUntil": "1793232000000",
+      "banned": true,
       "lists": [
         "CONTRACT_MODERATION_LIST_BANLIST",
         "CONTRACT_MODERATION_LIST_SUSPENSIONS",
         "CONTRACT_MODERATION_LIST_WARNINGS"
       ],
-      "suspensionReason": {
-        "text": "flooding"
-      },
-      "warnings": [
-        {
-          "warnedAt": "1792800000000",
-          "reason": {
-            "text": "first strike"
-          }
-        }
-      ]
+      "banReason": {
+        "text": "Spam and scam links"
+      }
     },
     "metadata": {
-      "height": "412345",
-      "coreChainLockedHeight": 1520000,
-      "epoch": 18000,
-      "timeMs": "1793000000000",
-      "protocolVersion": 14,
+      "height": "819128",
+      "coreChainLockedHeight": 1614947,
+      "epoch": 21260,
+      "timeMs": "1797891180441",
+      "protocolVersion": 15,
       "chainId": "dash-testnet-51"
     }
   }
@@ -2580,13 +2580,11 @@ To read the next page, pass the last `identity_id` returned as `start_after`. A 
 :sync: grpcurl
 
 ```shell
-# TODO: Replace with a real example once a moderated contract is
-# published on testnet. The IDs and values below are illustrative only.
 # `contract_id` must be represented in base64
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
     "v0": {
-      "contract_id": "<base64-of-moderated-contract-id>",
+      "contract_id": "Djq3Yzzg7ovfFEXoVWddgyq6cs/dl6GG8GW6AdYIN9w=",
       "list": "CONTRACT_MODERATION_LIST_BANLIST",
       "limit": 2,
       "prove": false
@@ -2609,31 +2607,19 @@ grpcurl -proto protos/platform/v0/platform.proto \
     "entries": {
       "entries": [
         {
-          "identityId": "<base64-of-identity-id-1>",
+          "identityId": "QiFPYqpJ3zwXhjMhrGrE7QZK1NGZrmzgx/FbGsEzL/4=",
           "reason": {
-            "text": "spam"
-          }
-        },
-        {
-          "identityId": "<base64-of-identity-id-2>",
-          "reason": {
-            "text": "impersonation",
-            "documents": [
-              {
-                "documentTypeName": "post",
-                "documentId": "<base64-of-document-id>"
-              }
-            ]
+            "text": "Spam and scam links"
           }
         }
       ]
     },
     "metadata": {
-      "height": "412345",
-      "coreChainLockedHeight": 1520000,
-      "epoch": 18000,
-      "timeMs": "1793000000000",
-      "protocolVersion": 14,
+      "height": "819128",
+      "coreChainLockedHeight": 1614947,
+      "epoch": 21260,
+      "timeMs": "1797891180441",
+      "protocolVersion": 15,
       "chainId": "dash-testnet-51"
     }
   }
@@ -2689,16 +2675,14 @@ Returns the removal records of documents that a contract's moderators deleted fr
 :sync: grpcurl
 
 ```shell
-# TODO: Replace with a real example once a moderated contract is
-# published on testnet. The IDs and values below are illustrative only.
 # `contract_id` and `document_ids` must be represented in base64
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
     "v0": {
-      "contract_id": "<base64-of-moderated-contract-id>",
+      "contract_id": "jn0J42eWuesgoIKdbWI1Oh1JSNktySWJjpZ8BS7kONg=",
       "document_type_name": "post",
       "document_ids": {
-        "document_ids": ["<base64-of-document-id>"]
+        "document_ids": ["bnVVyklIxkCXJfONnZLxyEkl4nntepJ4szTnIbSCn2Y="]
       },
       "prove": false
     }
@@ -2720,23 +2704,29 @@ grpcurl -proto protos/platform/v0/platform.proto \
     "removals": {
       "removals": [
         {
-          "documentId": "<base64-of-document-id>",
-          "documentOwnerId": "<base64-of-owner-identity-id>",
-          "moderatorId": "<base64-of-moderator-identity-id>",
-          "removedAt": "1792800000000",
+          "documentId": "bnVVyklIxkCXJfONnZLxyEkl4nntepJ4szTnIbSCn2Y=",
+          "documentOwnerId": "HyE0TJd9jLoQx28j88o1in1Dl5VVEU+8pgsfeyU1dr4=",
+          "moderatorId": "Tx1/ZRwVV5KOSa/n5+Ph5F3UkCW+O8GOJfC9RIuNS+A=",
+          "removedAt": "1792358370747",
           "reason": {
-            "text": "off-topic"
+            "text": "MODERATION TESTNET QA: temporary remove and same-device restore.",
+            "reasonDocumentId": "d1cnKvpCvWlCfHUG8264aLzt0LJ0EmsIEHHMGpOrBAk="
           },
-          "documentHash": "<base64-of-32-byte-document-hash>"
+          "documentHash": "0KH207B2N5rd0EkgNhic7PMd2qI1ihbkPTIayfF/BZg=",
+          "restoration": {
+            "moderatorId": "Tx1/ZRwVV5KOSa/n5+Ph5F3UkCW+O8GOJfC9RIuNS+A=",
+            "restoredAt": "1792358378184"
+          },
+          "keptFields": "AQAAAaFQ4LlLAA=="
         }
       ]
     },
     "metadata": {
-      "height": "412345",
-      "coreChainLockedHeight": 1520000,
-      "epoch": 18000,
-      "timeMs": "1793000000000",
-      "protocolVersion": 14,
+      "height": "819128",
+      "coreChainLockedHeight": 1614947,
+      "epoch": 21260,
+      "timeMs": "1797891180441",
+      "protocolVersion": 15,
       "chainId": "dash-testnet-51"
     }
   }
@@ -2793,15 +2783,12 @@ A request for a contract with no document type that sets `moderatorAbilities.del
 :sync: grpcurl
 
 ```shell
-# TODO: Replace with a real example once an elected contract with a
-# seated moderation team is published on testnet. The IDs and values
-# below are illustrative only.
 # `contract_id` must be represented in base64
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
     "v0": {
-      "contract_id": "<base64-of-elected-contract-id>",
-      "status": 0,
+      "contract_id": "WT9S+UiY/1FcJjftKSYTmNDa0Z7O53QYWCrEPpF4tA0=",
+      "status": 1,
       "count": 10,
       "prove": false
     }
@@ -2823,28 +2810,45 @@ grpcurl -proto protos/platform/v0/platform.proto \
     "actions": {
       "actions": [
         {
-          "actionId": "<base64-of-action-id>",
-          "proposerId": "<base64-of-member-identity-id>",
-          "proposedAt": "1792800000000",
+          "actionId": "JEHJ3pb42d0ZH5MqMUq3zBEfMM1qOQhjG/7d/midBKo=",
+          "proposerId": "hMoHb2I/hepdjuEWc+wfEKodPQL1ZJy5bB6VLxj/Dgg=",
+          "proposedAt": "1792348740475",
           "deleteSettledDocument": {
             "documentTypeName": "post",
-            "documentId": "<base64-of-document-id>",
-            "documentLastModifiedAt": "1790000000000",
-            "documentRevision": "2",
+            "documentId": "hrwdBtD9UQb0VDGiXKUcCtiv8HRjZ6s7gVA4oSd0d7M=",
+            "documentLastModifiedAt": "1792348619386",
+            "documentRevision": "1",
             "reason": {
-              "text": "doxxing"
+              "text": "tm-3 proof: settled post",
+              "reasonDocumentId": "teWxCdREWoCnZpQaHOWwH+b+2refvXgS4W8Y2A7Gq8g="
             }
           },
-          "approvalCount": 2
+          "approvalCount": 3
+        },
+        {
+          "actionId": "J/0Nk3JuIXMtssBvlXUTJ4Nm2J/+FzIvSXtIgDtBj74=",
+          "proposerId": "cVB1c+OzEKMlc7EbuAmreeQJVxJug2UMy7uLlKqzYh4=",
+          "proposedAt": "1792348758677",
+          "deleteSettledDocument": {
+            "documentTypeName": "reply",
+            "documentId": "3SI2EKVGmBmZilkQ6o8CpcL+Wiw/5SO0/NrNS6+qsaM=",
+            "documentLastModifiedAt": "1792348622171",
+            "documentRevision": "1",
+            "reason": {
+              "text": "tm-12 proof: settled reply",
+              "reasonDocumentId": "teWxCdREWoCnZpQaHOWwH+b+2refvXgS4W8Y2A7Gq8g="
+            }
+          },
+          "approvalCount": 3
         }
       ]
     },
     "metadata": {
-      "height": "412345",
-      "coreChainLockedHeight": 1520000,
-      "epoch": 18000,
-      "timeMs": "1793000000000",
-      "protocolVersion": 14,
+      "height": "819128",
+      "coreChainLockedHeight": 1614947,
+      "epoch": 21260,
+      "timeMs": "1797891180441",
+      "protocolVersion": 15,
       "chainId": "dash-testnet-51"
     }
   }
@@ -2880,16 +2884,13 @@ The response's `signers.signer_ids` lists the 32-byte IDs of the approving membe
 :sync: grpcurl
 
 ```shell
-# TODO: Replace with a real example once an elected contract with a
-# seated moderation team is published on testnet. The IDs below are
-# illustrative only.
 # `contract_id` and `action_id` must be represented in base64
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
     "v0": {
-      "contract_id": "<base64-of-elected-contract-id>",
-      "status": 0,
-      "action_id": "<base64-of-action-id>",
+      "contract_id": "WT9S+UiY/1FcJjftKSYTmNDa0Z7O53QYWCrEPpF4tA0=",
+      "status": 1,
+      "action_id": "JEHJ3pb42d0ZH5MqMUq3zBEfMM1qOQhjG/7d/midBKo=",
       "prove": false
     }
   }' \
@@ -2909,16 +2910,17 @@ grpcurl -proto protos/platform/v0/platform.proto \
   "v0": {
     "signers": {
       "signerIds": [
-        "<base64-of-member-identity-id-1>",
-        "<base64-of-member-identity-id-2>"
+        "cVB1c+OzEKMlc7EbuAmreeQJVxJug2UMy7uLlKqzYh4=",
+        "hMoHb2I/hepdjuEWc+wfEKodPQL1ZJy5bB6VLxj/Dgg=",
+        "xkua7ibmFpQXZP/Dqel5SqMKbbOWwVjzV09/QB2BvsY="
       ]
     },
     "metadata": {
-      "height": "412345",
-      "coreChainLockedHeight": 1520000,
-      "epoch": 18000,
-      "timeMs": "1793000000000",
-      "protocolVersion": 14,
+      "height": "819128",
+      "coreChainLockedHeight": 1614947,
+      "epoch": 21260,
+      "timeMs": "1797891180441",
+      "protocolVersion": 15,
       "chainId": "dash-testnet-51"
     }
   }
@@ -2954,14 +2956,11 @@ The response's `counts.counts` lists one entry per member, in identity ID order,
 :sync: grpcurl
 
 ```shell
-# TODO: Replace with a real example once an elected contract with a
-# seated moderation team is published on testnet. The IDs and values
-# below are illustrative only.
 # `contract_id` must be represented in base64
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
     "v0": {
-      "contract_id": "<base64-of-elected-contract-id>",
+      "contract_id": "WT9S+UiY/1FcJjftKSYTmNDa0Z7O53QYWCrEPpF4tA0=",
       "prove": false
     }
   }' \
@@ -2982,21 +2981,25 @@ grpcurl -proto protos/platform/v0/platform.proto \
     "counts": {
       "counts": [
         {
-          "identityId": "<base64-of-member-identity-id-1>",
-          "count": 12
+          "identityId": "cVB1c+OzEKMlc7EbuAmreeQJVxJug2UMy7uLlKqzYh4=",
+          "count": 2
         },
         {
-          "identityId": "<base64-of-member-identity-id-2>",
+          "identityId": "hMoHb2I/hepdjuEWc+wfEKodPQL1ZJy5bB6VLxj/Dgg=",
+          "count": 2
+        },
+        {
+          "identityId": "xkua7ibmFpQXZP/Dqel5SqMKbbOWwVjzV09/QB2BvsY=",
           "count": 3
         }
       ]
     },
     "metadata": {
-      "height": "412345",
-      "coreChainLockedHeight": 1520000,
-      "epoch": 18000,
-      "timeMs": "1793000000000",
-      "protocolVersion": 14,
+      "height": "819128",
+      "coreChainLockedHeight": 1614947,
+      "epoch": 21260,
+      "timeMs": "1797891180441",
+      "protocolVersion": 15,
       "chainId": "dash-testnet-51"
     }
   }
@@ -4454,13 +4457,11 @@ Retrieves the stored information of a contract group: its owner, admins, name, a
 :sync: grpcurl
 
 ```shell
-# TODO: Replace with a real example once a contract group is registered on
-# testnet. The request and response values below are illustrative only.
 # `contract_group_id` must be represented in base64
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
     "v0": {
-      "contract_group_id": "<base64-of-contract-group-id>",
+      "contract_group_id": "vvGksPm5N3PdCKTlpcuJYcfXJv+f64cSYKt3EYsZZ74=",
       "prove": false
     }
   }' \
@@ -4479,19 +4480,16 @@ grpcurl -proto protos/platform/v0/platform.proto \
 {
   "v0": {
     "contractGroupInfo": {
-      "ownerId": "HxUSbKaFxbuvTUprfr5a0yU6u4EasTdSWvSxOwKjmxw=",
-      "adminIds": [
-        "NBgQk65dTNttDYDGLZNLrb1QEAWB91jqkqXtK1KU4Dc="
-      ],
-      "name": "Example apps",
-      "description": "Contracts published by the example team"
+      "ownerId": "U6MeJSu4WB8v1EafAhncyQIeenWkDsoeCdA6HYjHMxM=",
+      "name": "Yappr",
+      "description": "Yappr (yap.pr): the contracts a Yappr App Connect key signs for"
     },
     "metadata": {
-      "height": "412345",
-      "coreChainLockedHeight": 1520000,
-      "epoch": 18000,
-      "timeMs": "1793000000000",
-      "protocolVersion": 14,
+      "height": "819128",
+      "coreChainLockedHeight": 1614947,
+      "epoch": 21260,
+      "timeMs": "1797891180441",
+      "protocolVersion": 15,
       "chainId": "dash-testnet-51"
     }
   }
@@ -4535,15 +4533,13 @@ Exactly one of `contracts`, `document_types`, or `tokens` must be set; a request
 :sync: grpcurl
 
 ```shell
-# TODO: Replace with a real example once a contract group is registered on
-# testnet. The request and response values below are illustrative only.
 # `contract_group_id` must be represented in base64
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
     "v0": {
-      "contract_group_id": "<base64-of-contract-group-id>",
-      "document_types": {},
-      "limit": 10,
+      "contract_group_id": "vvGksPm5N3PdCKTlpcuJYcfXJv+f64cSYKt3EYsZZ74=",
+      "contracts": {},
+      "limit": 3,
       "prove": false
     }
   }' \
@@ -4561,20 +4557,19 @@ grpcurl -proto protos/platform/v0/platform.proto \
 ```json
 {
   "v0": {
-    "documentTypes": {
-      "documentTypes": [
-        {
-          "contractId": "5mjGWa9mruHnLBht3ntbfgodcSoJxA1XIfYiv1PFMVU=",
-          "documentTypeName": "note"
-        }
+    "contracts": {
+      "contractIds": [
+        "E7XskL6OjB/ysX9oIAKVcmV8wOMzXw4yDk6ayICgeRA=",
+        "ItvCExeHB6I7pw7dNxiyJ7OdnIYp14osbJcqvGAPG10=",
+        "PpU9D+FZm9QCB6NjTyUqCZz/gyy/c71/JvYVFwCwLi0="
       ]
     },
     "metadata": {
-      "height": "412345",
-      "coreChainLockedHeight": 1520000,
-      "epoch": 18000,
-      "timeMs": "1793000000000",
-      "protocolVersion": 14,
+      "height": "819128",
+      "coreChainLockedHeight": 1614947,
+      "epoch": 21260,
+      "timeMs": "1797891180441",
+      "protocolVersion": 15,
       "chainId": "dash-testnet-51"
     }
   }
@@ -4612,13 +4607,11 @@ Every list is empty when the contract belongs to no group or does not exist. A p
 :sync: grpcurl
 
 ```shell
-# TODO: Replace with a real example once a contract group is registered on
-# testnet. The response values below are illustrative only.
 # `contract_id` must be represented in base64
 grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
     "v0": {
-      "contract_id": "5mjGWa9mruHnLBht3ntbfgodcSoJxA1XIfYiv1PFMVU=",
+      "contract_id": "SuHV5fvbJkEssKHcCrFM0VsezzdpDQk59zp5Npq6LSY=",
       "prove": false
     }
   }' \
@@ -4637,21 +4630,16 @@ grpcurl -proto protos/platform/v0/platform.proto \
 {
   "v0": {
     "contractGroupMemberships": {
-      "documentTypes": [
-        {
-          "documentTypeName": "note",
-          "contractGroupIds": [
-            "<base64-of-contract-group-id>"
-          ]
-        }
+      "contractGroupIds": [
+        "vvGksPm5N3PdCKTlpcuJYcfXJv+f64cSYKt3EYsZZ74="
       ]
     },
     "metadata": {
-      "height": "412345",
-      "coreChainLockedHeight": 1520000,
-      "epoch": 18000,
-      "timeMs": "1793000000000",
-      "protocolVersion": 14,
+      "height": "819128",
+      "coreChainLockedHeight": 1614947,
+      "epoch": 21260,
+      "timeMs": "1797891180441",
+      "protocolVersion": 15,
       "chainId": "dash-testnet-51"
     }
   }
