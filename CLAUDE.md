@@ -30,6 +30,10 @@ npm run lint:md
 # Fix the issues markdownlint can fix by itself
 npm run lint:md -- --fix
 
+# Check the mechanical STYLE.md rules (curly quotes, code block languages,
+# lead-in labels, version arguments, links, RST labels); CI runs this too
+npm run lint:style
+
 # Clean build
 make clean
 
