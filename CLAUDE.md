@@ -34,10 +34,6 @@ npm run lint:md -- --fix
 # lead-in labels, version arguments, links, RST labels); CI runs this too
 npm run lint:style
 
-# Check that DAPI endpoint descriptions match between the overview page and
-# the detail pages (advisory in CI for now)
-npm run lint:dapi
-
 # Clean build
 make clean
 

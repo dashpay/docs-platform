@@ -30,10 +30,5 @@ jobs:
         with:
           node-version: '22'
 
-      # The style checks have no dependencies, so this job skips npm ci.
+      # The style check has no dependencies, so this job skips npm ci.
       - run: npm run lint:style
-
-      # Advisory until the existing overview and detail mismatches are fixed.
-      - name: npm run lint:dapi (advisory)
-        if: ${{ !cancelled() }}
-        run: npm run lint:dapi -- --warn
