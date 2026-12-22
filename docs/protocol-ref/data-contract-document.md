@@ -35,9 +35,39 @@ Documents may also define [indices](#document-indices), a list of [required](#re
 
 ## Document properties
 
-The `properties` object defines each field that a document uses. Each field consists of an object that, at a minimum, must define its data `type` (`string`, `number`, `integer`, `boolean`, `array`, `object`).
+The `properties` object defines each field that a document uses. Each field consists of an object that, at a minimum, must define its data `type` (`string`, `number`, `integer`, `boolean`, `array`, `object`). From protocol version 16, an integer field names its stored type, such as `u32`, instead of `integer` (see [Integer types](#integer-types)).
 
 Fields may also apply a variety of optional JSON Schema constraints related to the format, range, length, etc. of the data. A full explanation of JSON Schema capabilities is beyond the scope of this document. For supported data types and constraints, see the [JSON Schema reference](https://json-schema.org/understanding-json-schema/reference/index.html) documentation.
+
+### Integer types
+
+:::{versionchanged} 5.2.0
+:::
+
+Through protocol version 15, an integer property declares `"type": "integer"`, and its stored type is read from its bounds. In a contract whose config enables `sizedIntegerTypes`, it is the narrowest type that holds the property's `minimum` and `maximum`, or, when it declares neither, the integers of its `enum`. In any other contract, it is a signed 64-bit integer. These protocol versions reject a schema that names an integer type ([rs-dpp](https://github.com/dashpay/platform/blob/09348d325e09711cda8f5e14bcaa07afe07df0f4/packages/rs-dpp/src/data_contract/document_type/property/mod.rs#L5013-L5030), [rs-dpp](https://github.com/dashpay/platform/blob/09348d325e09711cda8f5e14bcaa07afe07df0f4/packages/rs-dpp/src/data_contract/document_type/class_methods/try_from_schema/native_schema/properties.rs#L296-L307)).
+
+From protocol version 16, a property that holds a whole number names the type it is stored as ([rs-dpp](https://github.com/dashpay/platform/blob/09348d325e09711cda8f5e14bcaa07afe07df0f4/packages/rs-dpp/src/data_contract/document_type/definition/v0/property.rs#L136-L171)):
+
+| Type | Range |
+| --- | --- |
+| `u8` | 0 to 255 |
+| `u16` | 0 to 65,535 |
+| `u32` | 0 to 4,294,967,295 |
+| `u64` | 0 to 18,446,744,073,709,551,615 |
+| `i8` | -128 to 127 |
+| `i16` | -32,768 to 32,767 |
+| `i32` | -2,147,483,648 to 2,147,483,647 |
+| `i64` | -9,223,372,036,854,775,808 to 9,223,372,036,854,775,807 |
+
+The following rules apply from protocol version 16:
+
+- `"type": "integer"` is rejected for any value the document type stores: a property, a member of an object, or an element of a typed array. Inside a `contains`, which stores nothing, `integer` still means any whole number ([rs-dpp](https://github.com/dashpay/platform/blob/09348d325e09711cda8f5e14bcaa07afe07df0f4/packages/rs-dpp/src/data_contract/document_type/definition/mod.rs#L587-L592)).
+- The type is the one named. Nothing is read from the bounds, and the contract's `sizedIntegerTypes` setting is not read for a contract held as typed definitions.
+- `minimum`, `maximum`, `enum`, and `const` must be whole numbers within the named type ([rs-dpp](https://github.com/dashpay/platform/blob/09348d325e09711cda8f5e14bcaa07afe07df0f4/packages/rs-dpp/src/data_contract/document_type/class_methods/try_from_schema/typed_schema_check/properties.rs#L249-L285)).
+- A key ID property (`refersTo` with `identityProperty`) must name `u32` and declare `minimum` 0 and `maximum` 4294967295 explicitly ([rs-dpp](https://github.com/dashpay/platform/blob/09348d325e09711cda8f5e14bcaa07afe07df0f4/packages/rs-dpp/src/data_contract/document_type/class_methods/try_from_schema/typed_schema_check/properties.rs#L367-L384)).
+- A document value must be an integer within the range of the named type. A value outside the range, or a number written as a float, such as `5.0`, fails the property's `type` check. Under earlier protocol versions, such a value passed the document's schema check and was rejected when the document was encoded for storage ([rs-dpp](https://github.com/dashpay/platform/blob/09348d325e09711cda8f5e14bcaa07afe07df0f4/packages/rs-dpp/src/data_contract/document_type/schema/validation_schema/mod.rs#L27-L37)).
+
+The first block of protocol version 16 rewrites the contracts already registered so that each integer property names the type it is stored as, and its values keep that type. The system contracts are loaded with their types named the same way. A contract that the rewrite leaves as stored still says `"type": "integer"` and is read as before, and an update of it must name the type each integer property is stored as. To convert a contract written for earlier protocol versions, rs-dpp provides `DataContract::naming_integer_types` ([v16 notes](https://github.com/dashpay/platform/blob/09348d325e09711cda8f5e14bcaa07afe07df0f4/packages/rs-platform-version/src/version/v16.rs#L596-L607), [rs-dpp](https://github.com/dashpay/platform/blob/09348d325e09711cda8f5e14bcaa07afe07df0f4/packages/rs-dpp/src/data_contract/methods/naming_integer_types/mod.rs#L1-L11)).
 
 ### Assigning position
 
@@ -747,6 +777,10 @@ The flags are read only when the contract validates against the v2 or later docu
 :::{versionadded} 5.1.0
 :::
 
+:::{versionchanged} 5.2.0
+From protocol version 16, entries may take up to 16384 bytes, and a type may spread its entries over [buckets](#private-document-buckets).
+:::
+
 A document type that declares `private` holds fixed-size encrypted entries instead of documents. Entries are appended only by the private document create from shielded pool state transition (type `29`, see [Private Document Create from Shielded Pool](./shielded-pool.md#private-document-create-from-shielded-pool)), which is paid from the shielded pool and names no identity. Nobody owns, replaces, or deletes an entry, and Platform never reads inside one: recipients find their entries by trying to decrypt each one. The type's `properties` describe the plaintext so clients can decode it, and are checked at registration like any schema but never against an entry ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/private_document.rs#L1-L9)).
 
 **Example**
@@ -771,7 +805,7 @@ The following example (from the [DashPay contract's `privateContactRequest` docu
 }
 ```
 
-`private` is an object holding only `entrySize`, the number of bytes every entry of the type takes, from 1 to [4096](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v5.rs#L49). A private type may declare only `type`, `properties`, `required`, `additionalProperties`, `description`, `$comment`, `minProperties`, `maxProperties`, `dependentRequired`, `private`, `requiresIdentityEncryptionBoundedKey`, `requiresIdentityDecryptionBoundedKey`, and `documentsMutable`, `canBeDeleted`, and `documentsKeepHistory` set to `false` ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/private_document.rs#L86-L111)). Its documents must be immutable, not deletable, and keep no history, whether the type says so or the contract's defaults do. It cannot name a system field (such as `$ownerId` or `$createdAt`), declare `refersTo`, `distinctFrom`, `generatedFrom`, `encryptedFor`, or `requiredSince` on any property, or be moderated by the contract's elected moderators ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/class_methods/try_from_schema/common/mod.rs#L3755-L3886)).
+`private` is an object holding `entrySize`, the number of bytes every entry of the type takes, from 1 to [4096](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v5.rs#L49) under protocol version 15 or [16384](https://github.com/dashpay/platform/blob/09348d325e09711cda8f5e14bcaa07afe07df0f4/packages/rs-platform-version/src/version/system_limits/v6.rs#L84) from protocol version 16. From protocol version 16, it may also hold [`buckets`](#private-document-buckets). A private type may declare only `type`, `properties`, `required`, `additionalProperties`, `description`, `$comment`, `minProperties`, `maxProperties`, `dependentRequired`, `private`, `requiresIdentityEncryptionBoundedKey`, `requiresIdentityDecryptionBoundedKey`, and `documentsMutable`, `canBeDeleted`, and `documentsKeepHistory` set to `false` ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/private_document.rs#L86-L111)). Its documents must be immutable, not deletable, and keep no history, whether the type says so or the contract's defaults do. It cannot name a system field (such as `$ownerId` or `$createdAt`), declare `refersTo`, `distinctFrom`, `generatedFrom`, `encryptedFor`, or `requiredSince` on any property, or be moderated by the contract's elected moderators ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/class_methods/try_from_schema/common/mod.rs#L3755-L3886)).
 
 Other rules apply to private types:
 
@@ -781,6 +815,17 @@ Other rules apply to private types:
 - A contract update cannot add, remove, or change a type's `private` declaration. It may add properties only after the existing ones.
 
 `entrySize` cannot change after registration, so size it to hold the largest payload the type's properties allow, in the standard private document envelope that adds [299 bytes](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/private_document.rs#L113-L127) to the payload. Consensus does not check this, but the Rust SDK refuses to register a private type whose `entrySize` is too small ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/private_document.rs#L178-L198)).
+
+### Private document buckets
+
+:::{versionadded} 5.2.0
+:::
+
+From protocol version 16, a private document type may spread its entries over several buckets by declaring `buckets` in its `private` object: `"private": { "entrySize": <bytes>, "buckets": <count> }`. Each bucket is a separate store, numbered from 0, so a reader downloads only the buckets it needs. Which bucket an entry belongs to is a client convention, since Platform never reads an entry. A type that omits `buckets` has one bucket, bucket 0 ([rs-dpp](https://github.com/dashpay/platform/blob/09348d325e09711cda8f5e14bcaa07afe07df0f4/packages/rs-dpp/src/data_contract/document_type/private_document.rs#L62-L69)).
+
+`buckets` must be from 1 to [256](https://github.com/dashpay/platform/blob/09348d325e09711cda8f5e14bcaa07afe07df0f4/packages/rs-platform-version/src/version/system_limits/v6.rs#L85), and the private document types of one contract may hold at most [1024](https://github.com/dashpay/platform/blob/09348d325e09711cda8f5e14bcaa07afe07df0f4/packages/rs-platform-version/src/version/system_limits/v6.rs#L86) buckets together, counting a type without `buckets` as one ([rs-dpp](https://github.com/dashpay/platform/blob/09348d325e09711cda8f5e14bcaa07afe07df0f4/packages/rs-dpp/src/data_contract/document_type/private_document.rs#L143-L172)). Protocol version 15 rejects a `private` object that holds `buckets` ([v16 notes](https://github.com/dashpay/platform/blob/09348d325e09711cda8f5e14bcaa07afe07df0f4/packages/rs-platform-version/src/version/v16.rs#L851-L854)). Like `entrySize`, `buckets` cannot change after registration.
+
+Version `1` of the [Private Document Create from Shielded Pool](./shielded-pool.md#private-document-create-from-shielded-pool) state transition names the bucket its entries go to, and version `0` appends to bucket 0. The [`getPrivateDocumentEntries`](../reference/dapi-endpoints-platform-endpoints.md#getprivatedocumententries) request version `1` names the bucket to read, and request version `0` reads bucket 0 ([v16 notes](https://github.com/dashpay/platform/blob/09348d325e09711cda8f5e14bcaa07afe07df0f4/packages/rs-platform-version/src/version/v16.rs#L846-L883)).
 
 ## Keyword constraints
 

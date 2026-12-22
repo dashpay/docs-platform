@@ -17,7 +17,7 @@ State transition fees are paid via the credits established when an identity is c
 
 ### Size
 
-State transitions are limited to a maximum size of [20 KiB / 20,480 bytes](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L163).
+The maximum state transition size increased from [20,480 bytes](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L163) to [65,535 bytes](https://github.com/dashpay/platform/blob/09348d325e09711cda8f5e14bcaa07afe07df0f4/packages/rs-platform-version/src/version/system_limits/v6.rs#L71) in protocol version 16 (Dash Platform 5.2.0), except that Data Contract Create and Data Contract Update transitions may be up to [112,000 bytes](https://github.com/dashpay/platform/blob/09348d325e09711cda8f5e14bcaa07afe07df0f4/packages/rs-platform-version/src/version/system_limits/v6.rs#L73). The first byte of the serialized transition [selects which limit applies](https://github.com/dashpay/platform/blob/09348d325e09711cda8f5e14bcaa07afe07df0f4/packages/rs-dpp/src/state_transition/mod.rs#L627-L636), so only these two transition types get the larger one.
 
 ### Common fields
 

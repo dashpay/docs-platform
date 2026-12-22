@@ -35,7 +35,7 @@ Data contracts support several categories of configuration options to provide fl
 | `canBeDeleted` | `false` | Determines if the contract can be deleted |
 | `readonly` | `false` | Determines if the contract is read-only. Read-only contracts cannot be updated. |
 | `keepsHistory` | `false` | Enables or disables the storing of contract update history |
-| `sized_integer_types` | `true` | Use sized integer types for `integer` properties based on their validation rules. Note that this key is snake_case, unlike the other contract configuration keys. |
+| `sized_integer_types` | `true` | **Updated in 5.2.0.** Use sized integer types for `integer` properties based on their validation rules. Note that this key is snake_case, unlike the other contract configuration keys. From protocol version 16, integer properties [name their stored type](../protocol-ref/data-contract-document.md#integer-types) (`u8`, `u16`, `u32`, `u64`, `i8`, `i16`, `i32`, or `i64`), and this option is not read for a contract held as typed definitions. |
 | `moderation` | None | (Optional) Declares the contract's moderation lists and moderators. Requires protocol version 14. See [Contract Moderation](../protocol-ref/data-contract.md#contract-moderation). |
 
 | Document default option | Default | Description |
@@ -204,7 +204,7 @@ Declaring `indexOnly: true` carries co-requirements:
 
 ### Document properties
 
-The `properties` object defines each field that a document uses. Each field consists of an object that, at a minimum, must define its data `type` (`string`, `number`, `integer`, `boolean`, `array`, `object`) and a [`position`](#assigning-property-position).
+The `properties` object defines each field that a document uses. Each field consists of an object that, at a minimum, must define its data `type` (`string`, `number`, `integer`, `boolean`, `array`, `object`) and a [`position`](#assigning-property-position). From protocol version 16, an integer property names its stored type (`u8`, `u16`, `u32`, `u64`, `i8`, `i16`, `i32`, or `i64`) instead of `integer`, and its bounds and values must fit that type. See [Integer types](../protocol-ref/data-contract-document.md#integer-types).
 
 Fields may also apply a variety of optional JSON Schema constraints related to the format, range, length, etc. of the data. A full explanation of JSON Schema capabilities is beyond the scope of this document. For more information regarding its data types and the constraints that can be applied, see the [JSON Schema reference](https://json-schema.org/understanding-json-schema/reference/index.html) documentation.
 
@@ -607,9 +607,15 @@ There are a variety of constraints currently defined for performance and securit
 
 **Note**: These constraints are defined in the Dash Platform Protocol logic (not in JSON Schema).
 
-A state transition is limited to a maximum size of [20 KiB](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L163) (`max_state_transition_size`). Oversized transitions are rejected.
+:::{versionchanged} 5.2.0
+Protocol version 16 raises the state transition and data contract size limits, limits the expanded size of a contract's document type definitions, and allows larger values on elected-moderated document types.
+:::
 
-An individual document field value is limited to [5 KiB](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L137) (`max_field_value_size`).
+Through protocol version 15, a state transition is limited to a maximum size of [20 KiB](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L163) (`max_state_transition_size`). From protocol version 16, a state transition is limited to [65,535 bytes](https://github.com/dashpay/platform/blob/09348d325e09711cda8f5e14bcaa07afe07df0f4/packages/rs-platform-version/src/version/system_limits/v6.rs#L71), except Data Contract Create and Data Contract Update state transitions, which are limited to [112,000 bytes](https://github.com/dashpay/platform/blob/09348d325e09711cda8f5e14bcaa07afe07df0f4/packages/rs-platform-version/src/version/system_limits/v6.rs#L73) (`max_contract_state_transition_size`). Oversized transitions are rejected.
+
+A data contract is limited to [65,000 bytes](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/dpp_versions/dpp_contract_versions/v6.rs#L39) through protocol version 15 and [100,000 bytes](https://github.com/dashpay/platform/blob/09348d325e09711cda8f5e14bcaa07afe07df0f4/packages/rs-platform-version/src/version/dpp_versions/dpp_contract_versions/v8.rs#L115) from protocol version 16 (`max_serialized_size`). From protocol version 16, the typed definitions of a contract's document types, with each `$ref` counted at the expanded size of the definition it names, are also limited to [256 KiB](https://github.com/dashpay/platform/blob/09348d325e09711cda8f5e14bcaa07afe07df0f4/packages/rs-platform-version/src/version/system_limits/v6.rs#L74) (`max_expanded_definitions_size`).
+
+An individual document field value is limited to [5 KiB](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L137) (`max_field_value_size`). From protocol version 16, a document type that an elected moderation team can clear may hold values of up to [64,000 bytes](https://github.com/dashpay/platform/blob/09348d325e09711cda8f5e14bcaa07afe07df0f4/packages/rs-platform-version/src/version/system_limits/v6.rs#L75) (`max_elected_moderated_field_value_size`). See [Data size](../protocol-ref/data-contract.md#data-size) for the conditions.
 
 ### Additional properties
 

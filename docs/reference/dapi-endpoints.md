@@ -34,6 +34,18 @@ Yes/no vote polls, introduced in protocol version 15, put a question to the mast
 | [`getYesNoVotePollState`](../reference/dapi-endpoints-platform-endpoints.md#getyesnovotepollstate) | Returns the state of a yes/no vote poll: whether it is open or finished, its result and tallies, and the rule that decides it. |
 | [`getMasternodeYesNoVote`](../reference/dapi-endpoints-platform-endpoints.md#getmasternodeyesnovote) | Returns how a masternode voted on a yes/no vote poll and how many times it has voted on it. |
 
+### Emergency switches
+
+:::{versionadded} 5.2.0
+:::
+
+Emergency switches, introduced in protocol version 16, let the evonodes pause or turn off a single Platform feature, such as transfers of credits to Dash Core, spends from Platform addresses, or the use of a key type. As the share of evonodes that have flipped a switch rises, the feature it gates is paused for longer periods, and at the highest share it is turned off until a later protocol version turns it back on. The endpoints in this section read where each switch stands and how each evonode voted on it.
+
+| Endpoint | Description |
+| --- | --- |
+| [`getEmergencySwitches`](../reference/dapi-endpoints-platform-endpoints.md#getemergencyswitches) | Returns where each emergency switch stands: how many evonodes have it flipped, until when the feature it gates is paused, and whether the feature is off. |
+| [`getEmergencySwitchFlips`](../reference/dapi-endpoints-platform-endpoints.md#getemergencyswitchflips) | Returns how the evonodes voted on one emergency switch: whether each evonode has the switch flipped, and how many times it has changed its flip. |
+
 ### Data contracts and documents
 
 | Endpoint | Description |
@@ -68,13 +80,13 @@ Contract moderation, introduced in protocol version 14, lets a data contract kee
 
 | Endpoint | Description |
 | --- | --- |
-| [`getIdentity`](../reference/dapi-endpoints-platform-endpoints.md#getidentity) | Returns the requested identity |
+| [`getIdentity`](../reference/dapi-endpoints-platform-endpoints.md#getidentity) | **Updated in Dash Platform v5.2.0**<br>Returns the requested identity |
 | [`getIdentityBalance`](../reference/dapi-endpoints-platform-endpoints.md#getidentitybalance) | Returns the requested identity's balance |
 | [`getIdentityBalanceAndRevision`](../reference/dapi-endpoints-platform-endpoints.md#getidentitybalanceandrevision) | Returns the requested identity's balance and revision |
-| [`getIdentityByNonUniquePublicKeyHash`](../reference/dapi-endpoints-platform-endpoints.md#getidentitybynonuniquepublickeyhash) | **Updated in Dash Platform v5.0.0**<br>Returns one or more identities associated with a public key hash, including for non-unique masternode keys. A `v1` request returns one proof covering the index selection and the identity. |
-| [`getIdentityByPublicKeyHash`](../reference/dapi-endpoints-platform-endpoints.md#getidentitybypublickeyhash) | Returns the identity associated with the provided public key hash |
+| [`getIdentityByNonUniquePublicKeyHash`](../reference/dapi-endpoints-platform-endpoints.md#getidentitybynonuniquepublickeyhash) | **Updated in Dash Platform v5.2.0**<br>Returns one or more identities associated with a public key hash, including for non-unique masternode keys. A `v1` request returns one proof covering the index selection and the identity. |
+| [`getIdentityByPublicKeyHash`](../reference/dapi-endpoints-platform-endpoints.md#getidentitybypublickeyhash) | **Updated in Dash Platform v5.2.0**<br>Returns the identity associated with the provided public key hash |
 | [`getIdentityContractNonce`](../reference/dapi-endpoints-platform-endpoints.md#getidentitycontractnonce) | Returns the identity contract nonce |
-| [`getIdentityKeys`](../reference/dapi-endpoints-platform-endpoints.md#getidentitykeys) | **Updated in Dash Platform v5.0.0**<br>Returns the requested identity keys. Request validation is stricter. |
+| [`getIdentityKeys`](../reference/dapi-endpoints-platform-endpoints.md#getidentitykeys) | **Updated in Dash Platform v5.2.0**<br>Returns the requested identity keys. Request validation is stricter. |
 | [`getIdentityKeysRemainingBudgets`](../reference/dapi-endpoints-platform-endpoints.md#getidentitykeysremainingbudgets) | **Added in Dash Platform v5.0.0**<br>Returns what is left of the credit budgets of an identity's keys. |
 | [`getIdentityNonce`](../reference/dapi-endpoints-platform-endpoints.md#getidentitynonce) | Returns the current identity nonce |
 | [`getIdentitiesBalances`](../reference/dapi-endpoints-platform-endpoints.md#getidentitiesbalances) | **Updated in Dash Platform v5.0.0**<br>Retrieves the balances for a list of identities. Rejects an empty ID list when a proof is requested. |
@@ -135,7 +147,7 @@ These endpoints read Platform chain blocks from the node's Tenderdash rather tha
 | [`getEvonodesProposedEpochBlocksByIds`](../reference/dapi-endpoints-platform-endpoints.md#getevonodesproposedepochblocksbyids) | *Added in Dash Platform v1.3.0*<br>Retrieves the number of blocks proposed by the specified evonodes in a certain epoch, based on their IDs |
 | [`getEvonodesProposedEpochBlocksByRange`](../reference/dapi-endpoints-platform-endpoints.md#getevonodesproposedepochblocksbyrange) | *Added in Dash Platform v1.3.0*<br>Retrieves the number of blocks proposed by evonodes for a specified epoch |
 | [`getEpochsInfo`](../reference/dapi-endpoints-platform-endpoints.md#getepochsinfo) | **Updated in Dash Platform v5.0.0**<br>Returns information about the requested epoch(s). `count` must be at least 1 when a proof is requested. |
-| [`getFinalizedEpochInfos`](../reference/dapi-endpoints-platform-endpoints.md#getfinalizedepochinfos) | *Added in Dash Platform v2.0.0*<br>Retrieves finalized epoch information within a specified index range |
+| [`getFinalizedEpochInfos`](../reference/dapi-endpoints-platform-endpoints.md#getfinalizedepochinfos) | **Updated in Dash Platform v5.2.0**<br>Retrieves finalized epoch information within a specified index range |
 | [`getPathElements`](../reference/dapi-endpoints-platform-endpoints.md#getpathelements) | *Added in Dash Platform v1.0.0*<br>Returns elements for a specified path in Platform |
 | [`getPrefundedSpecializedBalance`](../reference/dapi-endpoints-platform-endpoints.md#getprefundedspecializedbalance) | *Added in Dash Platform v1.0.0*<br>Returns the pre-funded specialized balance for a specific identity |
 | [`getProtocolVersionUpgradeState`](../reference/dapi-endpoints-platform-endpoints.md#getprotocolversionupgradestate) | Returns the number of votes cast for each protocol version |
@@ -170,6 +182,7 @@ These endpoints read Platform chain blocks from the node's Tenderdash rather tha
 | --- | --- |
 | [`getAddressInfo`](../reference/dapi-endpoints-platform-endpoints.md#getaddressinfo) | Returns balance and nonce information for a specified address. |
 | [`getAddressesInfos`](../reference/dapi-endpoints-platform-endpoints.md#getaddressesinfos) | Returns balance and nonce information for multiple addresses. |
+| [`getAddressesPublicKeys`](../reference/dapi-endpoints-platform-endpoints.md#getaddressespublickeys) | **Added in Dash Platform v5.2.0**<br>Returns the public key that each of the specified Platform addresses has stored, so that a spend from the address can carry a short witness. Only a P2PQKH address stores a public key. An address of another type, or a P2PQKH address that has not stored its key, is returned without a key. |
 | [`getAddressesTrunkState`](../reference/dapi-endpoints-platform-endpoints.md#getaddressestrunkstate) | Returns a proof of the trunk state of the address tree. |
 | [`getAddressesBranchState`](../reference/dapi-endpoints-platform-endpoints.md#getaddressesbranchstate) | Returns a Merkle proof for a branch of the address tree. |
 | [`getRecentAddressBalanceChanges`](../reference/dapi-endpoints-platform-endpoints.md#getrecentaddressbalancechanges) | Returns recent address balance changes starting from a specified block height. |

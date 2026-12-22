@@ -823,6 +823,152 @@ grpcurl -proto protos/platform/v0/platform.proto \
 :::
 ::::
 
+## Emergency switch endpoints
+
+:::{versionadded} 5.2.0
+Requires protocol version 16. Earlier protocol versions reject these requests with `INVALID_ARGUMENT`.
+:::
+
+Emergency switches let the evonodes pause or turn off a single Platform feature. Each switch gates one feature, and each evonode can flip it or withdraw its flip. As the share of evonodes that have flipped a switch rises, successive pause tiers fire and pause the feature for longer periods. Each tier fires only once per switch. At the highest share, the feature is turned off, and only a later protocol version can turn it back on.
+
+A switch is identified by its `switch_id`, its position in the `EmergencySwitch` enum ([rs-dpp](https://github.com/dashpay/platform/blob/09348d325e09711cda8f5e14bcaa07afe07df0f4/packages/rs-dpp/src/voting/emergency_switch/mod.rs#L41-L118)):
+
+| `switch_id` | Switch | What it gates |
+| --- | --- | --- |
+| `0` | `StopTransfersToCore` | Transfers of credits to Dash Core: withdrawals from identities, Platform addresses, and the shielded pool |
+| `1` | `PlatformAddressSpends` | Spends from P2PKH and P2SH Platform addresses |
+| `2` | `KeyTypeEcdsaSecp256k1` | Identity keys of type `ECDSA_SECP256K1` |
+| `3` | `KeyTypeBls12381` | Identity keys of type `BLS12_381` |
+| `4` | `KeyTypeEcdsaHash160` | Identity keys of type `ECDSA_HASH160`. Votes that flip an emergency switch are exempt |
+| `5` | `KeyTypeBip13ScriptHash` | Identity keys of type `BIP13_SCRIPT_HASH` |
+| `6` | `KeyTypeEddsa25519Hash160` | Identity keys of type `EDDSA_25519_HASH160` |
+| `7` | `ShieldedPools` | State transitions that carry a shielded bundle, for the credit pool and every token's pool |
+| `8` | `AssetLockFunding` | State transitions that carry an asset lock proof |
+| `9` | `KeyTypeMlDsa65` | Keys of type `ML_DSA_65`, including P2PQKH and P2PQSH address spends signed with one |
+| `10` | `KeyTypeMlKem768` | Identity keys of type `ML_KEM_768` |
+| `11` | `KeyTypeMlKem1024` | Identity keys of type `ML_KEM_1024` |
+| `12` | `KeyTypeSlhDsaSha2128s` | Keys of type `SLH_DSA_SHA2_128S`, including P2PQKH and P2PQSH address spends signed with one |
+| `13` | `KeyTypeMlDsa65Hash256` | Identity keys of type `ML_DSA_65_HASH256` |
+| `14` | `KeyTypeEcdsaP384` | Identity keys of type `ECDSA_P384` |
+| `15` | `KeyTypeMlDsa65EcdsaP384` | Keys of type `ML_DSA_65_ECDSA_P384`, including P2PQKH and P2PQSH address spends signed with one |
+| `16` | `KeyTypeMlDsa44` | Identity keys of type `ML_DSA_44` |
+| `17` | `KeyTypeMlKem768EcdhP384` | Identity keys of type `ML_KEM_768_ECDH_P384` |
+
+### getEmergencySwitches
+
+Returns where each emergency switch stands: how many evonodes have it flipped, until when the feature it gates is paused, and whether the feature is off.
+
+**Returns**: The status of each switch that has a stored status, or a cryptographic proof.
+
+:::{rubric} Parameters
+:::
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the switch statuses |
+
+:::{rubric} Response object
+:::
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `statuses.statuses` | Array | The switches that have a stored status. A switch that no evonode has voted on has no status and is not listed. See the status fields below |
+| `proof` | Object | Returned instead of `statuses` when `prove` is `true` |
+| `metadata` | Object | Metadata about the blockchain state. See [metadata details](#data-proofs-and-metadata) for complete information |
+
+:::{rubric} Status fields
+:::
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `switch_id` | Integer | The switch's ID |
+| `flipped_evonodes` | Integer | The number of evonodes that were not banned and had the switch flipped when a block last advanced the switch |
+| `total_evonodes` | Integer | The number of evonodes that were not banned at that block |
+| `pause_tiers_fired` | Integer | How many of the pause tiers are spent. A spent tier never fires again. When the feature is turned off, this is set to the total number of tiers, including any that didn't fire |
+| `paused_until_ms` | Integer | The block time, in milliseconds, at which the current or last pause ends. Not set when no pause has ever fired |
+| `off_since_ms` | Integer | The time, in milliseconds, of the block that turned the feature off. Not set while the feature is not off |
+
+:::{rubric} Example request
+:::
+
+::::{tab-set}
+:::{tab-item} gRPCurl
+
+```shell
+grpcurl -proto protos/platform/v0/platform.proto \
+  -d '{
+    "v0": {
+      "prove": false
+    }
+  }' \
+  seed-1.testnet.networks.dash.org:1443 \
+  org.dash.platform.dapi.v0.Platform/getEmergencySwitches
+```
+
+:::
+::::
+
+% TODO(5.2): capture a response example from a protocol version 16 network
+
+### getEmergencySwitchFlips
+
+Returns how the evonodes voted on one emergency switch: whether each evonode has the switch flipped, and how many times it has changed its flip.
+
+**Returns**: A page of flips in ProTx hash order, or a cryptographic proof.
+
+:::{rubric} Parameters
+:::
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `switch_id` | Integer | Yes | The switch's ID. An ID that is not a switch at the current protocol version is rejected with `INVALID_ARGUMENT` |
+| `start_at_pro_tx_hash` | Bytes | No | The 32-byte ProTx hash to start at. When not set, the page starts at the first flip. A value that is not 32 bytes is rejected with `INVALID_ARGUMENT` |
+| `start_at_included` | Boolean | No | Set to `true` to include the flip of `start_at_pro_tx_hash` itself |
+| `limit` | Integer | No | Maximum number of flips to return. When not set, the node's default limit is used. `0` or a value above that limit is rejected with `INVALID_ARGUMENT`. See [result limits](#result-limits-and-pagination) |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested flips |
+
+:::{rubric} Response object
+:::
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `flips.flips` | Array | The flips, in ProTx hash order. See the flip fields below |
+| `proof` | Object | Returned instead of `flips` when `prove` is `true` |
+| `metadata` | Object | Metadata about the blockchain state. See [metadata details](#data-proofs-and-metadata) for complete information |
+
+:::{rubric} Flip fields
+:::
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `pro_tx_hash` | Bytes | The evonode's 32-byte ProTx hash |
+| `flipped` | Boolean | Whether the evonode has the switch flipped. An evonode that withdrew its flip is still listed, with `false` |
+| `changes` | Integer | How many times the evonode has changed its flip, including its first flip |
+
+:::{rubric} Example request
+:::
+
+::::{tab-set}
+:::{tab-item} gRPCurl
+
+```shell
+grpcurl -proto protos/platform/v0/platform.proto \
+  -d '{
+    "v0": {
+      "switch_id": 0,
+      "limit": 10,
+      "prove": false
+    }
+  }' \
+  seed-1.testnet.networks.dash.org:1443 \
+  org.dash.platform.dapi.v0.Platform/getEmergencySwitchFlips
+```
+
+:::
+::::
+
+% TODO(5.2): capture a response example from a protocol version 16 network
+
 ## Data contract endpoints
 
 ### getDataContract
@@ -3013,15 +3159,92 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 ### getIdentity
 
-**Returns**: [Identity](../explanations/identity.md) information for the requested identity
+:::{versionchanged} 5.2.0
+Adds a `v1` request and response. A `v1` request selects which of the identity's keys to return, and the response holds the identity's ID, balance, and revision with only those keys. Request `v1` is accepted from protocol version 16; earlier protocol versions accept only `v0` and reject `v1` as an unsupported query version. `v0` remains supported and returns the whole identity with every key.
+:::
 
-:::{rubric} Parameters
+**Returns**: [Identity](../explanations/identity.md) information for the requested identity. A `v1` response holds only the keys the request selects.
+
+:::{rubric} Parameters (`v0`)
 :::
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
 | `id` | Bytes | Yes | An identity `id`<br>Note: masternode IDs are created uniquely as described in the [masternode identity IDs section](#masternode-identity-ids) |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested identity. The data requested is encoded as part of the proof in the response. |
+
+:::{rubric} Parameters (`v1`)
+:::
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `id` | Bytes | Yes | An identity `id`. An ID that is not 32 bytes is rejected with `INVALID_ARGUMENT`<br>Note: masternode IDs are created uniquely as described in the [masternode identity IDs section](#masternode-identity-ids) |
+| `keys` | [IdentityKeySelection](#identity-key-selection) | No | The keys to return with the identity. When not set, the first page of all keys is returned |
+| `prove` | Boolean | No | Set to `true` to receive one proof that contains the identity with its selected keys |
+
+:::{rubric} Response object (`v1`)
+:::
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `identity` | Object | The identity with its selected keys. See the selected keys response in [identity key selection](#identity-key-selection) |
+| `proof` | Object | Returned instead of `identity` when `prove` is `true`. One proof covers the identity's balance and revision and its selected keys |
+| `metadata` | Object | Metadata about the blockchain state. See [metadata details](#data-proofs-and-metadata) for complete information |
+
+A `v1` request without a proof for an identity that does not exist is answered with `NOT_FOUND`.
+
+#### Identity key selection
+
+The `getIdentity` `v1`, [`getIdentityByPublicKeyHash`](#getidentitybypublickeyhash) `v1`, and [`getIdentityByNonUniquePublicKeyHash`](#getidentitybynonuniquepublickeyhash) `v2` requests take a `keys` field that selects which of the identity's keys the response holds. An identity can hold many keys, so a response with every key can be larger than a client accepts. Set one of the following, or leave `keys` unset to request the first page of all keys.
+
+:::{rubric} All keys
+:::
+
+To request the first page of all keys, use `all_keys`. The page holds the first 100 keys in storage order. Storage order is by the encoded key ID, which matches numeric key ID order only for key IDs below 128. When the page is full (100 keys), the response sets `next_start_after_key_id`, and the keys after it can be read with a [`getIdentityKeys`](#getidentitykeys) `v1` request.
+
+```json
+"keys": {
+  "all_keys": {}
+}
+```
+
+:::{rubric} Selected keys
+:::
+
+To request keys one by one, use `selected_keys`. Each entry is answered with at most one key, and an entry the identity has no key for is left out of the response.
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `key_ids` | Array of Integers | Keys named by key ID |
+| `last_of_kinds` | Array of Objects | For each entry, the last key of a kind in the identity's key index, including a disabled key. Each entry has a `purpose` ([KeyPurpose](#key-purposes)) and a `security_level` (see [security levels](../protocol-ref/identity.md#public-key-securitylevel)). The index holds `AUTHENTICATION` keys by security level, and `TRANSFER` and `VOTING` keys by purpose alone, so set `security_level` for `AUTHENTICATION` and only for it. Other purposes are not in the index and are rejected; request those keys by ID or as contract-bound keys |
+| `current_contract_bound` | Array of Objects | For each entry, the current key of a `purpose` ([KeyPurpose](#key-purposes)) that the identity bound to the data contract `contract_id`, or to its document type `document_type_name` when that is set. The current key is the only one where the contract allows one key, and the newest where it allows several. `contract_id` must be 32 bytes, and `document_type_name`, when set, from 1 to 64 bytes |
+
+The three lists together can name at most 100 entries, counted before repeated entries are dropped. A larger selection, an unrecognized purpose or security level, or an invalid entry is rejected with `INVALID_ARGUMENT`.
+
+```json
+"keys": {
+  "selected_keys": {
+    "key_ids": [0],
+    "last_of_kinds": [
+      {"purpose": "AUTHENTICATION", "security_level": 2},
+      {"purpose": "TRANSFER"}
+    ]
+  }
+}
+```
+
+:::{rubric} Selected keys response
+:::
+
+Without a proof, these requests return the identity in the following form:
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `id` | Bytes | The identity ID |
+| `balance` | Integer | The identity's credit balance |
+| `revision` | Integer | The identity's revision |
+| `keys_bytes` | Array of Bytes | The selected keys the identity holds, each a serialized identity public key, in storage order |
+| `next_start_after_key_id` | Integer | Set when the keys are a full page of all keys: the ID of the last key on the page. Pass it as `start_after_key_id` in a [`getIdentityKeys`](#getidentitykeys) `v1` request to read the next page |
 
 :::{rubric} Example request and response
 :::
@@ -3103,6 +3326,34 @@ grpcurl -proto protos/platform/v0/platform.proto \
 ```
 
 :::
+
+:::{tab-item} v1 (gRPCurl)
+:sync: v1-grpcurl
+
+```shell
+# `id` must be represented in base64
+# Request the identity with key 0, its last HIGH (2) authentication key, and
+# its last transfer key
+grpcurl -proto protos/platform/v0/platform.proto \
+  -d '{
+    "v1": {
+      "id": "HxUSbKaFxbuvTUprfr5a0yU6u4EasTdSWvSxOwKjmxw=",
+      "keys": {
+        "selected_keys": {
+          "key_ids": [0],
+          "last_of_kinds": [
+            {"purpose": "AUTHENTICATION", "security_level": 2},
+            {"purpose": "TRANSFER"}
+          ]
+        }
+      }
+    }
+  }' \
+  seed-1.testnet.networks.dash.org:1443 \
+  org.dash.platform.dapi.v0.Platform/getIdentity
+```
+
+:::
 ::::
 
 ::::{tab-set}
@@ -3164,6 +3415,8 @@ grpcurl -proto protos/platform/v0/platform.proto \
 ```
 
 ::::
+
+% TODO(5.2): capture a response example from a protocol version 16 network
 
 ### getIdentityBalance
 
@@ -3292,7 +3545,11 @@ grpcurl -proto protos/platform/v0/platform.proto \
 Adds a `v1` request and response. A proved `v1` response is one proof covering both the key-hash index selection and the identity, carried in the standard `proof` field. A proved `v0` response still carries two separate proofs: `grovedb_identity_public_key_hash_proof` and `identity_proof_bytes`. Request `v1` is accepted from protocol version 14; earlier protocol versions accept only `v0` and reject `v1` as an unsupported query version. `v0` remains supported.
 :::
 
-**Returns**: One or more [identities](../explanations/identity.md) associated with a public key hash, including non-unique masternode keys.
+:::{versionchanged} 5.2.0
+Adds a `v2` request and response. A `v2` request takes the `v1` parameters and a `keys` field that selects which of the identity's keys to return, and the response holds the identity's ID, balance, and revision with only those keys. A proved `v2` response is one proof covering the index selection and the identity with its selected keys, as in `v1`. Request `v2` is accepted from protocol version 16; earlier protocol versions reject it as an unsupported query version. `v0` and `v1` remain supported.
+:::
+
+**Returns**: One or more [identities](../explanations/identity.md) associated with a public key hash, including non-unique masternode keys. A `v2` response holds only the keys the request selects.
 
 :::{note}
 Unlike [`getIdentityByPublicKeyHash`](#getidentitybypublickeyhash), this endpoint supports public key hashes that may be associated with multiple identities, such as masternode voting keys. Use the `start_after` parameter to paginate through results.
@@ -3307,6 +3564,25 @@ Unlike [`getIdentityByPublicKeyHash`](#getidentitybypublickeyhash), this endpoin
 | `start_after` | Bytes | No | Identity ID to start after (for pagination) |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested identity |
 
+:::{rubric} Parameters (`v2`)
+:::
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `public_key_hash` | Bytes | Yes | Public key hash (sha256-ripemd160) to search for. A hash that is not 20 bytes is rejected with `INVALID_ARGUMENT` |
+| `start_after` | Bytes | No | Identity ID to start after (for pagination). An ID that is not 32 bytes is rejected with `INVALID_ARGUMENT` |
+| `keys` | [IdentityKeySelection](#identity-key-selection) | No | The keys to return with the identity. When not set, the first page of all keys is returned |
+| `prove` | Boolean | No | Set to `true` to receive one proof that contains the index selection and the identity with its selected keys |
+
+:::{rubric} Response object (`v2`)
+:::
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `identity.identity` | Object | The first identity that holds the key, after `start_after` when it is set, with its selected keys. See the selected keys response in [identity key selection](#identity-key-selection). Not set when no further identity holds the key, which ends a walk through the identities |
+| `proof` | Object | Returned instead of `identity` when `prove` is `true` |
+| `metadata` | Object | Metadata about the blockchain state. See [metadata details](#data-proofs-and-metadata) for complete information |
+
 :::{rubric} Example request and response
 :::
 
@@ -3320,6 +3596,30 @@ grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
     "v0": {
       "public_key_hash": "uNFZGqdNRA4K+cC+FsVbvBQYR/c="
+    }
+  }' \
+  seed-1.testnet.networks.dash.org:1443 \
+  org.dash.platform.dapi.v0.Platform/getIdentityByNonUniquePublicKeyHash
+```
+
+:::
+
+:::{tab-item} v2 (gRPCurl)
+
+```shell
+# `public_key_hash` must be represented in base64
+# Request the first identity holding the key, with its last voting key
+grpcurl -proto protos/platform/v0/platform.proto \
+  -d '{
+    "v2": {
+      "public_key_hash": "uNFZGqdNRA4K+cC+FsVbvBQYR/c=",
+      "keys": {
+        "selected_keys": {
+          "last_of_kinds": [
+            {"purpose": "VOTING"}
+          ]
+        }
+      }
     }
   }' \
   seed-1.testnet.networks.dash.org:1443 \
@@ -3354,9 +3654,15 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 ::::
 
+% TODO(5.2): capture a response example from a protocol version 16 network
+
 ### getIdentityByPublicKeyHash
 
-**Returns**: An [identity](../explanations/identity.md) associated with the provided public key hash
+:::{versionchanged} 5.2.0
+Adds a `v1` request and response. A `v1` request selects which of the identity's keys to return, and the response holds the identity's ID, balance, and revision with only those keys. A proved `v1` response is one proof covering the key hash index entry and the identity with its selected keys. Request `v1` is accepted from protocol version 16; earlier protocol versions accept only `v0` and reject `v1` as an unsupported query version. `v0` remains supported and returns the whole identity with every key.
+:::
+
+**Returns**: An [identity](../explanations/identity.md) associated with the provided public key hash. A `v1` response holds only the keys the request selects.
 
 :::{note}
 This endpoint only works for unique keys. Since masternode keys do not have to be unique (e.g., voting keys), some masternode identities cannot be retrieved using this endpoint. See [`getIdentityByNonUniquePublicKeyHash`](#getidentitybynonuniquepublickeyhash) for masternode identities.
@@ -3369,6 +3675,26 @@ This endpoint only works for unique keys. Since masternode keys do not have to b
 | --- | --- | --- | --- |
 | `public_key_hash` | Bytes | Yes | Public key hash (sha256-ripemd160) of identity public key |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested identity |
+
+:::{rubric} Parameters (`v1`)
+:::
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `public_key_hash` | Bytes | Yes | Public key hash (sha256-ripemd160) of identity public key. A hash that is not 20 bytes is rejected with `INVALID_ARGUMENT` |
+| `keys` | [IdentityKeySelection](#identity-key-selection) | No | The keys to return with the identity. When not set, the first page of all keys is returned |
+| `prove` | Boolean | No | Set to `true` to receive one proof that contains the key hash index entry and the identity with its selected keys |
+
+:::{rubric} Response object (`v1`)
+:::
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `identity` | Object | The identity with its selected keys. See the selected keys response in [identity key selection](#identity-key-selection) |
+| `proof` | Object | Returned instead of `identity` when `prove` is `true` |
+| `metadata` | Object | Metadata about the blockchain state. See [metadata details](#data-proofs-and-metadata) for complete information |
+
+A `v1` request without a proof for a key hash that no identity holds is answered with `NOT_FOUND`.
 
 :::{rubric} Example request and response
 :::
@@ -3383,6 +3709,27 @@ grpcurl -proto protos/platform/v0/platform.proto \
   -d '{
     "v0": {
       "public_key_hash": "uNFZGqdNRA4K+cC+FsVbvBQYR/c="
+    }
+  }' \
+  seed-1.testnet.networks.dash.org:1443 \
+  org.dash.platform.dapi.v0.Platform/getIdentityByPublicKeyHash
+```
+
+:::
+
+:::{tab-item} v1 (gRPCurl)
+:sync: v1-grpcurl
+
+```shell
+# `public_key_hash` must be represented in base64
+# Request the identity with the first page of all its keys
+grpcurl -proto protos/platform/v0/platform.proto \
+  -d '{
+    "v1": {
+      "public_key_hash": "uNFZGqdNRA4K+cC+FsVbvBQYR/c=",
+      "keys": {
+        "all_keys": {}
+      }
     }
   }' \
   seed-1.testnet.networks.dash.org:1443 \
@@ -3414,6 +3761,8 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 :::
 ::::
+
+% TODO(5.2): capture a response example from a protocol version 16 network
 
 ### getIdentityContractNonce
 
@@ -3509,9 +3858,9 @@ Current identity contract nonce: 0
 
 ### getIdentityKeys
 
-**Returns**: Keys for an [identity](../explanations/identity.md).
+**Returns**: Keys for an [identity](../explanations/identity.md). For an `all_keys` request, a `v1` response holds one page of keys and the identity's revision.
 
-:::{rubric} Parameters
+:::{rubric} Parameters (`v0`)
 :::
 
 | Name | Type | Required | Description |
@@ -3530,6 +3879,37 @@ Request validation is stricter, and invalid requests are rejected with `INVALID_
 - `all_keys` and `search_key` with `prove` set reject a non-zero `offset`.
 - `search_key` without a proof requires a `limit` and rejects a non-zero `offset`.
 :::
+
+:::{versionchanged} 5.2.0
+Adds a `v1` request and response, which page through all of an identity's keys with a cursor, with or without a proof. Request `v1` is accepted from protocol version 16; earlier protocol versions accept only `v0` and reject `v1` as an unsupported query version. `v0` remains supported.
+:::
+
+:::{rubric} Parameters (`v1`)
+:::
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `identity_id` | Bytes | Yes | An identity ID<br>Note: masternode IDs are created uniquely as described in the [masternode identity IDs section](#masternode-identity-ids) |
+| `request_type` | [KeyRequestType](#request-types) | Yes | Request all keys (`all_keys`), specific keys (`specific_keys`), search for keys (`search_key`) |
+| `limit` | Integer | No | The maximum number of keys to return. Must not be set for `all_keys` |
+| `offset` | Integer | No | Kept from `v0`, where it skips keys of an `all_keys` request without a proof. No `v1` request pages with it: it must not be set for `all_keys`, is ignored for `specific_keys`, and must be `0` for `search_key` |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested keys. For `all_keys`, the proof also covers the identity's revision |
+| `start_after_key_id` | Integer | No | For `all_keys` only: the ID of the last key of the previous page. The page holds the keys after it. Omit to read the first page |
+
+For `all_keys`, a `v1` request is answered with a page of at most 100 keys in storage order, which is by the encoded key ID and matches numeric key ID order only for key IDs below 128. Setting `limit` or `offset` on such a request, or setting `start_after_key_id` on any other request type, is rejected with `INVALID_ARGUMENT`. `specific_keys` and `search_key` requests are otherwise answered as in `v0`.
+
+:::{rubric} Response object (`v1`)
+:::
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `keys.keys_bytes` | Array of Bytes | The keys. For `all_keys`, in storage order, which the next page continues. For other request types, in the same order as `v0` |
+| `keys.next_start_after_key_id` | Integer | For `all_keys` answered with a full page: the ID of the last key on the page. Pass it as `start_after_key_id` to read the next page. Not set for a shorter page, which is the last |
+| `keys.identity_revision` | Integer | For `all_keys`: the revision of the identity the page was read at |
+| `proof` | Object | Returned instead of `keys` when `prove` is `true` |
+| `metadata` | Object | Metadata about the blockchain state. See [metadata details](#data-proofs-and-metadata) for complete information |
+
+An identity update raises the identity's revision, but a change of a key's limits does not. Pages with the same `identity_revision` are therefore known to be of the same keys only when they come from the same block, as shown by the height in each response's `metadata`. Without a proof, an `all_keys` request for an identity that does not exist returns no keys and no revision.
 
 #### Request types
 
@@ -3654,6 +4034,29 @@ grpcurl -proto protos/platform/v0/platform.proto \
 ```
 
 :::
+
+:::{tab-item} v1 (gRPCurl)
+
+Request the page of all keys after key 99
+
+Note: `identity_id` must be represented in base64
+
+```shell
+grpcurl -proto protos/platform/v0/platform.proto \
+  -d '{
+    "v1": {
+      "identity_id": "HxUSbKaFxbuvTUprfr5a0yU6u4EasTdSWvSxOwKjmxw=",
+      "request_type": {
+        "all_keys": {}
+      },
+      "start_after_key_id": 99
+    }
+  }' \
+  seed-1.testnet.networks.dash.org:1443 \
+  org.dash.platform.dapi.v0.Platform/getIdentityKeys
+```
+
+:::
 ::::
 
 ::::{tab-set}
@@ -3686,6 +4089,8 @@ All keys
 
 :::
 ::::
+
+% TODO(5.2): capture a response example from a protocol version 16 network
 
 ### getIdentityKeysRemainingBudgets
 
@@ -5371,6 +5776,10 @@ The requested range may contain at most 100 epochs, and each index must be no gr
 When `start_epoch_index` and `end_epoch_index` are equal, both boundaries must be included or the request is rejected, since the range would otherwise be empty.
 :::
 
+:::{versionchanged} 5.2.0
+Each finalized epoch entry can include two archive fee totals: `total_distributed_archive_fees`, the gross archive fees distributed from the epoch's pool, and `total_created_archive_fees`, the archive fees spread or retained when the epoch was paid out. Both are set, even when zero, for epochs paid out under protocol version 16 or later. Epochs paid out earlier omit them.
+:::
+
 :::{rubric} Example request and response
 :::
 
@@ -6834,6 +7243,63 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 :::
 ::::
+
+### getAddressesPublicKeys
+
+:::{versionadded} 5.2.0
+Requires protocol version 16. Earlier protocol versions reject the request with `INVALID_ARGUMENT`.
+:::
+
+Returns the public key that each of the specified Platform addresses has stored, so that a spend from the address can carry a short witness. Only a P2PQKH address stores a public key. An address of another type, or a P2PQKH address that has not stored its key, is returned without a key.
+
+**Returns**: One entry per distinct requested address, or a cryptographic proof.
+
+:::{rubric} Parameters
+:::
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `addresses` | Array of Bytes | Yes | The addresses to query, each as its storage bytes: a type byte followed by the hash. The type byte is `0x00` for P2PKH, `0x01` for P2SH, `0x02` for P2PQKH, and `0x03` for P2PQSH ([rs-dpp](https://github.com/dashpay/platform/blob/09348d325e09711cda8f5e14bcaa07afe07df0f4/packages/rs-dpp/src/address_funds/platform_address.rs#L60-L82)), so an address is 21 bytes for P2PKH and P2SH and 33 bytes for P2PQKH and P2PQSH. Bytes that are not exactly one address are rejected with `INVALID_ARGUMENT`. At most 100 addresses per request; exceeding this returns an invalid-limit error. An empty array is rejected with `INVALID_ARGUMENT` when `prove` is `true`; without a proof it returns no entries |
+| `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested public keys |
+
+:::{rubric} Response object
+:::
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `address_public_key_entries.entries` | Array | One entry per distinct requested address, in address order. Each entry has the `address` and, when the address stores a public key, a `public_key` |
+| `public_key.key_type` | Integer | The stored key's type, as a key type number ([rs-dpp](https://github.com/dashpay/platform/blob/09348d325e09711cda8f5e14bcaa07afe07df0f4/packages/rs-dpp/src/identity/identity_public_key/key_type.rs#L65-L123)) |
+| `public_key.data` | Bytes | The encoded public key, which hashes to the address |
+| `proof` | Object | Returned instead of `address_public_key_entries` when `prove` is `true` |
+| `metadata` | Object | Metadata about the blockchain state. See [metadata details](#data-proofs-and-metadata) for complete information |
+
+:::{rubric} Example request
+:::
+
+::::{tab-set}
+:::{tab-item} gRPCurl
+
+```shell
+# `addresses` must be represented in base64
+# These P2PKH addresses store no public key, so their entries have none
+grpcurl -proto protos/platform/v0/platform.proto \
+  -d '{
+    "v0": {
+      "addresses": [
+        "AGMKU+A583xy+MWA8kFpOkxFrDlA",
+        "AHEBwunnlfvW0zylnqC6rokXwANq"
+      ],
+      "prove": false
+    }
+  }' \
+  seed-1.testnet.networks.dash.org:1443 \
+  org.dash.platform.dapi.v0.Platform/getAddressesPublicKeys
+```
+
+:::
+::::
+
+% TODO(5.2): capture a response example from a protocol version 16 network
 
 ### getAddressesTrunkState
 
